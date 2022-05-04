@@ -1,0 +1,6 @@
+*.html
+*.csv
+config.py
+*.json
+__pycache__/
+jsonReturned/
