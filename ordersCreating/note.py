@@ -144,3 +144,5 @@ tp:
 and now we move to shorts:
 short_EntrySLm_TPl all set 
 as well as long_EntrySLm_TPl
+
+pprrrthh

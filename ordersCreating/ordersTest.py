@@ -17,7 +17,7 @@ exchange = ccxt.phemex({
 })
 
 #endregion
-symbol = "ADA/USD:USD"
+symbol = "DOT/USD:USD"
 orderID = "c6e3090f-8e5e-4876-9d1a-08d5d6ca6d3c" # for canceling
 spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M') # for client order id
 amount        = 1      # number of contracts
@@ -28,8 +28,8 @@ price_entry = 217.73  # for bracket
 price_sl    = 213.68  # for bracket
 lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 
-price_tp_L = 0.8440
-price_sl_L = 0.8153
+price_tp_L = 16.348
+price_sl_L = 15.745
 lig_L      = 0.7967 #jsut for reference
 
 lig_S      = 1.5912 #jsut for reference
