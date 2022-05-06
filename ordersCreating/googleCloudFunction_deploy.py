@@ -1,0 +1,1 @@
+this is done from cli, so see onenote:cloud function let's go--gcloud
