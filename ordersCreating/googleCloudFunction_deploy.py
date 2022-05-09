@@ -1,1 +1,103 @@
 this is done from cli, so see onenote:cloud function let's go--gcloud
+
+# no!
+gcloud functions deploy fn--receiveTV-insertFirestore ^
+--runtime python38 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=displayTVvars ^
+--region asia-southeast1
+
+# no!
+gcloud functions delete fn--receiveTV-insertFirestore ^
+--region us-east1
+
+# no!
+gcloud functions describe fn--receiveTV-insertFirestore ^
+--region asia-southeast1
+
+availableMemoryMb: 256
+buildId: cf59e532-e536-4c53-b51e-a48ee68efe0e
+buildName: projects/672689773022/locations/asia-southeast1/builds/cf59e532-e536-4c53-b51e-a48ee68efe0e
+dockerRegistry: CONTAINER_REGISTRY
+entryPoint: displayTVvars
+httpsTrigger:
+  securityLevel: SECURE_OPTIONAL
+  url: https://asia-southeast1-pn--log-tv-alerts.cloudfunctions.net/fn--receiveTV-insertFirestore
+
+ingressSettings: ALLOW_ALL
+labels:
+  deployment-tool: cli-gcloud
+maxInstances: 3000
+name: projects/pn--log-tv-alerts/locations/asia-southeast1/functions/fn--receiveTV-insertFirestore
+runtime: python38
+serviceAccountEmail: pn--log-tv-alerts@appspot.gserviceaccount.com
+sourceUploadUrl: https://storage.googleapis.com/uploads-604765814603.asia-southeast1.cloudfunctions.appspot.com/6e498d89-8961-4b57-921c-033d745a1758.zip
+status: ACTIVE
+timeout: 60s
+updateTime: '2022-05-07T12:21:52.799Z'
+versionId: '17'
+
+
+
+D:\_\gitRepos\phoenixRisen\ordersCreating\googleCloudFunctions>gcloud config list
+[accessibility]
+screen_reader = False
+[compute]
+region = europe-west3
+zone = europe-west3-c
+[core]
+account = trader@buyhardwaresupplies.com
+disable_usage_reporting = True
+project = pn--log-tv-alerts
+
+Your active configuration is: [default]
+
+gcloud functions deploy fn--receiveTV-insertFirestore ^
+--runtime python38 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=displayTVvars ^
+--region us-east1
+
+gcloud functions describe fn--receiveTV-insertFirestore ^
+--region europe-west3
+
+D:\_\gitRepos\phoenixRisen\ordersCreating\googleCloudFunctions>gcloud functions describe fn--receiveTV-insertFirestore ^
+More? --region europe-west3
+availableMemoryMb: 256
+buildId: f7211ca8-4b52-4e16-88ba-8b5c2b6fff34
+buildName: projects/672689773022/locations/europe-west3/builds/f7211ca8-4b52-4e16-88ba-8b5c2b6fff34
+dockerRegistry: CONTAINER_REGISTRY
+entryPoint: displayTVvars
+httpsTrigger:
+  securityLevel: SECURE_ALWAYS
+  url: https://europe-west3-pn--log-tv-alerts.cloudfunctions.net/fn--receiveTV-insertFirestore
+ingressSettings: ALLOW_ALL
+labels:
+  deployment-tool: cli-gcloud
+name: projects/pn--log-tv-alerts/locations/europe-west3/functions/fn--receiveTV-insertFirestore
+runtime: python38
+serviceAccountEmail: pn--log-tv-alerts@appspot.gserviceaccount.com
+sourceUploadUrl: https://storage.googleapis.com/uploads-902923211689.europe-west3.cloudfunctions.appspot.com/325166cb-ecae-4383-a9bd-3d9bb33dd528.zip
+status: ACTIVE
+timeout: 60s
+updateTime: '2022-05-07T15:02:25.252Z'
+versionId: '1'
+
+---- gcloud config -------------------------------------------------------------
+https://cloud.google.com/sdk/gcloud/reference/config/set
+gcloud config set project pn--phemex-cloud-functions
+gcloud config set compute/zone   us-east1
+gcloud config set compute/region us-east1-b
+gcloud config get project (that's it--return default project)
+--------------------------------------------------------------------------------
+---- gcloud function deploy ----------------------------------------------------
+gcloud functions deploy gcf--delete_check_srvce ^
+--runtime python38 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_delete_check_srvce ^
+--region us-east1 ^
+--project pn--delete-check-srvce-acct
+--------------------------------------------------------------------------------
