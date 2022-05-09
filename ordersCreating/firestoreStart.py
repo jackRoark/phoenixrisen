@@ -33,6 +33,10 @@ def coinFromTicker(ticker):
 
 insert = False # you don't need to use this from here anymore. it's already inserting live
 select = True
+# incoming json doesn't have these wrapped in quotes
+false = "false"
+true = "true"
+null = "null"
 
 if insert:
     jsonFromTV = {
@@ -48,38 +52,90 @@ if insert:
         "thisTimeBarClose ": "2022.05.04 19:45:00",
         "ticker": "DOTUSDPERP"
     }
+    orderResponse = {
+    "info": {
+        "bizError": "0",
+        "orderID": "5da692e1-f437-49f3-ad9e-e1560810f082",
+        "clOrdID": "short_TPl__220504_1303",
+        "symbol": "MANAUSD",
+        "side": "Buy",
+        "actionTimeNs": "1651683814250006672",
+        "transactTimeNs": "1651683814250006672",
+        "orderType": "Limit",
+        "priceEp": "15000",
+        "price": "1.50000000",
+        "orderQty": "1",
+        "displayQty": "0",
+        "timeInForce": "GoodTillCancel",
+        "reduceOnly": false,
+        "closedPnlEv": "0",
+        "closedPnl": "0E-8",
+        "closedSize": "0",
+        "cumQty": "0",
+        "cumValueEv": "0",
+        "cumValue": "0E-8",
+        "leavesQty": "1",
+        "leavesValueEv": "150000",
+        "leavesValue": "15.00000000",
+        "stopDirection": "UNSPECIFIED",
+        "stopPxEp": "0",
+        "stopPx": "0E-8",
+        "trigger": "ByLastPrice",
+        "pegOffsetValueEp": "0",
+        "execStatus": "PendingNew",
+        "pegPriceType": "UNSPECIFIED",
+        "ordStatus": "Created",
+        "execInst": "CloseOnTrigger"
+    },
+    "id": "5da692e1-f437-49f3-ad9e-e1560810f082",
+    "clientOrderId": "short_TPl__220504_1303",
+    "datetime": "2022-05-04T17:03:34.250Z",
+    "timestamp": 1651683814250,
+    "lastTradeTimestamp": 1651683814250,
+    "symbol": "MANA/USD:USD",
+    "type": "limit",
+    "timeInForce": "GTC",
+    "postOnly": false,
+    "side": "buy",
+    "price": 1.5,
+    "stopPrice": 0.0,
+    "amount": 1.0,
+    "filled": 0.0,
+    "remaining": 1.0,
+    "cost": 0.0,
+    "average": null,
+    "status": "open",
+    "fee": null,
+    "trades": null
+}
 
-    signalID = coinFromTicker(jsonFromTV.get("ticker")) + "_" + jsonFromTV.get("thisTimeBarClose ").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
-    # print(signalID)
+    signalID      = coinFromTicker(jsonFromTV.get("ticker")) + "_" + jsonFromTV.get("thisTimeBarClose ").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
+    orderCreateID = signalID + "oc"
+    print(signalID)
 
 
-    doc_ref = db.collection(u'signals').document(signalID)
-    # doc_ref.set({
-    #     u'first': u'Ada',
-    #     u'last': u'Lovelace',
-    #     u'born': 1815
-    # })
-    doc_ref.set(jsonFromTV)
+    # doc_ref = db.collection(u'signals').document(signalID)
+    # doc_ref.set(jsonFromTV)
+    doc_refoc = db.collection('ordersCreated').document(orderCreateID)
+    doc_refoc.set(orderResponse)
 elif select:
-    # users_ref = db.collection(u'signals')
-    # docs = users_ref.stream()
-    # wrap in backticks when space present
-    # for result in db.collection("signals").where('`thisTimeBarClose `', '<=', '2022.05.05 00:45:00').limit(4).stream():
-    # for result in db.collection("signals").where('thisTimeBarClose', '<=', '2022.05.06 13:53:00').limit(4).stream():
-    #     # print(f'{doc.id} => {doc.to_dict()}')
-
-    #     # result = db.collection("signals").order_by("thisTimeBarClose").limit(4).stream()
-    #     print(result.id)
-    results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(4).stream()
+    results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(5).stream()
     for result in results:
         price_tp_L = result.get("bandUpper")
         price_sl_L = result.get("bandLower")
-        direction = "long" if "long" in result.get("m_sr").casefold() else "short"
-        coin = coinFromTicker(result.get("ticker"))
+
         trendSignal = result.get("m_sr")
+        direction = "long" if "long" in trendSignal.casefold() else "short"
+
+        coin = coinFromTicker(result.get("ticker"))
         spacetime = result.get("thisTimeBarClose")
         
-        print(f'{spacetime} TP:{price_tp_L}/SL:{price_sl_L}/coin:{coin}/side:{direction}({trendSignal})')
+        passed = True if "passed" in trendSignal else False
+        if passed:
+            print(f'{spacetime} TP:{price_tp_L}/SL:{price_sl_L}/coin:{coin}/side:{direction}({trendSignal})')
+        # the whole thing:
+        print(result.to_dict())
+        # print("<BR>")
 
 else:
     print("nothing happened")
