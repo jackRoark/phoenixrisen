@@ -8,28 +8,28 @@
 # see onenote:still to do 
 #endregion
 #region imports, Initialize
-# GCF for live vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-# Initialize on Google Cloud Platform
-import firebase_admin
-from firebase_admin import credentials
-from firebase_admin import firestore
-# Use the application default credentials
-cred = credentials.ApplicationDefault()
-firebase_admin.initialize_app(cred, {
-  'projectId': "pn-phemex-cloud-functions",
-})
-db = firestore.client()
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-# GCF for local vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-# Initialize on your own server
-import firebase_admin
-from firebase_admin import credentials
-from firebase_admin import firestore
-# Use a service account
-cred = credentials.Certificate('D:\_\gitRepos\phoenixRisen\ordersCreating\pn--log-tv-alerts-firebase-adminsdk-snapm-152f6b0c3b.json')
-firebase_admin.initialize_app(cred)
-db = firestore.client()
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # GCF(-->WTF? call it credentials for somethng) for live vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+# # Initialize on Google Cloud Platform
+# import firebase_admin
+# from firebase_admin import credentials
+# from firebase_admin import firestore
+# # Use the application default credentials
+# cred = credentials.ApplicationDefault()
+# firebase_admin.initialize_app(cred, {
+#   'projectId': "pn-asdfasdfasdfcfasdfa",
+# })
+# db = firestore.client()
+# # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # GCF(-->WTF? call it credentials for somethng) for local vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+# # Initialize on your own server
+# import firebase_admin
+# from firebase_admin import credentials
+# from firebase_admin import firestore
+# # Use a service account
+# cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/pn--log-tv-alerts-firebase-adminsdk-snapm-152f6b0c3b.json')
+# firebase_admin.initialize_app(cred)
+# db = firestore.client()
+# # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # ~~~~ccxt~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import ccxt
 import config
@@ -42,7 +42,7 @@ exchange = ccxt.phemex({
     }
 })
 #endregion
-def displayTVvars(request):
+def fn_orderCreate_response(request):
 
     # signal receive from tv~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
@@ -58,8 +58,8 @@ def displayTVvars(request):
     coin = jsonFromTV.get("ticker").replace("USDPERP", "")
     signalID = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
 
-    doc_ref = db.collection(u'signals').document(signalID)
-    doc_ref.set(jsonFromTV)
+    # doc_ref = db.collection(u'signals').document(signalID)
+    # doc_ref.set(jsonFromTV)
     #endregion
 
     # order create~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -138,13 +138,13 @@ def displayTVvars(request):
     else:
         signalID      = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
         orderCreateID = signalID + "oc"
-        # print(signalID)
+        print(signalID)
 
 
         # doc_ref = db.collection(u'signals').document(signalID)
         # doc_ref.set(jsonFromTV)
-        doc_refoc = db.collection('ordersCreated').document(orderCreateID)
-        doc_refoc.set(thisOrderResponse)
+        # doc_refoc = db.collection('ordersCreated').document(orderCreateID)
+        # doc_refoc.set(thisOrderResponse)
 
 
 
