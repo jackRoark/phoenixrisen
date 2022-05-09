@@ -1,3 +1,4 @@
+#region import,exchange
 import ccxt
 import config
 import datetime
@@ -9,25 +10,24 @@ exchange = ccxt.phemex({
         'defaultType': 'swap'
     }
 })
+#endregion
 
-
-symbol = "XMR/USD:USD"
+symbol = "asdf/USD:USD"
 spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M') # for client order id
 amount        = 1      # number of contracts
 lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 
-price_tp_L = 216.1245256464
-price_sl_L = 210.1554743536
+price_tp_L = 2asdf
+price_sl_L = 2asdf
 lig_L      = 0.7967 #jsut for reference
 
 lig_S      = 1.5912 #jsut for reference
-price_sl_S = 1.5400
-price_tp_S = 1.5132
+price_sl_S = 3asfd
+price_tp_S = 3asfd
 
-long_EntrySLm_TPl   = True # $$$$$ combined long_EntrySL_market & long_TP_limit
+long_EntrySLm_TPl   = False # $$$$$ combined long_EntrySL_market & long_TP_limit
 short_EntrySLm_TPl  = False # $$$$$ combined EntrySL_market & TP_limit for shorting
-query               = False #
-
+ 
 if long_EntrySLm_TPl:
     type   = "Market"
     side   =  "Buy"
