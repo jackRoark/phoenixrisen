@@ -93,11 +93,28 @@ gcloud config set compute/region us-east1-b
 gcloud config get project (that's it--return default project)
 --------------------------------------------------------------------------------
 ---- gcloud function deploy ----------------------------------------------------
-gcloud functions deploy gcf--delete_check_srvce ^
---runtime python38 ^
+gcloud functions deploy gcf--mothers-day ^
+--runtime python39 ^
 --trigger-http ^
 --allow-unauthenticated ^
---entry-point=fn_delete_check_srvce ^
---region us-east1 ^
---project pn--delete-check-srvce-acct
+--entry-point=fn_orderCreate_response 
+
+^
+
+fuck this, it's default in gcloud config and it's fucking shit up: ^
+--region us-central1 ^
+--project pn--mothers-day
+
+wait me try something first. 
+switch to this project in config
+(no region change (yet))
+gcloud functions deploy gcf--confirming-steps ^
+--runtime python39 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_confirmingSteps
+
+
+ ^
+--project pn--tv-ccxt-firebase-phemex
 --------------------------------------------------------------------------------
