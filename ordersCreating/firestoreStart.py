@@ -87,6 +87,7 @@ if insert:
         "ordStatus": "Created",
         "execInst": "CloseOnTrigger"
     },
+    #region: id, etc
     "id": "5da692e1-f437-49f3-ad9e-e1560810f082",
     "clientOrderId": "short_TPl__220504_1303",
     "datetime": "2022-05-04T17:03:34.250Z",
@@ -107,7 +108,11 @@ if insert:
     "status": "open",
     "fee": null,
     "trades": null
+    #endregion
 }
+    errorMixed1 = "phemex does not have market symbol WAV3ES/USD:USD"
+    errorMixed2 = "invalid literal for int() with base 10: '1wwwwwwww20'"
+    errorMixed2 = 'phemex {"code":39999,"msg":"Error in place order","data":null}'
 
     signalID      = coinFromTicker(jsonFromTV.get("ticker")) + "_" + jsonFromTV.get("thisTimeBarClose ").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
     orderCreateID = signalID + "oc"
