@@ -1,26 +1,17 @@
-import pprint
-pp = pprint.PrettyPrinter(indent=4, width=80, depth=None, 
-                        stream=None, compact=False, 
-                        sort_dicts=True,)
-import json
-# Initialize on your own server
-import firebase_admin
+import firebase_admin, json
 from firebase_admin import credentials
 from firebase_admin import firestore
-# Use a service account
 cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 # ~~~~~~~~
-
-select1 = False # signals
+select1 = True # signals
 select2 = False #order response
-select3 = True #both 
+select3 = False #both 
 
 if select1:
     results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(1).stream()
-    for result in results:
-        # price_tp_L = result.get("bandUpper")
+    for result in results:        # price_tp_L = result.get("bandUpper")
         # price_sl_L = result.get("bandLower")
 
         # trendSignal = result.get("m_sr")
@@ -34,7 +25,7 @@ if select1:
         # # the whole thing:
         # print("<BR>")x
 
-        print(result)#this is an object, so do this:
+        # print(result)#this is an object, so do this:
         dict_signal = result.to_dict() 
         # print(dict_signal)
         json_signal = json.dumps(dict_signal, indent = 4) 
@@ -44,7 +35,7 @@ elif select2:
     for result in results:
         oc_signal = result.to_dict() 
         json_oc = json.dumps(oc_signal, indent = 4, sort_keys=True) 
-        print(json_oc)
+        print(json_oc) 
 elif select3:
     resultsS = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(5).stream()
     resultsO = db.collection("ordersCreated").order_by("lastTradeTimestamp", direction=firestore.Query.DESCENDING).limit(2).stream()
