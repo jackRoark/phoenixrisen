@@ -1,8 +1,7 @@
 #region: import, exchange
+import ccxt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-import config
-import ccxt
 import config
 import json
 
