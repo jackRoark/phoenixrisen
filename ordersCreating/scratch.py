@@ -1,3 +1,4 @@
-m_sr = "passedShort-sr"
-prefix = m_sr[:6]
-print(prefix)
+import os
+ROOT_DIR = os.path.abspath(os.curdir)
+print(os.curdir)
+print(__file__)

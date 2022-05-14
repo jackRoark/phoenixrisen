@@ -9,9 +9,14 @@ select4 = True # signals
 select2 = False #order response
 select3 = False #both 
 
+thisCoin = "DOT"
+thisTicker = thisCoin + "USDPERP"
+
+print(__file__)
+
 if select4:
     signals = db.collection("signals") \
-        .where('ticker', '==', 'ADAUSDPERP') \
+        .where('ticker', '==', thisTicker) \
         .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
         .limit(100) \
         .stream()

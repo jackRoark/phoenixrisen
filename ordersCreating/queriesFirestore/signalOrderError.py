@@ -1,3 +1,10 @@
+# heirarchical:
+# signal
+#     order 
+#         response
+#         or  
+#         error
+
 import firebase_admin, json
 from firebase_admin import credentials
 from firebase_admin import firestore
@@ -9,10 +16,11 @@ select4 = True # signals
 select2 = False #order response
 select3 = False #both 
 
+thisCoin = "SNX"
+thisTicker = thisCoin + "USDPERP"
+# thisCoin = thisTicker.replace("USDPERP", "")
+
 if select4:
-    thisCoin = "BAT"
-    thisTicker = thisCoin + "USDPERP"
-    thisCoin = thisTicker.replace("USDPERP", "")
 
     # signals, descending, for this coin ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     signals = db.collection("signals") \
@@ -52,24 +60,24 @@ if select4:
                 print(f'-------- nothing')
 
             # ----status for this order create attempt/response ~~~~~~~~~~~~~~~~~~~~~~
-            print("'-------- ```````` error for ", signalID)
+            print("'--------```` error for ", signalID)
             statuses = db.collection("status").where('originalSignalID', '==', signalID).get()
             # print("type", type(statuses))
             if len(statuses) > 0:
                 for status in statuses:  
-                    print(f'-------- ````````  activeOrder      : {status.get("activeOrder")}          \n' 
-                          f'-------- ````````  cameFrom         : {status.get("cameFrom")}             \n' 
-                          f'-------- ````````  conditionOrder   : {status.get("conditionOrder")}       \n' 
-                          # f'-------- ````````  error            : {status.get("error")}                \n' 
-                          f'-------- ````````  errorMessage     : {status.get("errorMessage")}         \n' 
-                          f'-------- ````````  errorResolved    : {status.get("errorResolved")}        \n' 
-                          # f'-------- ````````  inPosition       : {status.get("inPosition")}           \n' 
-                          f'-------- ````````  openPosition     : {status.get("openPosition")}         \n' 
-                          f'-------- ````````  originalSignalID : {status.get("originalSignalID")}     \n' 
-                          f'-------- ````````  price_e          : {status.get("price_e")}              \n' 
-                          f'-------- ````````  price_tp         : {status.get("price_tp")}             \n' 
-                          f'-------- ````````  serverTimestamp  : {status.get("serverTimestamp")}      \n' 
-                          f'-------- ````````  trendUp          : {status.get("trendUp")}              \n' 
+                    print(f'--------````  activeOrder      : {status.get("activeOrder")}          \n' 
+                          f'--------````  cameFrom         : {status.get("cameFrom")}             \n' 
+                          f'--------````  conditionOrder   : {status.get("conditionOrder")}       \n' 
+                          # f'--------````  error            : {status.get("error")}                \n' 
+                          f'--------````  errorMessage     : {status.get("errorMessage")}         \n' 
+                          f'--------````  errorResolved    : {status.get("errorResolved")}        \n' 
+                          # f'--------````  inPosition       : {status.get("inPosition")}           \n' 
+                          f'--------````  openPosition     : {status.get("openPosition")}         \n' 
+                          f'--------````  originalSignalID : {status.get("originalSignalID")}     \n' 
+                          f'--------````  price_e          : {status.get("price_e")}              \n' 
+                          f'--------````  price_tp         : {status.get("price_tp")}             \n' 
+                          f'--------````  serverTimestamp  : {status.get("serverTimestamp")}      \n' 
+                          f'--------````  trendUp          : {status.get("trendUp")}              \n' 
                            )
             else:
                 print("(no error/status)")
