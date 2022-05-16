@@ -14,7 +14,7 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-symbol = 'XRP/USD:USD'
+symbol = 'WAVES/USD:USD'
 
 openOrders = exchange.fetchOpenOrders(symbol)
 print(type(openOrders))

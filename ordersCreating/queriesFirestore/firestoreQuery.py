@@ -5,12 +5,12 @@ cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFi
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 # ~~~~~~~~
-select1 = False # signals
+select1 = True # signals
 select2 = False #order response
-select3 = True #both 
+select3 = False #both 
 
 if select1:
-    results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(1).stream()
+    results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(1).get()
     for result in results:        # price_tp_L = result.get("bandUpper")
         # price_sl_L = result.get("bandLower")
 

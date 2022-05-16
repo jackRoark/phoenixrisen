@@ -9,17 +9,37 @@ db = firestore.client()
 
 print(__file__)
 
-ocResponses = db.collection("ordersCreated") \
+ocResponse_docs = db.collection("ordersCreated") \
         .order_by('info.actionTimeNs', direction=firestore.Query.DESCENDING) \
-        .limit(30) \
+        .limit(5) \
         .get()
 
 counter = 1
-for ocResponse in ocResponses:
-    print(counter, ocResponse.id)
-    print("    ", ocResponse.get("clientOrderId")) 
-    print("    ", ocResponse.get("side"), ocResponse.get("type"), ocResponse.get("price")) 
-    print("    ", ocResponse.get("id")) 
-    print("    ", ocResponse.get("status"), "phemex:", ocResponse.get("info").get("ordStatus")) 
+for ocResponse_doc in ocResponse_docs:
+    # print(counter, ocResponse.id)
+    # print("    ", ocResponse.get("clientOrderId")) 
+    # print("    ", ocResponse.get("side"), ocResponse.get("type"), ocResponse.get("price")) 
+    # print("    ", ocResponse.get("id")) 
+    # print("    ", ocResponse.get("status"), "phemex:", ocResponse.get("info").get("ordStatus")) 
+    
+    # theJson = ocResponse.to_dict()
+    # print("    ", ocResponse.get('aa_sitgnalID'    )) if 'aa_signalID'     in theJson else print("'aa_signalID'     not found") 
+    # print("    ", ocResponse.get('aa_comingFrom'  )) if 'aa_comingFrom'   in theJson else print("'aa_comingFrom'   not found") 
+    # print("    ", ocResponse.get('aa_spacetimeUTC')) if 'aa_spacetimeUTC' in theJson else print("'aa_spacetimeUTC' not found") 
+
+    # if you convert to dict, then you don't have to worry about whether the field exists
+    ocResponse_dict = ocResponse_doc.to_dict()
+
+    print("    ", ocResponse_dict.get("clientOrderId")) 
+    print("    ", ocResponse_dict.get("side"), ocResponse_dict.get("type"), ocResponse_dict.get("price")) 
+    print("    ", ocResponse_dict.get("id")) 
+    print("    ", ocResponse_dict.get("status"), "phemex:", ocResponse_dict["info"].get("ordStatus")) 
+    
+    print("    ", ocResponse_dict.get('aa_signalID'    ))
+    print("    ", ocResponse_dict.get('aa_comingFrom'  ))
+    print("    ", ocResponse_dict.get('aa_spacetimeUTC'))
+
+
+
     print(" ")
     counter +=1

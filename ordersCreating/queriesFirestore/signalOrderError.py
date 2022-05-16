@@ -43,7 +43,7 @@ if select4:
             deprecated = signal.id + "oc"
             signalID = thisCoin + "_" + signal.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
 
-            # order response, SL ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            # order response, SL ====================================================
             print("----", thisSLid)
             oc = db.collection("ordersCreated").document(thisSLid).get()
             if oc.to_dict() != None:
@@ -83,7 +83,7 @@ if select4:
                 print("(no error/status)")
 
 
-            # order response, TP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            # order response, TP ====================================================
             print("----", thisTPid)
             oc = db.collection("ordersCreated").document(thisTPid).get()
             if oc.to_dict() != None:
@@ -128,7 +128,7 @@ if select4:
                 print(statuses.get("errorResolved"))
                 print(statuses.get("errorMessage"))
 
-            # order response, old school ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            # order response, old school =============================================
             print("----", deprecated)
             oc = db.collection("ordersCreated").document(deprecated).get()
             if oc.to_dict() != None:

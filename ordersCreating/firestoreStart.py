@@ -22,7 +22,7 @@ import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import firestore
 # Use a service account
-cred = credentials.Certificate('D:\_\gitRepos\phoenixRisen\ordersCreating\pn--log-tv-alerts-firebase-adminsdk-snapm-152f6b0c3b.json')
+cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 # ~~~~~~~~
@@ -32,7 +32,8 @@ def coinFromTicker(ticker):
 
 
 insert = False # you don't need to use this from here anymore. it's already inserting live
-select = True
+select = False
+test   = True
 # incoming json doesn't have these wrapped in quotes
 false = "false"
 true = "true"
@@ -141,6 +142,14 @@ elif select:
         # the whole thing:
         print(result.to_dict())
         # print("<BR>")
-
+elif test:
+    doc_ref = db.collection('errors').add(
+                {
+                    'signalID'       : "signalID2", 
+                    'comingFrom'     : "comingFrom2",
+                    'errorMessage'   : "errorMessage2",
+                    'serverTimestamp': firestore.SERVER_TIMESTAMP
+                }
+                )
 else:
     print("nothing happened")

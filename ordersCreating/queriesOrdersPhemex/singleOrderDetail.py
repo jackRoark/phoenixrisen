@@ -14,8 +14,8 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-thisCoin    = "SNX"
-thisOrderID = "5414f9b0-4cff-4a6c-b1ef-a54dbd7ff775"
+thisCoin    = "AAVE"
+thisOrderID = "6838026e-c994-40da-90b0-1318f6820686"
 
 thisSymbol = thisCoin + "/USD:USD"
 
@@ -26,6 +26,6 @@ print("    ", position_dict.get("clientOrderId"))
 print("    ", position_dict.get("type")) 
 print("    ", position_dict.get("id")) 
 print("    ", position_dict.get("status")) 
-print("     phem: ", position_dict["info"].get("ordStatus")) 
+print("     phem's ordStatus: ", position_dict["info"].get("ordStatus")) 
 
 print(json_string)

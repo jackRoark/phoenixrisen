@@ -34,16 +34,16 @@ for position in positions:
     #     f'percentage  : {position.get("percentage")}        \n'  \
     # )
 
-    # # ~~~~
-    # if position.get("contracts") > 0:
-    #     print(                           \
-    #         f'{counter} {position.get("symbol")}           \n'  \
-    #         f'contracts: {position.get("contracts")}        \n'  \
-    #         f'entryPrice  : {position.get("entryPrice")}        \n'  \
+    # ~~~~
+    if position.get("contracts") > 0:
+        print(                           \
+            f'{counter} {position.get("symbol")}           \n'  \
+            f'contracts: {position.get("contracts")}        \n'  \
+            f'entryPrice  : {position.get("entryPrice")}        \n'  \
 
-    #     )
-    #     counter = counter + 1
-    # # ~~~~
+        )
+        counter = counter + 1
+    # ~~~~
 
     
     # # ~~~~
@@ -55,5 +55,5 @@ for position in positions:
 
     # print(position)
 
-    json_string = json.dumps(position, indent = 4, sort_keys=True) 
-    print(json_string)
+    # json_string = json.dumps(position, indent = 4, sort_keys=True) 
+    # print(json_string)

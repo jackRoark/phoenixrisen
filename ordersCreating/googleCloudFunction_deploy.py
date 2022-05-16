@@ -92,12 +92,14 @@ gcloud config set compute/zone   us-east1
 gcloud config set compute/region us-east1-b
 gcloud config get project (that's it--return default project)
 --------------------------------------------------------------------------------
----- gcloud function deploy ----------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
 gcloud functions deploy gcf--mothers-day ^
 --runtime python39 ^
 --trigger-http ^
 --allow-unauthenticated ^
---entry-point=fn_orderCreate_response 
+--entry-point=fn_orderCreate_response
+--------------------------------------------------------------------------------
+
 
 ^
 
@@ -113,6 +115,7 @@ gcloud functions deploy gcf--confirming-steps ^
 --trigger-http ^
 --allow-unauthenticated ^
 --entry-point=fn_confirmingSteps
+              fn_confirmingSteps
 
 
  ^

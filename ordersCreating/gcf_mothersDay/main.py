@@ -35,7 +35,7 @@ exchange = ccxt.phemex({
 
 def fn_orderCreate_response(request):
     everythingCool = True
-    #region: signal receive from tv ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    #region: signal receive from tv/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
 
     tv_ticker    = jsonFromTV.get("ticker")  
@@ -43,20 +43,15 @@ def fn_orderCreate_response(request):
     tv_side      = jsonFromTV.get("side")
     tv_bandUpper = jsonFromTV.get("bandUpper")
     tv_bandLower = jsonFromTV.get("bandLower") 
-    #endregion  
 
-    #region: signal to firestore ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     coin     = jsonFromTV.get("ticker").replace("USDPERP", "")
     signalID = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
 
-    # doc_ref = db.collection(u'signals').document(signalID)
-    # doc_ref.set(jsonFromTV)
-    fn_firestoreInsert("jsonFromTV", signalID, jsonFromTV) 
-    fn_firestoreInsert("trend", signalID, tv_side)
-    #endregion
+    fn_firestoreInsert_tv(signalID, jsonFromTV) 
+    #endregion  
+    #region: oc vars
 
     # order create ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    #region: vars
 
     # ~~~~set risk
     # ~~~~set leverage
@@ -78,6 +73,7 @@ def fn_orderCreate_response(request):
     short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") else False
     #endregion
  
+    # 1st insert (from order response)==========================================
     if long_EntrySLm_TPl:
         type   = "Market"
         side   =  "Buy"
@@ -85,42 +81,34 @@ def fn_orderCreate_response(request):
         price  = None # None if market, else price_entry
         params = {
             'stopLossPrice': price_sl_L,
-            'clOrdID': "long_EntrySLm" + "__" + spacetime,
+            # comingFrom + signalID
+            'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
             "triggerType": lastOrMark
         }
         try:
-            # first insert the order response
-            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)        
-            fn_firestoreInsert("orderResponseSL", signalID, thisOrderResponse)
-            # then update this coin's status/entry/etc, for this one, get entry price
-            thisStatus = thisOrderResponse.get("price")
-            fn_firestoreInsert("statusSL", signalID, thisStatus)
+            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            fn_firestoreInsert_response(thisOrderResponse)
         except Exception as e:
             everythingCool = False
-            # print('failed with:', str(e))
-            thisOrderResponse = str(e)
-            fn_firestoreInsert("error", signalID, thisOrderResponse)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
  
         type   = "Limit"
         side   =  "Sell"
         amount = amountContracts
         price  = price_tp_L
         params = {
-            'clOrdID': "long_TPl" + "__" + spacetime,
+            'clOrdID': "first_oc_TPl" + "_" + signalID,
             "triggerType": lastOrMark, 
             'closeOnTrigger': True
         }
         try:
-            # first insert the order response
-            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)        
-            fn_firestoreInsert("orderResponseTP", signalID, thisOrderResponse)
-            # then update this coin's status/entry/etc, for this one just get status to make sure it's ok
-            thisStatus = thisOrderResponse.get("price")
-            fn_firestoreInsert("statusTP", signalID, thisStatus)
+            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            fn_firestoreInsert_response(thisOrderResponse)
         except Exception as e:
             everythingCool = False
-            thisOrderResponse = str(e)
-            fn_firestoreInsert("error", signalID, thisOrderResponse)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage)
     elif short_EntrySLm_TPl:
         type   = "Market"
         side   =  "Sell"
@@ -128,49 +116,51 @@ def fn_orderCreate_response(request):
         price  = None # None if market, else price_entry
         params = {
             'stopLossPrice': price_sl_S,
-            'clOrdID': "short_EntrySLm" + "__" + spacetime,
+            # comingFrom + signalID
+            'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
             "triggerType": lastOrMark
         }
         try:
-            # first insert the order response
-            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)        
-            fn_firestoreInsert("orderResponseSL", signalID, thisOrderResponse)
-            # then update this coin's status/entry/etc, for this one, get entry price
-            thisStatus = thisOrderResponse.get("price")
-            fn_firestoreInsert("statusSL", signalID, thisStatus)
+            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            fn_firestoreInsert_response(thisOrderResponse)
         except Exception as e:
             everythingCool = False
-            thisOrderResponse = str(e)
-            fn_firestoreInsert("error", signalID, thisOrderResponse)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
+ 
         type   = "Limit"
         side   =  "Buy"
         amount = amountContracts
         price  = price_tp_S
         params = {
-            'clOrdID': "short_TPl" + "__" + spacetime,
+            'clOrdID': "first_oc_TPl" + "_" + signalID,
             "triggerType": lastOrMark, 
             'closeOnTrigger': True
         }
         try:
-            # first insert the order response
-            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)        
-            fn_firestoreInsert("orderResponseTP", signalID, thisOrderResponse)
-            # then update this coin's status/entry/etc, for this one just get status to make sure it's ok
-            thisStatus = thisOrderResponse.get("price")
-            fn_firestoreInsert("statusTP", signalID, thisStatus)
+            thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            fn_firestoreInsert_response(thisOrderResponse)
         except Exception as e:
             everythingCool = False
-            thisOrderResponse = str(e)
-            fn_firestoreInsert("error", signalID, thisOrderResponse)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage)
     else:
         thisOrderResponse = "no long nor short signal from tv"
 
+    # 2nd insert (from fetch)===================================================
+    
+    
+    
+    # 3nd insert (from fetch)===================================================
+
     if everythingCool:
-        thisErrorResolved = 1
-        fn_firestoreInsert("endOfFn", signalID, thisErrorResolved)
         doneMessage = "all set"
     else:
         doneMessage = "you fucked up"
+
+
+
+
 
     return  doneMessage
 

@@ -9,19 +9,21 @@ db = firestore.client()
 
 print(__file__)
 
-thisCoin = "ADA"
+thisCoin = "SNX"
 thisSymbol = thisCoin + "USD"
+
 
 ocResponses = db.collection("ordersCreated") \
         .where('info.symbol', '==', thisSymbol) \
         .order_by('info.actionTimeNs', direction=firestore.Query.DESCENDING) \
-        .limit(30) \
+        .limit(50) \
         .get()
 
 counter = 1
 for ocResponse in ocResponses:
     print(counter, ocResponse.id)
     print("    ", ocResponse.get("clientOrderId")) 
+    print("    ", ocResponse.get("datetime")) 
     print("    ", ocResponse.get("type")) 
     print("    ", ocResponse.get("id")) 
     print("    ", ocResponse.get("status")) 
