@@ -12,20 +12,20 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-symbol = "asdf/USD:USD"
+symbol = "NEAR/USD:USD"
 spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M') # for client order id
 amount        = 1      # number of contracts
 lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 
-price_tp_L = 2asdf
-price_sl_L = 2asdf
+price_tp_L = 7
+price_sl_L = 6
 lig_L      = 0.7967 #jsut for reference
 
 lig_S      = 1.5912 #jsut for reference
-price_sl_S = 3asfd
-price_tp_S = 3asfd
+price_sl_S = 1
+price_tp_S = 1
 
-long_EntrySLm_TPl   = False # $$$$$ combined long_EntrySL_market & long_TP_limit
+long_EntrySLm_TPl   = True # $$$$$ combined long_EntrySL_market & long_TP_limit
 short_EntrySLm_TPl  = False # $$$$$ combined EntrySL_market & TP_limit for shorting
  
 if long_EntrySLm_TPl:
@@ -39,6 +39,8 @@ if long_EntrySLm_TPl:
         "triggerType": lastOrMark
     }
     thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+    thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get(id)
+
     type   = "Limit"
     side   =  "Sell"
     amount = 1
@@ -60,6 +62,7 @@ elif short_EntrySLm_TPl:
         "triggerType": lastOrMark
     }
     thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+
     type   = "Limit"
     side   =  "Buy"
     amount = 1
@@ -76,4 +79,4 @@ else:
 
 
 
-print(thisOrderResponse)
+print(thisMarketID_for_scnd_orderDetails_e)

@@ -35,6 +35,8 @@ for position in positions:
     # )
 
     # ~~~~
+
+    # apparently, these are the last 30 positions so get open ones only with:
     if position.get("contracts") > 0:
         print(                           \
             f'{counter} {position.get("symbol")}           \n'  \
@@ -42,6 +44,8 @@ for position in positions:
             f'entryPrice  : {position.get("entryPrice")}        \n'  \
 
         )
+        # print(json.dumps(position, indent=4, sort_keys=True))
+        
         counter = counter + 1
     # ~~~~
 

@@ -35,6 +35,9 @@ exchange = ccxt.phemex({
 
 def fn_orderCreate_response(request):
     everythingCool = True
+    thisErrorMessage = "no error"
+    doneMessage = "all set"
+    thisMarketID_for_scnd_orderDetails_e = "7432"
     #region: signal receive from tv/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
 
@@ -57,7 +60,6 @@ def fn_orderCreate_response(request):
     # ~~~~set leverage
     # ~~~~create order
     symbol = coin + "/USD:USD"
-    spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M') # for client order id
     amountContracts = 1        # number of contracts calculated for 3% ofj account
     lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 
@@ -81,13 +83,14 @@ def fn_orderCreate_response(request):
         price  = None # None if market, else price_entry
         params = {
             'stopLossPrice': price_sl_L,
-            # comingFrom + signalID
-            'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
+            # DEP comingFrom + signalID
+            # 'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
             "triggerType": lastOrMark
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_firestoreInsert_response(thisOrderResponse)
+            thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm")
         except Exception as e:
             everythingCool = False
             thisErrorMessage = str(e)
@@ -98,13 +101,13 @@ def fn_orderCreate_response(request):
         amount = amountContracts
         price  = price_tp_L
         params = {
-            'clOrdID': "first_oc_TPl" + "_" + signalID,
+            # 'clOrdID': "first_oc_TPl" + "_" + signalID,
             "triggerType": lastOrMark, 
             'closeOnTrigger': True
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_firestoreInsert_response(thisOrderResponse)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl")
         except Exception as e:
             everythingCool = False
             thisErrorMessage = str(e)
@@ -116,13 +119,13 @@ def fn_orderCreate_response(request):
         price  = None # None if market, else price_entry
         params = {
             'stopLossPrice': price_sl_S,
-            # comingFrom + signalID
-            'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
+            # 'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
             "triggerType": lastOrMark
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_firestoreInsert_response(thisOrderResponse)
+            thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm")
         except Exception as e:
             everythingCool = False
             thisErrorMessage = str(e)
@@ -133,13 +136,13 @@ def fn_orderCreate_response(request):
         amount = amountContracts
         price  = price_tp_S
         params = {
-            'clOrdID': "first_oc_TPl" + "_" + signalID,
+            # 'clOrdID': "first_oc_TPl" + "_" + signalID,
             "triggerType": lastOrMark, 
             'closeOnTrigger': True
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_firestoreInsert_response(thisOrderResponse)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl")
         except Exception as e:
             everythingCool = False
             thisErrorMessage = str(e)
@@ -148,20 +151,35 @@ def fn_orderCreate_response(request):
         thisOrderResponse = "no long nor short signal from tv"
 
     # 2nd insert (from fetch)===================================================
+    # scnd_actveCond_sl & scnd_actveCond_tp~~~~~~~~~~~~~~
+    # returns BOTH the stop and the limit
+    openOrders_list = exchange.fetchOpenOrders(symbol)
+    for openOrder in openOrders_list:
+        if "stop" in openOrder.get("type").casefold():
+            fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_sl")
+            doneMessage = "stop set"
+            print(doneMessage)
+        elif "limit" in openOrder.get("type").casefold():
+            fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_tp")
+            doneMessage = "2nd limit set"
+            print(doneMessage) 
+        else:
+            everythingCool  = False
+            thisErrorMessage = "neither stop nor limit"
     
-    
-    
-    # 3nd insert (from fetch)===================================================
+    # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
+    fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
+    doneMessage = market_dict
+
+    # 3rd insert (from fetch)===================================================
+    # antoher template, 5 min later
 
     if everythingCool:
-        doneMessage = "all set"
+        doneMessage = doneMessage
     else:
-        doneMessage = "you fucked up"
-
-
-
-
-
+        doneMessage = "you fucked up: " + thisErrorMessage
+        
     return  doneMessage
 
 

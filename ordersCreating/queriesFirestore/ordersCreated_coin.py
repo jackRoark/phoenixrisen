@@ -9,7 +9,7 @@ db = firestore.client()
 
 print(__file__)
 
-thisCoin = "SNX"
+thisCoin = "XTZ"
 thisSymbol = thisCoin + "USD"
 
 

@@ -10,8 +10,8 @@ db = firestore.client()
 print(__file__)
 
 ocResponse_docs = db.collection("ordersCreated") \
-        .order_by('info.actionTimeNs', direction=firestore.Query.DESCENDING) \
-        .limit(5) \
+        .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
+        .limit(10) \
         .get()
 
 counter = 1
