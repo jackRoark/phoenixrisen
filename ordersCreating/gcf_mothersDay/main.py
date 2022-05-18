@@ -24,6 +24,7 @@ from fn_firestoreInsert import *
 import ccxt
 import config
 import datetime
+from time import sleep
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
     'secret': config.SECRET_KEY__PHEMEX,
@@ -93,7 +94,7 @@ def fn_orderCreate_response(request):
             fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm")
         except Exception as e:
             everythingCool = False
-            thisErrorMessage = str(e)
+            thisErrorMessage = "first_oc_EntrySLm" + str(e)
             fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
  
         type   = "Limit"
@@ -110,9 +111,9 @@ def fn_orderCreate_response(request):
             fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl")
         except Exception as e:
             everythingCool = False
-            thisErrorMessage = str(e)
+            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_TPl" + str(e)
             fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage)
-    elif short_EntrySLm_TPl:
+    elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
         type   = "Market"
         side   =  "Sell"
         amount = amountContracts
@@ -125,10 +126,10 @@ def fn_orderCreate_response(request):
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
             thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
-            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm")
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_short")
         except Exception as e:
             everythingCool = False
-            thisErrorMessage = str(e)
+            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_EntrySLm_short" + str(e)
             fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
  
         type   = "Limit"
@@ -142,11 +143,11 @@ def fn_orderCreate_response(request):
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl")
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
         except Exception as e:
             everythingCool = False
-            thisErrorMessage = str(e)
-            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage)
+            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_TPl_short" + str(e)
+            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage) 
     else:
         thisOrderResponse = "no long nor short signal from tv"
 
@@ -165,23 +166,39 @@ def fn_orderCreate_response(request):
             print(doneMessage) 
         else:
             everythingCool  = False
-            thisErrorMessage = "neither stop nor limit"
+            thisErrorMessage = thisErrorMessage +  "_" + "neither stop nor limit"
     
     # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
-    fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
-    doneMessage = market_dict
+    # let's wait and see
+    spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+    print("waiting 3 sec......it's now: ", spacetime)
+    sleep(3)
+    spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+    print("finished sleeping. it's now: ", spacetime)
+
+    market_dict = "dunnoYet"
+    try:
+        market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
+        fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
+        market_dict = "markDic_passed"
+    except Exception as e:
+        everythingCool = False
+        thisErrorMessage = thisErrorMessage +  "_" + "scnd_orderDetails_e" + str(e)
+        fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage) 
+        market_dict = "markDic_failed"
+    doneMessage = doneMessage + "--" + market_dict
+    print("market_dict:", market_dict)
 
     # 3rd insert (from fetch)===================================================
     # antoher template, 5 min later
 
     if everythingCool:
-        doneMessage = doneMessage
+        doneMessage = doneMessage + "--" + "_mekrID:" + thisMarketID_for_scnd_orderDetails_e
     else:
-        doneMessage = "you fucked up: " + thisErrorMessage
+        doneMessage = "you fucked up: " + thisErrorMessage + "_mekrID:" + thisMarketID_for_scnd_orderDetails_e
         
     return  doneMessage
-
+ 
 
 # see onenote:cloud function let's go--gcloud
 # see onenote:still to do 

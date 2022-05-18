@@ -14,8 +14,8 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-thisCoin    = "APE"
-thisOrderID = "39600c7a-e234-4021-8a35-3e16af4e3fec"
+thisCoin    = "BAT"
+thisOrderID = "1f794eb2-8c9d-4d6f-a37d-efd76d490e7f"
 
 thisSymbol = thisCoin + "/USD:USD"
 

@@ -9,10 +9,11 @@ db = firestore.client()
 
 print(__file__)
 
-thisCoin = "XTZ"
+thisCoin = "NEAR"
 thisSymbol = thisCoin + "USD"
 
-
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#######################################
+# DEP ordering by actionTimeNs is useless if you've done subsequent updates on the same orderID
 ocResponses = db.collection("ordersCreated") \
         .where('info.symbol', '==', thisSymbol) \
         .order_by('info.actionTimeNs', direction=firestore.Query.DESCENDING) \
@@ -28,4 +29,9 @@ for ocResponse in ocResponses:
     print("    ", ocResponse.get("id")) 
     print("    ", ocResponse.get("status")) 
     print("    ", ocResponse.get("info").get("ordStatus")) 
+    theJson = ocResponse.to_dict()
+    print("    ", ocResponse.get('aa_signalID'    ))if 'aa_signalID'     in theJson else print("     'aa_signalID'     not found") 
+    print("    ", ocResponse.get('aa_comingFrom'  ))if 'aa_comingFrom'   in theJson else print("     'aa_comingFrom'   not found") 
+    print("    ", ocResponse.get('aa_spacetimeUTC'))if 'aa_spacetimeUTC' in theJson else print("     'aa_spacetimeUTC' not found") 
+
     counter +=1

@@ -11,12 +11,12 @@ print(__file__)
 
 ocResponse_docs = db.collection("ordersCreated") \
         .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
-        .limit(10) \
+        .limit(200) \
         .get()
 
 counter = 1
 for ocResponse_doc in ocResponse_docs:
-    # print(counter, ocResponse.id)
+    # print(conter, ocResponse.id)
     # print("    ", ocResponse.get("clientOrderId")) 
     # print("    ", ocResponse.get("side"), ocResponse.get("type"), ocResponse.get("price")) 
     # print("    ", ocResponse.get("id")) 
@@ -30,16 +30,18 @@ for ocResponse_doc in ocResponse_docs:
     # if you convert to dict, then you don't have to worry about whether the field exists
     ocResponse_dict = ocResponse_doc.to_dict()
 
-    print("    ", ocResponse_dict.get("clientOrderId")) 
-    print("    ", ocResponse_dict.get("side"), ocResponse_dict.get("type"), ocResponse_dict.get("price")) 
-    print("    ", ocResponse_dict.get("id")) 
-    print("    ", ocResponse_dict.get("status"), "phemex:", ocResponse_dict["info"].get("ordStatus")) 
-    
-    print("    ", ocResponse_dict.get('aa_signalID'    ))
-    print("    ", ocResponse_dict.get('aa_comingFrom'  ))
-    print("    ", ocResponse_dict.get('aa_spacetimeUTC'))
+    if ocResponse_dict.get('aa_comingFrom'  ) == "scnd_orderDetails_e":
+        print("    ", ocResponse_dict.get("clientOrderId")) 
+        print("    ", ocResponse_dict.get("side"), ocResponse_dict.get("type"), ocResponse_dict.get("price")) 
+        print("    ", ocResponse_dict.get("id")) 
+        print("    ", ocResponse_dict.get("status"), "phemex:", ocResponse_dict["info"].get("ordStatus")) 
+        
+        print("    ", ocResponse_dict.get('aa_signalID'    ))
+        print("    ", ocResponse_dict.get('aa_comingFrom'  ))
+        print("    ", ocResponse_dict.get('aa_spacetimeUTC'))
 
 
 
-    print(" ")
+        print(" ")
     counter +=1
+

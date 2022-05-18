@@ -11,7 +11,7 @@ print(__file__)
 
 # thisCoin = "WAVES"
 # thisSymbol = thisCoin + "USD"
-thisID = "6838026e-c994-40da-90b0-1318f6820686"
+thisID = "1f794eb2-8c9d-4d6f-a37d-efd76d490e7f"
 
 ocResponses_docs = db.collection("ordersCreated") \
         .where('info.orderID', '==', thisID) \

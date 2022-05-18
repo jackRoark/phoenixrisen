@@ -1,8 +1,7 @@
+from time import sleep
 import datetime
-spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M_%S_%f_utc')
 spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-print(spacetime)
-
-from datetime import datetime
-space = datetime.utcnow().isoformat(sep=' ', timespec='milliseconds')
-print(space)
+print("waiting 3 sec......it's now: ", spacetime)
+sleep(3)
+spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+print("finished sleeping. it's now: ", spacetime)
