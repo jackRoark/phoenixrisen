@@ -35,10 +35,6 @@ exchange = ccxt.phemex({
 #endregion
 
 def fn_orderCreate_response(request):
-    everythingCool = True
-    thisErrorMessage = "no error"
-    doneMessage = "all set"
-    thisMarketID_for_scnd_orderDetails_e = "7432"
     #region: signal receive from tv/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
 
@@ -74,6 +70,8 @@ def fn_orderCreate_response(request):
 
     long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") else False
     short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") else False
+    
+    thisMarketID_for_scnd_orderDetails_e = "7432"
     #endregion
  
     # 1st insert (from order response)==========================================
@@ -91,11 +89,11 @@ def fn_orderCreate_response(request):
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
             thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
-            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm")
+            print("thisMarketID_for_scnd_orderDetails_e: ", thisMarketID_for_scnd_orderDetails_e)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_long")
         except Exception as e:
-            everythingCool = False
-            thisErrorMessage = "first_oc_EntrySLm" + str(e)
-            fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
  
         type   = "Limit"
         side   =  "Sell"
@@ -108,11 +106,10 @@ def fn_orderCreate_response(request):
         }
         try:
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl")
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
         except Exception as e:
-            everythingCool = False
-            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_TPl" + str(e)
-            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
     elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
         type   = "Market"
         side   =  "Sell"
@@ -128,9 +125,8 @@ def fn_orderCreate_response(request):
             thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
             fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_short")
         except Exception as e:
-            everythingCool = False
-            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_EntrySLm_short" + str(e)
-            fn_firestoreInsert_error("first_oc_error_esl", signalID, thisErrorMessage)
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
  
         type   = "Limit"
         side   =  "Buy"
@@ -145,9 +141,8 @@ def fn_orderCreate_response(request):
             thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
             fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
         except Exception as e:
-            everythingCool = False
-            thisErrorMessage = thisErrorMessage +  "_" + "first_oc_TPl_short" + str(e)
-            fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage) 
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
     else:
         thisOrderResponse = "no long nor short signal from tv"
 
@@ -165,14 +160,13 @@ def fn_orderCreate_response(request):
             doneMessage = "2nd limit set"
             print(doneMessage) 
         else:
-            everythingCool  = False
-            thisErrorMessage = thisErrorMessage +  "_" + "neither stop nor limit"
+            print("neither stop nor limit\n")
     
     # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # let's wait and see
     spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-    print("waiting 3 sec......it's now: ", spacetime)
-    sleep(3)
+    print("waiting 5 sec......it's now: ", spacetime)
+    sleep(5)
     spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
     print("finished sleeping. it's now: ", spacetime)
 
@@ -182,23 +176,22 @@ def fn_orderCreate_response(request):
         fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
         market_dict = "markDic_passed"
     except Exception as e:
-        everythingCool = False
-        thisErrorMessage = thisErrorMessage +  "_" + "scnd_orderDetails_e" + str(e)
-        fn_firestoreInsert_error("first_oc_error_tp", signalID, thisErrorMessage) 
+        thisErrorMessage = str(e)
+        fn_firestoreInsert_error("scnd_orderDetails_e_ERROR", signalID, thisErrorMessage) 
         market_dict = "markDic_failed"
-    doneMessage = doneMessage + "--" + market_dict
     print("market_dict:", market_dict)
 
     # 3rd insert (from fetch)===================================================
     # antoher template, 5 min later
 
-    if everythingCool:
-        doneMessage = doneMessage + "--" + "_mekrID:" + thisMarketID_for_scnd_orderDetails_e
-    else:
-        doneMessage = "you fucked up: " + thisErrorMessage + "_mekrID:" + thisMarketID_for_scnd_orderDetails_e
+    # if everythingCool:
+    #     doneMessage = "all set, mekrID:" + thisMarketID_for_scnd_orderDetails_e
+    # else:
+    #     doneMessage = "you fucked up: " + thisErrorMessage + ", mekrID:" + thisMarketID_for_scnd_orderDetails_e
         
-    return  doneMessage
+    return  thisMarketID_for_scnd_orderDetails_e
  
 
 # see onenote:cloud function let's go--gcloud
 # see onenote:still to do 
+ 

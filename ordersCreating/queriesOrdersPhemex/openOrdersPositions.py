@@ -29,7 +29,7 @@ for position in positions:
     #     f'entryPrice  : {position.get("entryPrice")}        \n'  \
     #     f'leverage  : {position.get("leverage")}        \n'  \
     #     f'unrealizedPnl  : {position.get("unrealizedPnl")}        \n'  \
-    #     f'liquidationPrice  : {position.get("contractSize")}        \n'  \
+    #     f'liquidationPrice  : {position.get("liquidationPrice")}        \n'  \
     #     f'marginMode  : {position.get("marginMode")}        \n'  \
     #     f'percentage  : {position.get("percentage")}        \n'  \
     # )
@@ -45,7 +45,7 @@ for position in positions:
 
         )
         # print(json.dumps(position, indent=4, sort_keys=True))
-        
+
         counter = counter + 1
     # ~~~~
 

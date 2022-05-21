@@ -37,7 +37,7 @@ df = pd.DataFrame(columns=[
     ])
 
 counter = 1 #supposed to be 0 but...
-filter = False
+filter = True
 for ocResponse_doc in ocResponses_docs:
     ocResponse_dict = ocResponse_doc.to_dict()
 
