@@ -5,9 +5,9 @@ cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFi
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 # ~~~~~~~~
-select1 = True # signals
-select2 = False #order response
-select3 = False #both 
+select1 = False # signals
+select2 = True # order response
+select3 = False # both 
 
 if select1:
     results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(1).get()

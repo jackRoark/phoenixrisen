@@ -2,7 +2,8 @@ import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)
 pd.set_option('display.width', 1000)
-pd.set_option('display.max_colwidth', 100)
+pd.set_option('display.max_colwidth', 150)
+import re
 import firebase_admin, json
 from firebase_admin import credentials
 from firebase_admin import firestore
@@ -14,111 +15,113 @@ print(__file__)
 
 
 
-# SIGNAL DOCS==================================================================================
+# SIGNAL DOCS===================================================================================
 signals = db.collection("signals") \
     .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
-    .limit(25) \
+    .limit(175) \
     .get()
 
 counter_s = 1
 for signal in signals:  
-    # SIGNAL HEADERS-----------------------------------------------------------------
-    df_signals = pd.DataFrame(columns = [
-        'signalID', 
-        'm_sr', 
-        'bandLower',
-        'close',
-        'bandUpper',
-        ])
-    # SIGNAL ROW---------------------------------------------------------------------
-    df_signals.loc[counter_s] = [
-        signal.id,
-        signal.get("m_sr"),
-        float(signal.get("bandUpper")),
-        float(signal.get("close")),
-        float(signal.get("bandLower").replace("x",""))
-    ]
-    counter_s +=1
-    print(df_signals)
+    if signal.id[-11:-9] != "24":#I had don't some tests with 24 as the year
+        # SIGNAL HEADERS-----------------------------------------------------------------
+        df_signals = pd.DataFrame(columns = [
+            'signalID', 
+            'm_sr', 
+            'bandLower',
+            'close',
+            'bandUpper',
+            ])
+        # SIGNAL ROW---------------------------------------------------------------------
+        df_signals.loc[counter_s] = [
+            signal.id,
+            signal.get("m_sr"),
+            float(signal.get("bandUpper")),
+            float(signal.get("close")),
+            float(signal.get("bandLower").replace("x",""))
+        ]
+        counter_s +=1
+        print(df_signals)
 
-    # now for each signal, get oc...and errors
-    # ORDERScREATING DOCS======================================================================
-    thisSymbol = signal.get("ticker").replace("PERP", "") 
-    ocResponses_docs = db.collection("ordersCreated") \
-            .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
-            .where('aa_signalID', '==', signal.id) \
-            .limit(8) \
+        # now for each signal, get oc...and errors
+        # ORDERScREATING DOCS=======================================================================
+        thisSymbol = signal.get("ticker").replace("PERP", "") 
+        ocResponses_docs = db.collection("ordersCreated") \
+                .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
+                .where('aa_signalID', '==', signal.id) \
+                .limit(8) \
+                .get()
+        # ORDERScREATING HEADERS---------------------------------------------------------
+        df_ocs = pd.DataFrame(columns=[
+            'signalID',   
+            'comingFrom', 
+            'spacetime',
+            'orderType',     
+            'ordStatus',     
+            'status',        
+            'side',          
+            'type',          
+            'price',         
+            'orderID',            
+            'docID'  
+            ])
+        # ORDERScREATING ROWS------------------------------------------------------------
+        counter_oc = 1
+        for ocResponse_doc in ocResponses_docs:
+            ocResponse_dict = ocResponse_doc.to_dict()
+            this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[:21]
+            df_ocs.loc[counter_oc] = [
+                ocResponse_dict.get('aa_signalID'    )[-4:],
+                ocResponse_dict.get('aa_comingFrom'  ),
+                this_aa_spacetimeUTC,
+                ocResponse_dict['info'].get('orderType'),
+                ocResponse_dict['info'].get('ordStatus'),
+                ocResponse_dict.get('status'),
+                ocResponse_dict.get('side'), 
+                ocResponse_dict.get('type'), 
+                ocResponse_dict.get('price'),
+                ocResponse_dict.get('id')[:8],
+                ocResponse_doc.id[:4]
+            ]
+            counter_oc +=1
+        # print(df_ocs)
+
+        # ...and errors
+        # ERRORS DOCS===============================================================================
+        error_docs = db.collection("errors") \
+            .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
+            .where('signalID', '==', signal.id) \
+            .limit(9) \
             .get()
-    # ORDERScREATING HEADERS---------------------------------------------------------
-    df_ocs = pd.DataFrame(columns=[
-        'aa_signalID',   
-        'aa_comingFrom', 
-        'aa_spacetimeUTC',
-        'orderType',     
-        'ordStatus',     
-        'status',        
-        'side',          
-        'type',          
-        'price',         
-        'id',            
-        'docID'  
-        ])
-    # ORDERScREATING ROWS------------------------------------------------------------
-    counter_oc = 1
-    for ocResponse_doc in ocResponses_docs:
-        ocResponse_dict = ocResponse_doc.to_dict()
-        df_ocs.loc[counter_oc] = [
-            ocResponse_dict.get('aa_signalID'    ),
-            ocResponse_dict.get('aa_comingFrom'  ),
-            ocResponse_dict.get('aa_spacetimeUTC'),
-            ocResponse_dict['info'].get('orderType'),
-            ocResponse_dict['info'].get('ordStatus'),
-            ocResponse_dict.get('status'),
-            ocResponse_dict.get('side'), 
-            ocResponse_dict.get('type'), 
-            ocResponse_dict.get('price'),
-            ocResponse_dict.get('id'),
-            ocResponse_doc.id
-        ]
-        counter_oc +=1
-    print(df_ocs)
 
-    # ...and errors
-    # ERRORS DOCS===============
-    error_docs = db.collection("errors") \
-        .where('signalID', '==', signal.id) \
-        .limit(9) \
-        .get()
-    # ORDERScREATING HEADERS---------------------------------------------------------
-    df_errors = pd.DataFrame(columns=[
-        'signalID'       ,
-        'comingFrom'     ,
-        'serverTimestamp',
-        'errorMessage'   ,         
-        'docID'  
-        ])
-    # ORDERScREATING ROWS------------------------------------------------------------
-    counter_error = 1
-    for error_doc in error_docs:
-        error_dict = error_doc.to_dict()
-        df_errors.loc[counter_error] = [
-            error_dict.get('signalID'    ),
-            error_dict.get('comingFrom'  ),
-            error_dict.get('serverTimestamp'),
-            error_dict.get('errorMessage'),
-            error_doc.id
-        ]
-        counter_error +=1
-    print(df_errors)
+        # ORDERScREATING HEADERS---------------------------------------------------------
+        df_errors = pd.DataFrame(columns=[
+            'signalID'       ,
+            'comingFrom'     ,
+            'spacetime',
+            'errorMessage'   ,         
+            'docID'  
+            ])
+        # ORDERScREATING ROWS------------------------------------------------------------
+        counter_error = 1
+        for error_doc in error_docs:
+            error_dict = error_doc.to_dict()
+            this_serverTimestamp = re.sub('[:\.\s]', '_', str(error_dict.get('serverTimestamp'))[2:26].replace(":","",1).replace("-",""))
+            df_errors.loc[counter_error] = [
+                error_dict.get('signalID'    )[-4:],
+                error_dict.get('comingFrom'  ),
+                this_serverTimestamp,
+                error_dict.get('errorMessage')[:50],
+                error_doc.id[:5]
+            ]
+            counter_error +=1
+        # print(df_errors)
 
+        # concat df_ocs and df_errors
+        df_ocsAndErrors = pd.merge(df_ocs, df_errors, how="outer").sort_values("spacetime", ascending=False)
+        print(df_ocsAndErrors)
 
-
-
-
-
-    # concat df_ocs and df_errors
-    # print(df_ocsAndErrors)
-    print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
+        print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 
 # and errors (2 of 4)
 
