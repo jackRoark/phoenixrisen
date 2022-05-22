@@ -67,11 +67,13 @@ def fn_orderCreate_response(request):
     lig_S      = 1.5912 #jsut for reference
     price_sl_S = tv_bandUpper
     price_tp_S = tv_bandLower
+        
+    thisMarketID_for_scnd_orderDetails_e = "7432"
 
     long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") else False
     short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") else False
-    
-    thisMarketID_for_scnd_orderDetails_e = "7432"
+    if not long_EntrySLm_TPl and not short_EntrySLm_TPl:
+        thisMarketID_for_scnd_orderDetails_e = "this one was a failed or at least not a passed"
     #endregion
  
     # 1st insert (from order response)==========================================
@@ -149,45 +151,46 @@ def fn_orderCreate_response(request):
     # 2nd insert (from fetch)===================================================
     # scnd_actveCond_sl & scnd_actveCond_tp~~~~~~~~~~~~~~
     # returns BOTH the stop and the limit
-    openOrders_list = exchange.fetchOpenOrders(symbol)
-    for openOrder in openOrders_list:
-        if "stop" in openOrder.get("type").casefold():
-            fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_sl")
-            doneMessage = "stop set"
-            print(doneMessage)
-        elif "limit" in openOrder.get("type").casefold():
-            fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_tp")
-            doneMessage = "2nd limit set"
-            print(doneMessage) 
-        else:
-            print("neither stop nor limit\n")
-    
-    # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    # let's wait and see
-    spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-    print("waiting 5 sec......it's now: ", spacetime)
-    sleep(5)
-    spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-    print("finished sleeping. it's now: ", spacetime)
+    if long_EntrySLm_TPl or short_EntrySLm_TPl:
+        openOrders_list = exchange.fetchOpenOrders(symbol)
+        for openOrder in openOrders_list:
+            if "stop" in openOrder.get("type").casefold():
+                fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_sl")
+                doneMessage = "stop set"
+                print(doneMessage)
+            elif "limit" in openOrder.get("type").casefold():
+                fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_tp")
+                doneMessage = "2nd limit set"
+                print(doneMessage) 
+            else:
+                print("neither stop nor limit\n")
+        
+        # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        # let's wait and see
+        spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+        print("waiting 5 sec......it's now: ", spacetime)
+        sleep(5)
+        spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+        print("finished sleeping. it's now: ", spacetime)
 
-    market_dict = "dunnoYet"
-    try:
-        market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
-        fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
-        market_dict = "markDic_passed"
-    except Exception as e:
-        thisErrorMessage = str(e)
-        fn_firestoreInsert_error("scnd_orderDetails_e_ERROR", signalID, thisErrorMessage) 
-        market_dict = "markDic_failed"
-    print("market_dict:", market_dict)
+        market_dict = "dunnoYet"
+        try:
+            market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
+            fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
+            market_dict = "markDic_passed"
+        except Exception as e:
+            thisErrorMessage = str(e)
+            fn_firestoreInsert_error("scnd_orderDetails_e_ERROR", signalID, thisErrorMessage) 
+            market_dict = "markDic_failed"
+        print("market_dict:", market_dict)
 
-    # 3rd insert (from fetch)===================================================
-    # antoher template, 5 min later
+        # 3rd insert (from fetch)===================================================
+        # antoher template, 5 min later
 
-    # if everythingCool:
-    #     doneMessage = "all set, mekrID:" + thisMarketID_for_scnd_orderDetails_e
-    # else:
-    #     doneMessage = "you fucked up: " + thisErrorMessage + ", mekrID:" + thisMarketID_for_scnd_orderDetails_e
+        # if everythingCool:
+        #     doneMessage = "all set, mekrID:" + thisMarketID_for_scnd_orderDetails_e
+        # else:
+        #     doneMessage = "you fucked up: " + thisErrorMessage + ", mekrID:" + thisMarketID_for_scnd_orderDetails_e
         
     return  thisMarketID_for_scnd_orderDetails_e
  

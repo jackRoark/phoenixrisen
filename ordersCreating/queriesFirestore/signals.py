@@ -18,6 +18,7 @@ for signal in signals:
        f'    close: {signal.get("close")}\n'
        f'    lower: {signal.get("bandLower")}\n'
        f'    m_sr : {signal.get("m_sr")}\n'
+       f'    ticker : {signal.get("ticker")}\n'
         )
 
         
