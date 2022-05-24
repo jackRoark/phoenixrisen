@@ -13,9 +13,9 @@ db = firestore.client()
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
-howManyReturned = 50
-thisCoin        = "TRX"
+returnAll       = False
+howManyReturned = 150
+thisCoin        = "SOL"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -23,7 +23,7 @@ if returnAll:
         .limit(howManyReturned) \
         .get()
 else:
-    thisTicker = thisCoin + "USDPERP"
+    thisTicker = thisCoin.upper() + "USDPERP"
     signals = db.collection("signals") \
         .where('ticker', '==', thisTicker) \
         .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
@@ -34,7 +34,7 @@ else:
 
 counter_s = 1
 for signal in signals:  
-    if signal.id[-11:-9] != "24":#I had don't some tests with 24 as the year
+    if signal.id[-11:-9] != "24":#I had done some tests with 24 as the year
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 
@@ -122,7 +122,7 @@ for signal in signals:
                 error_dict.get('signalID'    )[-4:],
                 error_dict.get('comingFrom'  ),
                 this_serverTimestamp,
-                error_dict.get('errorMessage')[:50],
+                error_dict.get('errorMessage')[:100],
                 error_doc.id[:5]
             ]
             counter_error +=1

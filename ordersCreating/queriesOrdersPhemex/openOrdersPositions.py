@@ -15,9 +15,10 @@ exchange = ccxt.phemex({
 #endregion
 # positions_list = exchange.fetch_positions("SNX/USD:USD")
 positions = exchange.fetch_positions()
-print(type(positions))
+# print(type(positions))
 
 counter = 1
+openPositions_list = []
 for position in positions:
     # print("~~~~~~~~~~~~~~~~~~~~~~~~~", counter)        
     # print(f'clientOrderId: {position.get("clientOrderId")}\n'  \
@@ -47,6 +48,12 @@ for position in positions:
         # print(json.dumps(position, indent=4, sort_keys=True))
 
         counter = counter + 1
+
+        openPositions_list.append(position.get("symbol"))
+openPositions_list.sort()    
+print(openPositions_list)
+
+
     # ~~~~
 
     

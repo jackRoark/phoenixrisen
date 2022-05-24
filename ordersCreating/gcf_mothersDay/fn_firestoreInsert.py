@@ -53,3 +53,6 @@ def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
     doc_ref.set({'aa_signalID'     : signalID    }, merge=True)
     doc_ref.set({'aa_comingFrom'   : comingFrom  }, merge=True)
     doc_ref.set({'aa_spacetimeUTC' : spacetimeUTC}, merge=True)
+
+def fn_isPositionAlreadyOpen(symbol):
+    positions = exchange.fetch_positions()
