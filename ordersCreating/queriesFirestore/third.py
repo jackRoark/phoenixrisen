@@ -1,21 +1,38 @@
+import json
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)
 pd.set_option('display.width', 1000)
 pd.set_option('display.max_colwidth', 150)
 import re
-import firebase_admin, json
-from firebase_admin import credentials
-from firebase_admin import firestore
-cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
-firebase_admin.initialize_app(cred)
-db = firestore.client()
+# import firebase_admin
+# from firebase_admin import credentials
+# from firebase_admin import firestore
+# cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
+# firebase_admin.initialize_app(cred)
+# db = firestore.client()
+import ccxt
+import sys
+sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+import config
+exchange = ccxt.phemex({
+    'apiKey': config.API_KEY__PHEMEX,
+    'secret': config.SECRET_KEY__PHEMEX,
+    'options': {
+        'defaultType': 'swap'
+    }
+})
+sys.path.append('D:/_/gitRepos/phoenixRisen//ordersCreating/gcf_mothersDay/')
+from fn_firestoreInsert import *
+
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 howManyReturned = 30
 thisCoin        = "SOL"
+thisSymbol      = thisCoin + "/USD:USD"
+
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -54,22 +71,22 @@ for signal in signals:
             round(float(signal.get("bandLower").replace("x",""), ),4)
         ]
         counter_s +=1
-        print(df_signals)
 
         # now for each signal, get oc...and errors
         # ORDERScREATING DOCS===================================================================
-        thisSymbol = signal.get("ticker").replace("PERP", "") 
         ocResponses_docs = db.collection("ordersCreated") \
                 .order_by('aa_spacetimeUTC') \
                 .where('aa_signalID', '==', signal.id) \
                 .get()
         
+        # if no OCs for this signal, skip, goto next item in loop
         if len(ocResponses_docs) == 0:
-            print(f"conitinuing.....(skipping dt).....")
+            print(f"conitinuing.....(skipping {signal.id}).....")
             continue
+        # only print if OCs exist
+        print(df_signals)
         # ORDERScREATING HEADERS-----------------------------------------------------
         # ORDERScREATING ROWS--------------------------------------------------------
-        counter_oc = 1
 
         lastStatus_market = "dunnoYet"
         lastStatus_limit  = "dunnoYet"
@@ -84,6 +101,7 @@ for signal in signals:
             this_aa_spacetimeUTC,
             thisOrderType  =  ocResponse_dict['info'].get('orderType')
             thisOrdStatus  =  ocResponse_dict['info'].get('ordStatus')
+            thisOrderID    =  ocResponse_dict['info'].get('orderID')
             ocResponse_dict.get('status'),
             ocResponse_dict.get('side'), 
             ocResponse_dict.get('type'), 
@@ -92,32 +110,44 @@ for signal in signals:
             ocResponse_dict.get('id')
           
             # print(
-            #      f'{thisOrderType} = {thisOrdStatus}'
+            #      f'{thisOrderType} = {thisOrdStatus}; orderID={thisOrderID}'
             #     )    
 
-            counter_oc +=1
      
+            # pile up each value until the most recent one remains
             if thisOrderType == "Market":
                 lastStatus_market = thisOrdStatus
+                orderID_market    = thisOrderID
             elif thisOrderType == "Limit":
                 lastStatus_limit = thisOrdStatus
+                orderID_limit    = thisOrderID
             elif thisOrderType == "Stop":
                 lastStatus_stop = thisOrdStatus
+                orderID_stop    = thisOrderID
             else: 
                 quit("wtf?: " + thisOrderType)
 
+        print(f'showing these before getting the new oc responses:\n'
+              f'lastStatus_market: {lastStatus_market} \n'
+              f'lastStatus_limit:  {lastStatus_limit}  \n'
+              f'lastStatus_stop:   {lastStatus_stop}   \n'
+              )
+
+        # a market had to have been created for the position to exist, otherwise goto 
+        # next signal (but probably need to show this anyway)
         if lastStatus_market == "dunnoYet":
             print(f"conitinuing.....(skipping {counter_s-1}).....")
             continue
-        print(f'lastStatus_market: {lastStatus_market}')
-        print(f'lastStatus_limit:  {lastStatus_limit}')
-        print(f'lastStatus_stop:   {lastStatus_stop}')
+
+        # now get/insert oc response for each that still doesn't have its final value
+        if lastStatus_market != "Filled" and lastStatus_market != "Canceled":
+            thisOrderResponse = exchange.fetchOrder(orderID_market, thisSymbol)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signal.id, "third_market")
+            lastStatus_market__new = thisOrderResponse['info'].get('ordStatus')
+            print(f'lastStatus_market was {lastStatus_market} and now it\'s {lastStatus_market__new}')
 
         print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 print(f'howManyReturned was: {howManyReturned}\n'
-        f'counter_s was: {counter_s}\n'
-        f'counter_oc was: {counter_oc}'
-
-
-    )
+      f'counter_s was: {counter_s}\n'
+      )
 
