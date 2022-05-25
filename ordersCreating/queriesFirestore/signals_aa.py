@@ -34,7 +34,9 @@ else:
 
 counter_s = 1
 for signal in signals:  
-    if signal.id[-11:-9] != "24":#I had done some tests with 24 as the year
+    #I had done some tests with 24 as the year
+    if (signal.id[-11:-9]      != "24"     and
+        signal.get("m_sr")[:6] == 'passed'     ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 
@@ -56,11 +58,10 @@ for signal in signals:
 
         # now for each signal, get oc...and errors
         # ORDERScREATING DOCS===================================================================
+        # orderBy/sorting takes place in the concat now
         thisSymbol = signal.get("ticker").replace("PERP", "") 
         ocResponses_docs = db.collection("ordersCreated") \
-                .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
                 .where('aa_signalID', '==', signal.id) \
-                .limit(8) \
                 .get()
         # ORDERScREATING HEADERS-----------------------------------------------------
         df_ocs = pd.DataFrame(columns=[
@@ -99,10 +100,9 @@ for signal in signals:
 
         # ...and errors
         # ERRORS DOCS===========================================================================
+        # orderBy/sorting takes place in the concat now
         error_docs = db.collection("errors") \
-            .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
             .where('signalID', '==', signal.id) \
-            .limit(9) \
             .get()
 
         # ERRORS HEADERS-------------------------------------------------------------

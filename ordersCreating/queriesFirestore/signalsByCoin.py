@@ -9,7 +9,7 @@ select4 = True # signals
 select2 = False #order response
 select3 = False #both 
 
-thisCoin = "XMR"
+thisCoin = "TRX"
 thisTicker = thisCoin + "USDPERP"
 
 print(__file__)

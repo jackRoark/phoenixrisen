@@ -10,7 +10,7 @@ print(__file__)
 
 error_documents = db.collection("errors") \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(10) \
+    .limit(100) \
     .get()
 
 counter = 1
@@ -27,8 +27,9 @@ for error_doc in error_documents:
         a = error_dict.get("signalID")[:-2]
     else:
         a = "BNB_240326-23" #same and nothing
-
     if a == "BNB_240326-23":
+
+
         print(error_doc.id)
         print(counter, error_json)
 
