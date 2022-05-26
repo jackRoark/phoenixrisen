@@ -1,3 +1,4 @@
+# see onenote:final entry strategerie
 import json
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
@@ -24,12 +25,13 @@ exchange = ccxt.phemex({
 })
 sys.path.append('D:/_/gitRepos/phoenixRisen//ordersCreating/gcf_mothersDay/')
 from fn_firestoreInsert import *
+from time import sleep
 
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 30
+howManyReturned = 150
 thisCoin        = "SOL"
 thisSymbol      = thisCoin + "/USD:USD"
 
@@ -81,7 +83,7 @@ for signal in signals:
         
         # if no OCs for this signal, skip, goto next item in loop
         if len(ocResponses_docs) == 0:
-            print(f"conitinuing.....(skipping {signal.id}).....")
+            print(f"conitinuing.....(skipping {signal.id} because collection contains no docs).....")
             continue
         # only print if OCs exist
         print(df_signals)
@@ -135,16 +137,38 @@ for signal in signals:
 
         # a market had to have been created for the position to exist, otherwise goto 
         # next signal (but probably need to show this anyway)
-        if lastStatus_market == "dunnoYet":
-            print(f"conitinuing.....(skipping {counter_s-1}).....")
-            continue
+        # if lastStatus_market == "dunnoYet":
+        #     print(f"conitinuing.....(skipping {counter_s-1}).....")
+        #     continue
+        # -->yeah, don't goto next, just handle it below
 
         # now get/insert oc response for each that still doesn't have its final value
-        if lastStatus_market != "Filled" and lastStatus_market != "Canceled":
+        if lastStatus_market != "Filled" and lastStatus_market != "dunnoYet":
             thisOrderResponse = exchange.fetchOrder(orderID_market, thisSymbol)
             fn_fi_responsePlusMerge3fields(thisOrderResponse, signal.id, "third_market")
             lastStatus_market__new = thisOrderResponse['info'].get('ordStatus')
             print(f'lastStatus_market was {lastStatus_market} and now it\'s {lastStatus_market__new}')
+        else:
+            print("market was all set (" + lastStatus_market + ")")
+
+        print("waiting 2 sec.....")
+        sleep(2)
+        
+        if lastStatus_limit != "Filled" and lastStatus_limit != "Canceled" and lastStatus_limit != "dunnoYet":
+            thisOrderResponse = exchange.fetchOrder(orderID_limit, thisSymbol)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signal.id, "third_limit")
+            lastStatus_limit__new = thisOrderResponse['info'].get('ordStatus')
+            print(f'lastStatus_limit was {lastStatus_limit} and now it\'s {lastStatus_limit__new}')
+        else:
+            print("limit was all set (" + lastStatus_limit + ")")
+
+        if lastStatus_stop != "Filled" and lastStatus_stop != "Deactivated" and lastStatus_stop != "dunnoYet":
+            thisOrderResponse = exchange.fetchOrder(orderID_stop, thisSymbol)
+            fn_fi_responsePlusMerge3fields(thisOrderResponse, signal.id, "third_stop")
+            lastStatus_stop__new = thisOrderResponse['info'].get('ordStatus')
+            print(f'lastStatus_stop was {lastStatus_stop} and now it\'s {lastStatus_stop__new}')
+        else:
+            print("stop was all set (" + lastStatus_stop + ")")
 
         print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 print(f'howManyReturned was: {howManyReturned}\n'
