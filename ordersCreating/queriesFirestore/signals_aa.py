@@ -1,3 +1,15 @@
+# use this to see the order responses for each of the three types of orders: market, 
+#                comingFrom              spacetime orderType    ordStatus
+#                third_stop  220525_1416_13_285715      Stop  Deactivated<---done
+#               third_limit  220525_1416_12_576459     Limit       Filled<---done
+#              third_market  220525_1416_11_777681    Market       Filled<---done
+# scnd_orderDetails_e_ERROR  220523_1935_14_518000       NaN          NaN
+#         scnd_actveCond_tp  220523_1935_08_774130     Limit          New
+#         scnd_actveCond_sl  220523_1935_08_441089      Stop  Untriggered
+#        first_oc_TPl_short  220523_1935_07_760217     Limit      Created
+#   first_oc_EntrySLm_short  220523_1935_07_041088    Market      Created
+# see sheets:statuses from responses and drawings:order/position flow 
+# after this you would do third.py
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)
@@ -10,6 +22,9 @@ from firebase_admin import firestore
 cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
 firebase_admin.initialize_app(cred)
 db = firestore.client()
+import sys
+sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+from myFunctions import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -35,8 +50,12 @@ else:
 counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
-    if (signal.id[-11:-9]      != "24"     and
-        signal.get("m_sr")[:6] == 'passed'     ):
+    if (
+        # signal.id[-11:-9]      != "24"     and
+        # signal.get("m_sr")[:6] == 'passed' and 
+        signal.id              == 'SOL_220525-0245' or
+        signal.id              == 'SOL_220525-0625'  
+        ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 
@@ -49,9 +68,9 @@ for signal in signals:
         df_signals.loc[counter_s] = [
             signal.id,
             signal.get("m_sr"),
-            float(signal.get("bandUpper")),
             float(signal.get("close")),
-            float(signal.get("bandLower").replace("x",""))
+            float(signal.get("bandLower").replace("x","")),#I accidentally entered an x via insomnia somewhere
+            float(signal.get("bandUpper"))
         ]
         counter_s +=1
         print(df_signals)
@@ -59,7 +78,7 @@ for signal in signals:
         # now for each signal, get oc...and errors
         # ORDERScREATING DOCS===================================================================
         # orderBy/sorting takes place in the concat now
-        thisSymbol = signal.get("ticker").replace("PERP", "") 
+        # thisSymbol = signal.get("ticker").replace("PERP", "") why the fuck was this here?
         ocResponses_docs = db.collection("ordersCreated") \
                 .where('aa_signalID', '==', signal.id) \
                 .get()
@@ -69,10 +88,12 @@ for signal in signals:
             'comingFrom', 
             'spacetime',
             'orderType',     
+
             'ordStatus',     
             'status',        
             'side',          
-            'type',          
+            'type',   
+                   
             'price',         
             'docID',
             'orderID'
@@ -81,21 +102,31 @@ for signal in signals:
         counter_oc = 1
         for ocResponse_doc in ocResponses_docs:
             ocResponse_dict = ocResponse_doc.to_dict()
-            this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[7:21]
+
+            this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[:21]
+            this_aa_comingFrom   = ocResponse_dict.get('aa_comingFrom')
+
             df_ocs.loc[counter_oc] = [
                 ocResponse_dict.get('aa_signalID'    )[-4:],
-                ocResponse_dict.get('aa_comingFrom'  ),
+                this_aa_comingFrom,
                 this_aa_spacetimeUTC,
                 ocResponse_dict['info'].get('orderType'),
+
                 ocResponse_dict['info'].get('ordStatus'),
                 ocResponse_dict.get('status'),
                 ocResponse_dict.get('side'), 
                 ocResponse_dict.get('type'), 
+
                 ocResponse_dict.get('price'),
                 ocResponse_doc.id[:4],
                 ocResponse_dict.get('id')#[:8]
             ]
             counter_oc +=1
+
+            # ***********************
+            # fn_jsonResultsToFile(this_aa_comingFrom, ocResponse_dict)
+            # ***********************
+
         # print(df_ocs)
 
         # ...and errors
@@ -117,12 +148,13 @@ for signal in signals:
         counter_error = 1
         for error_doc in error_docs:
             error_dict = error_doc.to_dict()
-            this_serverTimestamp = re.sub('[:\.\s]', '_', str(error_dict.get('serverTimestamp'))[11:26].replace(":","",1).replace("-",""))
+            # format  the timestamp to match OC's
+            this_serverTimestamp = re.sub('[:\.\s]', '_', str(error_dict.get('serverTimestamp'))[2:26].replace(":","",1).replace("-",""))
             df_errors.loc[counter_error] = [
                 error_dict.get('signalID'    )[-4:],
                 error_dict.get('comingFrom'  ),
                 this_serverTimestamp,
-                error_dict.get('errorMessage')[:100],
+                error_dict.get('errorMessage')[:77],
                 error_doc.id[:5]
             ]
             counter_error +=1
