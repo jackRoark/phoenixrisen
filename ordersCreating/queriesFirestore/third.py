@@ -32,14 +32,14 @@ print(__file__)
 
 howManyReturned = 600
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
+returnAll       = False
 if returnAll:
     # will be determined later per iteration
     thisCoin        = "dunnoYet"
     thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
 else:
     # define now
-    thisCoin        = "dot"
+    thisCoin        = "xmr"
     thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
 
 
@@ -63,7 +63,8 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (signal.id[-11:-9]      != "24"     and
         signal.get("m_sr")[:6] == 'passed' and
-        signal.id[-7:-5]       == "28"):#twenty-something (it's the 2 in tens digit of the day)
+        signal.id[-7:-6]       == "2"           #twenty-something (it's the 2 in tens digit of the day)
+        ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 

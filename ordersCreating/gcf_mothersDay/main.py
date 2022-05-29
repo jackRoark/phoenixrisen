@@ -71,11 +71,11 @@ def fn_orderCreate_response(request):
         
     thisMarketID_for_scnd_orderDetails_e = "7432"
 
-    long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") and not fn_isPositionAlreadyOpen(symbol) else False
-    short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") and not fn_isPositionAlreadyOpen(symbol) else False
+    long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
+    short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
     
     if not long_EntrySLm_TPl and not short_EntrySLm_TPl:
-        thisMarketID_for_scnd_orderDetails_e = "this one was a failed or at least not a passed AND/OR fn_isPositionAlreadyOpen: " + str(fn_isPositionAlreadyOpen(symbol))
+        thisMarketID_for_scnd_orderDetails_e = "this one was a failed or at least not a passed AND/OR fn_positionAlreadyOpen: " + str(fn_positionAlreadyOpen(symbol))
     #endregion
  
     # 1st insert (from order response)==========================================

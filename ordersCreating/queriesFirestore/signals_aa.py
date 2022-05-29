@@ -29,8 +29,8 @@ from myFunctions import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 95
-thisCoin        = "xmr"
+howManyReturned = 300
+thisCoin        = "sol"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -142,19 +142,16 @@ for signal in signals:
                 fn_timeMicro(ocResponse_dict['info'].get('transactTimeNs'), "monthToSeconds"),
 
 
-
-
                 this_orderQty,
                 this_cumQty,
                 # fn_decimalize(ocResponse_dict['info'].get('cumValueEv'   ), 4, True),
                 # avgPrice = (cumValueEv/cumQty)/contractSize
-                fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(thisCoin), 4, True) if this_cumQty != "0" else "x",
-
-
+                fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(thisCoin),      4, True) if this_cumQty   != "0" else "x",
                 # fn_decimalize(ocResponse_dict['info'].get('leavesValueEv'), 4, True),
                 fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/fn_contractSize(thisCoin), 4, True) if this_orderQty != "0" else "x",
                 fn_decimalize(ocResponse_dict['info'].get('priceEp'      ), 4, True),
-                fn_decimalize(ocResponse_dict['info'].get('stopLossEp'   ), 4, True),
+                fn_decimalize(ocResponse_dict['info'].get('stopLossEp'   ), 4, True),    
+                 
 
                 # from Stop (Untriggered, Filled, Deactivated)
                 fn_decimalize(ocResponse_dict['info'].get('stopPxEp'     ), 4, True),

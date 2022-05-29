@@ -1,9 +1,9 @@
 
 from fns_ccxt import *
 symbol = "xxx" + "/USD:USD"
-fn_isPositionAlreadyOpen(symbol)
+fn_positionAlreadyOpen(symbol)
 
-if fn_isPositionAlreadyOpen(symbol):
+if fn_positionAlreadyOpen(symbol):
     print("yes")
 else:
     print("no")

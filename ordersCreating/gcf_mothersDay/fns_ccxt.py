@@ -12,7 +12,7 @@ exchange = ccxt.phemex({
     }
 })
 
-def fn_isPositionAlreadyOpen(symbol):
+def fn_positionAlreadyOpen(symbol):
 
     positions = exchange.fetch_positions()
 
