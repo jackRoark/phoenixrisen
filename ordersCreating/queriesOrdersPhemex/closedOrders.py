@@ -1,6 +1,8 @@
+# not to be confused with CLosed Positions which doesn't exist
 # gets 20 individual order responses with one of the following statuses:
 # Filled Deactivated Canceled Rejected
-# has cumValueEv priceEp closedPnlEv but I don't know if I'm gonna need this yet
+# has cumValueEv priceEp closedPnlEv but I don't know if I'm gonna need this 
+# yet-->yes, but getting it at signals_aa.py
 # https://github.com/phemex/phemex-api-docs/blob/master/Public-Contract-API-en.md#queryorder
 # from positions.py
 #region: import,exchange

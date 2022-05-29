@@ -1,7 +1,11 @@
+# in file calling this, insert:
+# import sys
+# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+# from myFunctions import *
 import datetime
-# import ccxt
 import json
 import re
+import requests
 
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
 def fn_jsonResultsToFile(name, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
@@ -29,10 +33,61 @@ def fn_jsonResultsToFile(name, theData, inboundIsJSON=True, appendDateSuffix=Tru
     return thisFileName
 
 
+def fn_decimalize(string, decimalPlaces, descale=False):
+    if string is not None:
+        try:
+            floated     = float(string)
+            if descale:
+                descaled = floated/10000
+                rounded  = round(descaled, decimalPlaces)
+            else:
+                rounded  = round(floated, decimalPlaces)
+            
+            decimalized = rounded
 
-# in file calling this, insert:
+            return decimalized
 
+        except ValueError:
+            return "nope"
+    else:
+        return "none"
 
-# import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-# from myFunctions import *
+# see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
+def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
+    if epochNanoseconds is not None:
+        if len(epochNanoseconds) != 19:
+            return len(epochNanoseconds)
+        else:
+            integer   = int(epochNanoseconds)
+            seconds   = integer / 1e9
+            parsed    = datetime.datetime.fromtimestamp(seconds)
+
+            jsonText = requests.get("https://worldtimeapi.org/api/timezone/America/New_York").text
+            strLoaded = json.loads(jsonText)
+            daylightSavingsTime = strLoaded.get('dst')
+            
+            if daylightSavingsTime:
+                utc = parsed + datetime.timedelta(hours=4)
+            else:
+                utc = parsed + datetime.timedelta(hours=5)
+
+            if range == "hourToMicroseconds":
+                formatted = utc.strftime('%H%M_%S_%f')
+            elif range == "monthToSeconds":
+                formatted = utc.strftime('%m%d_%H%M_%S')
+            else:
+                formatted = "help"
+
+            return formatted
+    else:
+        return "none"
+
+# from scratch_getContractSize.py
+def fn_contractSize(coin):
+    with open("D:/_/gitRepos/phoenixRisen/jsonReturned/exchange-public-cfg-v2-products_220528_1728.json") as f:
+        jsonFileData = f.read()
+    json_phemex = json.loads(jsonFileData)
+    for product in json_phemex["data"]["products"]:
+        if product.get("contractUnderlyingAssets") == coin.upper():
+            contractSize = product.get("contractSize")
+    return contractSize

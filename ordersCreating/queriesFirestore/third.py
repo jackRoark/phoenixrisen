@@ -29,11 +29,19 @@ from time import sleep
 
 # ~~~~~~~~
 print(__file__)
+
+howManyReturned = 600
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = False
-howManyReturned = 150
-thisCoin        = "SOL"
-thisSymbol      = thisCoin + "/USD:USD"
+returnAll       = True
+if returnAll:
+    # will be determined later per iteration
+    thisCoin        = "dunnoYet"
+    thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
+else:
+    # define now
+    thisCoin        = "dot"
+    thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
+
 
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -55,7 +63,7 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (signal.id[-11:-9]      != "24"     and
         signal.get("m_sr")[:6] == 'passed' and
-        signal.id[-7:-6]       == "2"):#twenty-something (it's the 2 in tens digit of the day)
+        signal.id[-7:-5]       == "28"):#twenty-something (it's the 2 in tens digit of the day)
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 
@@ -98,12 +106,16 @@ for signal in signals:
             ocResponse_dict = ocResponse_doc.to_dict()
             this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[7:21]
 
+            #for fetchOrder
+            thisCoin   = ocResponse_dict['info'].get('symbol').replace("USD", "")
+            thisSymbol = thisCoin + "/USD:USD"
+
             ocResponse_dict.get('aa_signalID'    )[-4:],
             ocResponse_dict.get('aa_comingFrom'  ),
             this_aa_spacetimeUTC,
-            thisOrderType  =  ocResponse_dict['info'].get('orderType')
-            thisOrdStatus  =  ocResponse_dict['info'].get('ordStatus')
-            thisOrderID    =  ocResponse_dict['info'].get('orderID')
+            thisOrderType = ocResponse_dict['info'].get('orderType')
+            thisOrdStatus = ocResponse_dict['info'].get('ordStatus')
+            thisOrderID   = ocResponse_dict['info'].get('orderID')
             ocResponse_dict.get('status'),
             ocResponse_dict.get('side'), 
             ocResponse_dict.get('type'), 

@@ -29,8 +29,8 @@ from myFunctions import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 150
-thisCoin        = "SOL"
+howManyReturned = 95
+thisCoin        = "xmr"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -51,26 +51,26 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        # signal.id[-11:-9]      != "24"     and
-        # signal.get("m_sr")[:6] == 'passed' and 
-        signal.id              == 'SOL_220525-0245' or
-        signal.id              == 'SOL_220525-0625'  
+        signal.id[-11:-9]      != "24"     and
+        signal.get("m_sr")[:6] == 'passed' #and 
+        # signal.id              == 'SOL_220525-0245' or
+        # signal.id              == 'ENJ_220527-1755'  
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
             'signalID', 
             'm_sr', 
-            'bandLower',
-            'close',
             'bandUpper',
+            'close',
+            'bandLower'
             ])
         # SIGNAL ROW-----------------------------------------------------------------
         df_signals.loc[counter_s] = [
             signal.id,
             signal.get("m_sr"),
+            float(signal.get("bandUpper")),
             float(signal.get("close")),
-            float(signal.get("bandLower").replace("x","")),#I accidentally entered an x via insomnia somewhere
-            float(signal.get("bandUpper"))
+            float(signal.get("bandLower").replace("x",""))#I accidentally entered an x via insomnia somewhere
         ]
         counter_s +=1
         print(df_signals)
@@ -84,18 +84,35 @@ for signal in signals:
                 .get()
         # ORDERScREATING HEADERS-----------------------------------------------------
         df_ocs = pd.DataFrame(columns=[
-            'signalID',   
+            # 'signalID',   
             'comingFrom', 
             'spacetime',
-            'orderType',     
 
-            'ordStatus',     
-            'status',        
-            'side',          
-            'type',   
-                   
-            'price',         
-            'docID',
+            'orderType',   
+            'ordStatus',  
+            'side',  
+
+            # new
+            'actionTimeNs',
+            'transactTimeNs',
+
+            'orderQty',
+            'cumQty',
+            # 'cumValue',
+            # 'cumValueT',
+            'avgPrice',
+
+            'leavesValueEv',
+            'priceEp',
+            'stopLossEp',
+
+            'stopPxEp',
+            'stopDirection',
+            'closedPnlEv',
+
+
+            # old:
+            # 'docID',
             'orderID'
             ]) 
         # ORDERScREATING ROWS--------------------------------------------------------
@@ -103,29 +120,60 @@ for signal in signals:
         for ocResponse_doc in ocResponses_docs:
             ocResponse_dict = ocResponse_doc.to_dict()
 
-            this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[:21]
+            # used outside of here or called more than once
             this_aa_comingFrom   = ocResponse_dict.get('aa_comingFrom')
+            this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[:21]
+            this_cumQty        = ocResponse_dict['info'].get('cumQty')
+            this_cumValueEV    = ocResponse_dict['info'].get('cumValueEv')
+            this_leavesValueEv = ocResponse_dict['info'].get('leavesValueEv')
+            this_orderQty      = ocResponse_dict['info'].get('orderQty')
 
             df_ocs.loc[counter_oc] = [
-                ocResponse_dict.get('aa_signalID'    )[-4:],
+                # ocResponse_dict.get('aa_signalID')[-4:],
                 this_aa_comingFrom,
                 this_aa_spacetimeUTC,
+
                 ocResponse_dict['info'].get('orderType'),
-
                 ocResponse_dict['info'].get('ordStatus'),
-                ocResponse_dict.get('status'),
-                ocResponse_dict.get('side'), 
-                ocResponse_dict.get('type'), 
+                ocResponse_dict['info'].get('side'),
 
-                ocResponse_dict.get('price'),
-                ocResponse_doc.id[:4],
-                ocResponse_dict.get('id')#[:8]
+                # new from Market (Created, Filled) and Limit (Created, New, Filled, Canceled) 
+                fn_timeMicro(ocResponse_dict['info'].get('actionTimeNs')),
+                fn_timeMicro(ocResponse_dict['info'].get('transactTimeNs'), "monthToSeconds"),
+
+
+
+
+                this_orderQty,
+                this_cumQty,
+                # fn_decimalize(ocResponse_dict['info'].get('cumValueEv'   ), 4, True),
+                # avgPrice = (cumValueEv/cumQty)/contractSize
+                fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(thisCoin), 4, True) if this_cumQty != "0" else "x",
+
+
+                # fn_decimalize(ocResponse_dict['info'].get('leavesValueEv'), 4, True),
+                fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/fn_contractSize(thisCoin), 4, True) if this_orderQty != "0" else "x",
+                fn_decimalize(ocResponse_dict['info'].get('priceEp'      ), 4, True),
+                fn_decimalize(ocResponse_dict['info'].get('stopLossEp'   ), 4, True),
+
+                # from Stop (Untriggered, Filled, Deactivated)
+                fn_decimalize(ocResponse_dict['info'].get('stopPxEp'     ), 4, True),
+                ocResponse_dict['info'].get('stopDirection'),
+                # from Limit and Stop, actually
+                fn_decimalize(ocResponse_dict['info'].get('closedPnlEv'), 2, True),
+
+
+                # old
+                # ocResponse_doc.id[:4],
+                ocResponse_dict.get('id')[:5]
             ]
             counter_oc +=1
 
-            # ***********************
-            # fn_jsonResultsToFile(this_aa_comingFrom, ocResponse_dict)
-            # ***********************
+            # # **********************************************
+            # # if you need to print-to-file the json
+            # thisName = signal.id + "__" + this_aa_comingFrom
+            # fn_jsonResultsToFile(thisName, ocResponse_dict)
+            # # **********************************************
 
         # print(df_ocs)
 
@@ -154,7 +202,7 @@ for signal in signals:
                 error_dict.get('signalID'    )[-4:],
                 error_dict.get('comingFrom'  ),
                 this_serverTimestamp,
-                error_dict.get('errorMessage')[:77],
+                error_dict.get('errorMessage')[:38],
                 error_doc.id[:5]
             ]
             counter_error +=1
@@ -163,10 +211,19 @@ for signal in signals:
         # concat df_ocs and df_errors===========================================================
         df_ocsAndErrors = pd.merge(df_ocs, df_errors, how="outer").sort_values("spacetime", ascending=False)
 
-        colsInOrder = ['signalID','comingFrom','spacetime','orderType','ordStatus',
-                        'status','side','type','price','docID','errorMessage',
-                        'orderID']
+        # colsInOrder = ['signalID','comingFrom','spacetime','orderType','ordStatus',
+        #                 'status','side','type','price','docID','errorMessage',
+        #                 'orderID']
+        colsInOrder = [ 'comingFrom','spacetime',
+                        'orderType','ordStatus', 'side',
+                        'actionTimeNs', 'transactTimeNs', 
+                        'orderQty', 'cumQty', 'avgPrice', 
+                        'leavesValueEv', 'priceEp', 'stopLossEp',
+                        'stopPxEp', 'closedPnlEv', #'stopDirection', 
+                        'errorMessage','orderID']
+
         df_ocsAndErrors = df_ocsAndErrors[colsInOrder]
+
         print(df_ocsAndErrors)
 
         print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
