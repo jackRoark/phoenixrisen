@@ -63,8 +63,18 @@ for signal in signals:
                 .get()
 
         # ORDERScREATING ROWS--------------------------------------------------------
-        thisSide = "dunnoYet"
+        thisSide  = "dunnoYet"
+        thisTP    = "dunnoYet"            
+        thisEntry = "dunnoYet"            
+        thisSL    = "dunnoYet"   
+        thisTimeCOpen  = "dunnoYet"       
+        thisTimeClose  = "dunnoYet"  
+        thisPNL        = "dunnoYet"
+        orderResult = "dunnoYet"
+        origTP = "dunnoYet"
+        origSL = "dunnoYet"
 
+        counter_oc = 1
         for ocResponse_doc in ocResponses_docs:
             ocResponse_dict = ocResponse_doc.to_dict()
 
@@ -101,40 +111,65 @@ for signal in signals:
             # ocResponse_doc.id[:4],
             id = ocResponse_dict.get('id')
             
+            # common-----------------------------------------------------------------
             if orderType == "Market" and ordStatus == "Filled":
                 thisSide      = side 
                 thisEntry     = averagePrice
-                thisSL        = stopPxEp
+                # thisSL        = stopLossEp
                 thisTimeCOpen = transactTimeNs
-            else:
-                thisSide = "dunnoYet"
-                continue
+
+            # orig tp  
+            if orderType == "Limit" and ordStatus == "Created":
+                origTP = priceEp
+
+            # orig sl   
+            if orderType == "Stop" and ordStatus == "Untriggered":
+                origSL = stopPxEp
 
 
+            # long, won--------------------------------------------------------------
             if orderType == "Limit" and ordStatus == "Filled":
                 thisTP        = averagePrice
+                thisSL        = "n/a (didn't lose)"
                 thisPNL       = closedPnlEv
                 thisTimeClose = transactTimeNs
+                orderResult= "won"
 
-            elif orderType == "Stop" and ordStatus == "Filled":
+            # long, lost--------------------------------------------------------------
+            if orderType == "Stop" and ordStatus == "Filled":
                 # overwrites the one from Market
-                thisTP        = averagePrice
+                thisSL        = averagePrice
+                thisTP        = "n/a (didn't win)"
                 thisPNL       = closedPnlEv
                 thisTimeClose = transactTimeNs
+                orderResult= "lost"
+           
+            # long, lost--------------------------------------------------------------
 
+            counter_oc += 1
+
+        # end of ocs for this signal
+        if orderResult == "won" or orderResult == "lost":
             print(
-                    # f'len ocResponse_dict      :: {len(ocResponse_dict)}       \n'
-                    # f'ocResponse_dict          :: {ocResponse_dict}       \n'
-                    f'this_aa_signalID      :: {this_aa_signalID}                        \n'
-                    f'thisSide              :: {thisSide}                        \n'
-            #         f'thisTP        :: {thisTP }                       \n'
-            #         f'thisEntry     :: {thisEntry}                         \n'
-            #         f'thisSL        :: {thisSL}                      \n'
-                    f'thisTimeCOpen         :: {thisTimeCOpen}                             \n'
-            #         f'thisPNL       :: {thisPNL      }                             \n'
-            #         f'thisTimeClose :: {thisTimeClose }                              \n'
+                    f'signal #        :: {counter_s}           \n'
+                    f'oc #            :: {counter_oc}            \n'
+                    f'this_aa_signalID:: {this_aa_signalID}      \n\n'
+
+                    f'thisSide :: {thisSide}              \n\n'
+
+                    f'origTP   :: {origTP}                   \n'
+                    f'thisTP   :: {thisTP }                     \n'
+                    f'thisEntry:: {thisEntry}                   \n'
+                    f'thisSL   :: {thisSL}                       \n'
+                    f'origSL   :: {origSL}                       \n\n'
+
+                    f'thisTimeCOpen:: {thisTimeCOpen}         \n'
+                    f'thisTimeClose:: {thisTimeClose }                 \n'
+                    f'thisPNL      :: {thisPNL      }                  \n'
             #         f'\n'
                 )
+        else:
+            print("error1")
 
   
             
@@ -144,7 +179,9 @@ for signal in signals:
             # fn_jsonResultsToFile(thisName, ocResponse_dict)
             # # **********************************************
 
-        if thisSide != "dunnoYet":
-            print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
+        # if thisSide != "dunnoYet":
 
+
+        print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
+    counter_s += 1                       
 
