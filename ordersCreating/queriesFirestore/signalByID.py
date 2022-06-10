@@ -9,7 +9,7 @@ import json
 print(__file__)
 
 
-signals = db.collection("signals").document("ENJ_220527-1755") \
+signals = db.collection("signals").document("BAT_240330-2345") \
     .get()
 
 signal_dict = signals.to_dict()

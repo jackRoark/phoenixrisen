@@ -1,0 +1,51 @@
+//@version=5
+indicator('box-xtz', 'box-xtz', true)
+
+//signalID     := "XTZ_220529-1235"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "2.0250969212" 
+//close_       := "1.992"     
+//bandLower    := "1.9589030788" 
+box35 = box.new(1653827702268,2.025,1653836530693,1.958,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+//signalID     := "XTZ_220529-1035"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "2.000015058" 
+//close_       := "1.968"     
+//bandLower    := "1.935984942" 
+box41 = box.new(1653820533405,2.0,1653827440418,1.935,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+//signalID     := "XTZ_220529-0020"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "2.0377171745" 
+//close_       := "1.982"     
+//bandLower    := "1.9262828255" 
+box44 = box.new(1653783607137,2.037,1653789720995,1.926,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+//signalID     := "XTZ_220528-2345"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "2.0008191103" 
+//close_       := "1.966"     
+//bandLower    := "1.9311808897" 
+box47 = box.new(1653781522190,2.0,1653782811164,1.931,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+//signalID     := "XTZ_220528-1545"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.9741345173" 
+//close_       := "1.936"     
+//bandLower    := "1.8978654827" 
+box51 = box.new(1653752708658,1.974,1653780743133,1.897,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+//signalID     := "XTZ_220528-1010"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.9458726187" 
+//close_       := "1.902"     
+//bandLower    := "1.8581273813" 
+box60 = box.new(1653732610376,1.945,1653743884707,1.858,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+//signalID     := "XTZ_220528-0410"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.908522441" 
+//close_       := "1.864"     
+//bandLower    := "1.819477559" 
+box66 = box.new(1653711005396,1.908,1653731483579,1.819,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+//signalID     := "XTZ_220528-0100"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.9210343748" 
+//close_       := "1.883"     
+//bandLower    := "1.8449656252" 
+box74 = box.new(1653699613467,1.921,1653704087901,1.844,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))

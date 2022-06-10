@@ -26,6 +26,7 @@ import config
 import datetime
 from time import sleep
 from fns_ccxt import *
+from fns_tradingview import *
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
     'secret': config.SECRET_KEY__PHEMEX,
@@ -36,7 +37,7 @@ exchange = ccxt.phemex({
 #endregion
 
 def fn_orderCreate_response(request):
-    #region: signal receive from tv/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
+    #region: signal receive from tv webhook/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
 
     tv_ticker    = jsonFromTV.get("ticker")  
@@ -48,7 +49,10 @@ def fn_orderCreate_response(request):
     coin     = jsonFromTV.get("ticker").replace("USDPERP", "")
     signalID = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
 
-    fn_firestoreInsert_tv(signalID, jsonFromTV) 
+    # get tradingview recomm and insert as nested into jsonFromTV
+    combinedJson = fn_insert_tvRecomm_into_jsonFromTV(jsonFromTV)
+
+    fn_firestoreInsert_tv(signalID, combinedJson) 
     #endregion  
     #region: oc vars
 

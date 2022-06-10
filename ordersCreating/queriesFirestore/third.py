@@ -30,7 +30,7 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 600
+howManyReturned = 5000
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 if returnAll:
@@ -39,7 +39,7 @@ if returnAll:
     thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
 else:
     # define now
-    thisCoin        = "xmr"
+    thisCoin        = "link"
     thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
 
 
@@ -59,11 +59,18 @@ else:
         .get()
 
 counter_s = 1
-for signal in signals:  
-    #I had done some tests with 24 as the year
-    if (signal.id[-11:-9]      != "24"     and
+for signal in signals:    
+    if (
+        signal.id[-11:-9]      != "24"     and #I had done some tests with 24 as the year
         signal.get("m_sr")[:6] == 'passed' and
-        signal.id[-7:-6]       == "2"           #twenty-something (it's the 2 in tens digit of the day)
+            (
+            signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
+            or  
+            signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
+            or  
+            signal.id[-8:-7]       == "6"      #month of june
+            )
+        # signal.id              == "SOL_220527-1640"
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
@@ -164,8 +171,8 @@ for signal in signals:
         else:
             print("market was all set (" + lastStatus_market + ")")
 
-        print("waiting 2 sec.....")
-        sleep(2)
+        print("NOT waiting 2 sec.....")
+        # sleep(2)
         
         if lastStatus_limit != "Filled" and lastStatus_limit != "Canceled" and lastStatus_limit != "dunnoYet":
             thisOrderResponse = exchange.fetchOrder(orderID_limit, thisSymbol)

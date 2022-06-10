@@ -28,9 +28,9 @@ from myFunctions import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = False
-howManyReturned = 300
-thisCoin        = "sol"
+returnAll       = True
+howManyReturned = 150
+thisCoin        = "link"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -51,10 +51,16 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        signal.id[-11:-9]      != "24"     and
-        signal.get("m_sr")[:6] == 'passed' #and 
+        signal.id[-11:-9]      == "24"    # and
+        # signal.get("m_sr")[:6] == 'passed' and
+            # (
+            # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
+            # or  
+            # signal.id[-7:-6] == "2"  #and #twenty-something (it's the 2 in tens digit of the day)
+            # signal.id[-7:-5] == '23' #the 20th of the month
+            # )
         # signal.id              == 'SOL_220525-0245' or
-        # signal.id              == 'ENJ_220527-1755'  
+        # signal.id              == 'ADA_240329-2344'  
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [

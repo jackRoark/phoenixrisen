@@ -20,8 +20,8 @@ from myFunctions import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 80
-thisCoin        = "sol"
+howManyReturned = 5000
+thisCoin        = "link"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -36,6 +36,33 @@ else:
         .limit(howManyReturned) \
         .get()
 
+thisFileName = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/' + thisCoin + '.pine'
+thisIndicatorTitle = "box-" + thisCoin
+# indicator(
+    # title, shorttitle, overlay, 
+    # format, precision, scale, max_bars_back, 
+    # timeframe, timeframe_gaps, explicit_plot_zorder, max_lines_count, 
+    # max_labels_count, max_boxes_count
+    # )
+print(
+    f'//@version=5\n'
+    f'indicator("{thisIndicatorTitle}", "{thisIndicatorTitle}", true, max_boxes_count=500)\n'
+    # f'signalID     = "dunnoYet" \n'
+    # f'm_sr         = "dunnoYet" \n'
+    # f'bandUpper    = "dunnoYet" \n'
+    # f'close_       = "dunnoYet" \n'
+    # f'bandLower    = "dunnoYet" \n'
+    # f'bLeft        = 0\n'
+    # f'bTop         = 0.0\n'
+    # f'bRight       = 0\n'
+    # f'bBottom      = 0.0\n'
+    # f'bBorderColor = color.purple\n'
+    # f'bBorderWidth = 10\n'
+    # f'bBorderStyle = line.style_dotted\n'
+    # f'bExtend      = extend.none\n'
+    # f'bXloc        = xloc.bar_time\n'
+    # f'bBgcolor     = color.new(color.purple, 100)\n'
+     , file=open(thisFileName, 'w'))
 
 
 counter_s = 1
@@ -43,18 +70,25 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (
         signal.id[-11:-9]      != "24"     and
-        signal.get("m_sr")[:6] == 'passed' #and 
+        signal.get("m_sr")[:6] == 'passed' and
+            (
+            signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
+            or  
+            signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
+            or  
+            signal.id[-8:-7]       == "6"      #month of june
+            )
         # signal.id              == 'SOL_220525-0245' or
-        # signal.id              == 'ENJ_220527-1755'  
+        # signal.id              == 'SOL_220527-1640'  
         ):
 
         # SIGNAL ROW-----------------------------------------------------------------
 
-        signal.id,
-        signal.get("m_sr"),
-        float(signal.get("bandUpper")),
-        float(signal.get("close")),
-        float(signal.get("bandLower").replace("x",""))#I accidentally entered an x via insomnia somewhere
+        this_signalID  = signal.id
+        this_m_sr      = signal.get("m_sr")
+        this_bandUpper = float(signal.get("bandUpper"))
+        this_close     = float(signal.get("close"))
+        this_bandLower = float(signal.get("bandLower").replace("x",""))#I accidentally entered an x via insomnia somewhere
 
         # now for each signal
         # ORDERScREATING DOCS===================================================================
@@ -67,7 +101,7 @@ for signal in signals:
         thisTP    = "dunnoYet"            
         thisEntry = "dunnoYet"            
         thisSL    = "dunnoYet"   
-        thisTimeCOpen  = "dunnoYet"       
+        thisTimeOpen  = "dunnoYet"       
         thisTimeClose  = "dunnoYet"  
         thisPNL        = "dunnoYet"
         orderResult = "dunnoYet"
@@ -93,6 +127,7 @@ for signal in signals:
 
             actionTimeNs   = ocResponse_dict['info'].get('actionTimeNs')  
             transactTimeNs = ocResponse_dict['info'].get('transactTimeNs')
+            transactTimeMs = int(int(transactTimeNs)/1e6)
 
             # fn_decimalize(ocResponse_dict['info'].get('cumValueEv'   ), 4, True),
             # avgPrice = (cumValueEv/cumQty)/contractSize
@@ -116,23 +151,24 @@ for signal in signals:
                 thisSide      = side 
                 thisEntry     = averagePrice
                 # thisSL        = stopLossEp
-                thisTimeCOpen = transactTimeNs
+                origSL        = stopLossEp
+                thisTimeOpen = transactTimeMs
 
             # orig tp  
             if orderType == "Limit" and ordStatus == "Created":
                 origTP = priceEp
 
-            # orig sl   
-            if orderType == "Stop" and ordStatus == "Untriggered":
-                origSL = stopPxEp
-
+            # # orig sl   
+            # if orderType == "Stop" and ordStatus == "Untriggered":
+            #     origSL = stopPxEp
+            # # subsequent oc responses are 'none' ex SOL_220527-1640
 
             # long, won--------------------------------------------------------------
             if orderType == "Limit" and ordStatus == "Filled":
                 thisTP        = averagePrice
                 thisSL        = "n/a (didn't lose)"
                 thisPNL       = closedPnlEv
-                thisTimeClose = transactTimeNs
+                thisTimeClose = transactTimeMs
                 orderResult= "won"
 
             # long, lost--------------------------------------------------------------
@@ -141,7 +177,7 @@ for signal in signals:
                 thisSL        = averagePrice
                 thisTP        = "n/a (didn't win)"
                 thisPNL       = closedPnlEv
-                thisTimeClose = transactTimeNs
+                thisTimeClose = transactTimeMs
                 orderResult= "lost"
            
             # long, lost--------------------------------------------------------------
@@ -149,39 +185,86 @@ for signal in signals:
             counter_oc += 1
 
         # end of ocs for this signal
-        if orderResult == "won" or orderResult == "lost":
+        # either a limit or a stop would have to have been filled and the market as 
+        # well before that (not a "position-already-exists" error)
+        if (orderResult == "won" or orderResult == "lost") and thisEntry != "dunnoYet":
+            # print(
+            #         f'signal #        :: {counter_s}       \n'
+            #         f'oc #            :: {counter_oc}      \n'
+            #         f'this_aa_signalID:: {this_aa_signalID}\n\n'
+
+            #         f'thisSide :: {thisSide}               \n\n'
+
+            #         f'origTP   :: {origTP}                 \n'
+            #         f'thisTP   :: {thisTP }                \n'
+            #         f'thisEntry:: {thisEntry}              \n'
+            #         f'thisSL   :: {thisSL}                 \n'
+            #         f'origSL   :: {origSL}                 \n\n'
+
+            #         f'thisTimeOpen :: {thisTimeOpen}      \n'
+            #         f'thisTimeClose:: {thisTimeClose }     \n'
+            #         f'thisPNL      :: {thisPNL      }      \n\n\n'
+            #     )
+
+            bLeft        = thisTimeOpen
+            bTop         = origTP if origTP > origSL else origSL
+            bRight       = thisTimeClose
+            bBottom      = origSL if origTP > origSL else origTP
+
+            if thisSide == "Buy":
+                bBorderColor = "color.lime"
+            elif thisSide == "Sell":
+                bBorderColor = "color.red"
+            else:
+                bBorderColor = "color.white"
+
+            bBorderWidth = 1
+            bBorderStyle = "line.style_dashed"
+            bExtend      = "extend.none"    
+            bXloc        = "xloc.bar_time"
+
+            if thisSide == "Buy" and orderResult == "won":
+                bBgcolor = "color.new(color.green, 90)"  
+            elif thisSide == "Buy" and orderResult == "lost":
+                bBgcolor = "color.new(color.maroon, 90)"
+            elif thisSide == "Sell" and orderResult == "won":
+                bBgcolor = "color.new(color.maroon, 90)"
+            elif thisSide == "Sell" and orderResult == "lost":
+                bBgcolor = "color.new(color.green, 90)"  
+            else:
+                bBgcolor = "error bgcolor"
+
+            # print(
+            #     f'{this_signalID} orderResult:{orderResult} thisEntry:{thisEntry} \n'
+            #     )
             print(
-                    f'signal #        :: {counter_s}           \n'
-                    f'oc #            :: {counter_oc}            \n'
-                    f'this_aa_signalID:: {this_aa_signalID}      \n\n'
-
-                    f'thisSide :: {thisSide}              \n\n'
-
-                    f'origTP   :: {origTP}                   \n'
-                    f'thisTP   :: {thisTP }                     \n'
-                    f'thisEntry:: {thisEntry}                   \n'
-                    f'thisSL   :: {thisSL}                       \n'
-                    f'origSL   :: {origSL}                       \n\n'
-
-                    f'thisTimeCOpen:: {thisTimeCOpen}         \n'
-                    f'thisTimeClose:: {thisTimeClose }                 \n'
-                    f'thisPNL      :: {thisPNL      }                  \n'
-            #         f'\n'
-                )
+                f'//signalID     := "{this_signalID}"  \n'
+                f'//m_sr         := "{this_m_sr}"      \n'
+                f'//bandUpper    := "{this_bandUpper}" \n'
+                f'//close_       := "{this_close}"     \n'
+                f'//bandLower    := "{this_bandLower}" \n'
+                # f'                                 \n'
+                # f'bLeft        := {bLeft}          \n'
+                # f'bTop         := {bTop}           \n'
+                # f'bRight       := {bRight}         \n'
+                # f'bBottom      := {bBottom}        \n'
+                # f'                                 \n'
+                # f'bBorderColor := {bBorderColor}   \n'
+                # f'                                 \n'
+                # f'bBorderWidth := {bBorderWidth}   \n'
+                # f'bBorderStyle := {bBorderStyle}   \n'
+                # f'bExtend      := {bExtend}        \n'
+                # f'bXloc        := {bXloc}          \n'
+                # f'                                 \n'
+                # f'bBgcolor     := {bBgcolor}       \n'
+                f'box{counter_s} = box.new({bLeft},{bTop},{bRight},{bBottom},border_color={bBorderColor},border_width={bBorderWidth},border_style={bBorderStyle},extend={bExtend},xloc={bXloc},bgcolor={bBgcolor})'
+                 , file=open(thisFileName, 'a'))
         else:
-            print("error1")
-
-  
+            a = 1
+            # print(
+            #     f'{this_signalID} orderResult:{orderResult} thisEntry:{thisEntry} \n'
+            #     )
             
-            # # **********************************************
-            # # if you need to print-to-file the json
-            # thisName = signal.id + "__" + this_aa_comingFrom
-            # fn_jsonResultsToFile(thisName, ocResponse_dict)
-            # # **********************************************
-
-        # if thisSide != "dunnoYet":
-
-
-        print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
+        # print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
     counter_s += 1                       
 
