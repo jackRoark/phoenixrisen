@@ -1,0 +1,83 @@
+~~~~~~~  collection: orderStatus
+
+~~~~~~~  document:   AAVE
+
+{
+    "originalSignalID": "AAVE_220509-1855",
+    "error": 0,
+    "errorMessage": "none", 
+    "errorResolved": "1",
+
+    "trendUp": 1,
+    "thisTimeStatus": "2022.05.10 13:40:00",
+
+}
+
+these are snapshots now
+// 1st~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+first_orderCreation_EntrySLm ~~~~~~~~~~~~~~~~~~~~
+
+if created{
+    "status": "Created",
+    "comingFrom": "first_orderCreation_EntrySLm",
+    "originalSignalID": "AAVE_220509-1855",
+    "thisTimeStatus": "2022.05.10 13:40:00",
+
+    "price_e": 1.26}
+elif error{
+    "status": "Rejected",
+    "comingFrom": "first_orderCreation_EntrySLm",
+    "originalSignalID": "AAVE_220509-1855",
+    "thisTimeStatus": "2022.05.10 13:40:00",
+
+    "errorMessage": "Details:,...."}
+
+first_orderCreation_TPl ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+if created{
+    "status"            : "Created",
+    "comingFrom"        : "first_orderCreation_TPl",
+    "originalSignalID"  : "AAVE_220509-1855",
+    "thisTimeStatus"    : "2022.05.10 13:40:00",
+    
+    "price_tp": 1.26}
+elif error{
+    "status"            : "Rejected",
+    "comingFrom"        : "first_orderCreation_TPl",
+    "originalSignalID"  : "AAVE_220509-1855",
+    "thisTimeStatus"    : "2022.05.10 13:40:00",
+
+    "errorMessage"      : "Details:,...."}
+}
+
+// 2nd~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+// 3rd~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Details: Order request cannot contain TP/SL parameters when the account already has positions
+
+Details: StopLoss SELL condition order price needs to be less than liquidation price or it will not trigger
+
+Details: Order request cannot contain TP/SL parameters when the account already has positions
+
+?
+Order request failure
+Details: The remaining balance cannot cover the potential unrealized PnL for this new order
+--because it was cross margin?
+

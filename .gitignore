@@ -1,6 +1,6 @@
 *.html
 *.csv
 config.py
-*.json
+#*.json
 __pycache__/
-jsonReturned/
+#jsonReturned/

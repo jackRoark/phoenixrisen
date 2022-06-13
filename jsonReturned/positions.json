@@ -1,0 +1,59 @@
+Stop
+Sell
+Untriggered
+{
+    "amount": 0.0,
+    "average": null,
+    "clientOrderId": "5414f9b0-4cff-4a6c-b1ef-a54dbd7ff775",
+    "cost": null,
+    "datetime": "2022-05-13T03:35:41.514Z",
+    "fee": null,
+    "filled": 0.0,
+    "id": "5414f9b0-4cff-4a6c-b1ef-a54dbd7ff775",
+    "info": {
+        "actionTimeNs": "1652412941514134463",
+        "bizError": "0",
+        "clOrdID": "5414f9b0-4cff-4a6c-b1ef-a54dbd7ff775",
+        "closedPnl": null,
+        "closedPnlEv": "0",
+        "closedSize": "0",
+        "cumQty": "0",
+        "cumValue": null,
+        "cumValueEv": "0",
+        "displayQty": "0",
+        "leavesQty": "0",
+        "leavesValue": null,
+        "leavesValueEv": "0",
+        "ordStatus": "Untriggered",
+        "orderID": "5414f9b0-4cff-4a6c-b1ef-a54dbd7ff775",
+        "orderQty": "0",
+        "orderType": "Stop",
+        "price": null,
+        "priceEp": "0",
+        "reduceOnly": false,
+        "side": "Sell",
+        "stopDirection": "Falling",
+        "stopLoss": null,
+        "stopLossEp": "0",
+        "symbol": "SNXUSD",
+        "takeProfit": null,
+        "takeProfitEp": "0",
+        "timeInForce": "ImmediateOrCancel",
+        "transactTimeNs": "1652412941514134463"
+    },
+
+
+
+    "lastTradeTimestamp": 1652412941514,
+    "postOnly": false,
+    "price": 0.0,
+    "remaining": 0.0,
+    "side": "sell",
+    "status": "open",
+    "stopPrice": null,
+    "symbol": "SNX/USD:USD",
+    "timeInForce": "IOC",
+    "timestamp": 1652412941514,
+    "trades": null,
+    "type": "Stop"
+}

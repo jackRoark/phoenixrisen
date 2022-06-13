@@ -1,0 +1,62 @@
+~~~~~~~  collection: ordersCreated
+
+~~~~~~~  document:   AAVE_220509-1855_tp
+Limit
+Sell
+Created
+{
+    "amount": 1.0,
+    "average": null,
+    "clientOrderId": "long_TPl__220511_0244",
+    "cost": 0.0,
+    "datetime": "2022-05-11T06:44:31.399Z",
+    "fee": null,
+    "filled": 0.0,
+    "id": "38f5f722-5936-4f56-adb9-de9ddee65d35",
+    "info": {
+        "actionTimeNs": "1652251471399253246",
+        "bizError": "0",
+        "clOrdID": "long_TPl__220511_0244",
+        "closedPnl": "0E-8",
+        "closedPnlEv": "0",
+        "closedSize": "0",
+        "cumQty": "0",
+        "cumValue": "0E-8",
+        "cumValueEv": "0",
+        "displayQty": "0",
+        "execInst": "CloseOnTrigger",
+        "execStatus": "PendingNew",
+        "leavesQty": "1",
+        "leavesValue": "1.10000000",
+        "leavesValueEv": "11000",
+        "ordStatus": "Created",
+        "orderID": "38f5f722-5936-4f56-adb9-de9ddee65d35",
+        "orderQty": "1",
+        "orderType": "Limit",
+        "pegOffsetValueEp": "0",
+        "pegPriceType": "UNSPECIFIED",
+        "price": "11.00000000",
+        "priceEp": "110000",
+        "reduceOnly": false,
+        "side": "Sell",
+        "stopDirection": "UNSPECIFIED",
+        "stopPx": "0E-8",
+        "stopPxEp": "0",
+        "symbol": "WAVESUSD",
+        "timeInForce": "GoodTillCancel",
+        "transactTimeNs": "1652251471399253246",
+        "trigger": "ByLastPrice"
+    },
+    "lastTradeTimestamp": 1652251471399,
+    "postOnly": false,
+    "price": 11.0,
+    "remaining": 1.0,
+    "side": "sell",
+    "status": "open",
+    "stopPrice": 0.0,
+    "symbol": "WAVES/USD:USD",
+    "timeInForce": "GTC",
+    "timestamp": 1652251471399,
+    "trades": null,
+    "type": "limit"
+}

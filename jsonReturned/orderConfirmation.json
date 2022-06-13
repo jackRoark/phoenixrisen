@@ -1,0 +1,62 @@
+~~~~~~~  collection: ordersCreated
+
+~~~~~~~  document:   AAVE_220509-1855_sl
+Market
+Buy
+Created
+{
+    "amount": 1.0,
+    "average": null,
+    "clientOrderId": "long_EntrySLm__220511_0323",
+    "cost": 0.0,
+    "datetime": "2022-05-11T07:23:54.903Z",
+    "fee": null,
+    "filled": 0.0,
+    "id": "667a6382-8c14-4046-bbda-13810d9e2fdf",
+    "info": {
+        "actionTimeNs": "1652253834903782330",
+        "bizError": "0",
+        "clOrdID": "long_EntrySLm__220511_0323",
+        "closedPnl": "0E-8",
+        "closedPnlEv": "0",
+        "closedSize": "0",
+        "cumQty": "0",
+        "cumValue": "0E-8",
+        "cumValueEv": "0",
+        "displayQty": "0",
+        "execInst": "None",
+        "execStatus": "PendingNew",
+        "leavesQty": "1",
+        "leavesValue": "1.07600000",
+        "leavesValueEv": "10760",
+        "ordStatus": "Created",
+        "orderID": "667a6382-8c14-4046-bbda-13810d9e2fdf",
+        "orderQty": "1",
+        "orderType": "Market",
+        "pegOffsetValueEp": "0",
+        "pegPriceType": "UNSPECIFIED",
+        "price": "10.76000000",
+        "priceEp": "107600",
+        "reduceOnly": false,
+        "side": "Buy",
+        "stopDirection": "UNSPECIFIED",
+        "stopPx": "0E-8",
+        "stopPxEp": "0",
+        "symbol": "WAVESUSD",
+        "timeInForce": "ImmediateOrCancel",
+        "transactTimeNs": "1652253834903782330",
+        "trigger": "ByLastPrice"
+    },
+    "lastTradeTimestamp": 1652253834903,
+    "postOnly": false,
+    "price": 10.76,
+    "remaining": 1.0,
+    "side": "buy",
+    "status": "open",
+    "stopPrice": 0.0,
+    "symbol": "WAVES/USD:USD",
+    "timeInForce": "IOC",
+    "timestamp": 1652253834903,
+    "trades": null,
+    "type": "market"
+}
