@@ -21,7 +21,7 @@ print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 howManyReturned = 5000
-thisCoin        = "link"
+thisCoin        = "aave"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -83,6 +83,36 @@ for signal in signals:
         ):
 
         # SIGNAL ROW-----------------------------------------------------------------
+        signal_dict = signal.to_dict()
+        if signal_dict.get('tvRecomm') is not None:
+
+            summary_recomm          = signal_dict['tvRecomm']['summary'].get('RECOMMENDATION')
+            summary_buy             = signal_dict['tvRecomm']['summary'].get('BUY')
+            summary_sell            = signal_dict['tvRecomm']['summary'].get('SELL')
+            summary_neutral         = signal_dict['tvRecomm']['summary'].get('NEUTRAL')
+                
+            oscillators_recomm      = signal_dict['tvRecomm']['oscillators'].get('RECOMMENDATION')
+            oscillators_buy         = signal_dict['tvRecomm']['oscillators'].get('BUY')
+            oscillators_sell        = signal_dict['tvRecomm']['oscillators'].get('SELL')
+            oscillators_neutral     = signal_dict['tvRecomm']['oscillators'].get('NEUTRAL')
+
+            moving_averages_recomm  = signal_dict['tvRecomm']['moving_averages'].get('RECOMMENDATION')
+            moving_averages_buy     = signal_dict['tvRecomm']['moving_averages'].get('BUY')
+            moving_averages_sell    = signal_dict['tvRecomm']['moving_averages'].get('SELL')
+            moving_averages_neutral = signal_dict['tvRecomm']['moving_averages'].get('NEUTRAL')
+        else:
+            summary_recomm          = None 
+            summary_buy             = None
+            summary_sell            = None
+            summary_neutral         = None
+            oscillators_recomm      = None
+            oscillators_buy         = None
+            oscillators_sell        = None
+            oscillators_neutral     = None
+            moving_averages_recomm  = None
+            moving_averages_buy     = None
+            moving_averages_sell    = None
+            moving_averages_neutral = None
 
         this_signalID  = signal.id
         this_m_sr      = signal.get("m_sr")
@@ -213,8 +243,12 @@ for signal in signals:
 
             if thisSide == "Buy":
                 bBorderColor = "color.lime"
+                thisLabelStyle = "label.style_label_upper_right"
+                thisY          = bBottom
             elif thisSide == "Sell":
                 bBorderColor = "color.red"
+                thisLabelStyle = "label.style_label_lower_right"
+                thisY          = bTop
             else:
                 bBorderColor = "color.white"
 
@@ -234,31 +268,44 @@ for signal in signals:
             else:
                 bBgcolor = "error bgcolor"
 
+            thisLabelText = f'"~~~~~~~~APE_220612-0130~~~~~~~~\\nsum:  {summary_recomm} (B:{summary_buy}, S:{summary_sell}, N:{summary_neutral}) \\nosc : {oscillators_recomm} (B:{oscillators_buy}, S:{oscillators_sell}, N:{oscillators_neutral}) \\nmov: {moving_averages_recomm} (B:{moving_averages_buy}, S:{moving_averages_sell}, N:{moving_averages_neutral})"'
+                             
+            thisToolTip = "tool tip"
+
             # print(
             #     f'{this_signalID} orderResult:{orderResult} thisEntry:{thisEntry} \n'
             #     )
+            # print(thisLabelText)
+            # quit()
             print(
-                f'//signalID     := "{this_signalID}"  \n'
-                f'//m_sr         := "{this_m_sr}"      \n'
-                f'//bandUpper    := "{this_bandUpper}" \n'
-                f'//close_       := "{this_close}"     \n'
-                f'//bandLower    := "{this_bandLower}" \n'
-                # f'                                 \n'
-                # f'bLeft        := {bLeft}          \n'
-                # f'bTop         := {bTop}           \n'
-                # f'bRight       := {bRight}         \n'
-                # f'bBottom      := {bBottom}        \n'
-                # f'                                 \n'
-                # f'bBorderColor := {bBorderColor}   \n'
-                # f'                                 \n'
-                # f'bBorderWidth := {bBorderWidth}   \n'
-                # f'bBorderStyle := {bBorderStyle}   \n'
-                # f'bExtend      := {bExtend}        \n'
-                # f'bXloc        := {bXloc}          \n'
-                # f'                                 \n'
-                # f'bBgcolor     := {bBgcolor}       \n'
-                f'box{counter_s} = box.new({bLeft},{bTop},{bRight},{bBottom},border_color={bBorderColor},border_width={bBorderWidth},border_style={bBorderStyle},extend={bExtend},xloc={bXloc},bgcolor={bBgcolor})'
-                 , file=open(thisFileName, 'a'))
+                # f'\n'
+                # f'//signalID     := "{this_signalID}"  \n'
+                # f'//m_sr         := "{this_m_sr}"      \n'
+                # f'//bandUpper    := "{this_bandUpper}" \n'
+                # f'//close_       := "{this_close}"     \n'
+                # f'//bandLower    := "{this_bandLower}" \n'
+                # f'    //summary        : {summary_recomm}       (B:{summary_buy},S:{summary_sell},N:{summary_neutral}) \n',
+                # f'   //oscillators    : {oscillators_recomm}    (B:{oscillators_buy},S:{oscillators_sell},N:{oscillators_neutral}) \n',
+                # f'   //moving_averages: {moving_averages_recomm}(B:{moving_averages_buy},S:{moving_averages_sell},N:{moving_averages_neutral}) \n'
+                # f'//                                 \n'
+                # f'//bLeft        := {bLeft}          \n'
+                # f'//bTop         := {bTop}           \n'
+                # f'//bRight       := {bRight}         \n'
+                # f'//bBottom      := {bBottom}        \n'
+                # f'//                                 \n'
+                # f'//bBorderColor := {bBorderColor}   \n'
+                # f'//                                 \n'
+                # f'//bBorderWidth := {bBorderWidth}   \n'
+                # f'//bBorderStyle := {bBorderStyle}   \n'
+                # f'//bExtend      := {bExtend}        \n'
+                # f'//bXloc        := {bXloc}          \n'
+                # f'//                                 \n'
+                # f'//bBgcolor     := {bBgcolor}       \n'
+                f'box{counter_s}   = box.new({bLeft},{bTop},{bRight},{bBottom},border_color={bBorderColor},border_width={bBorderWidth},border_style={bBorderStyle},extend={bExtend},xloc={bXloc},bgcolor={bBgcolor})\n'
+                f'label{counter_s} = label.new({bLeft}, {thisY}, {thisLabelText}, xloc.bar_time, yloc.price, color.black, {thisLabelStyle}, color.silver, size.normal, text.align_left, "{thisToolTip}")'
+
+                 , file=open(thisFileName, 'a')
+                 )
         else:
             a = 1
             # print(
@@ -267,4 +314,8 @@ for signal in signals:
             
         # print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
     counter_s += 1                       
+
+print(f'howManyReturned was: {howManyReturned}\n'
+      f'counter_s was: {counter_s}\n'
+      )
 

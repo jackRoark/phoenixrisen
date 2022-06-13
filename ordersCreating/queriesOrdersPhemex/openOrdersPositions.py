@@ -12,7 +12,10 @@ exchange = ccxt.phemex({
         'defaultType': 'swap'
     }
 })
+# ~~~~~~~~
+print(__file__)
 #endregion
+
 # positions_list = exchange.fetch_positions("SNX/USD:USD")
 positions = exchange.fetch_positions()
 # print(type(positions))
@@ -50,7 +53,10 @@ for position in positions:
         counter = counter + 1
 
         openPositions_list.append(position.get("symbol"))
-openPositions_list.sort()    
+openPositions_list.sort() 
+# this performs the action of sorting it. it doesn't modify the variable's 
+# display, so you can use it like this: print(openPositions_list.sort() because 
+# that equals None)
 print(openPositions_list)
 
 

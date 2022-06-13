@@ -1,0 +1,703 @@
+//@version=5
+indicator("box-mana", "box-mana", true, max_boxes_count=500)
+
+
+//signalID     := "MANA_220611-1200"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.8726665314" 
+//close_       := "0.8497"     
+//bandLower    := "0.8267334686" 
+    //summary        : SELL       (B:2,S:15,N:9) 
+    //oscillators    : NEUTRAL    (B:1,S:2,N:8) 
+    //moving_averages: STRONG_SELL(B:1,S:13,N:1) 
+box4 = box.new(1654948809403,0.8726,1654952371484,0.8267,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220611-1115"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.8825850477" 
+//close_       := "0.8628"     
+//bandLower    := "0.8430149523" 
+    //summary        : SELL       (B:3,S:14,N:9) 
+    //oscillators    : NEUTRAL    (B:2,S:1,N:8) 
+    //moving_averages: STRONG_SELL(B:1,S:13,N:1) 
+box8 = box.new(1654946101983,0.8825,1654947579915,0.843,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220611-1055"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.8854188892" 
+//close_       := "0.8689"     
+//bandLower    := "0.8523811108" 
+    //summary        : SELL       (B:3,S:15,N:8) 
+    //oscillators    : NEUTRAL    (B:2,S:2,N:7) 
+    //moving_averages: STRONG_SELL(B:1,S:13,N:1) 
+box10 = box.new(1654944911844,0.8854,1654945344925,0.8523,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220611-0915"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.8957859081" 
+//close_       := "0.8785"     
+//bandLower    := "0.8612140919" 
+    //summary        : SELL       (B:4,S:14,N:8) 
+    //oscillators    : BUY    (B:3,S:1,N:7) 
+    //moving_averages: STRONG_SELL(B:1,S:13,N:1) 
+box16 = box.new(1654938906731,0.8957,1654940390679,0.8612,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220610-2340"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9047691254" 
+//close_       := "0.8907"     
+//bandLower    := "0.8766308746" 
+    //summary        : SELL       (B:2,S:15,N:9) 
+    //oscillators    : NEUTRAL    (B:1,S:2,N:8) 
+    //moving_averages: STRONG_SELL(B:1,S:13,N:1) 
+box24 = box.new(1654904461429,0.9047,1654907993370,0.8766,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220609-0045"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9857380216" 
+//close_       := "0.9691"     
+//bandLower    := "0.9524619784" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box28 = box.new(1654735546150,0.9857,1654743899222,0.9524,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220608-1850"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9946807391" 
+//close_       := "0.9805"     
+//bandLower    := "0.9663192609" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box34 = box.new(1654714206045,0.9946,1654726095707,0.9663,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220608-1305"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0036406458" 
+//close_       := "0.9905"     
+//bandLower    := "0.9773593542" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box36 = box.new(1654693515172,1.0036,1654695585920,0.9773,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220607-2035"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0239081659" 
+//close_       := "1.0059"     
+//bandLower    := "0.9878918341" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box44 = box.new(1654634101590,1.0239,1654635072894,0.9878,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220607-2000"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0100371766" 
+//close_       := "0.9939"     
+//bandLower    := "0.9777628234" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box45 = box.new(1654632015282,1.01,1654633249343,0.9777,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220607-0045"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9939077973" 
+//close_       := "0.9649"     
+//bandLower    := "0.9358922027" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box68 = box.new(1654562709428,0.9939,1654630660009,0.9358,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220606-1650"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0224080865" 
+//close_       := "1.0038"     
+//bandLower    := "0.9851919135" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box74 = box.new(1654534204438,1.0224,1654561412784,0.9851,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220606-0150"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0401238177" 
+//close_       := "1.0221"     
+//bandLower    := "1.0040761823" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box84 = box.new(1654480216457,1.0401,1654498194611,1.004,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220606-0120"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0259809506" 
+//close_       := "1.0095"     
+//bandLower    := "0.9930190494" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box87 = box.new(1654478402060,1.0259,1654479694658,0.993,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220606-0100"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0122970834" 
+//close_       := "0.9968"     
+//bandLower    := "0.9813029166" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box88 = box.new(1654477209995,1.0122,1654478216393,0.9813,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220605-0130"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9745899842" 
+//close_       := "0.9618"     
+//bandLower    := "0.9490100158" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box95 = box.new(1654392615284,0.9745,1654408034587,0.949,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220604-1225"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9815085945" 
+//close_       := "0.9676"     
+//bandLower    := "0.9536914055" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box101 = box.new(1654345560811,0.9815,1654352782038,0.9536,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220604-0235"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9699723118" 
+//close_       := "0.949"     
+//bandLower    := "0.9280276882" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box108 = box.new(1654310111217,0.9699,1654315513167,0.928,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220604-0120"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9872073974" 
+//close_       := "0.9697"     
+//bandLower    := "0.9521926026" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box112 = box.new(1654305634202,0.9872,1654309158729,0.9521,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220603-1455"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9925764865" 
+//close_       := "0.9682"     
+//bandLower    := "0.9438235135" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box116 = box.new(1654268108828,0.9925,1654293056216,0.9438,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220603-1055"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9981830969" 
+//close_       := "0.978"     
+//bandLower    := "0.9578169031" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box124 = box.new(1654253710856,0.9981,1654256189512,0.9578,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220603-0955"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0123318724" 
+//close_       := "0.9948"     
+//bandLower    := "0.9772681276" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box126 = box.new(1654250111743,1.0123,1654253016037,0.9772,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220602-2220"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0478160642" 
+//close_       := "1.0332"     
+//bandLower    := "1.0185839358" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box131 = box.new(1654208407248,1.0478,1654218334561,1.0185,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220602-2125"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.037099919" 
+//close_       := "1.0239"     
+//bandLower    := "1.010700081" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box132 = box.new(1654205105673,1.037,1654207669245,1.0107,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220602-1850"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0272188635" 
+//close_       := "1.0056"     
+//bandLower    := "0.9839811365" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box138 = box.new(1654195803060,1.0272,1654204233913,0.9839,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220602-1550"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0250591976" 
+//close_       := "1.0038"     
+//bandLower    := "0.9825408024" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box144 = box.new(1654185015350,1.025,1654195051542,0.9825,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220601-2045"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0008438578" 
+//close_       := "0.9748"     
+//bandLower    := "0.9487561422" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box164 = box.new(1654116319442,1.0008,1654183334477,0.9487,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220601-1620"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.034190755" 
+//close_       := "1.0052"     
+//bandLower    := "0.976209245" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box171 = box.new(1654100402673,1.0341,1654115351652,0.9762,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220601-1450"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0521608831" 
+//close_       := "1.0273"     
+//bandLower    := "1.0024391169" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box179 = box.new(1654095002520,1.0521,1654099639592,1.0024,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220601-0330"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0671858792" 
+//close_       := "1.0432"     
+//bandLower    := "1.0192141208" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box186 = box.new(1654054218238,1.0671,1654094192176,1.0192,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220601-0240"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0810362415" 
+//close_       := "1.0595"     
+//bandLower    := "1.0379637585" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box188 = box.new(1654051206692,1.081,1654053466924,1.0379,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220531-2310"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1085223212" 
+//close_       := "1.0926"     
+//bandLower    := "1.0766776788" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box190 = box.new(1654038605666,1.1085,1654042310363,1.0766,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220531-1400"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0984876693" 
+//close_       := "1.0662"     
+//bandLower    := "1.0339123307" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box199 = box.new(1654005613533,1.0984,1654037828402,1.0339,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220531-1200"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1078032837" 
+//close_       := "1.0899"     
+//bandLower    := "1.0719967163" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box202 = box.new(1653998410576,1.1078,1654000646335,1.0719,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220531-0040"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1388872447" 
+//close_       := "1.1078"     
+//bandLower    := "1.0767127553" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box216 = box.new(1653957603690,1.1388,1653961414524,1.0767,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220530-2135"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.113013482" 
+//close_       := "1.0871"     
+//bandLower    := "1.061186518" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box223 = box.new(1653946507892,1.113,1653955844085,1.0611,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220530-2040"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0783535451" 
+//close_       := "1.0585"     
+//bandLower    := "1.0386464549" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box228 = box.new(1653943229285,1.0783,1653945448598,1.0386,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220530-0300"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0539868709" 
+//close_       := "1.0287"     
+//bandLower    := "1.0034131291" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box245 = box.new(1653879607241,1.0539,1653897148792,1.0034,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220530-0215"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0329136788" 
+//close_       := "1.0078"     
+//bandLower    := "0.9826863212" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box250 = box.new(1653876910241,1.0329,1653879359825,0.9826,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220530-0155"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0225428796" 
+//close_       := "1.0025"     
+//bandLower    := "0.9824571204" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box252 = box.new(1653875745215,1.0225,1653876314234,0.9824,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220529-1205"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "0.9666685808" 
+//close_       := "0.9546"     
+//bandLower    := "0.9425314192" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box258 = box.new(1653825923460,0.9666,1653864060990,0.9425,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220529-0225"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9409711931" 
+//close_       := "0.9206"     
+//bandLower    := "0.9002288069" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box265 = box.new(1653791116347,0.9409,1653813015472,0.9002,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220527-2350"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9463751175" 
+//close_       := "0.9245"     
+//bandLower    := "0.9026248825" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box268 = box.new(1653695402478,0.9463,1653698599412,0.9026,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220527-1745"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.95007164" 
+//close_       := "0.9156"     
+//bandLower    := "0.88112836" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box281 = box.new(1653673504382,0.95,1653682976184,0.8811,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220527-0555"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9542451368" 
+//close_       := "0.9191"     
+//bandLower    := "0.8839548632" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box291 = box.new(1653630913028,0.9542,1653636459178,0.8839,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220527-0140"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9976544742" 
+//close_       := "0.9668"     
+//bandLower    := "0.9359455258" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box303 = box.new(1653615602524,0.9976,1653617078924,0.9359,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220526-1925"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0166153087" 
+//close_       := "0.9902"     
+//bandLower    := "0.9637846913" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box311 = box.new(1653593105453,1.0166,1653614474555,0.9637,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220526-1335"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.9973895005" 
+//close_       := "0.9568"     
+//bandLower    := "0.9162104995" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box316 = box.new(1653572106694,0.9973,1653574451052,0.9162,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220526-0845"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0154464726" 
+//close_       := "0.9808"     
+//bandLower    := "0.9461535274" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box330 = box.new(1653554708693,1.0154,1653570962837,0.9461,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220526-0730"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0480255753" 
+//close_       := "1.0237"     
+//bandLower    := "0.9993744247" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box334 = box.new(1653550235313,1.048,1653553373552,0.9993,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220526-0040"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.12050955" 
+//close_       := "1.0896"     
+//bandLower    := "1.05869045" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box344 = box.new(1653525608149,1.1205,1653542764799,1.0586,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220525-2255"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0909107418" 
+//close_       := "1.0708"     
+//bandLower    := "1.0506892582" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box350 = box.new(1653519311884,1.0909,1653524080040,1.0506,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220525-1135"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0205620098" 
+//close_       := "1.0024"     
+//bandLower    := "0.9842379902" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box361 = box.new(1653478505563,1.0205,1653483145341,0.9842,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220525-0240"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0731217164" 
+//close_       := "1.0504"     
+//bandLower    := "1.0276782836" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box368 = box.new(1653446402845,1.0731,1653457788435,1.0276,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220524-2330"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.0637580022" 
+//close_       := "1.0439"     
+//bandLower    := "1.0240419978" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box373 = box.new(1653435007403,1.0637,1653440497038,1.024,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220524-1740"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0210638978" 
+//close_       := "0.9955"     
+//bandLower    := "0.9699361022" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box376 = box.new(1653414006884,1.021,1653425130044,0.9699,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220523-2330"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.053746418" 
+//close_       := "1.023"     
+//bandLower    := "0.992253582" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box392 = box.new(1653348609927,1.0537,1653370245102,0.9922,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220523-1945"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0866704284" 
+//close_       := "1.0553"     
+//bandLower    := "1.0239295716" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box409 = box.new(1653335111636,1.0866,1653347661316,1.0239,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220523-1915"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.1046883538" 
+//close_       := "1.0793"     
+//bandLower    := "1.0539116462" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box411 = box.new(1653333319830,1.1046,1653335042081,1.0539,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220522-2245"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.120484896" 
+//close_       := "1.1035"     
+//bandLower    := "1.086515104" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box428 = box.new(1653259560971,1.1204,1653264888594,1.0865,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220522-0955"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1341285469" 
+//close_       := "1.1153"     
+//bandLower    := "1.0964714531" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box440 = box.new(1653213310206,1.1341,1653231820876,1.0964,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220521-2325"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1078441984" 
+//close_       := "1.0916"     
+//bandLower    := "1.0753558016" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box453 = box.new(1653175563240,1.1078,1653179999907,1.0753,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220521-1640"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1306708054" 
+//close_       := "1.1029"     
+//bandLower    := "1.0751291946" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box457 = box.new(1653151204453,1.1306,1653170252391,1.0751,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220521-1520"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1059004455" 
+//close_       := "1.0832"     
+//bandLower    := "1.0604995545" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box458 = box.new(1653146441076,1.1059,1653149616879,1.0604,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220521-1020"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1152816709" 
+//close_       := "1.0915"     
+//bandLower    := "1.0677183291" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box464 = box.new(1653128416234,1.1152,1653132933791,1.0677,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220521-0120"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.0797746654" 
+//close_       := "1.0499"     
+//bandLower    := "1.0200253346" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box471 = box.new(1653096060630,1.0797,1653127208303,1.02,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220520-1515"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "1.1004458405" 
+//close_       := "1.0609"     
+//bandLower    := "1.0213541595" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box482 = box.new(1653059703797,1.1004,1653067630912,1.0213,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220520-1125"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1604190758" 
+//close_       := "1.1285"     
+//bandLower    := "1.0965809242" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box484 = box.new(1653045903066,1.1604,1653055719733,1.0965,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+//signalID     := "MANA_220520-0855"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1255496231" 
+//close_       := "1.1018"     
+//bandLower    := "1.0780503769" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box491 = box.new(1653036902179,1.1255,1653039340460,1.078,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+//signalID     := "MANA_220520-0205"  
+//m_sr         := "passedLong-sr"      
+//bandUpper    := "1.1533494162" 
+//close_       := "1.116"     
+//bandLower    := "1.0786505838" 
+    //summary        : None       (B:None,S:None,N:None) 
+    //oscillators    : None    (B:None,S:None,N:None) 
+    //moving_averages: None(B:None,S:None,N:None) 
+box492 = box.new(1653012309366,1.1533,1653029331840,1.0786,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))

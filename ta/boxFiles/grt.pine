@@ -1,0 +1,21 @@
+//@version=5
+indicator("box-grt", "box-grt", true, max_boxes_count=500)
+
+//signalID     := "GRT_220611-0940"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.1406309525" 
+//close_       := "0.1377"     
+//bandLower    := "0.1347690475" 
+box5 = box.new(1654940409833,0.1406,1654944238703,0.1347,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+//signalID     := "GRT_220611-0855"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.1385090947" 
+//close_       := "0.1361"     
+//bandLower    := "0.1336909053" 
+box12 = box.new(1654937761467,0.1385,1654938018170,0.1336,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+//signalID     := "GRT_220610-2355"  
+//m_sr         := "passedShort-sr"      
+//bandUpper    := "0.1392111548" 
+//close_       := "0.1367"     
+//bandLower    := "0.1341888452" 
+box14 = box.new(1654905331186,0.1392,1654919957301,0.1341,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))

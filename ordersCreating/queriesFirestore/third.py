@@ -23,24 +23,25 @@ exchange = ccxt.phemex({
         'defaultType': 'swap'
     }
 })
-sys.path.append('D:/_/gitRepos/phoenixRisen//ordersCreating/gcf_mothersDay/')
+sys.path.append('D:/_/gitRepos/phoenixRisen//ordersCreating/gcf_mothersDay')
 from fn_firestoreInsert import *
+from fns_misc import *
 from time import sleep
 
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 5000
+howManyReturned = 150
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 if returnAll:
-    # will be determined later per iteration
+    # "dunnoYet"s will be determined later per iteration
     thisCoin        = "dunnoYet"
-    thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
+    thisSymbol      = "dunnoYet"
 else:
-    # define now
-    thisCoin        = "link"
-    thisSymbol      = thisCoin + "/USD:USD" #for fetchOrder
+    # define now for signals
+    thisCoin        = "btc"
+    thisSymbol      = "dunnoYet"
 
 
 # SIGNAL DOCS===================================================================================
@@ -61,8 +62,8 @@ else:
 counter_s = 1
 for signal in signals:    
     if (
-        signal.id[-11:-9]      != "24"     and #I had done some tests with 24 as the year
-        signal.get("m_sr")[:6] == 'passed' and
+        # signal.id[-11:-9]      == "24"     and #I had done some tests with 24 as the year
+        # signal.get("m_sr")[:6] == 'passed' and
             (
             signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
             or  
@@ -115,8 +116,7 @@ for signal in signals:
             this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[7:21]
 
             #for fetchOrder
-            thisCoin   = ocResponse_dict['info'].get('symbol').replace("USD", "")
-            thisSymbol = thisCoin + "/USD:USD"
+            thisSymbol   = ocResponse_dict['info'].get('symbol')
 
             ocResponse_dict.get('aa_signalID'    )[-4:],
             ocResponse_dict.get('aa_comingFrom'  ),

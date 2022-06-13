@@ -87,7 +87,11 @@ def fn_contractSize(coin):
     with open("D:/_/gitRepos/phoenixRisen/jsonReturned/exchange-public-cfg-v2-products_220528_1728.json") as f:
         jsonFileData = f.read()
     json_phemex = json.loads(jsonFileData)
+
     for product in json_phemex["data"]["products"]:
-        if product.get("contractUnderlyingAssets") == coin.upper():
+        if (
+            coin.upper() in product.get("symbol")  and
+            product.get("settleCurrency") == "USD"
+           ):
             contractSize = product.get("contractSize")
     return contractSize

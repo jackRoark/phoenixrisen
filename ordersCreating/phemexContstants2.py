@@ -7,6 +7,7 @@
         # "currencyIntMap": {},
 # -->actually, see phemexInstruments.json and
 # scratch_jsonFromUrl.py
+# no, see "print phemex products json symbols to file.py"
 
 import requests
 import json

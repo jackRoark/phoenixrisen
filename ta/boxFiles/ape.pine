@@ -1,0 +1,5 @@
+//@version=5
+indicator("box-ape", "box-ape", true, max_boxes_count=500)
+
+box31   = box.new(1654997415524,4.715,1655000473427,4.48,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label31 = label.new(1654997415524, 4.715, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:2, S:15, N:9) \nosc : NEUTRAL (B:1, S:2, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")

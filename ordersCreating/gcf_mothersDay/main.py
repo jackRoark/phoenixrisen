@@ -27,6 +27,7 @@ import datetime
 from time import sleep
 from fns_ccxt import *
 from fns_tradingview import *
+from fns_misc import *
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
     'secret': config.SECRET_KEY__PHEMEX,
@@ -61,7 +62,7 @@ def fn_orderCreate_response(request):
     # ~~~~set risk
     # ~~~~set leverage
     # ~~~~create order
-    symbol = coin + "/USD:USD"
+    symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = 1        # number of contracts calculated for 3% ofj account
     lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 

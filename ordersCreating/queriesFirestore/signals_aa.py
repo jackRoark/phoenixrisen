@@ -28,9 +28,9 @@ from myFunctions import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
-howManyReturned = 150
-thisCoin        = "link"
+returnAll       = False
+howManyReturned = 90
+thisCoin        = "btc"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -51,7 +51,7 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        signal.id[-11:-9]      == "24"    # and
+        signal.id[-11:-9]      != "24"    # and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
@@ -68,15 +68,52 @@ for signal in signals:
             'm_sr', 
             'bandUpper',
             'close',
-            'bandLower'
+            'bandLower',
+            'summary',
+            'oscillators',
+            'moving_averages'
             ])
         # SIGNAL ROW-----------------------------------------------------------------
+        signal_dict = signal.to_dict()
+        if signal_dict.get('tvRecomm') is not None:
+
+            summary_recomm          = signal_dict['tvRecomm']['summary'].get('RECOMMENDATION')
+            summary_buy             = signal_dict['tvRecomm']['summary'].get('BUY')
+            summary_sell            = signal_dict['tvRecomm']['summary'].get('SELL')
+            summary_neutral         = signal_dict['tvRecomm']['summary'].get('NEUTRAL')
+                
+            oscillators_recomm      = signal_dict['tvRecomm']['oscillators'].get('RECOMMENDATION')
+            oscillators_buy         = signal_dict['tvRecomm']['oscillators'].get('BUY')
+            oscillators_sell        = signal_dict['tvRecomm']['oscillators'].get('SELL')
+            oscillators_neutral     = signal_dict['tvRecomm']['oscillators'].get('NEUTRAL')
+
+            moving_averages_recomm  = signal_dict['tvRecomm']['moving_averages'].get('RECOMMENDATION')
+            moving_averages_buy     = signal_dict['tvRecomm']['moving_averages'].get('BUY')
+            moving_averages_sell    = signal_dict['tvRecomm']['moving_averages'].get('SELL')
+            moving_averages_neutral = signal_dict['tvRecomm']['moving_averages'].get('NEUTRAL')
+        else:
+            summary_recomm          = None 
+            summary_buy             = None
+            summary_sell            = None
+            summary_neutral         = None
+            oscillators_recomm      = None
+            oscillators_buy         = None
+            oscillators_sell        = None
+            oscillators_neutral     = None
+            moving_averages_recomm  = None
+            moving_averages_buy     = None
+            moving_averages_sell    = None
+            moving_averages_neutral = None
+
         df_signals.loc[counter_s] = [
             signal.id,
             signal.get("m_sr"),
             float(signal.get("bandUpper")),
             float(signal.get("close")),
-            float(signal.get("bandLower").replace("x",""))#I accidentally entered an x via insomnia somewhere
+            float(signal.get("bandLower").replace("x","")), #I accidentally entered an x via insomnia somewhere
+            f'{summary_recomm}(B:{summary_buy},S:{summary_sell},N:{summary_neutral})',
+            f'{oscillators_recomm}(B:{oscillators_buy},S:{oscillators_sell},N:{oscillators_neutral})',
+            f'{moving_averages_recomm}(B:{moving_averages_buy},S:{moving_averages_sell},N:{moving_averages_neutral})'
         ]
         counter_s +=1
         print(df_signals)

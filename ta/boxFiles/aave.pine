@@ -1,219 +1,171 @@
 //@version=5
-indicator(box-aave, box-aave, true)
+indicator("box-aave", "box-aave", true, max_boxes_count=500)
 
-//signalID     := "AAVE_220529-0235"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "94.0555025898" 
-//close_       := "92.07"     
-//bandLower    := "90.0844974102" 
-box58 = box.new(1653791702419,94.05,1653804023596,90.08,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220528-2005"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "97.5741768125" 
-//close_       := "95.81"     
-//bandLower    := "94.0458231875" 
-box64 = box.new(1653768306746,97.57,1653776358697,94.04,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220528-1545"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "96.280274642" 
-//close_       := "94.78"     
-//bandLower    := "93.279725358" 
-box71 = box.new(1653752718512,96.28,1653767673103,93.27,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220528-0255"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "93.6984589142" 
-//close_       := "91.72"     
-//bandLower    := "89.7415410858" 
-box76 = box.new(1653706561364,93.69,1653713690316,89.74,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220527-2350"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "94.3720794137" 
-//close_       := "92.29"     
-//bandLower    := "90.2079205863" 
-box79 = box.new(1653695427541,94.37,1653698907638,90.2,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220527-1515"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "97.4268818196" 
-//close_       := "94.43"     
-//bandLower    := "91.4331181804" 
-box98 = box.new(1653664505440,97.42,1653671883068,91.43,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220527-0220"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "97.7703006325" 
-//close_       := "94.2"     
-//bandLower    := "90.6296993675" 
-box110 = box.new(1653618002666,97.77,1653622254326,90.62,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220527-0100"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "100.4973742213" 
-//close_       := "97.07"     
-//bandLower    := "93.6426257787" 
-box117 = box.new(1653613241661,100.49,1653616479139,93.64,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220526-2330"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "104.4155808915" 
-//close_       := "101.81"     
-//bandLower    := "99.2044191085" 
-box120 = box.new(1653607828376,104.41,1653610714203,99.2,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220526-0855"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "98.9284165745" 
-//close_       := "95.39"     
-//bandLower    := "91.8515834255" 
-box137 = box.new(1653555360796,98.92,1653572899763,91.85,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220526-0645"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "104.2183824144" 
-//close_       := "101.23"     
-//bandLower    := "98.2416175856" 
-box141 = box.new(1653547552529,104.21,1653553280113,98.24,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220526-0045"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "107.070951766" 
-//close_       := "104.86"     
-//bandLower    := "102.649048234" 
-box146 = box.new(1653525961401,107.07,1653542774465,102.64,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220525-2205"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "106.1741055635" 
-//close_       := "104.43"     
-//bandLower    := "102.6858944365" 
-box150 = box.new(1653516361449,106.17,1653520947574,102.68,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220525-1125"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "102.8549097598" 
-//close_       := "100.26"     
-//bandLower    := "97.6650902402" 
-box162 = box.new(1653477909079,102.85,1653503670591,97.66,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220524-2215"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "109.3935757816" 
-//close_       := "106.59"     
-//bandLower    := "103.7864242184" 
-box177 = box.new(1653430561582,109.39,1653451901369,103.78,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220524-2105"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "106.618182494" 
-//close_       := "103.82"     
-//bandLower    := "101.021817506" 
-box183 = box.new(1653426354842,106.61,1653429097734,101.02,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220524-1835"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "103.931082023" 
-//close_       := "101.27"     
-//bandLower    := "98.608917977" 
-box196 = box.new(1653417328943,103.93,1653425123227,98.6,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220524-1410"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "96.6636482357" 
-//close_       := "93.7"     
-//bandLower    := "90.7363517643" 
-box202 = box.new(1653401435180,96.66,1653405946273,90.73,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220524-1235"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "99.122498009" 
-//close_       := "97.16"     
-//bandLower    := "95.197501991" 
-box203 = box.new(1653395763915,99.12,1653400124118,95.19,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220524-0430"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "101.361988059" 
-//close_       := "99.59"     
-//bandLower    := "97.818011941" 
-box210 = box.new(1653366607521,101.36,1653382415011,97.81,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220523-2305"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "101.2464495587" 
-//close_       := "98.28"     
-//bandLower    := "95.3135504413" 
-box217 = box.new(1653347136339,101.24,1653357780607,95.31,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220523-1620"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "110.4542736777" 
-//close_       := "106.87"     
-//bandLower    := "103.2857263223" 
-box222 = box.new(1653322804547,110.45,1653332472246,103.28,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220523-1600"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "109.0293647842" 
-//close_       := "106.23"     
-//bandLower    := "103.4306352158" 
-box224 = box.new(1653321631151,109.02,1653322166348,103.43,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220523-1010"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "106.6708058653" 
-//close_       := "103.32"     
-//bandLower    := "99.9691941347" 
-box236 = box.new(1653300642054,106.67,1653321159810,99.96,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220523-0620"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "98.3289752613" 
-//close_       := "96.63"     
-//bandLower    := "94.9310247387" 
-box251 = box.new(1653286859241,98.32,1653288133455,94.93,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220523-0500"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "95.0979925033" 
-//close_       := "93.79"     
-//bandLower    := "92.4820074967" 
-box253 = box.new(1653282004667,95.09,1653282295047,92.48,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220522-1015"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "97.985365679" 
-//close_       := "96.16"     
-//bandLower    := "94.334634321" 
-box274 = box.new(1653214501522,97.98,1653218920654,94.33,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220522-0115"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "93.5809300997" 
-//close_       := "92.38"     
-//bandLower    := "91.1790699003" 
-box286 = box.new(1653182134363,93.58,1653185884482,91.17,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220521-2235"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "91.5466088363" 
-//close_       := "90.14"     
-//bandLower    := "88.7333911637" 
-box288 = box.new(1653172560594,91.54,1653175804613,88.73,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220521-1625"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "94.1700903238" 
-//close_       := "92.24"     
-//bandLower    := "90.3099096762" 
-box290 = box.new(1653150333744,94.17,1653169955560,90.3,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220521-0415"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "94.5057715739" 
-//close_       := "92.28"     
-//bandLower    := "90.0542284261" 
-box305 = box.new(1653106560752,94.5,1653129002060,90.05,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220521-0150"  
-//m_sr         := "passedShort-sr"      
-//bandUpper    := "92.2354257311" 
-//close_       := "89.38"     
-//bandLower    := "86.5245742689" 
-box309 = box.new(1653097860733,92.23,1653105527636,86.52,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220520-1210"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "99.0970233109" 
-//close_       := "96.72"     
-//bandLower    := "94.3429766891" 
-box325 = box.new(1653048602341,99.09,1653055692007,94.34,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
-//signalID     := "AAVE_220520-1025"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "96.2023520853" 
-//close_       := "94.28"     
-//bandLower    := "92.3576479147" 
-box333 = box.new(1653042311579,96.2,1653047318415,92.35,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220520-0910"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "94.0404288928" 
-//close_       := "91.57"     
-//bandLower    := "89.0995711072" 
-box339 = box.new(1653037814398,94.04,1653041316388,89.09,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
-//signalID     := "AAVE_220520-0150"  
-//m_sr         := "passedLong-sr"      
-//bandUpper    := "96.0821574423" 
-//close_       := "93.35"     
-//bandLower    := "90.6178425577" 
-box345 = box.new(1653011420120,96.08,1653028090935,90.61,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+box7   = box.new(1655010940829,71.89,1655015307178,67.62,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label7 = label.new(1655010940829, 71.89, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:5, S:15, N:6) \nosc : BUY (B:4, S:2, N:5) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box18   = box.new(1655001630251,74.35,1655010216687,69.7,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label18 = label.new(1655001630251, 74.35, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:2, S:15, N:9) \nosc : NEUTRAL (B:1, S:2, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box19   = box.new(1655000103588,76.18,1655000812164,73.11,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label19 = label.new(1655000103588, 76.18, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:2, S:14, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box22   = box.new(1654997424617,76.81,1654999010473,73.98,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label22 = label.new(1654997424617, 76.81, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:3, S:14, N:9) \nosc : NEUTRAL (B:2, S:1, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box25   = box.new(1654992609940,78.58,1654996059204,75.57,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label25 = label.new(1654992609940, 78.58, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:4, S:12, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: STRONG_SELL (B:3, S:11, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box33   = box.new(1654948261793,84.11,1654952363207,79.14,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label33 = label.new(1654948261793, 84.11, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:1, S:15, N:10) \nosc : SELL (B:0, S:2, N:9) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box34   = box.new(1654946108372,84.85,1654947575419,81.16,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label34 = label.new(1654946108372, 84.85, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:2, S:14, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box42   = box.new(1654938904853,85.8,1654945323200,82.27,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label42 = label.new(1654938904853, 85.8, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  SELL (B:3, S:14, N:9) \nosc : NEUTRAL (B:2, S:1, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box49   = box.new(1654735532010,97.0,1654758560250,93.53,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label49 = label.new(1654735532010, 97.0, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box58   = box.new(1654693811064,99.37,1654712463154,96.42,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label58 = label.new(1654693811064, 99.37, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box73   = box.new(1654659918220,98.0,1654662584595,92.97,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label73 = label.new(1654659918220, 98.0, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box79   = box.new(1654632050264,103.78,1654642076325,99.31,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label79 = label.new(1654632050264, 99.31, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box87   = box.new(1654567505046,100.98,1654626883115,94.75,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label87 = label.new(1654567505046, 100.98, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box96   = box.new(1654563001826,103.32,1654566703020,96.99,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label96 = label.new(1654563001826, 103.32, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box105   = box.new(1654529465008,107.06,1654561505732,102.77,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label105 = label.new(1654529465008, 107.06, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box106   = box.new(1654526124809,109.74,1654527935769,105.51,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label106 = label.new(1654526124809, 109.74, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box111   = box.new(1654488912466,113.34,1654494668116,109.49,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label111 = label.new(1654488912466, 109.49, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box121   = box.new(1654479952531,111.59,1654488243915,106.28,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label121 = label.new(1654479952531, 106.28, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box131   = box.new(1654381547545,108.38,1654389768594,105.63,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label131 = label.new(1654381547545, 105.63, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box139   = box.new(1654310708039,104.67,1654315513402,100.68,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label139 = label.new(1654310708039, 104.67, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box141   = box.new(1654306563560,107.86,1654309161163,104.19,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label141 = label.new(1654306563560, 107.86, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box145   = box.new(1654294564876,110.11,1654298249817,106.8,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label145 = label.new(1654294564876, 106.8, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box153   = box.new(1654253709616,106.1,1654256188302,101.75,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label153 = label.new(1654253709616, 106.1, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box158   = box.new(1654249860670,108.79,1654252617402,104.94,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label158 = label.new(1654249860670, 108.79, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box166   = box.new(1654221909594,114.76,1654230089972,110.55,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label166 = label.new(1654221909594, 110.55, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box170   = box.new(1654213254950,113.21,1654215315828,109.72,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label170 = label.new(1654213254950, 109.72, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box173   = box.new(1654209324852,111.45,1654212078753,107.54,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label173 = label.new(1654209324852, 107.54, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box180   = box.new(1654202461060,110.48,1654207667373,106.75,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label180 = label.new(1654202461060, 106.75, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box199   = box.new(1654117514328,108.66,1654201468120,100.95,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label199 = label.new(1654117514328, 108.66, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box203   = box.new(1654116307665,105.21,1654117323250,98.18,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label203 = label.new(1654116307665, 105.21, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box209   = box.new(1654112436038,107.8,1654115486473,101.09,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label209 = label.new(1654112436038, 107.8, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box216   = box.new(1654101912483,115.48,1654110191830,107.27,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label216 = label.new(1654101912483, 115.48, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box220   = box.new(1654091130873,122.33,1654093983814,115.38,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label220 = label.new(1654091130873, 115.38, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box226   = box.new(1654077304193,119.77,1654082387473,115.74,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label226 = label.new(1654077304193, 115.74, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box229   = box.new(1654053626072,115.87,1654067058351,110.5,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label229 = label.new(1654053626072, 115.87, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box239   = box.new(1654024504768,116.02,1654044878856,109.89,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label239 = label.new(1654024504768, 116.02, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box243   = box.new(1654013761466,123.37,1654018135580,114.74,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label243 = label.new(1654013761466, 114.74, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box248   = box.new(1653997821454,125.32,1654004412476,116.49,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label248 = label.new(1653997821454, 116.49, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box249   = box.new(1653996024532,122.53,1653996317179,116.34,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label249 = label.new(1653996024532, 116.34, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box263   = box.new(1653946229349,123.79,1653978254176,114.84,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label263 = label.new(1653946229349, 114.84, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box268   = box.new(1653942064743,118.74,1653944893496,112.03,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label268 = label.new(1653942064743, 112.03, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box274   = box.new(1653936907503,115.22,1653941018453,109.41,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label274 = label.new(1653936907503, 109.41, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box279   = box.new(1653928802475,112.22,1653935860202,106.07,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label279 = label.new(1653928802475, 106.07, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box286   = box.new(1653921909447,110.34,1653928237249,104.87,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label286 = label.new(1653921909447, 104.87, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box297   = box.new(1653913809713,108.99,1653921050397,102.94,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label297 = label.new(1653913809713, 102.94, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box308   = box.new(1653892208038,103.34,1653901215959,99.31,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label308 = label.new(1653892208038, 99.31, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box320   = box.new(1653876912983,100.84,1653891203393,96.87,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label320 = label.new(1653876912983, 96.87, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box322   = box.new(1653875734866,99.14,1653876292524,96.01,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label322 = label.new(1653875734866, 96.01, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box332   = box.new(1653791702419,94.05,1653804023596,90.08,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label332 = label.new(1653791702419, 94.05, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box338   = box.new(1653768306746,97.57,1653776358697,94.04,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label338 = label.new(1653768306746, 94.04, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box345   = box.new(1653752718512,96.28,1653767673103,93.27,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label345 = label.new(1653752718512, 93.27, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box350   = box.new(1653706561364,93.69,1653713690316,89.74,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label350 = label.new(1653706561364, 93.69, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box353   = box.new(1653695427541,94.37,1653698907638,90.2,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label353 = label.new(1653695427541, 94.37, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box372   = box.new(1653664505440,97.42,1653671883068,91.43,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label372 = label.new(1653664505440, 97.42, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box384   = box.new(1653618002666,97.77,1653622254326,90.62,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label384 = label.new(1653618002666, 97.77, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box391   = box.new(1653613241661,100.49,1653616479139,93.64,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label391 = label.new(1653613241661, 100.49, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box394   = box.new(1653607828376,104.41,1653610714203,99.2,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label394 = label.new(1653607828376, 99.2, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box411   = box.new(1653555360796,98.92,1653572899763,91.85,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label411 = label.new(1653555360796, 98.92, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box415   = box.new(1653547552529,104.21,1653553280113,98.24,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label415 = label.new(1653547552529, 104.21, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box420   = box.new(1653525961401,107.07,1653542774465,102.64,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label420 = label.new(1653525961401, 102.64, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box424   = box.new(1653516361449,106.17,1653520947574,102.68,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label424 = label.new(1653516361449, 102.68, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box436   = box.new(1653477909079,102.85,1653503670591,97.66,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label436 = label.new(1653477909079, 102.85, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box451   = box.new(1653430561582,109.39,1653451901369,103.78,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label451 = label.new(1653430561582, 103.78, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box457   = box.new(1653426354842,106.61,1653429097734,101.02,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label457 = label.new(1653426354842, 101.02, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box470   = box.new(1653417328943,103.93,1653425123227,98.6,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label470 = label.new(1653417328943, 98.6, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box476   = box.new(1653401435180,96.66,1653405946273,90.73,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label476 = label.new(1653401435180, 96.66, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box477   = box.new(1653395763915,99.12,1653400124118,95.19,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label477 = label.new(1653395763915, 99.12, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box484   = box.new(1653366607521,101.36,1653382415011,97.81,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label484 = label.new(1653366607521, 101.36, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box491   = box.new(1653347136339,101.24,1653357780607,95.31,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label491 = label.new(1653347136339, 101.24, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box496   = box.new(1653322804547,110.45,1653332472246,103.28,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label496 = label.new(1653322804547, 103.28, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box498   = box.new(1653321631151,109.02,1653322166348,103.43,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label498 = label.new(1653321631151, 103.43, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box510   = box.new(1653300642054,106.67,1653321159810,99.96,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label510 = label.new(1653300642054, 99.96, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box525   = box.new(1653286859241,98.32,1653288133455,94.93,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label525 = label.new(1653286859241, 94.93, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box527   = box.new(1653282004667,95.09,1653282295047,92.48,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label527 = label.new(1653282004667, 92.48, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box548   = box.new(1653214501522,97.98,1653218920654,94.33,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label548 = label.new(1653214501522, 94.33, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box560   = box.new(1653182134363,93.58,1653185884482,91.17,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label560 = label.new(1653182134363, 91.17, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box562   = box.new(1653172560594,91.54,1653175804613,88.73,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label562 = label.new(1653172560594, 91.54, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box564   = box.new(1653150333744,94.17,1653169955560,90.3,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label564 = label.new(1653150333744, 90.3, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box579   = box.new(1653106560752,94.5,1653129002060,90.05,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label579 = label.new(1653106560752, 90.05, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box583   = box.new(1653097860733,92.23,1653105527636,86.52,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label583 = label.new(1653097860733, 92.23, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+box599   = box.new(1653048602341,99.09,1653055692007,94.34,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label599 = label.new(1653048602341, 94.34, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box607   = box.new(1653042311579,96.2,1653047318415,92.35,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label607 = label.new(1653042311579, 92.35, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box613   = box.new(1653037814398,94.04,1653041316388,89.09,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+label613 = label.new(1653037814398, 89.09, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+box619   = box.new(1653011420120,96.08,1653028090935,90.61,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+label619 = label.new(1653011420120, 90.61, "~~~~~~~~APE_220612-0130~~~~~~~~\nsum:  None (B:None, S:None, N:None) \nosc : None (B:None, S:None, N:None) \nmov: None (B:None, S:None, N:None)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
