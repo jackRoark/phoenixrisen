@@ -30,7 +30,7 @@ print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 howManyReturned = 90
-thisCoin        = "btc"
+thisCoin        = "gala"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \

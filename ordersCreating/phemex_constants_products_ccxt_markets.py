@@ -31,7 +31,7 @@ for product in json_phemex["data"]["products"]:
 
 
 
-# quit()
+quit()
 # CCXT ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 json_ccxt = exchange.load_markets()
 counter_ccxt = 1

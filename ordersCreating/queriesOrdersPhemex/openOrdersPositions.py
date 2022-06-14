@@ -57,6 +57,7 @@ openPositions_list.sort()
 # this performs the action of sorting it. it doesn't modify the variable's 
 # display, so you can use it like this: print(openPositions_list.sort() because 
 # that equals None)
+print("len: ", len(openPositions_list))
 print(openPositions_list)
 
 

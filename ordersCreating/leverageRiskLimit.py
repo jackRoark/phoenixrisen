@@ -1,0 +1,58 @@
+# get/set leverage/risklimit
+# ccxt has no set_risklimit
+# from leverage.py, leveragesGet.py
+import requests
+import json
+import config
+import ccxt
+import sys
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+from fns_misc import *
+exchange = ccxt.phemex({
+    'apiKey': config.API_KEY__PHEMEX,
+    'secret': config.SECRET_KEY__PHEMEX,
+    'options': {
+        'defaultType': 'swap',
+        'enableRateLimit': True,
+        'verbose': True
+    }
+})
+
+json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+counter = 1
+
+# for product in json_phemex["data"]["products"]:
+    # if product.get("settleCurrency") == "USD":
+    #     symbol       = product.get("symbol")
+risklimitS = json_phemex["data"]['riskLimits']
+
+for risklimit in risklimitS:
+    # break
+    symbol            = risklimit.get('symbol')
+    initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
+    maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
+
+    # just one```````````````````````````````````````````````````````````
+    if risklimit.get('symbol') == "DOTUSD":
+        print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
+        
+        thisLeverage = 20
+        thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
+        # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+        thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+        print("thisLeverageResponse: ", thisLeverageResponse)
+
+    # all```````````````````````````````````````````````````````````
+    # print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
+    # if initialMargin != '5.0%' or maintenanceMargin != '1.0%':
+    #     print('^^^^^^^^^^^^^^^^^^^^^@L@^^^^^^^^^^^^^^^^^^^')
+    
+    # if counter == 5:s
+    #     break
+
+
+    counter += 1
+
+# quit()
+# for symbolName in json_markets.keys():
+
