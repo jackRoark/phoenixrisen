@@ -15,7 +15,7 @@ import requests
 # btc --> uBTCUSD
 # nft --> u1000000NFTUSD
 
-def fn_phemexSymbolFromTVsymbol(tvSymbol):    
+def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
     symbolRoot = tvSymbol.replace("PERP", "").upper()
     foundSymbol = "dunnoYet"
@@ -24,19 +24,53 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol):
         symbolPhemex   = product.get("symbol")
         settleCurrency = product.get("settleCurrency")
         status         = product.get("status")
+        # initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
+        # maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
+
         if (
             settleCurrency == "USD"    and
             status         == "Listed" and
             symbolRoot in symbolPhemex
             ):
             foundSymbol = symbolPhemex
-            # print(sendThisBack)
+            
+            # one you find it, stop looking, otherwise the var will be overwritten
             break
             
         else:
-        #     errorMessage = f'tvSymbol was {tvSymbol}; symbolRoot was {symbolRoot} and symbolPhemex was {symbolPhemex}'
-        #     sendThisBack = errorMessage
-        #     print(sendThisBack)
-            foundSymbol = symbolPhemex
+
+            foundSymbol = f'{symbolRoot} not found!'
 
     return foundSymbol
+
+
+def fn_intialAndMaintMargin(symbol):
+    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+
+    risklimitS = json_phemex["data"]['riskLimits']
+    counter = 0
+
+    for risklimit in risklimitS:
+
+        if risklimit.get('symbol') == symbol:
+
+            symbol            = risklimit.get('symbol')
+            initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
+            maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
+
+            dict_intialAndMaintMargin  = (
+                                         f'{{'
+                                         f'"symbol":"{symbol}",'
+                                         f'"initialMargin":"{initialMargin}",'
+                                         f'"maintenanceMargin":"{maintenanceMargin}"'
+                                         f'}}'
+                                         )
+
+            break
+        else:
+            dict_intialAndMaintMargin = f"{counter}.) {symbol} didn't return jack shit"
+
+        counter += 1
+
+
+    return dict_intialAndMaintMargin

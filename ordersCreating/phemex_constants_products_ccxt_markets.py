@@ -15,17 +15,20 @@ exchange = ccxt.phemex({
 
 # PHEMEX ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
-counter = 1
+counter1 = 1
+counter2 = 1
 for product in json_phemex["data"]["products"]:
-    # if product.get("type") == "Perpetual": #no-->why not?
-    if product.get("settleCurrency") == "USD":
+    # if product.get("type") == "Perpetual": #no-->why not?-->because also 
+    # returns "settleCurrency": "ETH" (qty=132)
+    if product.get("settleCurrency") == "USD": #qty=131 
         symbol       = product.get("symbol")
         contractSize = product.get("contractSize")
         print(
-                f'{counter}: {symbol} {contractSize}'
+                f'{counter2}/{counter1}: {symbol} {contractSize}'
                 # f'{symbol}'
             )
-    counter += 1
+        counter2 += 1
+    counter1 += 1
 
 
 
@@ -69,7 +72,7 @@ for product, details in json_ccxt.items():
                 # f'phemex_symbol: {phemex_symbol}'
                 f'\n'
                 f'{product}\t{phemex_symbol}'
-                # f'\n~~~~~~~\n'
+                f'\n~~~~~~~\n'
 
                 )
     # print(product, details["id"])
@@ -81,3 +84,5 @@ for product, details in json_ccxt.items():
 
     counter_ccxt += 1
 
+
+print(f'^^^^^^{__file__}^^^^^^^^^^^^^^^^^^^^^^^^^^^')

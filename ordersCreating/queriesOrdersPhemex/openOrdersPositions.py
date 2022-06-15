@@ -4,6 +4,7 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 import config
 import json
+from myFunctions import *
 
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
@@ -23,6 +24,7 @@ positions = exchange.fetch_positions()
 counter = 1
 openPositions_list = []
 for position in positions:
+#region: foo
     # print("~~~~~~~~~~~~~~~~~~~~~~~~~", counter)        
     # print(f'clientOrderId: {position.get("clientOrderId")}\n'  \
     #     f'symbol    : {position.get("symbol")}           \n'  \
@@ -39,6 +41,7 @@ for position in positions:
     # )
 
     # ~~~~
+#endregion
 
     # apparently, these are the last 30 positions so get open ones only with:
     if position.get("contracts") > 0:
@@ -61,17 +64,19 @@ print("len: ", len(openPositions_list))
 print(openPositions_list)
 
 
-    # ~~~~
+for ccxtSymbol in openPositions_list:
+    thisCoin = ccxtSymbol.split("/")[0]
+    thisContractSize = fn_contractSize(thisCoin)
+    print(f'{thisCoin}, {thisContractSize}')
 
-    
-    # # ~~~~
-    # print(                           \
-    #     f'{counter} {position.get("symbol")} '\
-    # )
-    # counter = counter + 1
-    # # ~~~~
 
-    # print(position)
 
-    # json_string = json.dumps(position, indent = 4, sort_keys=True) 
-    # print(json_string)
+
+
+
+
+
+
+
+
+print(f'^^^^^^{__file__}^^^^^^^^^^^^^^^^^^^^^^^^^^^')

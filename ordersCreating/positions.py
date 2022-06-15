@@ -52,4 +52,4 @@ for position in positions_QQQQ:
         counter += 1
 
 
-print(f'^^^^^^'{__file__}'^^^^^^^^^^^^^^^^^^^^^^^^^^^')
+print(f'^^^^^^{__file__}^^^^^^^^^^^^^^^^^^^^^^^^^^^')

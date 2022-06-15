@@ -84,9 +84,7 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 
 # from scratch_getContractSize.py
 def fn_contractSize(coin):
-    with open("D:/_/gitRepos/phoenixRisen/jsonReturned/exchange-public-cfg-v2-products_220528_1728.json") as f:
-        jsonFileData = f.read()
-    json_phemex = json.loads(jsonFileData)
+    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 
     for product in json_phemex["data"]["products"]:
         if (

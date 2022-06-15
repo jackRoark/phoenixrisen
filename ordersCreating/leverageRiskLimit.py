@@ -36,11 +36,11 @@ for risklimit in risklimitS:
     if risklimit.get('symbol') == "DOTUSD":
         print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
         
-        thisLeverage = 20
-        thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
+        # thisLeverage = 20
+        # thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
+        # # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
         # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-        thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-        print("thisLeverageResponse: ", thisLeverageResponse)
+        # print("thisLeverageResponse: ", thisLeverageResponse)
 
     # all```````````````````````````````````````````````````````````
     # print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
