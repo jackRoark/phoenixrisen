@@ -20,6 +20,7 @@ exchange = ccxt.phemex({
 
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 counter = 1
+justOne = False
 
 # for product in json_phemex["data"]["products"]:
     # if product.get("settleCurrency") == "USD":
@@ -31,24 +32,27 @@ for risklimit in risklimitS:
     symbol            = risklimit.get('symbol')
     initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
     maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
+    maxLeverage = 1/(float(initialMargin.replace("%",""))/100) 
 
     # just one```````````````````````````````````````````````````````````
-    if risklimit.get('symbol') == "DOTUSD":
-        print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
-        
-        # thisLeverage = 20
-        # thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
-        # # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-        # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-        # print("thisLeverageResponse: ", thisLeverageResponse)
-
-    # all```````````````````````````````````````````````````````````
-    # print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
-    # if initialMargin != '5.0%' or maintenanceMargin != '1.0%':
-    #     print('^^^^^^^^^^^^^^^^^^^^^@L@^^^^^^^^^^^^^^^^^^^')
+    if justOne:
+        if risklimit.get('symbol') == "DOTUSD":
+            print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
+            
+            # thisLeverage = 20
+            # thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
+            # # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+            # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+            # print("thisLeverageResponse: ", thisLeverageResponse)
     
-    # if counter == 5:s
-    #     break
+    # all```````````````````````````````````````````````````````````
+    else:
+        print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}; max lev:{maxLeverage}')
+        if initialMargin != '5.0%' or maintenanceMargin != '1.0%':
+            print('^^^^^^^^^^^^^^^^^^^^^@L@^^^^^^^^^^^^^^^^^^^')
+        
+        # if counter == 5:
+        #     break
 
 
     counter += 1

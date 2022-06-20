@@ -36,7 +36,7 @@ f'maintMargin     {maintMargin}\n'
 # phemex long
 # Liquidation Value = Open Value – Open Value x Maintenance Margin + (Open Value/Leverage)
 # Liquidation Value = Open Value + Open Value x Maintenance Margin – (Open Value/Leverage)
-liqValue          = value      + value      * maintMargin        - (value     /leverage)
+liqValue            = value      + value      * maintMargin        - (value     /leverage)
 # Liquidation Price = Liquidation Value/(Contract Quantity x Contract Size)
 liqPrice          = liqValue         /(contracts         * contractSize )
 
@@ -48,7 +48,7 @@ liqPrice          = liqValue         /(contracts         * contractSize )
 
 # # bybit
 # Liquidation Price =  Entry Price * (1 - Initial Margin Rate + Maintenance Margin Rate) - Extra Margin Added/ Contract Size
-liqPrice_bybit    = entry       * ((1 - initialMargin       + maintMargin            ) - 0                 )/1# contractSize
+liqPrice_bybit      =  entry       * ((1 - initialMargin      + maintMargin            ) - 0                )/1# contractSize
 # not understanding the last part above. it's ok to ingore on some but others no
 
 
@@ -72,7 +72,7 @@ if liqPrice > originalSL:
 
 print("newLIQ_needed: ", newLIQ)
 
-# newLev = (-liqPrice/((contracts*contractSize)*value)) + 1 - maintMargin
+# newLev = (-liqPrice/((contracts*contractSize)*value)) + 1 - maintMargin--->wrong algebra!
 newLev = 1 / (1 + maintMargin -( (newLIQ * (contracts*contractSize)) / value ) )
 print("newLev: ", newLev)
 

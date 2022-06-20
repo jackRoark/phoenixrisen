@@ -63,7 +63,7 @@ def fn_orderCreate_response(request):
     # ~~~~set leverage
     # ~~~~create order
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    amountContracts = 1        # number of contracts calculated for 3% ofj account
+    amountContracts = 9        # number of contracts calculated for 3% of account
     lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
 
     price_tp_L = tv_bandUpper

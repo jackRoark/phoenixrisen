@@ -10,7 +10,7 @@ print(__file__)
 
 error_documents = db.collection("errors") \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(10) \
+    .limit(15) \
     .get()
 
 counter = 1
