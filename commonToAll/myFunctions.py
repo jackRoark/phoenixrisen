@@ -45,7 +45,8 @@ def fn_decimalize(string, decimalPlaces, descale=False):
             else:
                 rounded  = round(floated, decimalPlaces)
             
-            decimalized = rounded
+            zeros = f'.{decimalPlaces}f'                        
+            decimalized = f'{rounded:,{zeros}}'            
 
             return decimalized
 

@@ -32,17 +32,18 @@ f'initialMargin   {initialMargin}\n'
 f'maintMargin     {maintMargin}\n'
     )
 
-# phemex long
-# Liquidation Value = Open Value – Open Value x Maintenance Margin + (Open Value/Leverage)
+# phemex long````````````````````````````````````````````````````````````````````````
+# Liquidation Value = Open Value + Maintenance Margin – Initial Margin
+# IS ABOVE EVEN RIGHT?!?-->yes, that's for CROSS
 # Liquidation Value = Open Value + Open Value x Maintenance Margin – (Open Value/Leverage)
 liqValue            = value      + value      * maintMargin        - (value     /leverage)
 # Liquidation Price = Liquidation Value/(Contract Quantity x Contract Size)
 liqPrice          = liqValue         /(contractQty         * contractSize )
 
-# # phemex short
-# Liquidation Value = Open Value – Maintenance Margin + Initial Margin
-# Liquidation Value = Open Value – Open Value x Maintenance Margin + (Open Value/Leverage)
-# Liquidation Price = Liquidation Value/(Contract Quantity x Contract Size)
+# phemex short```````````````````````````````````````````````````````````````````````
+Liquidation Value = Open Value – Maintenance Margin + Initial Margin
+Liquidation Value = Open Value – Open Value x Maintenance Margin + (Open Value/Leverage)
+Liquidation Price = Liquidation Value/(Contract Quantity x Contract Size)
 
 
 # # bybit

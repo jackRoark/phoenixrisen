@@ -9,7 +9,7 @@ import json
 print(__file__)
 
 
-thisSignal = "SNX_220620-0425"
+thisSignal = "ASTR_220620-1200"
 signals = db.collection("signals").document(thisSignal) \
     .get()
 

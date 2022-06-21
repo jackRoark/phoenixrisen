@@ -126,3 +126,5 @@ from phemex product:
 77 :  OMGUSD
 78 :  DAOUSD
 79 :  GALUSD
+
+moved to drive:phemex tradindview products symbols

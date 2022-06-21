@@ -96,31 +96,38 @@ def fn_optimalLeverage(tv_ticker, entry, sl):
     maintMargin   = dict_margins.get('maintenanceMargin')
     contractSize  = fn_contractSize(symbolPhemex)
     contractQty   = fn_contractQty()
-
-    # original LIQ
-    value    = contractSize * entry * contractQty
-    leverage = 1/initialMargin
-    liqValue = value + value * maintMargin - (value /leverage)
-    liqPrice = liqValue /(contractQty * contractSize )
+    value         = contractSize * entry * contractQty
+    leverage = 1/initialMargin# for original LIQ (for debug)
 
     # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if entry > sl:
-        optimalLev =  1 / (   1 + maintMargin -( ( sl * 0.99 * (contractQty*contractSize)) / ( contractSize * entry * contractQty))   )
+        pushedOutLIQ = sl * 0.99
+        optimalLev = 1 / (  1  + maintMargin - ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
 
+        # for original LIQ (for debug)
+        liqValue = value + value * maintMargin - (value /leverage)
+        originalLIQ = liqValue /(contractQty * contractSize )
+        # for new LIQ (for debug)
+        leverage = optimalLev
+        liqValue = value + value * maintMargin - (value /leverage)
     # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     else:
-        optimalLev =  999
+        pushedOutLIQ = sl * 1.01
+        optimalLev = 1 / (  -1 + maintMargin + ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
 
-    # new LIQ
-    value    = contractSize * entry * contractQty
-    leverage = optimalLev
-    liqValue = value + value * maintMargin - (value /leverage)
-    newLIQ = liqValue /(contractQty * contractSize )
+        # for original LIQ (for debug)
+        liqValue = value - value * maintMargin + (value /leverage)
+        originalLIQ = liqValue /(contractQty * contractSize )
+        # for new LIQ (for debug)
+        leverage = optimalLev
+        liqValue = value - value * maintMargin + (value /leverage)
+    
+    newLIQ = liqValue /(contractQty * contractSize )# for new LIQ (for debug)
 
     dict_optimalLev_oldLIQ = {
-                                "optimalLev": fn_decimalize(optimalLev, 4),
-                                "oldLIQ":     fn_decimalize(liqPrice, 4), 
-                                "newLIQ":     fn_decimalize(newLIQ, 4)
+                                "optimalLev": optimalLev,
+                                "oldLIQ":     originalLIQ, 
+                                "newLIQ":     newLIQ
                                 }
 
     return dict_optimalLev_oldLIQ
