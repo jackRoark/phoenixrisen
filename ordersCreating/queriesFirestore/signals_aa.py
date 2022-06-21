@@ -28,9 +28,9 @@ from myFunctions import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
-howManyReturned = 2
-thisCoin        = "gala"
+returnAll       = False
+howManyReturned = 100
+thisCoin        = "astr"
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -51,7 +51,7 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        signal.id[-11:-9]      == "24"    # and
+        signal.id[-11:-9]      != "24"    # and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)

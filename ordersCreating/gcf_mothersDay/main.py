@@ -64,13 +64,13 @@ def fn_orderCreate_response(request):
     # ~~~~create order
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = 9        # number of contracts calculated for 3% of account
-    lastOrMark = "ByLastPrice" #  ByLastPrice/ByMarkPrice
+    lastOrMark = "ByLastPrice" # ByLastPrice/ByMarkPrice
 
     price_tp_L = tv_bandUpper
     price_sl_L = tv_bandLower
-    lig_L      = 0.7967 #jsut for reference
+    lig_L      = 0.7967 #just for reference
 
-    lig_S      = 1.5912 #jsut for reference
+    lig_S      = 1.5912 #just for reference
     price_sl_S = tv_bandUpper
     price_tp_S = tv_bandLower
         

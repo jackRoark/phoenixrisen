@@ -10,7 +10,7 @@ print(__file__)
 
 error_documents = db.collection("errors") \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(15) \
+    .limit(5000) \
     .get()
 
 counter = 1
@@ -30,8 +30,10 @@ for error_doc in error_documents:
     if a == "BNB_240326-23":
 
 
-        print(error_doc.id)
-        print(counter, error_json)
+        if '_LIQ' in error_dict.get('errorMessage'):
+
+            print(error_doc.id)
+            print(counter, error_json)
 
 
     counter +=1

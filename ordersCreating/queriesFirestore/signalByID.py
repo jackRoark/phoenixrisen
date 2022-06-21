@@ -9,14 +9,15 @@ import json
 print(__file__)
 
 
-signals = db.collection("signals").document("BAT_240330-2346") \
+thisSignal = "SNX_220620-0425"
+signals = db.collection("signals").document(thisSignal) \
     .get()
 
 signal_dict = signals.to_dict()
 
 jsonString = json.dumps(signal_dict, indent=4, sort_keys=True)
 
-print(jsonString)
+print(thisSignal, jsonString)
 # for signal in signals:  
 #     print(f'{signal.id}  \n'            
 #        f'    upper: {signal.get("bandUpper")}\n'

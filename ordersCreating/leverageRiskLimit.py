@@ -1,4 +1,5 @@
-# get/set leverage/risklimit
+# get/set leverage/risklimit, but was also using just to show all the leverages
+# not used in live
 # ccxt has no set_risklimit
 # from leverage.py, leveragesGet.py
 import requests

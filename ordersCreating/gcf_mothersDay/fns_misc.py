@@ -17,6 +17,11 @@ import requests
 # btc --> uBTCUSD
 # nft --> u1000000NFTUSD
 
+# temp!$#@!@#$!@34!@3@
+import sys
+sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+from myFunctions import *
+
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
     symbolRoot = tvSymbol.replace("PERP", "").upper()
@@ -46,6 +51,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
     return foundSymbol
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
+# see scratch_fns_phemexSymbol_contractSize.py
 def fn_intialAndMaintMargin(symbol):
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
     risklimitS = json_phemex["data"]['riskLimits']
@@ -54,20 +60,17 @@ def fn_intialAndMaintMargin(symbol):
     for risklimit in risklimitS:
         if risklimit.get('symbol') == symbol:
             symbol            = risklimit.get('symbol')
-            initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
-            maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
-            dict_intialAndMaintMargin  = (
-                                         f'{{'
-                                         f'"symbol":"{symbol}",'
-                                         f'"initialMargin":"{initialMargin}",'
-                                         f'"maintenanceMargin":"{maintenanceMargin}"'
-                                         f'}}'
-                                         )
+            initialMargin     = float(risklimit['riskLimits'][0].get('initialMargin').replace("%",""))/100
+            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMargin').replace("%",""))/100
+            dict_intialAndMaintMargin = {
+                                        "symbol": symbol,
+                                        "initialMargin": initialMargin,
+                                        "maintenanceMargin": maintenanceMargin
+                                        }
             break
         else:
             dict_intialAndMaintMargin = f"{counter}.) {symbol} didn't return jack shit"
         counter += 1
-
     return dict_intialAndMaintMargin
     
 # from scratch_getContractSize.py (originally in myFunctions.py)
@@ -81,3 +84,47 @@ def fn_contractSize(coin):
            ):
             contractSize = product.get("contractSize")
     return contractSize 
+
+
+# from scratch_LIQ.py
+# get optimal leverage given entry and SL
+# leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
+def fn_optimalLeverage(tv_ticker, entry, sl):    
+    symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    dict_margins  = fn_intialAndMaintMargin(symbolPhemex)
+    initialMargin = dict_margins.get('initialMargin')
+    maintMargin   = dict_margins.get('maintenanceMargin')
+    contractSize  = fn_contractSize(symbolPhemex)
+    contractQty   = fn_contractQty()
+
+    # original LIQ
+    value    = contractSize * entry * contractQty
+    leverage = 1/initialMargin
+    liqValue = value + value * maintMargin - (value /leverage)
+    liqPrice = liqValue /(contractQty * contractSize )
+
+    # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if entry > sl:
+        optimalLev =  1 / (   1 + maintMargin -( ( sl * 0.99 * (contractQty*contractSize)) / ( contractSize * entry * contractQty))   )
+
+    # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    else:
+        optimalLev =  999
+
+    # new LIQ
+    value    = contractSize * entry * contractQty
+    leverage = optimalLev
+    liqValue = value + value * maintMargin - (value /leverage)
+    newLIQ = liqValue /(contractQty * contractSize )
+
+    dict_optimalLev_oldLIQ = {
+                                "optimalLev": fn_decimalize(optimalLev, 4),
+                                "oldLIQ":     fn_decimalize(liqPrice, 4), 
+                                "newLIQ":     fn_decimalize(newLIQ, 4)
+                                }
+
+    return dict_optimalLev_oldLIQ
+
+def fn_contractQty():
+    a = 1
+    return a

@@ -1,3 +1,5 @@
+# functions not used in live~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 # in file calling this, insert:
 # import sys
 # sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
@@ -83,6 +85,8 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
         return "none"
 
 # from scratch_getContractSize.py
+# left here for backward compatability but this was moved to fns_misc.py because
+# it will now be needed to calculate leverage
 def fn_contractSize(coin):
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 

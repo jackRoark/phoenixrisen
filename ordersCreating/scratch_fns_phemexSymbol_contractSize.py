@@ -7,7 +7,14 @@ from myFunctions import *
 # |||||||||||||||||||||||||||||||||||||||||||||||||||||
 thisCoin = 'yfi'
 thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
-print(thisSymbol)
+print('thisSymbol: ', thisSymbol)
 
 thisMdict = fn_intialAndMaintMargin(thisSymbol)
-print(thisMdict)
+print(type(thisMdict))
+print('maintenanceMargin: ', thisMdict['maintenanceMargin'])
+
+print('maintenanceMargin: ', thisMdict.get('maintenanceMargin'))
+
+
+thisContractSize = fn_contractSize(thisCoin)
+print("thisContractSize:  ", thisContractSize)
