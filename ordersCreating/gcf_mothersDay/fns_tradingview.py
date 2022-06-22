@@ -24,11 +24,12 @@ def fn_insert_tvRecomm_into_jsonFromTV(jsonFromTV):
     thisTimeFixed = str(thisTime)
 
     # inserts nested
-    jsonFromTV['tvRecomm'] = {'time': thisTimeFixed, 
-                           'summary': thisSummary, 
-                           'oscillators': thisOscillators, 
-                           'moving_averages': thisMoving_averages, 
-                           'indicators': thisIndicators
-                          }
+    jsonFromTV['tvRecomm'] = {
+                             'time': thisTimeFixed, 
+                             'summary': thisSummary, 
+                             'oscillators': thisOscillators, 
+                             'moving_averages': thisMoving_averages, 
+                             'indicators': thisIndicators
+                             }
     
     return jsonFromTV

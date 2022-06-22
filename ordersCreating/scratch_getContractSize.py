@@ -15,7 +15,7 @@ for product in json_phemex["data"]["products"]:
         symbol       = product.get("symbol")
 
         print(
-                f'{counter}: {symbol} {contractSize}'
+                f'{counter}: {symbol} {contractSize} {type(contractSize)}'
             )
 
     counter += 1

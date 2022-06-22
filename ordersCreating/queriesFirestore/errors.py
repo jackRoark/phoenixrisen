@@ -10,11 +10,11 @@ print(__file__)
 
 error_documents = db.collection("errors") \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(5000) \
+    .limit(5) \
     .get()
 
 counter = 1
-filterHour  = True
+filterHour  = False
 for error_doc in error_documents:
 
     error_dict = error_doc.to_dict()
@@ -22,16 +22,16 @@ for error_doc in error_documents:
     error_json = json.dumps(error_dict, indent = 4, sort_keys=True, default=str) 
 
     # genius
-    # set filter to true if you want to see only when first "a" matches third 
-    # "a", otherwise, set third "a" to "asfd"
+    # set filter to true if you want to see only when first a matches second a
     if filterHour:
         a = error_dict.get("signalID")[:-2]
     else:
-        a = "asfd" #same and nothing
-    if a == "XTZ_220524-08":
+        a = "BNB_240326-23" #same and nothing
+    if a == "BNB_240326-23":
 
 
         # if '_LIQ' in error_dict.get('errorMessage'):
+        # if '11074' in error_dict.get('errorMessage'):
 
         print(error_doc.id)
         print(counter, error_json)

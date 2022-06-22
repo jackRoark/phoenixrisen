@@ -6,7 +6,6 @@
 # from fns_misc import *
 # or just above line if in same dir
 import requests
-
 # from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
 # get phemex symbol, which is sometimes prefixed with a "u":  
 # 100JASMYUSDPERP --> u100JASMYUSD
@@ -16,11 +15,10 @@ import requests
 # eth --> ETHUSD
 # btc --> uBTCUSD
 # nft --> u1000000NFTUSD
-
-# temp!$#@!@#$!@34!@3@
-import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-from myFunctions import *
+# import sys
+# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+# from myFunctions import *
+import math
 
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
@@ -85,12 +83,13 @@ def fn_contractSize(coin):
             contractSize = product.get("contractSize")
     return contractSize 
 
-
-# from scratch_LIQ.py
-# get optimal leverage given entry and SL
+# get optimal leverage given entry and SL (from scratch_LIQ.py)
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
-def fn_optimalLeverage(tv_ticker, entry, sl):    
-    symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+def fn_optimalLeverage(symbolPhemex, entry, sl):    
+    # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    entry = float(entry)
+    sl    = float(sl)
+
     dict_margins  = fn_intialAndMaintMargin(symbolPhemex)
     initialMargin = dict_margins.get('initialMargin')
     maintMargin   = dict_margins.get('maintenanceMargin')
@@ -101,18 +100,18 @@ def fn_optimalLeverage(tv_ticker, entry, sl):
 
     # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if entry > sl:
-        pushedOutLIQ = sl * 0.99
+        pushedOutLIQ = sl * 0.990 # see sheets:"crypo-0.995"
         optimalLev = 1 / (  1  + maintMargin - ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
 
         # for original LIQ (for debug)
         liqValue = value + value * maintMargin - (value /leverage)
-        originalLIQ = liqValue /(contractQty * contractSize )
+        originalLIQ = liqValue /(contractQty * contractSize )#repeats but has to stay here because liqValue gets redefined below
         # for new LIQ (for debug)
         leverage = optimalLev
         liqValue = value + value * maintMargin - (value /leverage)
     # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     else:
-        pushedOutLIQ = sl * 1.01
+        pushedOutLIQ = sl * 1.010
         optimalLev = 1 / (  -1 + maintMargin + ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
 
         # for original LIQ (for debug)
@@ -124,14 +123,22 @@ def fn_optimalLeverage(tv_ticker, entry, sl):
     
     newLIQ = liqValue /(contractQty * contractSize )# for new LIQ (for debug)
 
+    # optimalLev can't greater than maxLeverage
+    maxLev = 1/initialMargin
+    if optimalLev < maxLev:
+        newLev = math.floor(optimalLev)
+    else:
+        newLev = maxLev
     dict_optimalLev_oldLIQ = {
-                                "optimalLev": optimalLev,
-                                "oldLIQ":     originalLIQ, 
-                                "newLIQ":     newLIQ
-                                }
+                              "optimalLev": optimalLev, 
+                              "oldLIQ": originalLIQ, 
+                              "newLIQ": newLIQ,
+                              "newLev": newLev,
+                             }
 
     return dict_optimalLev_oldLIQ
 
+# number of contracts calculated for 3% of account or a fix number of contracts?
 def fn_contractQty():
-    a = 1
+    a = 3
     return a

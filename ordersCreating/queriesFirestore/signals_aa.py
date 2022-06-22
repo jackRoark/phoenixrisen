@@ -29,7 +29,7 @@ from myFunctions import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = True
-howManyReturned = 10000
+howManyReturned = 150
 thisCoin        = "xtz"
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -51,7 +51,7 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        # signal.id[-11:-9]      != "24"    and
+        # signal.id[-11:-9]      != "24"    #and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
@@ -60,7 +60,7 @@ for signal in signals:
             # signal.id[-7:-5] == '23' #the 20th of the month
             # )
         # signal.id              == 'SOL_220525-0245' or
-        signal.id              == 'FTM_220618-2100'  
+        signal.id              == 'ASTR_240622-0336'  
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
@@ -71,7 +71,8 @@ for signal in signals:
             'bandLower',
             'summary',
             'oscillators',
-            'moving_averages'
+            'moving_averages',
+            'leverage'
             ])
         # SIGNAL ROW-----------------------------------------------------------------
         signal_dict = signal.to_dict()
@@ -105,6 +106,11 @@ for signal in signals:
             moving_averages_sell    = None
             moving_averages_neutral = None
 
+        if signal_dict.get('leverage') is not None:
+            lev = signal_dict.get('leverage')
+        else:
+            lev = None
+
         df_signals.loc[counter_s] = [
             signal.id,
             signal.get("m_sr"),
@@ -113,7 +119,8 @@ for signal in signals:
             float(signal.get("bandLower").replace("x","")), #I accidentally entered an x via insomnia somewhere
             f'{summary_recomm}(B:{summary_buy},S:{summary_sell},N:{summary_neutral})',
             f'{oscillators_recomm}(B:{oscillators_buy},S:{oscillators_sell},N:{oscillators_neutral})',
-            f'{moving_averages_recomm}(B:{moving_averages_buy},S:{moving_averages_sell},N:{moving_averages_neutral})'
+            f'{moving_averages_recomm}(B:{moving_averages_buy},S:{moving_averages_sell},N:{moving_averages_neutral})',
+            f'{lev}'
         ]
         counter_s +=1
         print(df_signals)

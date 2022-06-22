@@ -9,13 +9,13 @@ import json
 print(__file__)
 
 
-thisSignal = "ASTR_220620-1200"
+thisSignal = "ASTR_240622-0316"
 signals = db.collection("signals").document(thisSignal) \
     .get()
 
 signal_dict = signals.to_dict()
 
-jsonString = json.dumps(signal_dict, indent=4, sort_keys=True)
+jsonString = json.dumps(signal_dict, indent=4, sort_keys=False)
 
 print(thisSignal, jsonString)
 # for signal in signals:  

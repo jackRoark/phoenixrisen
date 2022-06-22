@@ -18,8 +18,8 @@ sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from myFunctions import *
 from fns_misc import *
 import math
-
-thisSignal            = "ASTR_220620-1200"
+# |||||||||||||||||||||||||||||||||||||||
+thisSignal            = "ZEC_220620-1840"
 thisManyDecimalPlaces = 4
 
 signals = db.collection("signals").document(thisSignal) \
@@ -33,15 +33,20 @@ m_sr      = signal_dict.get("m_sr")
 entry     = float(signal_dict.get('close'))
 if m_sr == 'passedLong-sr':
     sl = float(signal_dict.get('bandLower'))
-    shouldbe = "('pposed to be <= 0.99)"
+    shouldbe = "('pposed to be <= 0.995)"
 else:
     sl = float(signal_dict.get('bandUpper'))
-    shouldbe = "('pposed to be >= 1.01)"
+    shouldbe = "('pposed to be >= 1.005)"
 
-setTHISleverage = fn_optimalLeverage(tv_ticker, entry, sl)
-setTHISlevFloor = math.floor(setTHISleverage.get('optimalLev'))
-oldLIQ          = setTHISleverage.get('oldLIQ')
-newLIQ          = setTHISleverage.get("newLIQ")
+symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+
+dict_optimalLev = fn_optimalLeverage(symbolPhemex, entry, sl)
+newLev          =            dict_optimalLev.get("newLev")
+newLevFloor     = math.floor(dict_optimalLev.get('newLev'))
+
+oldLIQ          = dict_optimalLev.get('oldLIQ')
+newLIQ          = dict_optimalLev.get("newLIQ")
+optimalLev      = dict_optimalLev.get("optimalLev")
 
 print(
 f'thisSignal     : {thisSignal}\n'
@@ -53,10 +58,12 @@ f'sl             : {fn_decimalize(sl,     thisManyDecimalPlaces)}\n'
 f'oldLIQ         : {fn_decimalize(oldLIQ, thisManyDecimalPlaces)}\n'
 f'oldLIQ % of SL : {fn_decimalize(oldLIQ/sl, 4)} {shouldbe}\n'
 f' \n'
-f'newLev         : {setTHISleverage.get("optimalLev")}\n'
-f'newLevFloor    : {setTHISlevFloor}\n'
+f'optimalLev     : {optimalLev}\n'
 f'newLiq         : {fn_decimalize(newLIQ, thisManyDecimalPlaces)}\n'
 f'newLIQ % of SL : {fn_decimalize(newLIQ/sl, 4)}\n'
+f'newLev         : {newLev}\n'
+f'newLevFloor    : {newLevFloor}\n'
+f'{dict_optimalLev}'
     )
 
 

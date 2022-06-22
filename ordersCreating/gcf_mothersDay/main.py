@@ -38,32 +38,24 @@ exchange = ccxt.phemex({
 #endregion
 
 def fn_orderCreate_response(request):
-    #region: signal receive from tv webhook/insert in firestore~~~~~~~~~~~~~~~~~~~~~~~~~
     jsonFromTV = request.get_json()
 
     tv_ticker    = jsonFromTV.get("ticker")  
     coin         = tv_ticker.replace("USDPERP", "")
-    tv_side      = jsonFromTV.get("side")
     tv_bandUpper = jsonFromTV.get("bandUpper")
     tv_bandLower = jsonFromTV.get("bandLower") 
+    close        = jsonFromTV.get("close")
 
     coin     = jsonFromTV.get("ticker").replace("USDPERP", "")
     signalID = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
 
-    # get tradingview recomm and insert as nested into jsonFromTV
+    # get tradingview-recomm and insert as nested into jsonFromTV
+    # (insert into firestore later after leverage is calculated, so that leverage 
+    # can be included)
     combinedJson = fn_insert_tvRecomm_into_jsonFromTV(jsonFromTV)
 
-    fn_firestoreInsert_tv(signalID, combinedJson) 
-    #endregion  
-    #region: oc vars
-
-    # order create ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    # ~~~~set risk
-    # ~~~~set leverage
-    # ~~~~create order
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    amountContracts = 9        # number of contracts calculated for 3% of account
+    amountContracts = fn_contractQty()        
     lastOrMark = "ByLastPrice" # ByLastPrice/ByMarkPrice
 
     price_tp_L = tv_bandUpper
@@ -78,11 +70,36 @@ def fn_orderCreate_response(request):
 
     long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
     short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
+
+    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    # ~~~~set risk
+    # ---------can't with ccxt? no need?
+    # ~~~~set leverage
+    # ---------get lev --------------------------
+    if long_EntrySLm_TPl:
+        # def fn_optimalLeverage(symbolPhemex, entry, sl):    
+        dict_optimalLev = fn_optimalLeverage(symbol, close, price_sl_L)
+    elif short_EntrySLm_TPl:
+        dict_optimalLev = fn_optimalLeverage(symbol, close, price_sl_S)
+    else:
+        dict_optimalLev = "not a passed--don't need leverage"
+    # ---------set lev --------------------------
+    setThisLev = dict_optimalLev.get("newLev")
+    thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
+    print("thisLeverageResponse: ", thisLeverageResponse)
+    # ---------record lev -----------------------
+    # add lev to jsonFromTV and tradingview-recomm if not a failed
+    if long_EntrySLm_TPl or short_EntrySLm_TPl:
+        combinedJson['leverage'] = dict_optimalLev
+    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
+    # and leverage included
+    fn_firestoreInsert_tv(signalID, combinedJson) 
     
     if not long_EntrySLm_TPl and not short_EntrySLm_TPl:
         thisMarketID_for_scnd_orderDetails_e = "this one was a failed or at least not a passed AND/OR fn_positionAlreadyOpen: " + str(fn_positionAlreadyOpen(symbol))
-    #endregion
- 
+
     # 1st insert (from order response)==========================================
     if long_EntrySLm_TPl:
         type   = "Market"

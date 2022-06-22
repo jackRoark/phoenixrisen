@@ -31,7 +31,7 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 500
+howManyReturned = 15
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 if returnAll:
@@ -62,15 +62,15 @@ else:
 counter_s = 1
 for signal in signals:    
     if (
-        # signal.id[-11:-9]      == "24"     and #I had done some tests with 24 as the year
+        signal.id[-11:-9]      == "24"    # and #I had done some tests with 24 as the year
         # signal.get("m_sr")[:6] == 'passed' and
-            (
-            signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
-            or  
-            signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
-            or  
-            signal.id[-8:-7]       == "6"      #month of june
-            )
+            # (
+            # signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
+            # or  
+            # signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
+            # or  
+            # signal.id[-8:-7]       == "6"      #month of june
+            # )
         # signal.id              == "SOL_220527-1640"
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
