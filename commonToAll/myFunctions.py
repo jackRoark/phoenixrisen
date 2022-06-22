@@ -88,13 +88,13 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # from scratch_getContractSize.py
 # left here for backward compatability but this was moved to fns_misc.py because
 # it will now be needed to calculate leverage
-def fn_contractSize(coin):
-    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+# def fn_contractSize(coin):
+#     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 
-    for product in json_phemex["data"]["products"]:
-        if (
-            coin.upper() in product.get("symbol")  and
-            product.get("settleCurrency") == "USD"
-           ):
-            contractSize = product.get("contractSize")
-    return contractSize
+#     for product in json_phemex["data"]["products"]:
+#         if (
+#             coin.upper() in product.get("symbol")  and
+#             product.get("settleCurrency") == "USD"
+#            ):
+#             contractSize = product.get("contractSize")
+#     return contractSize

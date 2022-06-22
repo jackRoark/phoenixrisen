@@ -71,7 +71,7 @@ def fn_orderCreate_response(request):
     long_EntrySLm_TPl  = True if "passedLong"  in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
     short_EntrySLm_TPl = True if "passedShort" in jsonFromTV.get("m_sr") and not fn_positionAlreadyOpen(symbol) else False
 
-    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # ~~~~set risk
     # ---------can't with ccxt? no need?
     # ~~~~set leverage
@@ -83,15 +83,16 @@ def fn_orderCreate_response(request):
         dict_optimalLev = fn_optimalLeverage(symbol, close, price_sl_S)
     else:
         dict_optimalLev = "not a passed--don't need leverage"
-    # ---------set lev --------------------------
-    setThisLev = dict_optimalLev.get("newLev")
-    thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
-    print("thisLeverageResponse: ", thisLeverageResponse)
-    # ---------record lev -----------------------
-    # add lev to jsonFromTV and tradingview-recomm if not a failed
+        
+    # set and add lev to jsonFromTV and tradingview-recomm if not a failed
     if long_EntrySLm_TPl or short_EntrySLm_TPl:
+    # ---------set lev --------------------------
+        setThisLev = dict_optimalLev.get("newLev")
+        thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
+        print("thisLeverageResponse: ", thisLeverageResponse)
+    # ---------record lev -----------------------
         combinedJson['leverage'] = dict_optimalLev
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE end^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
     # and leverage included

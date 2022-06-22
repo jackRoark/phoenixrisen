@@ -12,7 +12,7 @@ exchange = ccxt.phemex({
     }
 })
 
-def fn_positionAlreadyOpen(symbol):
+def fn_positionAlreadyOpen(phemexSymbol):
 
     positions = exchange.fetch_positions()
 
@@ -20,9 +20,9 @@ def fn_positionAlreadyOpen(symbol):
 
     for position in positions:
         if position.get("contracts") > 0:
-            openPositions_list.append(position.get("symbol"))        
+            openPositions_list.append(position['info'].get("symbol"))        
 
-    if symbol in openPositions_list:
+    if phemexSymbol in openPositions_list:
         return True
     else:
         return False

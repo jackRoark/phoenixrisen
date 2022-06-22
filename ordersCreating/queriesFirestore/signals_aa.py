@@ -25,12 +25,15 @@ db = firestore.client()
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from myFunctions import *
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+from fns_misc import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
-howManyReturned = 3
-thisCoin        = "xtz"
+returnAll       = False
+howManyReturned = 1000
+thisCoin        = "mkr"
+phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -51,13 +54,13 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        signal.id[-11:-9]      == "24"    #and
+        signal.id[-11:-9]      != "24"    #and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
             # or  
             # signal.id[-7:-6] == "2"  #and #twenty-something (it's the 2 in tens digit of the day)
-            # signal.id[-7:-5] == '23' #the 20th of the month
+            # signal.id[-7:-5] == '22' #the 20th of the month
             # )
         # signal.id              == 'SOL_220525-0245' or
         # signal.id              == 'ASTR_240622-0351'  
@@ -196,9 +199,9 @@ for signal in signals:
                 this_cumQty,
                 # fn_decimalize(ocResponse_dict['info'].get('cumValueEv'   ), 4, True),
                 # avgPrice = (cumValueEv/cumQty)/contractSize
-                fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(thisCoin),      4, True) if this_cumQty   != "0" else "x",
+                fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(phemexSymbol),      4, True) if this_cumQty   != "0" else "x",
                 # fn_decimalize(ocResponse_dict['info'].get('leavesValueEv'), 4, True),
-                fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/fn_contractSize(thisCoin), 4, True) if this_orderQty != "0" else "x",
+                fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/fn_contractSize(phemexSymbol), 4, True) if this_orderQty != "0" else "x",
                 fn_decimalize(ocResponse_dict['info'].get('priceEp'      ), 4, True),
                 fn_decimalize(ocResponse_dict['info'].get('stopLossEp'   ), 4, True),    
                  

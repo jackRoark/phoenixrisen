@@ -1,10 +1,10 @@
 #region: import, exchange
 import ccxt
 import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 import config
 import json
-from myFunctions import *
+from fns_misc import *
 
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
@@ -14,7 +14,7 @@ exchange = ccxt.phemex({
     }
 })
 # ~~~~~~~~
-print(__file__)
+print(f'vvvvvv{__file__}vvvvvvvvvvvvvvvvvvvvvvvvvvv')
 #endregion
 
 # positions_list = exchange.fetch_positions("SNX/USD:USD")
@@ -51,11 +51,13 @@ for position in positions:
         #     f'entryPrice  : {position.get("entryPrice")}        \n'  \
 
         # )
-        # print(json.dumps(position, indent=4, sort_keys=True))
+        # print(json.dumps(position, indent=4, sort_keys=False))
 
         counter = counter + 1
 
-        openPositions_list.append(position.get("symbol"))
+        # openPositions_list.append(position.get("symbol"))-->no! phemexSymbol coming in now, not ccxt symbol
+        openPositions_list.append(position['info'].get("symbol"))
+        
 openPositions_list.sort() 
 # this performs the action of sorting it. it doesn't modify the variable's 
 # display, so you can use it like this: print(openPositions_list.sort() because 
@@ -64,10 +66,10 @@ print("len: ", len(openPositions_list))
 print(openPositions_list)
 
 
-for ccxtSymbol in openPositions_list:
-    thisCoin = ccxtSymbol.split("/")[0]
-    thisContractSize = fn_contractSize(thisCoin)
-    print(f'{thisCoin}, {thisContractSize}')
+# for ccxtSymbol in openPositions_list:
+#     thisCoin = ccxtSymbol.split("/")[0]
+#     thisContractSize = fn_contractSize(thisCoin)
+#     print(f'{thisCoin}, {thisContractSize}')
 
 
 
