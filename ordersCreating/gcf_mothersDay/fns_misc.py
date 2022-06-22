@@ -5,7 +5,10 @@
 # sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 # from fns_misc import *
 # or just above line if in same dir
+
 import requests
+import math
+
 # from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
 # get phemex symbol, which is sometimes prefixed with a "u":  
 # 100JASMYUSDPERP --> u100JASMYUSD
@@ -15,11 +18,6 @@ import requests
 # eth --> ETHUSD
 # btc --> uBTCUSD
 # nft --> u1000000NFTUSD
-# import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-# from myFunctions import *
-import math
-
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
     symbolRoot = tvSymbol.replace("PERP", "").upper()
@@ -72,12 +70,13 @@ def fn_intialAndMaintMargin(symbol):
     return dict_intialAndMaintMargin
     
 # from scratch_getContractSize.py (originally in myFunctions.py)
-def fn_contractSize(coin):
+def fn_contractSize(phemexSymbol):
     json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 
     for product in json_phemex["data"]["products"]:
         if (
-            coin.upper() in product.get("symbol")  and
+            # coin.upper() in product.get("symbol")  and
+            phemexSymbol == product.get("symbol")  and
             product.get("settleCurrency") == "USD"
            ):
             contractSize = product.get("contractSize")

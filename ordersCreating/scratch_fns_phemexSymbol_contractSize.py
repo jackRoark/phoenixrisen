@@ -1,11 +1,11 @@
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from fns_misc import *
-from myFunctions import *
+# from myFunctions import *
 
 # |||||||||||||||||||||||||||||||||||||||||||||||||||||
-thisCoin = 'yfi'
+thisCoin = 'BTCUSDPERP'
 thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
 print('thisSymbol: ', thisSymbol)
 
@@ -16,5 +16,5 @@ print('maintenanceMargin: ', thisMdict['maintenanceMargin'])
 print('maintenanceMargin: ', thisMdict.get('maintenanceMargin'))
 
 
-thisContractSize = fn_contractSize(thisCoin)
+thisContractSize = fn_contractSize('uBTCUSD')
 print("thisContractSize:  ", thisContractSize)

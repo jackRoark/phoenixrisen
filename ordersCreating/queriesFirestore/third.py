@@ -31,9 +31,9 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 15
+howManyReturned = 1
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = False
+returnAll       = True
 if returnAll:
     # "dunnoYet"s will be determined later per iteration
     thisCoin        = "dunnoYet"

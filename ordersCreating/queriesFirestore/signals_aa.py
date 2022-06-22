@@ -29,7 +29,7 @@ from myFunctions import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = True
-howManyReturned = 150
+howManyReturned = 3
 thisCoin        = "xtz"
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -51,7 +51,7 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
-        # signal.id[-11:-9]      != "24"    #and
+        signal.id[-11:-9]      == "24"    #and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
@@ -60,7 +60,7 @@ for signal in signals:
             # signal.id[-7:-5] == '23' #the 20th of the month
             # )
         # signal.id              == 'SOL_220525-0245' or
-        signal.id              == 'ASTR_240622-0336'  
+        # signal.id              == 'ASTR_240622-0351'  
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
