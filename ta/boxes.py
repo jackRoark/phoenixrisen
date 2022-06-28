@@ -16,12 +16,15 @@ db = firestore.client()
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from myFunctions import *
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+from fns_misc import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 5000
-thisCoin        = "aave"
+howManyReturned = 1000
+thisCoin        = "glmr"
+phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
     signals = db.collection("signals") \
@@ -36,8 +39,10 @@ else:
         .limit(howManyReturned) \
         .get()
 
-thisFileName = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/' + thisCoin + '.pine'
-thisIndicatorTitle = "box-" + thisCoin
+thisFileName              = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + thisCoin + '.pine'
+thisIndicatorTitle        = "box-"   + thisCoin
+thisFileName_labels       = 'D:/_/gitRepos/phoenixRisen/ta/labelFiles/label-' + thisCoin + '.pine'
+thisIndicatorTitle_labels = "label-" + thisCoin
 # indicator(
     # title, shorttitle, overlay, 
     # format, precision, scale, max_bars_back, 
@@ -63,6 +68,10 @@ print(
     # f'bXloc        = xloc.bar_time\n'
     # f'bBgcolor     = color.new(color.purple, 100)\n'
      , file=open(thisFileName, 'w'))
+print(
+    f'//@version=5\n'
+    f'indicator("{thisIndicatorTitle_labels}", "{thisIndicatorTitle_labels}", true, max_labels_count=500)\n'
+     , file=open(thisFileName_labels, 'w'))
 
 
 counter_s = 1
@@ -70,14 +79,14 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (
         signal.id[-11:-9]      != "24"     and
-        signal.get("m_sr")[:6] == 'passed' and
-            (
-            signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
-            or  
-            signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
-            or  
-            signal.id[-8:-7]       == "6"      #month of june
-            )
+        signal.get("m_sr")[:6] == 'passed' #and
+            # (
+            # signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
+            # or  
+            # signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
+            # or  
+            # signal.id[-8:-7]       == "6"      #month of june
+            # )
         # signal.id              == 'SOL_220525-0245' or
         # signal.id              == 'SOL_220527-1640'  
         ):
@@ -161,9 +170,10 @@ for signal in signals:
 
             # fn_decimalize(ocResponse_dict['info'].get('cumValueEv'   ), 4, True),
             # avgPrice = (cumValueEv/cumQty)/contractSize
-            averagePrice = fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/fn_contractSize(thisCoin),      4, True) if this_cumQty   != "0" else "x"
+            thisContractSize = fn_contractSize(phemexSymbol)
+            averagePrice = fn_decimalize(float(this_cumValueEV)/int(this_cumQty)/thisContractSize,      4, True) if this_cumQty   != "0" else "x"
             # fn_decimalize(ocResponse_dict['info'].get('leavesValueEv'), 4, True),
-            leavesValue = fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/fn_contractSize(thisCoin), 4, True) if this_orderQty != "0" else "x"
+            leavesValue = fn_decimalize(float(this_leavesValueEv)/int(this_orderQty)/thisContractSize, 4, True) if this_orderQty != "0" else "x"
             priceEp = fn_decimalize(ocResponse_dict['info'].get('priceEp'      ), 4, True)
             stopLossEp = fn_decimalize(ocResponse_dict['info'].get('stopLossEp'   ), 4, True)             
 
@@ -268,7 +278,7 @@ for signal in signals:
             else:
                 bBgcolor = "error bgcolor"
 
-            thisLabelText = f'"~~~~~~~~APE_220612-0130~~~~~~~~\\nsum:  {summary_recomm} (B:{summary_buy}, S:{summary_sell}, N:{summary_neutral}) \\nosc : {oscillators_recomm} (B:{oscillators_buy}, S:{oscillators_sell}, N:{oscillators_neutral}) \\nmov: {moving_averages_recomm} (B:{moving_averages_buy}, S:{moving_averages_sell}, N:{moving_averages_neutral})"'
+            thisLabelText = f'"~~~~~~~~{this_signalID}~~~~~~~~\\nsum:  {summary_recomm} (B:{summary_buy}, S:{summary_sell}, N:{summary_neutral}) \\nosc : {oscillators_recomm} (B:{oscillators_buy}, S:{oscillators_sell}, N:{oscillators_neutral}) \\nmov: {moving_averages_recomm} (B:{moving_averages_buy}, S:{moving_averages_sell}, N:{moving_averages_neutral})"'
                              
             thisToolTip = "tool tip"
 
@@ -302,9 +312,11 @@ for signal in signals:
                 # f'//                                 \n'
                 # f'//bBgcolor     := {bBgcolor}       \n'
                 f'box{counter_s}   = box.new({bLeft},{bTop},{bRight},{bBottom},border_color={bBorderColor},border_width={bBorderWidth},border_style={bBorderStyle},extend={bExtend},xloc={bXloc},bgcolor={bBgcolor})\n'
-                f'label{counter_s} = label.new({bLeft}, {thisY}, {thisLabelText}, xloc.bar_time, yloc.price, color.black, {thisLabelStyle}, color.silver, size.normal, text.align_left, "{thisToolTip}")'
-
                  , file=open(thisFileName, 'a')
+                 )
+            print(
+                f'label{counter_s} = label.new({bLeft}, {thisY}, {thisLabelText}, xloc.bar_time, yloc.price, color.black, {thisLabelStyle}, color.silver, size.normal, text.align_left, "{thisToolTip}")'
+                 , file=open(thisFileName_labels, 'a')
                  )
         else:
             a = 1

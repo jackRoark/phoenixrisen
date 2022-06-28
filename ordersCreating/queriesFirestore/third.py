@@ -31,7 +31,7 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 200
+howManyReturned = 2000
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
 if returnAll:
@@ -40,7 +40,7 @@ if returnAll:
     thisSymbol      = "dunnoYet"
 else:
     # define now for signals
-    thisCoin        = "sushi"
+    thisCoin        = "qtum"
     thisSymbol      = "dunnoYet"
 
 

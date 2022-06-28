@@ -1,0 +1,9 @@
+//@version=5
+indicator("box-100people", "box-100people", true, max_boxes_count=500)
+
+box25   = box.new(1655944506468,2.5940,1655993883734,2.3890,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+
+box31   = box.new(1655939707725,2.5280,1655943966619,2.3530,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+box34   = box.new(1655933721129,2.4000,1655938353127,2.2430,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+

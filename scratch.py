@@ -1,8 +1,5 @@
-import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-from fns_misc import *
-from myFunctions import *
+thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or at least not a passed' \
+                                                   f'AND/OR fn_positionAlreadyOpen: asdf' \
+                                                   f'OR shortIsOpen=false/longIsOpen=False'
 
-print(fn_phemexSymbolFromTVsymbol("chz"))
-print(fn_contractSize('chz'))
+print(thisMarketID_for_scnd_orderDetails_e)

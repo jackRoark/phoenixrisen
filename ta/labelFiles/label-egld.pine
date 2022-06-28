@@ -1,0 +1,2 @@
+//@version=5
+indicator("label-egld", "label-egld", true, max_labels_count=500)

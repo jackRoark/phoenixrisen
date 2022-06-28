@@ -53,3 +53,32 @@ def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
     doc_ref.set({'aa_signalID'     : signalID    }, merge=True)
     doc_ref.set({'aa_comingFrom'   : comingFrom  }, merge=True)
     doc_ref.set({'aa_spacetimeUTC' : spacetimeUTC}, merge=True)
+    
+# update coin status coming from either orderCreate or cross21200
+def fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom):
+    doc_ref = db.collection('status').document(coin)
+    doc_ref.set({'longIsOpen'       : longIsOpen                }, merge=True)
+    doc_ref.set({'shortIsOpen'      : shortIsOpen               }, merge=True)
+    doc_ref.set({'timeBarCloseUnix' : timeBarCloseUnix          }, merge=True)
+
+    doc_ref.set({'cross21200'       : cross21200                }, merge=True)
+    doc_ref.set({'cameFrom'         : cameFrom                  }, merge=True)
+
+    doc_ref.set({'serverTimestamp'  : firestore.SERVER_TIMESTAMP}, merge=True)
+    successMessage={'coin':coin,'longIsOpen':longIsOpen,'shortIsOpen':shortIsOpen,'timeBarCloseUnix':timeBarCloseUnix,'cross21200':cross21200,'cameFrom':cameFrom,'serverTimestamp':firestore.SERVER_TIMESTAMP}
+    return successMessage
+
+# get longIsOpen or shortIsOpen, see scratch_getSingle.py
+def fn_thisSideOpen(side, coin):
+    thisBoolText = db.collection("status").document(coin).get().to_dict().get(side)
+    # if thisBoolText == 'true':
+    #     thsiBool = True
+    # elif thisBoolText == 'false':
+    #     thisBool = False
+    # else:
+    #     thisBool = "error: neither true nor false"
+    # see SO 21732123
+    # this was already a bool, just lowercasel
+    
+    # return thisBool
+    return thisBoolText

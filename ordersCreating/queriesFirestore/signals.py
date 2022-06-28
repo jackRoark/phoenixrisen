@@ -10,7 +10,7 @@ print(__file__)
 
 signals = db.collection("signals") \
     .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
-    .limit(50) \
+    .limit(10) \
     .get()
 for signal in signals:  
     print(f'{signal.id}  \n'            

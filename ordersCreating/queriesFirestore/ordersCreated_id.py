@@ -15,7 +15,7 @@ thisID = "1cd68806-1700-4e05-9efc-76c19f7a467f"
 
 ocResponses_docs = db.collection("ordersCreated") \
         .where('info.orderID', '==', thisID) \
-        .limit(50) \
+        .limit(2) \
         .get()
 
 counter = 1
@@ -35,6 +35,6 @@ for ocResponse_doc in ocResponses_docs:
     print("    status: ", ocResponse_doc.get("status")) 
     print("    ordStatus: ", ocResponse_doc.get("info").get("ordStatus")) 
     print(" ")
-    # ocResponse_jsonStrFrmttd = json.dumps(ocResponse_dict, indent = 4, sort_keys=True)
-    # print(ocResponse_jsonStrFrmttd)
+    ocResponse_jsonStrFrmttd = json.dumps(ocResponse_dict, indent = 4, sort_keys=True)
+    print(ocResponse_jsonStrFrmttd)
     counter +=1

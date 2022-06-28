@@ -10,7 +10,7 @@ print(__file__)
 
 status_documents = db.collection("status") \
 .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-.limit(50) \
+.limit(70) \
 .get()
 
 counter = 1
@@ -24,8 +24,23 @@ for status_doc in status_documents:
     
     # ...or formatted
     json_statuses = json.dumps(status_dict, indent = 4, sort_keys=True, default=str) 
-    print(counter, json_statuses)
+    print(counter, status_doc.id, json_statuses)
+    longIsOpen = status_dict.get('longIsOpen')
+
+    # testing if capitalization matters
+    # if longIsOpen:
+    #     print(f'longIsOpen is true: {longIsOpen}')
+    # elif not longIsOpen:
+    #     print(f'longIsOpen is false/none: {longIsOpen}')
+    # else:
+    #     print(f'longIsOpen is ?: {longIsOpen}')
 
     counter +=1
+
+
+
+
+
+print("^^^^^^^^^^^^^^^^^^^^^^^^^^^", __file__, "^^^^^^^^^^^^^^^^^^^^^^^^^^^")
 
 

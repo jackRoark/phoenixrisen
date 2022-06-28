@@ -1,15 +1,24 @@
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-from fns_ccxt import *
-from fns_misc import *
+from fn_firestoreInsert import *
+
+longIsOpen        = False            
+shortIsOpen       = True             
+timeBarCloseUnix  = 1655967900001                  
+coin              = "BUB"      
+cross21200        = False            
+cameFrom          = "ordersCreate"          
+
+updateResponse = fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom)
+
+print(updateResponse)
 
 
-thisSymbol = 'AXS'
-
-thisSymbol = fn_phemexSymbolFromTVsymbol(thisSymbol)
-print(thisSymbol)
-
-
-posistionIsOpen = fn_positionAlreadyOpen(thisSymbol)
-
-print(posistionIsOpen)
+# 1 {
+#     "longIsOpen": true,
+#     "timeBarCloseUnix": 1655967900001,
+#     "shortIsOpen": true,
+#     "cameFrom": "orderCreate",
+#     "cross21200": true,
+#     "serverTimestamp": "2022-06-27 10:20:24.747000+00:00"
+# }

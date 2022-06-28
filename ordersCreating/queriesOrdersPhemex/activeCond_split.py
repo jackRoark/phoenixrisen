@@ -51,7 +51,7 @@ for openOrder in openOrders_list:
     )
     # print(counter, openOrder)
     
-    # openOrder_formatted = json.dumps(openOrder, indent = 4, sort_keys=True, default=str) 
+    # openOrder_formatted = json.dumps(openOrder, indent = 4, sort_keys=True, default=str) # see SO 11875770 
     # print(counter, openOrder_formatted)
 
     counter +=1

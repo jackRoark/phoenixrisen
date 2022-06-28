@@ -56,6 +56,7 @@ def fn_decimalize(string, decimalPlaces, descale=False):
         return "none"
 
 # see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
+# used in signals_aa.py
 def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
     if epochNanoseconds is not None:
         if len(epochNanoseconds) != 19:

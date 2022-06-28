@@ -30,9 +30,9 @@ from fns_misc import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = False
-howManyReturned = 1000
-thisCoin        = "mkr"
+returnAll       = True
+howManyReturned = 80
+thisCoin        = "btc"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -54,6 +54,7 @@ counter_s = 1
 for signal in signals:  
     #I had done some tests with 24 as the year
     if (
+        # 2 > 1
         signal.id[-11:-9]      != "24"    #and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
@@ -63,7 +64,8 @@ for signal in signals:
             # signal.id[-7:-5] == '22' #the 20th of the month
             # )
         # signal.id              == 'SOL_220525-0245' or
-        # signal.id              == 'ASTR_240622-0351'  
+        # signal.id              == 'ASTR_240622-0351' or  
+        # signal.id[-8:-7]       == "5"      #month of june
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [
@@ -278,4 +280,5 @@ for signal in signals:
 
         print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 
-
+        print(f'howManyReturned was: {howManyReturned}\n'
+              f'counter_s: {counter_s} counter_oc: {counter_oc}')

@@ -1,0 +1,8 @@
+//@version=5
+indicator("label-astr", "label-astr", true, max_labels_count=500)
+
+label35 = label.new(1655717112637, 0.0451, "~~~~~~~~ASTR_220620-0925~~~~~~~~\nsum:  BUY (B:14, S:2, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: STRONG_BUY (B:13, S:1, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+label42 = label.new(1655702702103, 0.0464, "~~~~~~~~ASTR_220620-0525~~~~~~~~\nsum:  SELL (B:2, S:15, N:9) \nosc : NEUTRAL (B:1, S:2, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+label74 = label.new(1655544327549, 0.0434, "~~~~~~~~ASTR_220618-0925~~~~~~~~\nsum:  SELL (B:4, S:13, N:9) \nosc : BUY (B:3, S:0, N:8) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+label84 = label.new(1655536261539, 0.0437, "~~~~~~~~ASTR_220618-0710~~~~~~~~\nsum:  SELL (B:2, S:16, N:8) \nosc : SELL (B:1, S:3, N:7) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")
+label96 = label.new(1655517311567, 0.0463, "~~~~~~~~ASTR_220618-0155~~~~~~~~\nsum:  SELL (B:2, S:14, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: STRONG_SELL (B:1, S:13, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_lower_right, color.silver, size.normal, text.align_left, "tool tip")

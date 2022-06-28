@@ -41,7 +41,7 @@ if select4:
 
 
         
-            signal_json = json.dumps(signal_dict, indent = 4, sort_keys=True, default=str) 
+            signal_json = json.dumps(signal_dict, indent = 4, sort_keys=True, default=str) # see SO 11875770 
             print(signal_doc.id)
             print(counter, signal_json)
 

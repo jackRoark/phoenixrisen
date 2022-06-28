@@ -10,7 +10,7 @@ print(__file__)
 
 error_documents = db.collection("errors") \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(50) \
+    .limit(3) \
     .get()
 
 counter = 1
@@ -19,11 +19,7 @@ for error_doc in error_documents:
 
     error_dict = error_doc.to_dict()
 
-    error_json = json.dumps(error_dict, indent = 4, sort_keys=True, default=str) 
-        # default=str
-        # If specified, default should be a function that gets called for objects that can’t 
-        # otherwise be serialized. It should return a JSON encodable version of the object or 
-        # raise a TypeError. If not specified, TypeError is raised.
+    error_json = json.dumps(error_dict, indent = 4, sort_keys=True, default=str) # see SO 11875770 
 
     # genius
     # set filter to true if you want to see only when first a matches second a
@@ -35,10 +31,12 @@ for error_doc in error_documents:
 
 
         # if '_LIQ' in error_dict.get('errorMessage'):
-        if '11074' in error_dict.get('errorMessage'):
+        # if '11074' in error_dict.get('errorMessage'):
+        # if 'LEV' in error_dict.get('errorMessage'):
+        # if 'SNX' in error_dict.get('signalID'):
 
-            print(error_doc.id)
-            print(counter, error_json)
+        print(error_doc.id)
+        print(counter, error_json)
 
 
     counter +=1

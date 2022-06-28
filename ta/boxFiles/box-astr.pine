@@ -1,0 +1,13 @@
+//@version=5
+indicator("box-astr", "box-astr", true, max_boxes_count=500)
+
+box35   = box.new(1655717112637,0.0480,1655725478870,0.0451,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+box42   = box.new(1655702702103,0.0464,1655713153708,0.0429,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+box74   = box.new(1655544327549,0.0434,1655547501416,0.0409,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+box84   = box.new(1655536261539,0.0437,1655541119860,0.0416,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.green, 90))
+
+box96   = box.new(1655517311567,0.0463,1655534149507,0.0440,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.maroon, 90))
+

@@ -1,0 +1,6 @@
+//@version=5
+indicator("label-100people", "label-100people", true, max_labels_count=500)
+
+label25 = label.new(1655944506468, 2.3890, "~~~~~~~~100PEOPLE_220623-0035~~~~~~~~\nsum:  BUY (B:14, S:6, N:6) \nosc : SELL (B:1, S:5, N:5) \nmov: STRONG_BUY (B:13, S:1, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+label31 = label.new(1655939707725, 2.3530, "~~~~~~~~100PEOPLE_220622-2315~~~~~~~~\nsum:  BUY (B:14, S:4, N:8) \nosc : SELL (B:1, S:3, N:7) \nmov: STRONG_BUY (B:13, S:1, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
+label34 = label.new(1655933721129, 2.2430, "~~~~~~~~100PEOPLE_220622-2135~~~~~~~~\nsum:  NEUTRAL (B:9, S:7, N:10) \nosc : NEUTRAL (B:1, S:1, N:9) \nmov: BUY (B:8, S:6, N:1)", xloc.bar_time, yloc.price, color.black, label.style_label_upper_right, color.silver, size.normal, text.align_left, "tool tip")
