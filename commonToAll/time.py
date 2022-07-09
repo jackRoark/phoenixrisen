@@ -5,7 +5,7 @@ spacetime = datetime.datetime.utcnow()
 # print("waiting...")
 # time.sleep(3)
 print(spacetime)
-quit()
+# quit()
 # from datetime import datetime
 # space = datetime.utcnow().isoformat(sep=' ', timespec='milliseconds')
 # print(space)
@@ -64,7 +64,7 @@ nano_epoch    = int(  dt_micro.timestamp() * 1000 * 1000 * 1000)
 # backTo
 backTo_minutes = 1655403300         
 backTo_seconds = 1655403312         
-backTo_milli   = 1656032400000       / 1e3 
+backTo_milli   = 1655403312123       / 1e3 
 backTo_micro   = 1655403312123456    / 1e6
 backTo_nano    = 1655403312123456000 / 1e9
 parsed_min = datetime.datetime.fromtimestamp(backTo_minutes)
