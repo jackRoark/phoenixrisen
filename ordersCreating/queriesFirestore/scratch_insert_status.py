@@ -2,12 +2,12 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 from fn_firestoreInsert import *
 
-longIsOpen        = False            
-shortIsOpen       = False             
+longIsOpen        = True            
+shortIsOpen       = True             
 timeBarCloseUnix  = 1                  
-coin              = "ADA"      
+coin              = "KNC"      
 cross21200        = False            
-cameFrom          = "initial insert"          
+cameFrom          = "resetting after testing via insomnia"          
 
 updateResponse = fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom)
 

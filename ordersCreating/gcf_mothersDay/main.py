@@ -35,6 +35,7 @@ exchange = ccxt.phemex({
         'defaultType': 'swap'
     }
 })
+exchange.load_markets()
 #endregion
 
 def fn_orderCreate_response(request):
@@ -46,7 +47,7 @@ def fn_orderCreate_response(request):
     tv_timeBarCloseUnix = int(jsonFromTV.get("thisTimeBarCloseUnix"))
     tv_ticker           = jsonFromTV.get("ticker")  
     coin                = tv_ticker.replace("USDPERP", "")
-    tv_cross21200       = True if jsonFromTV.get("thisCross21200") ==  'true' else False
+    tv_cross21200       = True if jsonFromTV.get("thisCross21200") == 'true' else False
 
     if tv_jsonOrigin == 'crossOnly':
         # there was a 21-200 cross, update status on this coin to allow both up/down
@@ -56,8 +57,8 @@ def fn_orderCreate_response(request):
 
     elif tv_jsonOrigin == "all4":
 
-        if tv_cross21200: 
-            # there was a 21-200 cross at the same time as the signal
+        if tv_cross21200:
+            # there was a 21-200 cross at the same time as the signal-->NEVER GONNA
             fn_updateCoinStatus(True, True, tv_timeBarCloseUnix, coin, tv_cross21200, tv_jsonOrigin)
 
         # get tradingview-recomm and insert as nested into jsonFromTV
@@ -66,8 +67,9 @@ def fn_orderCreate_response(request):
         combinedJson = fn_insert_tvRecomm_into_jsonFromTV(jsonFromTV)
         
 
-        # orderCreate condition``````````````````````````````````````````````````````````````````
+        # orderCreate condition``````````````````````````````````````````````````````````````````````````````````````````
         symbol   = fn_phemexSymbolFromTVsymbol(tv_ticker)
+        market = exchange.market(symbol)
         tv__m_sr = jsonFromTV.get("m_sr") 
 
         long_EntrySLm_TPl  = (True if "passedLong" in  tv__m_sr 
@@ -80,7 +82,7 @@ def fn_orderCreate_response(request):
                                     else False)
 
 
-        # orderCreate start ````````````````````````````````````````````````````````````````````
+        # orderCreate start ````````````````````````````````````````````````````````````````````````````````````````````
         # the rest of the vars
         tv_bandUpper  = jsonFromTV.get("bandUpper")
         tv_bandLower  = jsonFromTV.get("bandLower") 
@@ -98,9 +100,12 @@ def fn_orderCreate_response(request):
         lig_S      = 1.5912 #just for reference
         price_sl_S = tv_bandUpper
         price_tp_S = tv_bandLower
+        # trailing stop:
+        float__price_tp_L     = float(price_tp_L)
+        this_stopPxEp         = exchange.to_ep(float__price_tp_L, market)         # activation AND stop (until it goes above the pegOffsetValueEp)
+        this_pegOffsetValueEp = exchange.to_ep(-0.05 * float__price_tp_L, market) # xx atr below
 
-
-        # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+        # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #region: foo
         # ~~~~set risk
         # ---------can't with ccxt? no need?
@@ -117,25 +122,30 @@ def fn_orderCreate_response(request):
         # set and add lev to jsonFromTV and tradingview-recomm if not a failed
         if long_EntrySLm_TPl or short_EntrySLm_TPl:
         # ---------set lev --------------------------
-            setThisLev = dict_optimalLev.get("newLev")
+            # manually set if cross
+            cross = True
+            if cross:
+                setThisLev = 0
+                dict_optimalLev['marginUsedInstead'] = True
+            else:
+                setThisLev = dict_optimalLev.get("newLev")
+
             thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
             print("thisLeverageResponse: ", thisLeverageResponse)
         # ---------record lev -----------------------
             combinedJson['leverage'] = dict_optimalLev
 #endregion
-        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE end^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE end^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
         # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
         # and leverage included
         fn_firestoreInsert_tv(signalID, combinedJson) 
         
-        if not long_EntrySLm_TPl and not short_EntrySLm_TPl:
-            thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or at least not a passed\n' \
-                                                   f'AND/OR fn_positionAlreadyOpen: {str(fn_positionAlreadyOpen(symbol))}\n' \
-                                                   f'OR shortIsOpen=false/longIsOpen=False'
 
-        # 1st insert (from order response)==========================================
+        # 1st insert (from order response)==============================================================================
         if long_EntrySLm_TPl:
+            
+            # ``````````````````````````````````````````````sl``````````````````
             type   = "Market"
             side   =  "Buy"
             amount = amountContracts
@@ -156,6 +166,7 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
      
+            # ``````````````````````````````````````````````tp``````````````````
             type   = "Limit"
             side   =  "Sell"
             amount = amountContracts
@@ -171,6 +182,26 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
+            # ``````````````````````````````````````````````trailing stop```````
+            type   = "Stop" 
+            side   =  "Sell"
+            amount = 0 # had as amountContracts which didn't anchor the ts to 
+            # the open position 
+            price  = None # None if market, see stopPxEp below
+            params = {
+                "triggerType": lastOrMark, 
+                "stopPxEp": this_stopPxEp,
+                'closeOnTrigger': True,  
+                "pegPriceType": "TrailingTakeProfitPeg", 
+                "pegOffsetValueEp": this_pegOffsetValueEp,
+                "clOrdID": "a trailing stop",
+            }
+            try:
+                thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TSl_long")
+            except Exception as e:
+                thisErrorMessage = str(e)
+                fn_firestoreInsert_error("first_oc_TSl_long_ERROR", signalID, thisErrorMessage)
         elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
             type   = "Market"
             side   =  "Sell"
@@ -206,56 +237,62 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
         else:
-            thisOrderResponse = "no long nor short signal from tv"
-
-        # 2nd insert (from fetch)===================================================
+            # failed, fn_positionAlreadyOpen and fn_thisSideOpen=False are what 
+            # end up here
+            thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:\n' \
+                                                   f'm_sr::{tv__m_sr}\n' \
+                                                   f'long_EntrySLm_TPl::{long_EntrySLm_TPl}\n' \
+                                                   f'short_EntrySLm_TPl::{short_EntrySLm_TPl}\n' \
+                                                   f'fn_positionAlreadyOpen: {str(fn_positionAlreadyOpen(symbol))}\n' \
+                                                   f"status: shortIsOpen::{fn_thisSideOpen('''shortIsOpen''', coin)}/longIsOpen::{fn_thisSideOpen('''longIsOpen''', coin)}\n"
+        # 2nd insert (from fetch)=======================================================================================
         # scnd_actveCond_sl & scnd_actveCond_tp~~~~~~~~~~~~~~
         # returns BOTH the stop and the limit
-            if long_EntrySLm_TPl or short_EntrySLm_TPl:
-                openOrders_list = exchange.fetchOpenOrders(symbol)
-                for openOrder in openOrders_list:
-                    if "stop" in openOrder.get("type").casefold():
-                        fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_sl")
-                        doneMessage = "stop set"
-                        print(doneMessage)
-                    elif "limit" in openOrder.get("type").casefold():
-                        fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_tp")
-                        doneMessage = "2nd limit set"
-                        print(doneMessage) 
-                    else:
-                        print("neither stop nor limit\n")
-                
-                # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                # let's wait and see
-                spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-                print("waiting 5 sec......it's now: ", spacetime)
-                sleep(5)
-                spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-                print("finished sleeping. it's now: ", spacetime)
+        if long_EntrySLm_TPl or short_EntrySLm_TPl:
+            openOrders_list = exchange.fetchOpenOrders(symbol)
+            for openOrder in openOrders_list:
+                if "stop" in openOrder.get("type").casefold():
+                    fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_sl")
+                    doneMessage = "stop set"
+                    print(doneMessage)
+                elif "limit" in openOrder.get("type").casefold():
+                    fn_fi_responsePlusMerge3fields(openOrder, signalID, "scnd_actveCond_tp")
+                    doneMessage = "2nd limit set"
+                    print(doneMessage) 
+                else:
+                    print("neither stop nor limit\n")
+            
+            # scnd_orderDetails_e~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            # let's wait and see
+            spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+            print("waiting 5 sec......it's now: ", spacetime)
+            sleep(5)
+            spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+            print("finished sleeping. it's now: ", spacetime)
 
-                market_dict = "dunnoYet"
-                try:
-                    market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
-                    fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
-                    market_dict = "markDic_passed"
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    fn_firestoreInsert_error("scnd_orderDetails_e_ERROR", signalID, thisErrorMessage) 
-                    market_dict = "markDic_failed"
-                print("market_dict:", market_dict)
+            market_dict = "dunnoYet"
+            try:
+                market_dict = exchange.fetchOrder(thisMarketID_for_scnd_orderDetails_e, symbol)
+                fn_fi_responsePlusMerge3fields(market_dict, signalID, "scnd_orderDetails_e")
+                market_dict = "markDic_passed"
+            except Exception as e:
+                thisErrorMessage = str(e)
+                fn_firestoreInsert_error("scnd_orderDetails_e_ERROR", signalID, thisErrorMessage) 
+                market_dict = "markDic_failed"
+            print("market_dict:", market_dict)
 
-                # 3rd insert (from fetch)===================================================
-                # antoher template, 5 min later
+        # 3rd insert (from fetch)=======================================================================================
+        # antoher template, 5 min later
 
-                # if everythingCool:
-                #     doneMessage = "all set, mekrID:" + thisMarketID_for_scnd_orderDetails_e
-                # else:
-                #     doneMessage = "you fucked up: " + thisErrorMessage + ", mekrID:" + thisMarketID_for_scnd_orderDetails_e
+        # if everythingCool:
+        #     doneMessage = "all set, mekrID:" + thisMarketID_for_scnd_orderDetails_e
+        # else:
+        #     doneMessage = "you fucked up: " + thisErrorMessage + ", mekrID:" + thisMarketID_for_scnd_orderDetails_e
             
         # orderCreate end ``````````````````````````````````````````````````````````````````````
 
     else:
-        thisMarketID_for_scnd_orderDetails_e = "nothing happened"
+        thisMarketID_for_scnd_orderDetails_e = "error with tv_jsonOrigin value"
 
     return thisMarketID_for_scnd_orderDetails_e
  

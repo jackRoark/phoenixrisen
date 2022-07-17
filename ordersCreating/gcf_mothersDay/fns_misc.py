@@ -133,11 +133,32 @@ def fn_optimalLeverage(symbolPhemex, entry, sl):
                               "oldLIQ": originalLIQ, 
                               "newLIQ": newLIQ,
                               "newLev": newLev,
+                              "marginUsedInstead": False
                              }
 
     return dict_optimalLev_oldLIQ
 
 # number of contracts calculated for 3% of account or a fix number of contracts?
 def fn_contractQty():
-    a = 3
+    a = 1
     return a
+
+
+def send_simple_message(subject, body):
+    API_key      = '17d3684db5c09e444411ccf98ef82e47-18e06deb-9ef5a85b'
+    domain       = 'sandbox79d01c2d2ad141c884df89fceaae65df.mailgun.org'
+    API_base_URL = f'https://api.mailgun.net/v3/{domain}/messages'
+
+    Authorized_Recipient_1 = "trader@oonzi.com"
+    Authorized_Recipient_2 = "6179708111@tmomail.net"
+
+    return requests.post(
+        API_base_URL,
+        auth=("api", API_key),
+        data={
+            "from"   : f'Excited User <mailgun@{domain}>',
+            "to"     : [Authorized_Recipient_1, Authorized_Recipient_2],
+            "subject": subject,
+            "text"   : body,
+            }
+        )

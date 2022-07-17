@@ -11,11 +11,11 @@ print(__file__)
 
 # thisCoin = "WAVES"
 # thisSymbol = thisCoin + "USD"
-thisID = "1cd68806-1700-4e05-9efc-76c19f7a467f"
+thisID = "00467e50-7c30-4ad7-9b9f-716f3ea60197"
 
 ocResponses_docs = db.collection("ordersCreated") \
         .where('info.orderID', '==', thisID) \
-        .limit(2) \
+        .limit(20) \
         .get()
 
 counter = 1

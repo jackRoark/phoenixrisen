@@ -14,8 +14,8 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-thisCoin    = "SOL"
-thisOrderID = "4cd23249-1c78-449b-ae50-d2d0e557ca5c"
+thisCoin    = "KSM"
+thisOrderID = "504f494b-3a00-401f-b1a7-fb7037660314"
 
 thisSymbol = thisCoin + "/USD:USD"
 

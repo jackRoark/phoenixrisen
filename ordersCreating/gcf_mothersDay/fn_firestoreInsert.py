@@ -23,6 +23,10 @@ firebase_admin.initialize_app(cred, {
 })
 db = firestore.client()
 a = "allesKlar"
+import sys
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+from fns_misc import *
+
 
 # signal from TRADINGVIEW~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 def fn_firestoreInsert_tv(signalID, jsonFromTv):
@@ -42,6 +46,10 @@ def fn_firestoreInsert_error(comingFrom, signalID, errorMessage):
                 'errorMessage'   : errorMessage,
                 'serverTimestamp': firestore.SERVER_TIMESTAMP
                 })
+    # email then quit after first error
+    thisSubject = f'error when creating order at {comingFrom}'
+    mailResponse = send_simple_message(thisSubject, errorMessage).text
+    quit()
 
 # response PLUS merge 3 fields (response + signalID, comingFrom, spacetime)
 def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
@@ -78,7 +86,7 @@ def fn_thisSideOpen(side, coin):
     # else:
     #     thisBool = "error: neither true nor false"
     # see SO 21732123
-    # this was already a bool, just lowercasel
+    # this was already a bool, just lowercase
     
     # return thisBool
     return thisBoolText

@@ -1,0 +1,2 @@
+//@version=5
+indicator("box-as--1000PEOPLE", "box-as--1000PEOPLE", true, max_boxes_count=500)

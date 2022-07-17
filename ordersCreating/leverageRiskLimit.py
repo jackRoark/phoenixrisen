@@ -21,7 +21,9 @@ exchange = ccxt.phemex({
 
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 counter = 1
-justOne = False
+justOne    = True
+thisCoin   = 'btc'
+thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
 
 # for product in json_phemex["data"]["products"]:
     # if product.get("settleCurrency") == "USD":
@@ -37,14 +39,14 @@ for risklimit in risklimitS:
 
     # just one```````````````````````````````````````````````````````````
     if justOne:
-        if risklimit.get('symbol') == "DOTUSD":
-            print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}')
+        if risklimit.get('symbol') == thisSymbol:
+            print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}, maxLev: {maxLeverage}')
             
-            # thisLeverage = 20
-            # thisSymbol   = fn_phemexSymbolFromTVsymbol('dot')
-            # # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-            # thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
-            # print("thisLeverageResponse: ", thisLeverageResponse)
+            # now change it===========================================
+            thisLeverage = 0
+            # thisSymbol   = fn_phemexSymbolFromTVsymbol(thisCoin)
+            thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+            print("thisLeverageResponse: ", thisLeverageResponse)
     
     # all```````````````````````````````````````````````````````````
     else:

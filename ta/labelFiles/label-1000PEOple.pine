@@ -1,0 +1,2 @@
+//@version=5
+indicator("label-1000PEOPLE", "label-1000PEOPLE", true, max_labels_count=500)

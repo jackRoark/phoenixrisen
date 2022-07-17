@@ -1,6 +1,7 @@
 # from signals_aa/py
 # for technical analysis in tradingview
 # generate coordinates to use in boxes.pine to see past trades
+# gotta run third.py first
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)

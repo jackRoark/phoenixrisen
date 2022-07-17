@@ -30,9 +30,9 @@ from fns_misc import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = True
-howManyReturned = 80
-thisCoin        = "btc"
+returnAll       = False
+howManyReturned = 5
+thisCoin        = "knc"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -55,7 +55,7 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (
         # 2 > 1
-        signal.id[-11:-9]      != "24"    #and
+        signal.id[-11:-9]      == "24"    #and
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
@@ -63,7 +63,7 @@ for signal in signals:
             # signal.id[-7:-6] == "2"  #and #twenty-something (it's the 2 in tens digit of the day)
             # signal.id[-7:-5] == '22' #the 20th of the month
             # )
-        # signal.id              == 'SOL_220525-0245' or
+        # signal.id              == 'MANA_220624-1735' #or
         # signal.id              == 'ASTR_240622-0351' or  
         # signal.id[-8:-7]       == "5"      #month of june
         ):
@@ -254,7 +254,7 @@ for signal in signals:
                 error_dict.get('signalID'    )[-4:],
                 error_dict.get('comingFrom'  ),
                 this_serverTimestamp,
-                error_dict.get('errorMessage')[:38],
+                error_dict.get('errorMessage')[:70],
                 error_doc.id[:5]
             ]
             counter_error +=1

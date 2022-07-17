@@ -1,6 +1,7 @@
-# from signals_aa/py
+# from boxes.py
 # for technical analysis in tradingview
-# generate coordinates to use in boxes.pine to see past trades
+# generate coordinates to use in box-xyz.pine (and label-xyz.pine) to see past signals
+# don't have to run third.py first
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)
@@ -23,8 +24,8 @@ import time
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll       = False
-howManyReturned = 400
-thisCoin        = "grt"
+howManyReturned = 2400
+thisCoin        = "movr"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -65,14 +66,14 @@ print(
 counter_s = 1
 for signal in signals:  
     if (
-        signal.id[-11:-9]      != "24"    and
+        signal.id[-11:-9]      != "24"    #and
         # signal.get("m_sr")[:6] == 'passed' #and
             # (
             # signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
             # or  
-            signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
-            and  
-            signal.id[-8:-7]       == "6"      #month of june
+            # signal.id[-7:-6]       == "2"      #and #twenty-something (it's the 2 in tens digit of the day)
+            # or  
+            # signal.id[-8:-7]       == "6"      #month of june
             # )
         # signal.id              == 'SOL_220525-0245' or
         # signal.id              == 'SOL_220527-1640'  

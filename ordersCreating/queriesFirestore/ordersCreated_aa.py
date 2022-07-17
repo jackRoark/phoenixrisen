@@ -19,7 +19,7 @@ print(__file__)
 # orderBy aa_ returns only docs with aa_
 ocResponses_docs = db.collection("ordersCreated") \
     .order_by('aa_spacetimeUTC', direction=firestore.Query.DESCENDING) \
-    .limit(20) \
+    .limit(3) \
     .get()
 
 df = pd.DataFrame(columns=[
