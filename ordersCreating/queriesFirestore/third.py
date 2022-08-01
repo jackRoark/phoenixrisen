@@ -31,16 +31,18 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 2000
+howManyReturned = 5
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-returnAll       = False
+returnAll    = False
+thisThisCoin = 'crv'
+# (see also != "24" below)
 if returnAll:
     # "dunnoYet"s will be determined later per iteration
     thisCoin        = "dunnoYet"
     thisSymbol      = "dunnoYet"
 else:
     # define now for signals
-    thisCoin        = "qtum"
+    thisCoin        = thisThisCoin
     thisSymbol      = "dunnoYet"
 
 
@@ -62,7 +64,7 @@ else:
 counter_s = 1
 for signal in signals:    
     if (
-        signal.id[-11:-9]      != "24"    # and #I had done some tests with 24 as the year
+        signal.id[-11:-9]      == "24"    # and #I had done some tests with 24 as the year
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)

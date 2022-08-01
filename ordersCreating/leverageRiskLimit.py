@@ -22,7 +22,7 @@ exchange = ccxt.phemex({
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 counter = 1
 justOne    = True
-thisCoin   = 'btc'
+thisCoin   = 'eth'
 thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
 
 # for product in json_phemex["data"]["products"]:
@@ -43,9 +43,10 @@ for risklimit in risklimitS:
             print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}, maxLev: {maxLeverage}')
             
             # now change it===========================================
-            thisLeverage = 0
+            thisLeverage = 18 # whatever. it will be overwritten wtih next line
+            params = {"leverage": 18}
             # thisSymbol   = fn_phemexSymbolFromTVsymbol(thisCoin)
-            thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol)
+            thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol, params)
             print("thisLeverageResponse: ", thisLeverageResponse)
     
     # all```````````````````````````````````````````````````````````

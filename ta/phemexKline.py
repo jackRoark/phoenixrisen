@@ -4,12 +4,13 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 import config
 import time
+import pandas as pd
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
     'secret': config.SECRET_KEY__PHEMEX,
     'options': {
         'defaultType': 'swap',
-        'enableRateLimit': True,
+        'enableRateLimit': True, #default
         'verbose': True
     }
 })
@@ -28,18 +29,27 @@ markets = exchange.load_markets()
 symbol = 'LINKUSD'
 timeframe = '5m'
 since = 1655403300000 # 6/16/22
-limit = 1 # 6/17/22
+limit = 288 # 6/17/22    1 day = 24 hours = 24*60 minutes = 24*60/5 5-min intervals = 288 (backwards:60/5*24)
 params = {}
 
 
-a5minKline = exchange.fetchOHLCV(symbol, timeframe, since, limit, params)
-print(a5minKline)
+list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, limit, params)
+# print(a5minKline)
+# counter = 1
+# for kline in list_5minKlines:
+#     print(counter, kline)
+#     counter +=1
 
-"""
+df_5mmiKlines = pd.DataFrame(list_5minKlines)
+df_5mmiKlines.columns = ["date", "open", "high", "low", "close", "volume"]
+# df_5mmiKlines.sort_values(by="date", inplace=True)
+df_5mmiKlines['dateF'] = pd.to_datetime(df_5mmiKlines["date"], unit='ms')
+print(df_5mmiKlines)
 
 thisRate = exchange.rateLimit
-print(thisRate)
+print('thisRate:::', thisRate)
 
+"""
 for symbol in exchange.markets:
     time.sleep (exchange.rateLimit / 1000) # time.sleep wants seconds
     print (symbol, exchange.fetch_ohlcv (symbol, '1d')) # one day

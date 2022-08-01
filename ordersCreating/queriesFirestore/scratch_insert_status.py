@@ -1,15 +1,17 @@
+# see also statusUpsertAll.py for upserting all or statusByCoin.py for querying
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 from fn_firestoreInsert import *
 
-longIsOpen        = True            
-shortIsOpen       = True             
-timeBarCloseUnix  = 1                  
-coin              = "KNC"      
+longIsOpen        = False            
+shortIsOpen       = False             
+timeBarCloseUnix  = 1              
+coin              = "MINA"    #uppercase  
 cross21200        = False            
-cameFrom          = "resetting after testing via insomnia"          
+cameFrom          = "testing live after cross margin"          
 
 updateResponse = fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom)
+# ^^ serverTimestamp is also updated in the fn ^^
 
 print(updateResponse)
 

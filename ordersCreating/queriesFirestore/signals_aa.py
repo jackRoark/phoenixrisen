@@ -30,9 +30,10 @@ from fns_misc import *
 # ~~~~~~~~
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#                  ||||||||||||||||||||||||||||||||||||||||||||| don't forget to look at != 24
 returnAll       = False
-howManyReturned = 5
-thisCoin        = "knc"
+howManyReturned = 100
+thisCoin        = "100lina"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -55,8 +56,8 @@ for signal in signals:
     #I had done some tests with 24 as the year
     if (
         # 2 > 1
-        signal.id[-11:-9]      == "24"    #and
-        # signal.get("m_sr")[:6] == 'passed' and
+        signal.id[-11:-9]      != "24"    and
+        signal.get("m_sr")[:6] == 'passed' #and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
             # or  
@@ -217,7 +218,7 @@ for signal in signals:
 
                 # old
                 # ocResponse_doc.id[:4],
-                ocResponse_dict.get('id')[:5]
+                ocResponse_dict.get('id')[:50]
             ]
             counter_oc +=1
 

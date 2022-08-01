@@ -15,6 +15,11 @@ exchange = ccxt.phemex({
 })
 # ~~~~~~~~
 print(f'vvvvvv{__file__}vvvvvvvvvvvvvvvvvvvvvvvvvvv')
+
+
+print('CCXT Version:', ccxt.__version__)
+
+
 #endregion
 
 # positions_list = exchange.fetch_positions("SNX/USD:USD")

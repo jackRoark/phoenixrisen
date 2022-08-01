@@ -12,7 +12,7 @@ db = firestore.client()
 
 print(__file__)
 
-thisCoin = "KNC"
+thisCoin = "APE"
 thisSymbol = thisCoin + "USD"
 
 # orderBy aa_ returns only aa_

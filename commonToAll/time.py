@@ -1,23 +1,35 @@
 import datetime, time
 spacetime = datetime.datetime.now().strftime('%y%m%d_%H%M_%S_%f_utc')
 spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
+spacetime = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
 spacetime = datetime.datetime.utcnow()
 # print("waiting...")
 # time.sleep(3)
-print(spacetime)
+print(time.time())
+print(int(time.time()*1000))
+print((time.time())*1000)
+print(int(time.time()*1000))
+print((int(time.time()))*1000)
+print(int((time.time())*1000))
 # quit()
 # from datetime import datetime
 # space = datetime.utcnow().isoformat(sep=' ', timespec='milliseconds')
 # print(space)
-
+print('------------------------')
+space = datetime.datetime.utcnow().timestamp()
+print(space)
+space = int(datetime.datetime.utcnow().timestamp())*1000
+print(space)
+space = int((datetime.datetime.utcnow().timestamp()))*1000
+print(space)
 
 # len = 10
 # seconds
 
 # len = 13
 # milliseconds 
-
-
+utc_epoch_in_milliseconds = int(datetime.datetime.utcnow().timestamp()*1000)
+print("utc_epoch_in_milliseconds:::", utc_epoch_in_milliseconds)
 
 import calendar, time, datetime
 import pandas as pd

@@ -100,10 +100,22 @@ def fn_orderCreate_response(request):
         lig_S      = 1.5912 #just for reference
         price_sl_S = tv_bandUpper
         price_tp_S = tv_bandLower
-        # trailing stop:
-        float__price_tp_L     = float(price_tp_L)
-        this_stopPxEp         = exchange.to_ep(float__price_tp_L, market)         # activation AND stop (until it goes above the pegOffsetValueEp)
-        this_pegOffsetValueEp = exchange.to_ep(-0.05 * float__price_tp_L, market) # xx atr below
+
+        # for trailing stops:```````````````````````````````````````````````````````````````````````````````````````````
+        atr_reverseEngineered = (float(price_tp_L) - float(close))/4
+        atr_factorForTS       = 2 
+        pegOffset_abs         = atr_reverseEngineered * atr_factorForTS
+
+        if long_EntrySLm_TPl:
+            activation            = (float(price_tp_L) - atr_reverseEngineered) # upperband-(atr*2) (push down the trigger)					
+            this_stopPxEp         = exchange.to_ep(activation, market)          # activation AND stop (until it goes above the pegOffsetValueEp)
+            this_pegOffsetValueEp = exchange.to_ep(-1 * pegOffset_abs, market)  # negative number 
+        elif short_EntrySLm_TPl:
+            activation            = (float(price_tp_S) + atr_reverseEngineered) # lowerband+(atr*2) (bring up the trigger)
+            this_stopPxEp         = exchange.to_ep(activation, market)          # activation AND stop (until it goes below the pegOffsetValueEp)
+            this_pegOffsetValueEp = exchange.to_ep( 1 * pegOffset_abs, market)  # positive number
+        else:
+            activation = 0
 
         # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #region: foo
@@ -125,12 +137,14 @@ def fn_orderCreate_response(request):
             # manually set if cross
             cross = True
             if cross:
-                setThisLev = 0
+                setThisLev = 100 # whatever. it will be overwritten with the next line
+                params = {"leverage": 0}
                 dict_optimalLev['marginUsedInstead'] = True
             else:
                 setThisLev = dict_optimalLev.get("newLev")
+                params = {"leverage": setThisLev}
 
-            thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
+            thisLeverageResponse = exchange.setLeverage(setThisLev, symbol, params)
             print("thisLeverageResponse: ", thisLeverageResponse)
         # ---------record lev -----------------------
             combinedJson['leverage'] = dict_optimalLev
@@ -145,7 +159,7 @@ def fn_orderCreate_response(request):
         # 1st insert (from order response)==============================================================================
         if long_EntrySLm_TPl:
             
-            # ``````````````````````````````````````````````sl``````````````````
+            # ``````````````````````````````````````````````sl``````````````long
             type   = "Market"
             side   =  "Buy"
             amount = amountContracts
@@ -153,7 +167,7 @@ def fn_orderCreate_response(request):
             params = {
                 'stopLossPrice': price_sl_L,
                 # DEP comingFrom + signalID
-                # 'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
+                'clOrdID': "an entry and a sl - long", 
                 "triggerType": lastOrMark
             }
             try:
@@ -166,27 +180,29 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
      
-            # ``````````````````````````````````````````````tp``````````````````
-            type   = "Limit"
-            side   =  "Sell"
-            amount = amountContracts
-            price  = price_tp_L
-            params = {
-                # 'clOrdID': "first_oc_TPl" + "_" + signalID,
-                "triggerType": lastOrMark, 
-                'closeOnTrigger': True
-            }
-            try:
-                thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
-            except Exception as e:
-                thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
-            # ``````````````````````````````````````````````trailing stop```````
+            # ``````````````````````````````````````````````tp``````````````long
+#region: foo
+            ###type   = "Limit"
+            ###side   =  "Sell"
+            ###amount = amountContracts
+            ###price  = price_tp_L
+            ###params = {
+            ###    # 'clOrdID': "first_oc_TPl" + "_" + signalID,
+            ###    "triggerType": lastOrMark, 
+            ###    'closeOnTrigger': True
+            ###}
+            ###try:
+            ###    thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            ###    fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
+            ###except Exception as e:
+            ###    thisErrorMessage = str(e)
+            ###    fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
+#endregion
+            # ``````````````````````````````````````trailing stop```````````long
             type   = "Stop" 
             side   =  "Sell"
             amount = 0 # had as amountContracts which didn't anchor the ts to 
-            # the open position 
+            # the open position (see saved telegram)
             price  = None # None if market, see stopPxEp below
             params = {
                 "triggerType": lastOrMark, 
@@ -194,22 +210,24 @@ def fn_orderCreate_response(request):
                 'closeOnTrigger': True,  
                 "pegPriceType": "TrailingTakeProfitPeg", 
                 "pegOffsetValueEp": this_pegOffsetValueEp,
-                "clOrdID": "a trailing stop",
+                "clOrdID": "a trailing stop - long",
             }
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TSl_long")
+                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TSm_long")
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TSl_long_ERROR", signalID, thisErrorMessage)
+                fn_firestoreInsert_error("first_oc_TSm_long_ERROR", signalID, thisErrorMessage)
         elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
+            
+            # ``````````````````````````````````````````````sl`````````````short
             type   = "Market"
             side   =  "Sell"
             amount = amountContracts
             price  = None # None if market, else price_entry
             params = {
                 'stopLossPrice': price_sl_S,
-                # 'clOrdID': "first_oc_EntrySLm" + "_" + signalID,
+                'clOrdID': "an entry and a sl - short",
                 "triggerType": lastOrMark
             }
             try:
@@ -221,21 +239,45 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
      
-            type   = "Limit"
+            # ``````````````````````````````````````````````tp`````````````short
+#region: foo
+            ###type   = "Limit"
+            ###side   =  "Buy"
+            ###amount = amountContracts
+            ###price  = price_tp_S
+            ###params = {
+            ###    # 'clOrdID': "first_oc_TPl" + "_" + signalID,
+            ###    "triggerType": lastOrMark, 
+            ###    'closeOnTrigger': True
+            ###}
+            ###try:
+            ###    thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            ###    fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
+            ###except Exception as e:
+            ###    thisErrorMessage = str(e)
+            ###    fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
+#endregion
+            # ``````````````````````````````````````trailing stop``````````short
+            type   = "Stop" 
             side   =  "Buy"
-            amount = amountContracts
-            price  = price_tp_S
+            amount = 0 # had as amountContracts which didn't anchor the ts to 
+            # the open position (see saved telegram)
+            price  = None # None if market, see stopPxEp below
             params = {
-                # 'clOrdID': "first_oc_TPl" + "_" + signalID,
                 "triggerType": lastOrMark, 
-                'closeOnTrigger': True
+                "stopPxEp": this_stopPxEp,
+                'closeOnTrigger': True,  
+                "pegPriceType": "TrailingTakeProfitPeg", 
+                "pegOffsetValueEp": this_pegOffsetValueEp,
+                "clOrdID": "a trailing stop - short",
             }
+            print(params)
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
+                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TSm_short")
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
+                fn_firestoreInsert_error("first_oc_TSm_short_ERROR", signalID, thisErrorMessage)
         else:
             # failed, fn_positionAlreadyOpen and fn_thisSideOpen=False are what 
             # end up here
@@ -244,7 +286,8 @@ def fn_orderCreate_response(request):
                                                    f'long_EntrySLm_TPl::{long_EntrySLm_TPl}\n' \
                                                    f'short_EntrySLm_TPl::{short_EntrySLm_TPl}\n' \
                                                    f'fn_positionAlreadyOpen: {str(fn_positionAlreadyOpen(symbol))}\n' \
-                                                   f"status: shortIsOpen::{fn_thisSideOpen('''shortIsOpen''', coin)}/longIsOpen::{fn_thisSideOpen('''longIsOpen''', coin)}\n"
+                                                   f"status: shortIsOpen::{fn_thisSideOpen('''shortIsOpen''', coin)}/longIsOpen::{fn_thisSideOpen('''longIsOpen''', coin)}\n"\
+                                                   f"activation::{activation}\n"
         # 2nd insert (from fetch)=======================================================================================
         # scnd_actveCond_sl & scnd_actveCond_tp~~~~~~~~~~~~~~
         # returns BOTH the stop and the limit

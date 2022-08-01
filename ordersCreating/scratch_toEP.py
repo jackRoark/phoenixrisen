@@ -31,8 +31,7 @@ side = 'buy'
 # order = exchange.create_order(symbol, type, side, contracts, None, stop_params) # open initial position with the 1.1 % stop los
 
 
-
-price_tp_L = "1.369"
+price_tp_L = "2.579"
 int__price_tp_L       = float(price_tp_L)
 print(int__price_tp_L)
 this_stopPxEp         = exchange.to_ep(int__price_tp_L, market)    
@@ -40,13 +39,20 @@ print(this_stopPxEp)
 
 print('ffffffffffffffffffffffffffffff')
 
+bandUpper = "21700"
+close     = "22150"
+bandLower = "22450"
+price_tp_L = bandUpper
 
-float__price_tp_L     = float(price_tp_L)
-this_stopPxEp         = exchange.to_ep(float__price_tp_L, market)         # activation AND stop (until it goes above the pegOffsetValueEp)
-this_pegOffsetValueEp = exchange.to_ep(-0.05 * float__price_tp_L, market) # xx atr below
-# this_stopPxEp         = int__price_tp_L         # activation AND stop (until it goes above the pegOffsetValueEp)
-# this_pegOffsetValueEp = -0.05 * int__price_tp_L # xx atr below
 
-print(f'float__price_tp_L    :::{float__price_tp_L    }'       )
-print(f'this_stopPxEp        :::{this_stopPxEp        }'       )
-print(f'this_pegOffsetValueEp:::{this_pegOffsetValueEp}'       )
+atr_reverseEngineered = (float(price_tp_L) - float(close))/4
+float__price_start    = (float(price_tp_L) + atr_reverseEngineered)
+this_stopPxEp         = exchange.to_ep(float__price_start, market)         # activation AND stop (until it goes above the pegOffsetValueEp)
+this_pegOffsetValueEp = exchange.to_ep(atr_reverseEngineered, market) 
+
+print(f'close                 :::{close    }'       )
+print(f'price_tp_L            :::{price_tp_L    }'       )
+print(f'atr_reverseEngineered :::{atr_reverseEngineered    }'       )
+print(f'float__price_start    :::{float__price_start    }'       )
+print(f'this_stopPxEp         :::{this_stopPxEp        }'       )
+print(f'this_pegOffsetValueEp :::{this_pegOffsetValueEp}'       )
