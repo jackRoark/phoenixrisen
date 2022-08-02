@@ -1,4 +1,4 @@
-# loopThroughFlatFile (see also (better): loopThroughListInFlatFile.py
+# loopThroughFlatFile (see also (better): loopThroughListInFlatFile.py)
 # this file was find/replaced comma with new line character, so each line has a '\n'
 # so you can use readlines()
 import re

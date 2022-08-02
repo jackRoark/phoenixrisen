@@ -46,7 +46,7 @@ def fn_firestoreInsert_error(comingFrom, signalID, errorMessage):
                 'errorMessage'   : errorMessage,
                 'serverTimestamp': firestore.SERVER_TIMESTAMP
                 })
-    # email then quit after first error
+# email then quit after first error
     thisSubject = f'error when creating order at {comingFrom}'
     mailResponse = send_simple_message(thisSubject, errorMessage).text
     quit()
