@@ -49,7 +49,7 @@ for kline in list_5minKlines:
             %s, %s, %s, %s
         )
         """, (kline[0]/1000, symbol, kline[1], kline[2]) )
-        # int was out of range so took off milliseconds^^^
+        # int was out of range so took off milliseconds instead of changing^^^
 
 connection.commit()
 '''

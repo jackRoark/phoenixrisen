@@ -33,7 +33,7 @@ markets = exchange.load_markets()
 symbol = 'LINKUSD'
 timeframe = '5m'
 since = 1655403300000 # 6/16/22 {2022-06-16 18:15:00}
-numberOfLines = 2000 # 6/17/22    1 day = 24 hours = 24*60 minutes = 24*60/5 5-min intervals = 288 (backwards:60/5*24) 2022-06-17 18:10:00
+numberOfLines = 10 # 6/17/22    1 day = 24 hours = 24*60 minutes = 24*60/5 5-min intervals = 288 (backwards:60/5*24) 2022-06-17 18:10:00
 limit = numberOfLines
     # 1728 (288*6) passes
     # 2016 (288*7) fails
@@ -43,7 +43,8 @@ params = {}
 
 # a list of lists is returned---------------------------------------------------
 list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, limit, params)
-# print(list_5minKlines)
+print(list_5minKlines)
+quit()
 # counter = 1
 # for kline in list_5minKlines:
 #     print(counter, kline)
@@ -58,6 +59,12 @@ print(df_5mmiKlines)
 
 thisRate = exchange.rateLimit
 print('thisRate:::', thisRate)
+
+
+
+
+
+
 
 
 
