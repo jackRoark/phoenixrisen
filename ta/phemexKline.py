@@ -43,8 +43,8 @@ params = {}
 
 # a list of lists is returned---------------------------------------------------
 list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, limit, params)
-print(list_5minKlines)
-quit()
+# print(list_5minKlines)
+# quit()
 # counter = 1
 # for kline in list_5minKlines:
 #     print(counter, kline)

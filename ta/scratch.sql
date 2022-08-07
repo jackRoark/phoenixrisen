@@ -1,13 +1,43 @@
-CREATE TABLE tb_link(
-    in_spacetime INT              NOT NULL,
-    dp_open      DOUBLE PRECISION NOT NULL,
-    dp_high      DOUBLE PRECISION NOT NULL,
-    dp_low       DOUBLE PRECISION NOT NULL,
-    dp_close     DOUBLE PRECISION NOT NULL,
-    in_volum    INT              NOT NULL
+/*
+stuff done on cli
+*/
+
+--1-----------------------------------------------------------------------------
+CREATE TABLE tb_ohlcv(
+    in_spacetime BIGINT           NOT NULL,
+    vc_coin      varchar(20)              ,
+    dp_open      DOUBLE PRECISION         ,
+    dp_high      DOUBLE PRECISION         ,
+    dp_low       DOUBLE PRECISION         ,
+    dp_close     DOUBLE PRECISION         ,
+    in_volume    INT                      
 );
-SELECT create_hypertable('tb_link','in_spacetime', chunk_time_interval => 86400000);
-CREATE INDEX ix_symbol_time ON tb_kleintest (tx_symbol, ut_spacetime DESC); skipped
-ALTER TABLE tb_link 
-RENAME COLUMN in_volum TO in_volume;
+--2-----------------------------------------------------------------------------
+-------create_hypertable(relation  , time_column_name, chunk_time_interval => asfd    , if_not_exists => TRUE);
+SELECT create_hypertable('tb_ohlcv', 'in_spacetime'  , chunk_time_interval => 86400000, if_not_exists => TRUE);
+--3-----------------------------------------------------------------------------
+CREATE INDEX ix_coin_spacetime  ON tb_ohlcv (vc_coin , in_spacetime DESC); 
+--4-----------------------------------------------------------------------------
+CREATE INDEX ix_close_spacetime ON tb_ohlcv (dp_close, in_spacetime DESC); 
+--------------------------------------------------------------------------------
+/*
+ALTER TABLE tb_link RENAME COLUMN in_volum TO in_volume;
 ALTER TABLE tb_link ALTER COLUMN in_spacetime TYPE bigint USING col_name::integer;
+-- format output
+to_timestamp(in_spacetime/1000)       ==> 2022-06-16 18:20:00+00
+to_timestamp(in_spacetime/1000)::date ==> 2022-06-16
+to_timestamp(in_spacetime/1000)::time ==> 18:15:00
+
+D:/_/gitRepos/phoenixRisen/ta/scratch.sql
+
+docker exec -it cn-timescaleDB psql -U postgres
+
+-- You can run a sql command file against a running postgres container via the one liner
+PS C:\WINDOWS\system32> 
+Get-Content  (read the output) pipe (and pipeline it through) 
+see PS> Get-Command cat
+or PS C:\WINDOWS\system32>get-comment cat
+cat D:/_/gitRepos/phoenixRisen/ta/scratch.sql | docker exec -i cn-timescaleDB psql -U postgres -d postgr
+then go back
+docker exec -it cn-timescaleDB psql -U postgres
+*/
