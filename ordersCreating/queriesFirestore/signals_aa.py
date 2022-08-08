@@ -32,8 +32,8 @@ print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #                  ||||||||||||||||||||||||||||||||||||||||||||| don't forget to look at != 24
 returnAll       = False
-howManyReturned = 100
-thisCoin        = "100lina"
+howManyReturned = 1000
+thisCoin        = "near"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -63,6 +63,7 @@ for signal in signals:
             # or  
             # signal.id[-7:-6] == "2"  #and #twenty-something (it's the 2 in tens digit of the day)
             # signal.id[-7:-5] == '22' #the 20th of the month
+        # signal.id              == 'NEAR_202207-2905'
             # )
         # signal.id              == 'MANA_220624-1735' #or
         # signal.id              == 'ASTR_240622-0351' or  

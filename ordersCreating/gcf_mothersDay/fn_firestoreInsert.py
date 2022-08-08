@@ -23,8 +23,8 @@ firebase_admin.initialize_app(cred, {
 })
 db = firestore.client()
 a = "allesKlar"
-import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+# import sys
+# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 from fns_misc import *
 
 
@@ -90,3 +90,21 @@ def fn_thisSideOpen(side, coin):
     
     # return thisBool
     return thisBoolText
+
+# for postgres tb_ohlcv
+def fn_listOfCoins(returnThisMany=129):
+    doc_ref = db.collection('status') \
+    .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
+    .limit(150) \
+    .get()
+
+    list_coinsForPostgres = []
+    cutThisManyFromTheBack = len(list_coinsForPostgres) - returnThisMany
+
+    for doc in doc_ref:  
+        # turn document snapshot into dict:
+        this_coin    = doc.id
+        list_coinsForPostgres.append(this_coin)
+
+    return list_coinsForPostgres[:-cutThisManyFromTheBack]
+    

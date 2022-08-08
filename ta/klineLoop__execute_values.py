@@ -7,6 +7,7 @@ from datetime import datetime as dt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 from fns_misc import *
+from fn_firestoreInsert import *
 from time import sleep
 
 # ccxt constants----------------------------------------------------------------
@@ -39,13 +40,15 @@ cursor = connection.cursor()
 #endregion
 
 # other constants for the loop--------------------------------------------------
-str_startDate0 = '21.09.01 00:00:00.000'
+str_startDate0 = '22.07.26 00:00:00.000'
 # str_endDate    = 'whatever it is now'
 # dt_endDate     = dt.strptime(str_endDate, "%m/%d/%y")
 ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)       
 ep_endDate     = int(dt.now().timestamp() * 1000)
 
-coins = ['btc', 'fil', 'woo']
+# coins = ['eth', 'btc', 'fil', 'woo']
+# coins = ['sol', 'xrp']
+coins = ['dot', 'dodo', 'xmr']
 
 # loop through each coin, reseting start date for each new coin=========================================================
 for coin in coins:
@@ -61,15 +64,16 @@ for coin in coins:
 
 
     # fetch, then insert, a batch for every 2000-line batch (10k-mins-worth)============================================
-    while ep_startDate < ep_endDate:
+    counter = 1
+    while ep_startDate < ep_endDate:# and counter < 5
         # (fetch) kline variables```````````````````````````````````````````````
         symbol    = thisSymbol
         timeframe = '5m'
         since     = ep_startDate 
-        numberOfKlines = 4 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
+        numberOfKlines = 2000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
                               # which is 10k min * 60 sec * 1000 milli = 
         params = {}
-        print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+        print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv', counter)
         print(f"fetch start :         <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
         print(f'    symbol::{symbol} len ::{len(list_5minKlines)}')
@@ -78,33 +82,41 @@ for coin in coins:
 
         # (insert) execute_values postgres variables ```````````````````````````
         sql_insertListOfLists = '''
-                INSERT INTO tb_link(
-                    in_spacetime, dp_open, dp_high, dp_low, dp_close, in_volume
+                INSERT INTO tb_ohlcv(
+                    in_spacetime, vc_coin, dp_open, dp_high, dp_low, dp_close, in_volume
                 )VALUES
-                    %s
+                   %s
                 '''
-        cur      = cursor
-        sql      = sql_insertListOfLists
-        argslist = list_5minKlines
-        template = "[[%s, %s, %s, %s, %s, %s]]"
+        cur       = cursor
+        sql       = sql_insertListOfLists # the injection-proof sql statement
+        argslist  = list_5minKlines       # the values
+        page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement
+        template  = "(%s, %s, %s, %s, %s, %s, %s)"
+        # template = "( %(in_spacetime)s,  AsIs('asfd'),  %(dp_open)s,  %(dp_high)s,  %(dp_low)s,  %(dp_close)s,  %(in_volume)s)"
+                #   "(     %(id)s, %(f1)s, 42)"
 
         print(f"execute_values start: <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        execute_values(cur, sql, argslist, template=None, page_size=100, fetch=False)
-        # execute_values(cur, sql, argslist, template)
+        # psycopg2.extras.execute_values(cur, sql, argslist, template=None, page_size=100, fetch=False)        
+        # execute_values(cur, sql, argslist) #least required (I added addtionalColumnValue)
+        execute_values(cur, sql, argslist, template, 5, False, coin)
+
         connection.commit()
         print(f"execute_values end  : <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
-
-        # dateadd (+10,000 min (2,000 lines @ 5 min))
-        # dt_startDate = dt_startDate + datetime.timedelta(minutes=15)
-        # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms)
-        lines2000 = 10000 * 60 * 1000
-        ep_startDate = ep_startDate + lines2000
-        print(f"______waiting 2 sec...<{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        sleep(2)
-        print(f"_done waiting 2 sec...<{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
+        
+        # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
+        # which is 10k min * 60 sec * 1000 milli = 
+        # dateadd (+10,000 min (2,000 lines @ 5 min))```````````````````````````
+        # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms); that's what we're adding
+        # lines2000 = 10000 * 60 * 1000 ----old
+        linesToAdd = numberOfKlines * 5 * 60 * 1000
+        # ep_startDate = ep_startDate + lines2000 ----old
+        ep_startDate = ep_startDate + linesToAdd
+        print(f".6 s, after increment <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
+        sleep(.6)
+        print(f".6 sec done waiting   <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         
         print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')
-        quit()
+        counter += 1
 
 
 """

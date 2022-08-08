@@ -22,8 +22,11 @@ status_documents = db.collection("status") \
 # |||||||||||||||||||||||||||||||||||
 doSingleCoinOnly = False
 thisCoin = 'eth'
+forPostgres = True
 
 list_statuses = []
+list_coinsForPostgres = []
+
 
 
 counter = 1
@@ -74,27 +77,32 @@ for status_doc in status_documents:
     #    counterInner +=1
 
 
-    # BY ALL
+    # BY ALL (from list to dataframe)
     # print(counter, status_doc.id,json_statuses)
 #endregion
 
     # either way (SO 31175223)    
     # list_statuses.append(tuple([this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen]))
-    list_statuses.append((this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen, this_cameFrom))
+    # list_statuses.append((this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen, this_cameFrom))
     counter +=1
 
+    if forPostgres:
+        list_coinsForPostgres.append(this_coin)
+    else:
+        df_statuses = pd.DataFrame(list_statuses)
+        df_statuses.columns = ["coin", "date", "cross21200", "longIsOpen", "shortIsOpen", "cameFrom"]
+    # df_statuses.sort_values(by="coin", inplace=True, ascending=True)
+    # df_statuses.to_csv("c:/temp/missingOne.csv")
+    # df_statuses.set_index('date', inplace=True)
+    # df_statuses.style.format({"date": lambda t: t.strftime("%m/%d/%Y")}) 
+    # df_statuses.date = df_statuses.date.dt.strftime('%m%d_%H:%M:%S.%f')
 
-df_statuses = pd.DataFrame(list_statuses)
-df_statuses.columns = ["coin", "date", "cross21200", "longIsOpen", "shortIsOpen", "cameFrom"]
-# df_statuses.sort_values(by="coin", inplace=True, ascending=True)
-# df_statuses.to_csv("c:/temp/missingOne.csv")
-# df_statuses.set_index('date', inplace=True)
-# df_statuses.style.format({"date": lambda t: t.strftime("%m/%d/%Y")}) 
-# df_statuses.date = df_statuses.date.dt.strftime('%m%d_%H:%M:%S.%f')
-
-if not doSingleCoinOnly:
+if not doSingleCoinOnly and not forPostgres:
     print(df_statuses) 
-
+if forPostgres:
+    print(len(list_coinsForPostgres[:-129]))
+    print(list_coinsForPostgres[:-129])
+    # ^^^ removed last 4: 'tomo', 'LUNA', 'BUB', 'dunnoYet'
 print("^^^^^^^^^^^^^^^^^^^^^^^^^^^", __file__, "^^^^^^^^^^^^^^^^^^^^^^^^^^^")
 
 
