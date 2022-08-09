@@ -40,7 +40,7 @@ cursor = connection.cursor()
 #endregion
 
 # other constants for the loop--------------------------------------------------
-str_startDate0 = '22.07.26 00:00:00.000'
+str_startDate0 = '19.06.01 00:00:00.000'
 # str_endDate    = 'whatever it is now'
 # dt_endDate     = dt.strptime(str_endDate, "%m/%d/%y")
 ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)       
@@ -48,7 +48,9 @@ ep_endDate     = int(dt.now().timestamp() * 1000)
 
 # coins = ['eth', 'btc', 'fil', 'woo']
 # coins = ['sol', 'xrp']
-coins = ['dot', 'dodo', 'xmr']
+# coins = ['dot', 'dodo', 'xmr']
+# coins = fn_listOfCoins()
+coins = ['btc', 'eth']
 
 # loop through each coin, reseting start date for each new coin=========================================================
 for coin in coins:
@@ -68,7 +70,7 @@ for coin in coins:
     while ep_startDate < ep_endDate:# and counter < 5
         # (fetch) kline variables```````````````````````````````````````````````
         symbol    = thisSymbol
-        timeframe = '5m'
+        timeframe = '1d'
         since     = ep_startDate 
         numberOfKlines = 2000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
                               # which is 10k min * 60 sec * 1000 milli = 
@@ -77,8 +79,8 @@ for coin in coins:
         print(f"fetch start :         <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
         print(f'    symbol::{symbol} len ::{len(list_5minKlines)}')
-        # print(list_5minKlines)
-        # quit()
+        print(list_5minKlines[0])
+        quit()
 
         # (insert) execute_values postgres variables ```````````````````````````
         sql_insertListOfLists = '''
@@ -98,9 +100,9 @@ for coin in coins:
         print(f"execute_values start: <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         # psycopg2.extras.execute_values(cur, sql, argslist, template=None, page_size=100, fetch=False)        
         # execute_values(cur, sql, argslist) #least required (I added addtionalColumnValue)
-        execute_values(cur, sql, argslist, template, 5, False, coin)
+        # execute_values(cur, sql, argslist, template, 5, False, coin)
 
-        connection.commit()
+        # connection.commit()
         print(f"execute_values end  : <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         
         # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
@@ -117,10 +119,9 @@ for coin in coins:
         
         print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')
         counter += 1
+        quit()
 
 
-"""
-need:
-fn get symbol from coin  
-    fn_phemexSymbolFromTVsymbol()
-fn get epoch milli from dateTimeSeconds """
+print(
+    f"done: {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}=========================================="
+    )
