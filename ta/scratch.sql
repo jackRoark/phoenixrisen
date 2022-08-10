@@ -20,7 +20,7 @@ CREATE INDEX ix_coin_spacetime  ON tb_ohlcv (vc_coin , in_spacetime DESC);
 --4-----------------------------------------------------------------------------
 CREATE INDEX ix_close_spacetime ON tb_ohlcv (dp_close, in_spacetime DESC); 
 --------------------------------------------------------------------------------
-/*
+/
 ALTER TABLE tb_link RENAME COLUMN in_volum TO in_volume;
 ALTER TABLE tb_link ALTER COLUMN in_spacetime TYPE bigint USING col_name::integer;
 -- format output
@@ -41,3 +41,64 @@ cat D:/_/gitRepos/phoenixRisen/ta/scratch.sql | docker exec -i cn-timescaleDB ps
 then go back
 docker exec -it cn-timescaleDB psql -U postgres
 */
+
+
+to_char(count(*), 'FM9,999,999')
+select min(in_spacetime) minST, vc_coin, min(to_timestamp(in_spacetime/1000))  from tb_ohlcv group by vc_coin order by minST limit 150;
+
+
+
+
+
+
+
+
+
+
+
+select oldest.<some_field> as old, 
+       newest.<some_field> as new  
+from
+  (select <some_column> from <some_table>
+    order by <some_field> limit 1)        as oldest,
+  (select <some_column> from <some_table> 
+    order by <some_field> desc limit 1)   as newest
+;
+
+select *, to_timestamp(in_spacetime/1000) from tb_link where dp_close > 18000
+order by in_spacetime asC limit 1000999;
+select
+
+(
+    SELECT 
+        *, to_timestamp(in_spacetime/1000)
+    FROM 
+        tb_link
+    WHERE 
+        dp_close > 18000
+    ORDER by 
+        in_spacetime ASC
+    LIMIT 3
+) as oldest,
+
+(
+    SELECT 
+        *, to_timestamp(in_spacetime/1000)
+    FROM 
+        tb_link
+    WHERE 
+        dp_close > 18000
+    ORDER by 
+        in_spacetime DESC
+    LIMIT 3
+) as newest
+;
+
+select oldest.in_spacetime, oldest.dp_close as old, 
+       newest.in_spacetime, oldest.dp_close as new  
+from
+  (select in_spacetime, dp_close from tb_link
+    order by in_spacetime limit 1)        as oldest,
+  (select in_spacetime, dp_close from tb_link 
+    order by in_spacetime desc limit 1)   as newest
+;

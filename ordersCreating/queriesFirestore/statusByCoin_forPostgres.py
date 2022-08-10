@@ -1,4 +1,6 @@
-# from statusByCoin for klineLoop__execute_values.py
+''' from statusByCoin for klineLoop__execute_values.py
+moved to fn_firestoreInsert
+'''
 import firebase_admin, json
 from firebase_admin import credentials
 from firebase_admin import firestore

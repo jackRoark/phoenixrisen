@@ -4,3 +4,4 @@ config.py
 #*.json
 __pycache__/
 #jsonReturned/
+venv_vectorbt/
