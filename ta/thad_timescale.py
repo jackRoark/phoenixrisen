@@ -32,9 +32,9 @@ list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, limit, params)
 print(list_5minKlines)
 quit()
 counter = 1
-'''for kline in list_5minKlines:
+for kline in list_5minKlines:
     print(counter, kline)
-    counter +=1'''
+    counter +=1'
 # put the whole list of 288 in a dataframe
 df_5mmiKlines = pd.DataFrame(list_5minKlines)
 df_5mmiKlines.columns = ["date", "open", "high", "low", "close", "volume"]

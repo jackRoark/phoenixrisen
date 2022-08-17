@@ -1,0 +1,89 @@
+/*
+
+
+my version of 
+C:\Users\newye\AppData\Roaming\Code\User\settings.json
+had to comment out:
+
+    "files.associations": {
+        "*.pgsql": "sql"
+    },
+    
+see also:
+C:\Users\newye\AppData\Roaming\Code\User\keybindings.json
+
+
+*/
+
+{
+    "update.mode": "manual",
+    "update.enableWindowsBackgroundUpdates": false,
+    "mssql.connections": [
+        {
+            "server": "{{put-server-name-here}}",
+            "database": "{{put-database-name-here}}",
+            "user": "{{put-username-here}}",
+            "password": ""
+        },
+        {
+            "server": "sn--atlantis-tillie.database.windows.net",
+            "database": "bhs_inventory1",
+            "authenticationType": "SqlLogin",
+            "user": "tillie",
+            "password": "",
+            "emptyPasswordInput": false,
+            "savePassword": true,
+            "profileName": "bhsInv"
+        },
+        {
+            "server": "sn--atlantis-tillie.database.windows.net,1433",
+            "database": "bhs_orderInfo1",
+            "authenticationType": "SqlLogin",
+            "user": "tillie",
+            "password": "",
+            "emptyPasswordInput": false,
+            "savePassword": true,
+            "profileName": "bhsOrd"
+        }
+    ],
+    "editor.minimap.enabled": false,
+    "diffEditor.renderSideBySide": false,
+    "terminal.integrated.shell.windows": "C:\\WINDOWS\\System32\\cmd.exe",
+    "editor.fontSize": 12,
+    "editor.rulers": [5    
+    ],
+    "editor.columnSelection": false,
+    "window.zoomLevel": 0,
+    "editor.snippetSuggestions": "top",
+    "editor.showFoldingControls": "always",
+    "editor.foldingHighlight": false,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "window.menuBarVisibility": "default",
+    "terminal.integrated.fontSize": 13,
+    "jupyter.alwaysTrustNotebooks": true,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "search.searchEditor.reusePriorSearchConfiguration": true,
+    "editor.fontFamily": "Consolas, 'Courier New', monospace",//Lucida Console, 
+    "terminal.integrated.automationShell.windows": "",
+    "workbench.activityBar.visible": true,
+    // "files.associations": {
+    //     "*.pgsql": "sql"
+    // },
+    "pgsql.connections": [
+    
+        {
+            "server": "{{put-server-name-here}}",
+            "database": "{{put-database-name-here}}",
+            "user": "{{put-username-here}}",
+            "password": "{{put-password-here}}"
+        }
+    
+        {
+            "server":   "{{127.0.0.1}}",
+            "database": "{{postgres}}",
+            "user":     "{{postgres}}",
+            "password": "{{p7432ttP}}"
+        }
+    ],
+}
