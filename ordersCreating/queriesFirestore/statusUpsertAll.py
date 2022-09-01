@@ -16,7 +16,7 @@ longIsOpen        = False
 shortIsOpen       = False             
 timeBarCloseUnix  = 0                  
 cross21200        = False            
-cameFrom          = "reset after fixing margin=cross" 
+cameFrom          = "reset after creating tb_txsClosedPNL" 
 
 counter = 1
 for coin in coinList.split(','):

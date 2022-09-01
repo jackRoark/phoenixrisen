@@ -1,0 +1,30 @@
+INSERT INTO tb_txsClosedPNL (
+    ts_opened ,    
+    ts_closed     ,
+    vc_symbol     ,
+    dp_priceOpen  ,
+    dp_priceClose ,
+    in_totalSize  ,
+    dp_pnlClosed  ,
+    dp_feeTrading ,
+    dp_feeFunding ,
+    dp_pnlRealised,
+    dp_ROI        
+)SELECT
+        ts_opened     ,
+        ts_closed     ,
+        REPLACE(vc_symbol, ' USD-Margin', ''),
+        dp_priceOpen  ,
+        dp_priceClose ,
+        in_totalSize  ,
+        CAST(REPLACE(dp_pnlClosed,   'USD', '') as double precision),
+        CAST(REPLACE(dp_feeTrading,  'USD', '') as double precision),
+        CAST(REPLACE(dp_feeFunding,  'USD', '') as double precision),
+        CAST(REPLACE(dp_pnlRealised, 'USD', '') as double precision),
+        TRUNC(CAST( REPLACE(dp_ROI, '%', '') as DECIMAL) /100.00, 4) 
+
+    FROM tb_txsClosedPNL_TEMP
+    
+ON CONFLICT DO NOTHING
+;
+

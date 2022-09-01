@@ -23,4 +23,7 @@ print(entries)
 print(exits.to_string())
 
 portfolio = vbt.Portfolio.from_signals(closing_prices, entries, exits, init_cash=10000) 
-portfolio.plot().show()
+# portfolio.plot().show()
+# print(portfolio.get_filled_close())
+wr = portfolio.trades.win_rate()
+print(wr)

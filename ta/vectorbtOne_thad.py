@@ -1,3 +1,8 @@
+''' the rsi part of 
+Vectorbt for beginners - Full Python Course
+
+'''
+
 import vectorbt as vbt
 import datetime 
 
@@ -8,8 +13,10 @@ end_date   = '2022-08-08 00:05:00+00:00'
 
 
 btc_price = vbt.YFData.download(
-        ['ADA-USD'],
-        # 'LINK-USD',
+        [
+        'ADA-USD',
+        'LINK-USD'
+        ],
         # missing_index ='drop', 
         start = start_date,
         end = end_date, 
@@ -31,6 +38,12 @@ exits   = thisRsiIndicator.rsi_crossed_above(70)
 portfolio = vbt.Portfolio.from_signals(btc_price, entries, exits, init_cash=20000) 
 
 # print(portfolio.stats())
-print(portfolio.total_profit())
+# print(portfolio.total_profit(), portfolio.trades.win_rate())
 # print(portfolio.trades())
 # portfolio.plot().show()
+
+wr = portfolio.trades.win_rate()
+# from this part: h-ttps://youtu.be/JOdEZMcvyac?t=5217
+wr_onlyLINK =wr[ wr.index.isin(["LINK-USD"], level="symbol")]
+print(wr)
+print(wr_onlyLINK)

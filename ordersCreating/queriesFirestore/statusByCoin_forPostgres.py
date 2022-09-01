@@ -15,7 +15,7 @@ status_documents = db.collection("status") \
 .get()
 
 list_coinsForPostgres = []
-cutThisManyFromTheBack = 130
+cutThisManyFromTheBack = 4
 
 for status_doc in status_documents:  
 

@@ -6,7 +6,7 @@ import pandas as pd
 # pd.set_option('display.max_colwidth', 150)
 # incoming data-----------------------------------------------------------------
 import config_ta
-import time
+# import time
 f = open("ta/SELECT.pgsql")
 psSql_select = f.read()
 f.close()

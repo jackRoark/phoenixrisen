@@ -56,7 +56,7 @@ def fn_orderCreate_response(request):
 
 
     elif tv_jsonOrigin == "all4":
-
+        quit()#just doing cross21200 at the moment, while I do tb_txsClosedPNL ta
         if tv_cross21200:
             # there was a 21-200 cross at the same time as the signal-->NEVER GONNA
             fn_updateCoinStatus(True, True, tv_timeBarCloseUnix, coin, tv_cross21200, tv_jsonOrigin)

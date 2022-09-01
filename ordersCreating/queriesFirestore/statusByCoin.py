@@ -22,7 +22,7 @@ status_documents = db.collection("status") \
 # |||||||||||||||||||||||||||||||||||
 doSingleCoinOnly = False
 thisCoin = 'eth'
-forPostgres = True
+forPostgres = False
 
 list_statuses = []
 list_coinsForPostgres = []
@@ -83,7 +83,7 @@ for status_doc in status_documents:
 
     # either way (SO 31175223)    
     # list_statuses.append(tuple([this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen]))
-    # list_statuses.append((this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen, this_cameFrom))
+    list_statuses.append((this_coin, this_date, this_cross21200, this_longIsOpen, this_shortIsOpen, this_cameFrom))
     counter +=1
 
     if forPostgres:
