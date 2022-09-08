@@ -6,9 +6,9 @@ from fn_firestoreInsert import *
 longIsOpen        = False            
 shortIsOpen       = False             
 timeBarCloseUnix  = 1              
-coin              = "MINA"    #uppercase  
+coin              = "ETH"    #uppercase  
 cross21200        = False            
-cameFrom          = "testing live after cross margin"          
+cameFrom          = "reset it after using it as a test"          
 
 updateResponse = fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom)
 # ^^ serverTimestamp is also updated in the fn ^^

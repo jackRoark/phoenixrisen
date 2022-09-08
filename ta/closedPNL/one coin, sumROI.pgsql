@@ -1,0 +1,27 @@
+SELECT 
+    vc_symbol,
+    ts_opened, ts_closed,
+    TRUNC(dp_roi::numeric * 100, 2) as "% PNL", 
+
+    TRUNC(
+                (
+                            (
+                            SELECT 
+                                SUM(dp_roi)
+                            FROM
+                                tb_txsClosedPNL
+                            WHERE
+                                vc_symbol = 'SUSHIUSD'
+                            AND
+                                ts_opened > '2022-07-01'
+                ) * 100)::numeric
+   , 2 ) as "total % ROI"
+FROM
+    tb_txsClosedPNL
+WHERE
+    vc_symbol = 'SUSHIUSD'
+AND
+    ts_opened > '2022-07-01'
+ORDER BY
+    dp_roi
+

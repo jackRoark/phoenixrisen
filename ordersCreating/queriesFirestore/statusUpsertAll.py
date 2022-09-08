@@ -15,8 +15,8 @@ coinList = f.read().replace('PHEMEX:','').replace('USDPERP','')
 longIsOpen        = False            
 shortIsOpen       = False             
 timeBarCloseUnix  = 0                  
-cross21200        = False            
-cameFrom          = "reset after creating tb_txsClosedPNL" 
+cross21200        = False               
+cameFrom          = "reset after opposite tb_txsClosedPNL" 
 
 counter = 1
 for coin in coinList.split(','):

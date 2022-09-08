@@ -12,4 +12,4 @@ AND
     /*
     
     SELECT * FROM tb_txsClosedPNL LIMIT 2
-    */ 
+    */

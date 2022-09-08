@@ -56,7 +56,9 @@ def fn_orderCreate_response(request):
 
 
     elif tv_jsonOrigin == "all4":
-        quit()#just doing cross21200 at the moment, while I do tb_txsClosedPNL ta
+        # return "just doing cross21200 at the moment, while I do tb_txsClosedPNL ta"
+        # quit()#just doing cross21200 at the moment, while I do tb_txsClosedPNL ta
+        # NEXT quit *after* fn_firestoreInsert_tv(signalID, combinedJson) 
         if tv_cross21200:
             # there was a 21-200 cross at the same time as the signal-->NEVER GONNA
             fn_updateCoinStatus(True, True, tv_timeBarCloseUnix, coin, tv_cross21200, tv_jsonOrigin)
@@ -72,11 +74,13 @@ def fn_orderCreate_response(request):
         market = exchange.market(symbol)
         tv__m_sr = jsonFromTV.get("m_sr") 
 
-        long_EntrySLm_TPl  = (True if "passedLong" in  tv__m_sr 
+        # long_EntrySLm_TPl  = 
+        short_EntrySLm_TPl  = (True if "passedLong" in  tv__m_sr 
                                     and not fn_positionAlreadyOpen(symbol) 
                                     and fn_thisSideOpen('''longIsOpen''', coin)
                                     else False)
-        short_EntrySLm_TPl = (True if "passedShort" in tv__m_sr 
+        # short_EntrySLm_TPl =
+        long_EntrySLm_TPl = (True if "passedShort" in tv__m_sr 
                                     and not fn_positionAlreadyOpen(symbol)
                                     and fn_thisSideOpen('''shortIsOpen''', coin)
                                     else False)
