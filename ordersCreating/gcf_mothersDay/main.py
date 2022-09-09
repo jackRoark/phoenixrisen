@@ -74,17 +74,14 @@ def fn_orderCreate_response(request):
         market = exchange.market(symbol)
         tv__m_sr = jsonFromTV.get("m_sr") 
 
-        # long_EntrySLm_TPl  = 
-        short_EntrySLm_TPl  = (True if "passedLong" in  tv__m_sr 
+        long_EntrySLm_TPl  = (True if "passedLong" in  tv__m_sr 
                                     and not fn_positionAlreadyOpen(symbol) 
                                     and fn_thisSideOpen('''longIsOpen''', coin)
                                     else False)
-        # short_EntrySLm_TPl =
-        long_EntrySLm_TPl = (True if "passedShort" in tv__m_sr 
+        short_EntrySLm_TPl = (True if "passedShort" in tv__m_sr 
                                     and not fn_positionAlreadyOpen(symbol)
                                     and fn_thisSideOpen('''shortIsOpen''', coin)
                                     else False)
-
 
         # orderCreate start ````````````````````````````````````````````````````````````````````````````````````````````
         # the rest of the vars
