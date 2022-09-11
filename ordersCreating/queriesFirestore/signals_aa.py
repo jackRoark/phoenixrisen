@@ -31,9 +31,9 @@ from fns_misc import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #                  ||||||||||||||||||||||||||||||||||||||||||||| don't forget to look at != 24
-returnAll       = True
+returnAll       = False
 howManyReturned = 500
-thisCoin        = "c98"
+thisCoin        = "100rvn"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -57,8 +57,8 @@ for signal in signals:
     if (
         # 2 > 1
         signal.id[-11:-9]      != "24"    
-        and
-        signal.get("m_sr")[:6] == 'passed' 
+        # and
+        # signal.get("m_sr")[:6] == 'passed' 
             and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)

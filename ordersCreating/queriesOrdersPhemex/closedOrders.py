@@ -10,6 +10,7 @@ import ccxt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 import config
+import json
 
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
@@ -20,7 +21,7 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-symbol = 'TRX/USD:USD'
+symbol = 'GALA/USD:USD'
 
 positions_list = exchange.fetchClosedOrders(symbol)
 
@@ -33,13 +34,13 @@ for position in positions_list:
           f'ordStatus  : {position["info"].get("ordStatus")}          \n' 
           f'orderID  : {position["info"].get("orderID")}          \n' 
         #   f'status/type ccxt : {position.get("status")}/{position.get("type")} \n' 
-        #   f'closedPnlEv: {int(position["info"].get("closedPnlEv"))/10000}        \n' 
+          f'closedPnlEv/10000: {int(position["info"].get("closedPnlEv"))/10000}        \n' 
         #   f'priceEp    : {int(position["info"].get("priceEp"))/10000}        \n' 
-        #   f'cumValueEv : {int(position["info"].get("cumValueEv"))/10000}        \n' 
+          f'cumValueEv/10000: {int(position["info"].get("cumValueEv"))/10000}        \n' 
         #   f'side       : {position["info"].get("side")}        \n' 
           )  
     # ...or print the whole json          
-    # json_string = json.dumps(position, indent = 4, sort_keys=True) 
-    # print(json_string)
+    json_string = json.dumps(position, indent = 4, sort_keys=True) 
+    print(json_string)
     counter += 1
 

@@ -3,7 +3,7 @@ implement execute_values in klineInsertLoop
 functionalize
 '''
 import config_ta
-from datetime import datetime as dt
+from datetime import datetime as dt, timezone
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 from fns_misc import *
@@ -40,14 +40,19 @@ cursor = connection.cursor()
 #endregion
 
 # other constants for the loop--------------------------------------------------
-str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
-ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
+# str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
+str_startDate0 = '22.08.08 19:00:00.000' #this should be the UTC time you want to start...
+# ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
 # ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
 # object is in local timezone. see SO 8777753
 ep_startDate0 = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').replace(tzinfo=timezone.utc).timestamp() * 1000)  
-ep_endDate    = int(dt.now().timestamp() * 1000)
+# ep_endDate    = int(dt.now().timestamp() * 1000)
 ep_endDate    = int(dt.now().replace(tzinfo=timezone.utc).timestamp() * 1000)
 
+# print(str_startDate0)
+# print(ep_startDate0)
+# print(ep_endDate   )
+# quit()
 # coins = ['eth', 'btc', 'fil', 'woo']
 # coins = ['sol', 'xrp']
 # coins = ['dot', 'dodo', 'xmr']
@@ -89,6 +94,7 @@ for coin in coins:
                     in_spacetime, vc_coin, dp_open, dp_high, dp_low, dp_close, in_volume
                 )VALUES
                    %s
+                ON CONFLICT DO NOTHING;
                 '''
         cur       = cursor
         sql       = sql_insertListOfLists # the injection-proof sql statement
@@ -114,8 +120,8 @@ for coin in coins:
         linesToAdd = numberOfKlines * 5 * 60 * 1000
         # ep_startDate = ep_startDate + lines2000 ----old
         ep_startDate = ep_startDate + linesToAdd
-        # print(f".6 s, after increment <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        sleep(.6)
+        print(f"5 s, after increment <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
+        sleep(5)
         # print(f".6 sec done waiting   <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         
         # print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')

@@ -10,13 +10,13 @@ from google.api_core.datetime_helpers import DatetimeWithNanoseconds
 print(__file__)
 
 # don't forget to import google api. see above
-endDate = DatetimeWithNanoseconds(2023,7, 26, 6, 21, 2, 926000, tzinfo=datetime.timezone.utc)
+endDate = DatetimeWithNanoseconds(2022,7, 26, 6, 21, 2, 926000, tzinfo=datetime.timezone.utc)
 
 
 error_documents = db.collection("errors") \
     .where('serverTimestamp', '>', endDate) \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(3) \
+    .limit(300) \
     .get()
 
 counter = 1

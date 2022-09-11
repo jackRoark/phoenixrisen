@@ -16,7 +16,7 @@ longIsOpen        = False
 shortIsOpen       = False             
 timeBarCloseUnix  = 0                  
 cross21200        = False               
-cameFrom          = "reset after opposite tb_txsClosedPNL" 
+cameFrom          = "reset after REMOVING opposite" 
 
 counter = 1
 for coin in coinList.split(','):

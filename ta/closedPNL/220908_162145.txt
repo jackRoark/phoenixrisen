@@ -1,0 +1,100 @@
+D:\_\gitRepos\phoenixRisen\ordersCreating\queriesFirestore\errors.py
+DaQOY2GuRHc7Fwq01YpS
+1 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11048,\"msg\":\"TE_BUY_SL_SHOULD_LT_BASE\",\"data\":null}",
+    "serverTimestamp": "2022-09-08 13:30:14.001000+00:00",
+    "signalID": "AR_220908-1330"
+}
+bLpYBnkUOOs3YshCrfz2
+2 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11048,\"msg\":\"TE_BUY_SL_SHOULD_LT_BASE\",\"data\":null}",
+    "serverTimestamp": "2022-09-08 13:25:21.776000+00:00",
+    "signalID": "AR_220908-1325"
+}
+5ZFhh8N1lRNDLBElG6Qd
+3 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11048,\"msg\":\"TE_BUY_SL_SHOULD_LT_BASE\",\"data\":null}",
+    "serverTimestamp": "2022-09-08 13:20:19.050000+00:00",
+    "signalID": "AR_220908-1320"
+}
+22GZqQY88F2LYItMNCIL
+7 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-09-08 12:55:11.703000+00:00",
+    "signalID": "REN_220908-1255"
+}
+aTAjhLFscuINGtllIzEO
+8 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11001,\"msg\":\"TE_NO_ENOUGH_AVAILABLE_BALANCE\",\"data\":null}",
+    "serverTimestamp": "2022-07-31 22:26:06.073000+00:00",
+    "signalID": "ATOM_220731-2225"
+}
+8r1YcCFKqyvHFsrDoDj1
+9 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11001,\"msg\":\"TE_NO_ENOUGH_AVAILABLE_BALANCE\",\"data\":null}",
+    "serverTimestamp": "2022-07-31 22:26:02.514000+00:00",
+    "signalID": "AXS_220731-2225"
+}
+gaanznNGU5kJamN4N3NN
+10 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11001,\"msg\":\"TE_NO_ENOUGH_AVAILABLE_BALANCE\",\"data\":null}",
+    "serverTimestamp": "2022-07-31 22:25:21.743000+00:00",
+    "signalID": "SRM_220731-2225"
+}
+D81H8KiGbFcSMbEG5lXa
+11 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11001,\"msg\":\"TE_NO_ENOUGH_AVAILABLE_BALANCE\",\"data\":null}",
+    "serverTimestamp": "2022-07-31 22:25:16.288000+00:00",
+    "signalID": "SOL_220731-2225"
+}
+sGT0pQTJ94uisBh34d1v
+21 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-07-31 11:16:04.258000+00:00",
+    "signalID": "REN_220731-1115"
+}
+vFquiIgR8jT4KX2jZfk0
+27 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-07-30 22:25:12.835000+00:00",
+    "signalID": "REN_220730-2225"
+}
+rDfjL8WeHHJsxKoRwbTw
+37 {
+    "comingFrom": "first_oc_EntrySLm_long_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-07-30 11:40:45.795000+00:00",
+    "signalID": "REN_220730-1140"
+}
+gCr9fXkHv0vSFYB0INXx
+46 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-07-29 16:25:07.183000+00:00",
+    "signalID": "REN_220729-1625"
+}
+ggbCK5OBCVxiUVlUz4ok
+59 {
+    "comingFrom": "first_oc_EntrySLm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11074,\"msg\":\"TE_POS_NOT_ZERO_CANNOT_ATTACH_TP_SL\",\"data\":null}",
+    "serverTimestamp": "2022-07-29 12:55:18.926000+00:00",
+    "signalID": "REN_220729-1255"
+}
+7T3P4oyFVtCuaT21JVGU
+69 {
+    "comingFrom": "first_oc_TSm_short_ERROR",
+    "errorMessage": "phemex {\"code\":11053,\"msg\":\"TE_PRICE_TOO_LARGE\",\"data\":null}",
+    "serverTimestamp": "2022-07-29 11:55:18.008000+00:00",
+    "signalID": "AR_220729-1155"
+}
+[Finished in 1.9s]

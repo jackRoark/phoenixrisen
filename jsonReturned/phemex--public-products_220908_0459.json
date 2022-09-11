@@ -1,0 +1,472 @@
+[
+    {
+        "info": {
+            "transactTimeNs": "1662561092345922332",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "41350",
+            "orderQty": "1",
+            "priceEp": "51650",
+            "execValueEv": "4135",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "130",
+            "ordType": "Market",
+            "execID": "5e5098f8-c2e5-5095-826f-cdd68eca6da6",
+            "orderID": "e7b22acd-50ff-4b97-a782-3723726d4bc5",
+            "clOrdID": "49ddca79-49b4-8aed-c647-d56860eea6b6",
+            "execStatus": "TakerFill"
+        },
+        "id": "5e5098f8-c2e5-5095-826f-cdd68eca6da6",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662561092345,
+        "datetime": "2022-09-07T14:31:32.345Z",
+        "order": "e7b22acd-50ff-4b97-a782-3723726d4bc5",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 4.135,
+        "amount": 1.0,
+        "cost": 4135.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662574535734163195",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "42350",
+            "orderQty": "1",
+            "priceEp": "41100",
+            "execValueEv": "4235",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "07250da5-1601-5b52-a99d-778939a4d9ff",
+            "orderID": "0fe19255-25bb-48bf-90cf-e4e5f4d4dddf",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "07250da5-1601-5b52-a99d-778939a4d9ff",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662574535734,
+        "datetime": "2022-09-07T18:15:35.734Z",
+        "order": "0fe19255-25bb-48bf-90cf-e4e5f4d4dddf",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 4.235,
+        "amount": 1.0,
+        "cost": 4235.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662575461305628112",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "42950",
+            "orderQty": "1",
+            "priceEp": "53650",
+            "execValueEv": "4295",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "-60",
+            "ordType": "Stop",
+            "execID": "734bef01-65c8-53ab-a1c7-551bb342b155",
+            "orderID": "38cafe40-734a-489a-a187-44392b29a85d",
+            "clOrdID": "38cafe40-734a-489a-a187-44392b29a85d",
+            "execStatus": "TakerFill"
+        },
+        "id": "734bef01-65c8-53ab-a1c7-551bb342b155",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662575461305,
+        "datetime": "2022-09-07T18:31:01.305Z",
+        "order": "38cafe40-734a-489a-a187-44392b29a85d",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 4.295,
+        "amount": 1.0,
+        "cost": 4295.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662576336262590055",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "42850",
+            "orderQty": "1",
+            "priceEp": "41600",
+            "execValueEv": "4285",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "73b110ae-2e79-510b-91ba-999d12af056f",
+            "orderID": "00520882-a1dd-4794-833a-cba3ce693db0",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "73b110ae-2e79-510b-91ba-999d12af056f",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662576336262,
+        "datetime": "2022-09-07T18:45:36.262Z",
+        "order": "00520882-a1dd-4794-833a-cba3ce693db0",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 4.285,
+        "amount": 1.0,
+        "cost": 4285.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662582079425022067",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "43750",
+            "orderQty": "1",
+            "priceEp": "54650",
+            "execValueEv": "4375",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "-90",
+            "ordType": "Stop",
+            "execID": "91d35de1-e06b-5103-bfe3-34660b44b653",
+            "orderID": "4821c895-9de2-4dc3-bb56-f2dc86d43a71",
+            "clOrdID": "4821c895-9de2-4dc3-bb56-f2dc86d43a71",
+            "execStatus": "TakerFill"
+        },
+        "id": "91d35de1-e06b-5103-bfe3-34660b44b653",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662582079425,
+        "datetime": "2022-09-07T20:21:19.425Z",
+        "order": "4821c895-9de2-4dc3-bb56-f2dc86d43a71",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 4.375,
+        "amount": 1.0,
+        "cost": 4375.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662582904420995596",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "43700",
+            "orderQty": "1",
+            "priceEp": "42450",
+            "execValueEv": "4370",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "9ab71ccb-ebb3-5915-ae46-8171aad2f605",
+            "orderID": "d28007b3-632b-4a93-a063-59a853eb369e",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "9ab71ccb-ebb3-5915-ae46-8171aad2f605",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662582904420,
+        "datetime": "2022-09-07T20:35:04.420Z",
+        "order": "d28007b3-632b-4a93-a063-59a853eb369e",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 4.37,
+        "amount": 1.0,
+        "cost": 4370.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662595670006941489",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "44500",
+            "orderQty": "1",
+            "priceEp": "55600",
+            "execValueEv": "4450",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "-80",
+            "ordType": "Stop",
+            "execID": "5b64689c-494c-5af1-98e9-99a0ed516324",
+            "orderID": "494b6a7b-5f09-4ad4-8102-eabadf73e9f2",
+            "clOrdID": "494b6a7b-5f09-4ad4-8102-eabadf73e9f2",
+            "execStatus": "TakerFill"
+        },
+        "id": "5b64689c-494c-5af1-98e9-99a0ed516324",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662595670006,
+        "datetime": "2022-09-08T00:07:50.006Z",
+        "order": "494b6a7b-5f09-4ad4-8102-eabadf73e9f2",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 4.45,
+        "amount": 1.0,
+        "cost": 4450.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662597012353403514",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "44750",
+            "orderQty": "1",
+            "priceEp": "43400",
+            "execValueEv": "4475",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "839a5fd1-243b-5008-8820-0ee63cf1f7be",
+            "orderID": "3bb93efb-841a-4127-9317-65b96cd4b9d4",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "839a5fd1-243b-5008-8820-0ee63cf1f7be",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662597012353,
+        "datetime": "2022-09-08T00:30:12.353Z",
+        "order": "3bb93efb-841a-4127-9317-65b96cd4b9d4",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 4.475,
+        "amount": 1.0,
+        "cost": 4475.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662624038389506806",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "45450",
+            "orderQty": "1",
+            "priceEp": "56800",
+            "execValueEv": "4545",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "-70",
+            "ordType": "Stop",
+            "execID": "f1bca22f-df71-5cf7-87c5-4b2b3c4fb11e",
+            "orderID": "1488bf46-e4e5-4057-941f-88ac0cef1328",
+            "clOrdID": "1488bf46-e4e5-4057-941f-88ac0cef1328",
+            "execStatus": "TakerFill"
+        },
+        "id": "f1bca22f-df71-5cf7-87c5-4b2b3c4fb11e",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662624038389,
+        "datetime": "2022-09-08T08:00:38.389Z",
+        "order": "1488bf46-e4e5-4057-941f-88ac0cef1328",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 4.545,
+        "amount": 1.0,
+        "cost": 4545.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662624929367968668",
+            "symbol": "NEARUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "45050",
+            "orderQty": "1",
+            "priceEp": "43750",
+            "execValueEv": "4505",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "f5b1d8ef-ec0a-5473-a5be-b37f52f626b7",
+            "orderID": "3ca7a477-6d1e-441e-9dac-a4b27e1f708e",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "f5b1d8ef-ec0a-5473-a5be-b37f52f626b7",
+        "symbol": "NEAR/USD:USD",
+        "timestamp": 1662624929367,
+        "datetime": "2022-09-08T08:15:29.367Z",
+        "order": "3ca7a477-6d1e-441e-9dac-a4b27e1f708e",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 4.505,
+        "amount": 1.0,
+        "cost": 4505.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    }
+]

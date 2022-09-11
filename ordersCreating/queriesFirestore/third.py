@@ -31,10 +31,10 @@ from time import sleep
 # ~~~~~~~~
 print(__file__)
 
-howManyReturned = 5
+howManyReturned = 100
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 returnAll    = False
-thisThisCoin = 'crv'
+thisThisCoin = 'gmt'
 # (see also != "24" below)
 if returnAll:
     # "dunnoYet"s will be determined later per iteration
@@ -64,7 +64,7 @@ else:
 counter_s = 1
 for signal in signals:    
     if (
-        signal.id[-11:-9]      == "24"    # and #I had done some tests with 24 as the year
+        signal.id[-11:-9]      != "24"    # and #I had done some tests with 24 as the year
         # signal.get("m_sr")[:6] == 'passed' and
             # (
             # signal.id[-7:-6]       == "3"      #and #thirty-something (it's the 3 in tens digit of the day)
@@ -173,8 +173,8 @@ for signal in signals:
         else:
             print("market was all set (" + lastStatus_market + ")")
 
-        print("NOT waiting 2 sec.....")
-        # sleep(2)
+        print(" waiting 2 sec.....")
+        sleep(2)
         
         if lastStatus_limit != "Filled" and lastStatus_limit != "Canceled" and lastStatus_limit != "dunnoYet":
             thisOrderResponse = exchange.fetchOrder(orderID_limit, thisSymbol)

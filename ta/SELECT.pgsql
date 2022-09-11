@@ -1,19 +1,26 @@
 SELECT 
-to_timestamp(in_spacetime/1000),
+-- to_timestamp(in_spacetime/1000),
     *
 FROM
     tb_ohlcv 
-WHERE(
-    vc_coin = 'ADA' OR 
-    vc_coin = 'XMR' OR
-    vc_coin = 'CHZ' )
-AND 
+WHERE
+    -- (
+--     vc_coin = 'ADA' OR 
+--     vc_coin = 'XMR' OR
+--     vc_coin = 'CHZ' )
+-- AND 
+    -- oldest date common to all coins (coinsStartDates.pgsql)
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-01-08 20:38:40.12-08') * 1000
+        '2022-05-30 09:15:00.00-00') * 1000
 AND 
-	in_spacetime < EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-08-08 20:38:40.12-08') * 1000
+    -- most recent date common to all coins (groupDate.pgsql)
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
+        -- '2022-05-30 09:15:00.00-00') * 1000
+        '2022-09-09 15:00:00.00-00') * 1000
 ORDER BY
-    in_spacetime ASC
--- LIMIT 100 
+    in_spacetime desc
+
+-- don't forget to turn this fucker off:
+LIMIT 1010
+-- and also extra date in SELECT
 ;

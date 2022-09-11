@@ -1,0 +1,190 @@
+[
+    {
+        "info": {
+            "transactTimeNs": "1662583217549317770",
+            "symbol": "GALAUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "491",
+            "orderQty": "1",
+            "priceEp": "477",
+            "execValueEv": "4910",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "6c5cc7ac-18dd-5472-a6ea-2d00f76893e0",
+            "orderID": "8ed43c57-ff87-44c0-a80d-e2f93186fd76",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "6c5cc7ac-18dd-5472-a6ea-2d00f76893e0",
+        "symbol": "GALA/USD:USD",
+        "timestamp": 1662583217549,
+        "datetime": "2022-09-07T20:40:17.549Z",
+        "order": "8ed43c57-ff87-44c0-a80d-e2f93186fd76",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.0491,
+        "amount": 1.0,
+        "cost": 4910.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662622585622324711",
+            "symbol": "GALAUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "482",
+            "orderQty": "1",
+            "priceEp": "602",
+            "execValueEv": "4820",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "1",
+            "closedPnlEv": "90",
+            "ordType": "Stop",
+            "execID": "fef09a8e-89fc-54cd-80ed-bdfb58230887",
+            "orderID": "df127323-0a5d-4f9f-ae31-1ddc9a1a2c84",
+            "clOrdID": "a trailing stop - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "fef09a8e-89fc-54cd-80ed-bdfb58230887",
+        "symbol": "GALA/USD:USD",
+        "timestamp": 1662622585622,
+        "datetime": "2022-09-08T07:36:25.622Z",
+        "order": "df127323-0a5d-4f9f-ae31-1ddc9a1a2c84",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.0482,
+        "amount": 1.0,
+        "cost": 4820.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662686416030322958",
+            "symbol": "GALAUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "496",
+            "orderQty": "1",
+            "priceEp": "482",
+            "execValueEv": "4960",
+            "feeRateEr": "60000",
+            "execFeeEv": "3",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "9c201d3e-090e-5883-b5f9-9502146568cc",
+            "orderID": "60bec76e-bb19-4a97-9940-125179b25115",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "9c201d3e-090e-5883-b5f9-9502146568cc",
+        "symbol": "GALA/USD:USD",
+        "timestamp": 1662686416030,
+        "datetime": "2022-09-09T01:20:16.030Z",
+        "order": "60bec76e-bb19-4a97-9940-125179b25115",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.0496,
+        "amount": 1.0,
+        "cost": 4960.0,
+        "fee": {
+            "cost": 3.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 3.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1662694478659304103",
+            "symbol": "GALAUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "1",
+            "execPriceEp": "501",
+            "orderQty": "1",
+            "priceEp": "626",
+            "execValueEv": "5010",
+            "feeRateEr": "60000",
+            "execFeeEv": "4",
+            "closedSize": "1",
+            "closedPnlEv": "-50",
+            "ordType": "Stop",
+            "execID": "f2fe7014-2e4d-563b-940a-0861cac7c0a4",
+            "orderID": "99e17c27-dff1-4a10-8883-2369e53773d5",
+            "clOrdID": "99e17c27-dff1-4a10-8883-2369e53773d5",
+            "execStatus": "TakerFill"
+        },
+        "id": "f2fe7014-2e4d-563b-940a-0861cac7c0a4",
+        "symbol": "GALA/USD:USD",
+        "timestamp": 1662694478659,
+        "datetime": "2022-09-09T03:34:38.659Z",
+        "order": "99e17c27-dff1-4a10-8883-2369e53773d5",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.0501,
+        "amount": 1.0,
+        "cost": 5010.0,
+        "fee": {
+            "cost": 4.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 4.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    }
+]

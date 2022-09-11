@@ -155,7 +155,8 @@ def fn_orderCreate_response(request):
         # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
         # and leverage included
         fn_firestoreInsert_tv(signalID, combinedJson) 
-        
+        # stopping the madness
+        # quit()
 
         # 1st insert (from order response)==============================================================================
         if long_EntrySLm_TPl:

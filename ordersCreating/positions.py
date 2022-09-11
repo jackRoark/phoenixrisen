@@ -47,8 +47,8 @@ for position in positions_QQQQ:
         if position["info"].get("riskLimit") != "500000.00000000":
             print("look at the risklimit from above!")
         # ...or print the whole json          
-        # json_string = json.dumps(position, indent = 4, sort_keys=True) 
-        # print(json_string)
+        json_string = json.dumps(position, indent = 4, sort_keys=True) 
+        print(json_string)
         counter += 1
 
 
