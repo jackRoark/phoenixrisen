@@ -1,6 +1,6 @@
 #  87-How to use combinations in vectorbt---------------------------------------
 import pandas as pd
-# pd.set_option('display.max_rows', 300)
+pd.set_option('display.max_rows', 11)
 import numpy as np
 import vectorbt as vbt
 import pandas_ta as ta
@@ -22,11 +22,11 @@ df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 # MY data-----------------------------------------------------------------------
 data = df_ohlcv.copy().\
             groupby('vc_coin')['dp_close']\
-                .resample('5min')\
+                .resample('10min')\
                 .last()\
                 .unstack()\
                 .T 
-# HIS data----------------------------------------------------------------------
+# his data----------------------------------------------------------------------
 # dataset = pd.read_csv('ta/dataset_5m_180day_tickers.csv' , index_col=0)
 # dataset.index = pd.to_datetime(dataset.index)
 # data = dataset.copy().\

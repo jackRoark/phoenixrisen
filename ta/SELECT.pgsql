@@ -21,6 +21,6 @@ ORDER BY
     in_spacetime desc
 
 -- don't forget to turn this fucker off:
-LIMIT 1010
+LIMIT 101
 -- and also extra date in SELECT
 ;

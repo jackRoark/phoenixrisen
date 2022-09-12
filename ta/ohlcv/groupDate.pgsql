@@ -1,7 +1,7 @@
 /*what was the last date that was not completed, iow, not all 129 coins exist 
 for that date
 (don't include each coin's respective first day, since I was off by 4 hours when
-I first begain populating this db. refer to coinsStartDates.pgsql)
+I first began populating this db. refer to coinsStartDates.pgsql)
 */
 -- just to see the incomplete ones----------------------------------------------
 /*
