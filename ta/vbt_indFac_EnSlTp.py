@@ -31,93 +31,98 @@ df_ohlcv_close = df_ohlcv.copy().\
 #endregion
 
 # the function 11111111111111111111111111111111111111111111111111111111111111111
-def fn_10021deltaPercent(in_close, pn_deltaPercent, pn_emaFastLen):
-    print(in_close[-10])
-    ema_100pre = vbt.MA.run(in_close, 100).ma.tail(10)
-    ema_100 = vbt.MA.run(in_close, 100).ma.to_numpy()[-10:]
-    emaFast = vbt.MA.run(in_close, pn_emaFastLen).ma.to_numpy()[-10:]
-    print("ema_100pre")
-    print(ema_100pre)
+def fn_10021deltaPercent(close, deltaPercent, emaFastLen):
+    print("df_ohlcv_closevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    print(df_ohlcv_close)
+    ema_100 = vbt.MA.run(close, 100).ma.to_numpy()
+    emaFast = vbt.MA.run(close, emaFastLen).ma.to_numpy()
     print("ema_100")
     print(ema_100)
+    print("ema_100 shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    print(ema_100.shape)
     print("emaFast")
     print(emaFast)
-    # quit()
+    print("emaFast shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    print(emaFast.shape)
+
     # Percentage Increase = [ (Final Value - Starting Value) / |Starting Value| ] × 100
-    # pi                   = ((emaFast      - ema_100)       / ema_100)           * 100
+    # pi = ((emaFast - ema_100) / ema_100) * 100
     finalMinusStarting = np.subtract(emaFast, ema_100)
-    # startingAbsolute = np.absolute(ema_100)
-    fDividedByS = np.divide(finalMinusStarting, ema_100)
-    pi          = np.multiply(fDividedByS, 100)[-10:]
+    startingAbsolute = np.absolute(ema_100)
+    fDividedByS = np.divide(finalMinusStarting, startingAbsolute)
+    pi = np.multiply(fDividedByS, 100)
     print("pi")
     print(pi)
-    deltaPercent_bool = np.where(pi > pn_deltaPercent, 1, 0)
-    deltaPercent_bool = np.where(pi < pn_deltaPercent, -1, 0)
-    # return deltaPercent_bool
-    print(deltaPercent_bool[-100:])
-    return 1
-# print(fn_10021deltaPercent(in_close, 0.5, 21))
+    print("pi shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    print(pi.shape)
+    deltaPercent_bool = np.where(pi > deltaPercent,  1, 0)
+    deltaPercent_bool = np.where(pi < deltaPercent, -1, 0)
+    return deltaPercent_bool
+# print(fn_10021deltaPercent(0.5, 21))
 
 # IndicatorFactory (what to pass into the fn)22222222222222222222222222222222222
 # 
 ind_10021deltaPercent = vbt.IndicatorFactory(
     class_name="cn_10021deltaPercent",
     short_name="sn_10021deltaPercent",
-    input_names=["in_close"],
-    param_names=["pn_deltaPercent", "pn_emaFastLen"],
+    input_names=["close"],
+    param_names=["deltaPercent","emaFastLen"],
     output_names=["on_signal"]
 ).from_apply_func(
     fn_10021deltaPercent, 
-    pn_deltaPercent = 0.5, 
-    pn_emaFastLen = 21
+    deltaPercent = 0.5, 
+    emaFastLen = 21
 )
 
 # run indicator, get results for entries/exits 333333333333333333333333333333333
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
-    pn_deltaPercent = [0.5], 
-    pn_emaFastLen = [21],
+    deltaPercent = [0.5], 
+    emaFastLen = [21],
     param_product=True
 )
 
+print("results.on_signalvvvvvvvvvvvvvvvvvvvvvvvvv")
 print(results.on_signal)
-quit()
+
+# create entries/exits 444444444444444444444444444444444444444444444444444444444
+entries         = results.on_signal ==  1
+short_entries   = results.on_signal == -1
 
 
-# '''
-
-# # create entries/exits 444444444444444444444444444444444444444444444444444444444
-# entries = thisRsiIndicator.rsi_crossed_below(30)
-# exits   = thisRsiIndicator.rsi_crossed_above(70)
+print("entries/short_entries vvvvvvvvvvvvvvvvvvvvvvvvv")
+print(entries      )
+print(short_entries)
 
 
-
-
-# pf = vbt.Portfolio.from_signals(
-#         df_ohlcv_close, 
-#         entries, 
-#         exits,
-#         # short_entries, 
-#         # short_exits,
-# #         # sl_stop=0.005,
-# #         # tp_stop=0.001, 
+pf = vbt.Portfolio.from_signals(
+        df_ohlcv_close, 
+        entries, 
+        # exits,
+        short_entries, 
+        # short_exits,
+        sl_stop=0.005,
+        tp_stop=0.001
         
-# #         # fixed_fees=
+#         # fixed_fees=
 
-# #         # sl_stop
-# #         # sl_trail
-# #         # tp_stop
-# #         # stop_entry_price
-# #         # stop_exit_price
-# #         # upon_stop_exit
-# #         # upon_stop_update 
+#         # sl_stop
+#         # sl_trail
+#         # tp_stop
+#         # stop_entry_price
+#         # stop_exit_price
+#         # upon_stop_exit
+#         # upon_stop_update 
 #    adjust_sl_func_nb=no_adjust_sl_func_nb,
 #     adjust_sl_args=(),
 #     adjust_tp_func_nb=no_adjust_tp_func_nb,
 #     adjust_tp_args=(),
-# #         ) 
-
-# # # pf.plot().show()
+        ) 
+print("pf.total_return()")
+print(pf.total_return())
+print("'pf.stats(metrics=['total_return', 'win_rate'], column=1)'")
+print(pf.stats(metrics=['total_return', 'win_rate'], column=1))
+# pf.plot_orders(column=1).show()
 
 # # print(datetime.datetime.utcnow(), flush=True)
 # # print("waiting...")
