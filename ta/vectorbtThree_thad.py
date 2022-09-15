@@ -56,7 +56,7 @@ pf = vbt.Portfolio.from_signals(
         tp_stop=0.001) 
 
 # pf.plot().show()
-print(f'pf.trades.winning.count():::{pf.trades.winning.count()}')
+# print(f'pf.trades.winning.count():::{pf.trades.winning.count()}')
 someEntries = pf.entry_trades.records_readable
 someExits   = pf.exit_trades.records_readable
 # ^^^^^same thing
@@ -64,7 +64,7 @@ someExits   = pf.exit_trades.records_readable
 # print(pf.positions.records_readable)
 # what about portfolio.orders()?
 # print(f'len(pf.orders()) {len(pf.orders())}')
-print(f'pf.orders.buy.count():::{pf.orders.buy.count()}')
-
-
+# print(f'pf.orders.buy.count():::{pf.orders.buy.count()}')
+# print(pf.orders.records_readable)
+print(pf.stats(metrics=['sharpe_ratio', 'sortino_ratio'], column=10))
 # entry, tp, sl, fees

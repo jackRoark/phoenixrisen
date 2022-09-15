@@ -8,6 +8,8 @@ import numpy as np
 import datetime, time
 import talib 
 import config_ta
+print("waiting...")
+print(datetime.datetime.utcnow(), flush=True)
 # SELECT_4months
 f = open("ta/SELECT.pgsql")
 psSql_select = f.read()
@@ -32,25 +34,17 @@ df_ohlcv_close = df_ohlcv.copy().\
 
 # the function 11111111111111111111111111111111111111111111111111111111111111111
 def fn_10021deltaPercent(close, deltaPercent, emaFastLen):
-    print("df_ohlcv_closevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    print(df_ohlcv_close)
+    # print("df_ohlcv_closevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    # print(df_ohlcv_close)
     ema_100 = vbt.MA.run(close, 100).ma.to_numpy()
-    emaFast = vbt.MA.run(close, emaFastLen).ma.to_numpy()
-    print("ema_100")
-    print(ema_100)
-    print("ema_100 shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    print(ema_100.shape)
-    print("emaFast")
-    print(emaFast)
-    print("emaFast shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    print(emaFast.shape)
+    emaFast = vbt.MA.run(close, 100).ma.to_numpy()
 
     # Percentage Increase = [ (Final Value - Starting Value) / |Starting Value| ] × 100
-    # pi = ((emaFast - ema_100) / ema_100) * 100
-    finalMinusStarting = np.subtract(emaFast, ema_100)
-    startingAbsolute = np.absolute(ema_100)
-    fDividedByS = np.divide(finalMinusStarting, startingAbsolute)
-    pi = np.multiply(fDividedByS, 100)
+    pi = ((emaFast - ema_100) / ema_100) * 100
+    # finalMinusStarting = np.subtract(emaFast, ema_100)
+    # startingAbsolute = np.absolute(ema_100)
+    # fDividedByS = np.divide(finalMinusStarting, startingAbsolute)
+    # pi = np.multiply(fDividedByS, 100)
     print("pi")
     print(pi)
     print("pi shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
@@ -58,13 +52,13 @@ def fn_10021deltaPercent(close, deltaPercent, emaFastLen):
     deltaPercent_bool = np.where(pi > deltaPercent,  1, 0)
     deltaPercent_bool = np.where(pi < deltaPercent, -1, 0)
     return deltaPercent_bool
-# print(fn_10021deltaPercent(0.5, 21))
+# print(fn_10021deltaPercent(16.82, 0.5, 21))
 
 # IndicatorFactory (what to pass into the fn)22222222222222222222222222222222222
 # 
 ind_10021deltaPercent = vbt.IndicatorFactory(
     class_name="cn_10021deltaPercent",
-    short_name="sn_10021deltaPercent",
+    short_name="sn",
     input_names=["close"],
     param_names=["deltaPercent","emaFastLen"],
     output_names=["on_signal"]
@@ -77,8 +71,8 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 # run indicator, get results for entries/exits 333333333333333333333333333333333
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
-    deltaPercent = [0.5], 
-    emaFastLen = [21],
+    deltaPercent = [1.0, 0.5, 0.2, 0.1], 
+    emaFastLen = [9, 21, 55],
     param_product=True
 )
 
@@ -97,12 +91,12 @@ print(short_entries)
 
 pf = vbt.Portfolio.from_signals(
         df_ohlcv_close, 
-        entries, 
-        # exits,
-        short_entries, 
-        # short_exits,
-        sl_stop=0.005,
-        tp_stop=0.001
+        entries = entries, 
+        exits = False,
+        short_entries = short_entries, 
+        short_exits = False,
+        sl_stop=0.10,
+        tp_stop=0.10
         
 #         # fixed_fees=
 
@@ -118,27 +112,28 @@ pf = vbt.Portfolio.from_signals(
 #     adjust_tp_func_nb=no_adjust_tp_func_nb,
 #     adjust_tp_args=(),
         ) 
-print("pf.total_return()")
-print(pf.total_return())
-print("'pf.stats(metrics=['total_return', 'win_rate'], column=1)'")
-print(pf.stats(metrics=['total_return', 'win_rate'], column=1))
-# pf.plot_orders(column=1).show()
+print("pf.total_return()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv") #ok
+pf.total_return().sort_values()
+print(pf.total_return()) #ok
+# print("'pf.stats(metrics=['total_return', 'win_rate'], column=1)'") #ok
+# print(pf.stats(metrics=['total_return', 'win_rate'], column=1)) #ok
+print(pf.stats(column=0)) #ok
+# pf.plot_trades(column=0))
+# pf.plot(column=0).show() #nope
+# pf.plot_orders(column=1).show() #nope
 
-# # print(datetime.datetime.utcnow(), flush=True)
-# # print("waiting...")
+
+# pf[0].qs.plot_snapshot(column=0)
+
+
+
+
+
 # # # print(pf.stats(column=10))
 # # print(pf.stats(agg_func=None))
-# # print(datetime.datetime.utcnow())
+print(datetime.datetime.utcnow())
 
 
-
-
-# # a=1
-# # a
-
-
-
-# # # quit()
 
 # # # entry, tp, sl, fees
 # ---
