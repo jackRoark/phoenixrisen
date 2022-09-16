@@ -36,10 +36,10 @@ data = df_ohlcv.copy().\
 #     .unstack()\
 #     .T
 
-# print(data.head())
-# print(data.tail())
+print(data.head())
+print(data.tail())
 print(data)
-quit()
+# quit()
 
 grid = np.arange(10,250, 10)
 # print(grid)

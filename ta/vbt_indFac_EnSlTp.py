@@ -9,7 +9,7 @@ import datetime, time
 import talib 
 import config_ta
 print("waiting...")
-print(datetime.datetime.utcnow(), flush=True)
+print("start", datetime.datetime.utcnow(), flush=True)
 # SELECT_4months
 f = open("ta/SELECT.pgsql")
 psSql_select = f.read()
@@ -34,34 +34,31 @@ df_ohlcv_close = df_ohlcv.copy().\
 
 # the function 11111111111111111111111111111111111111111111111111111111111111111
 def fn_10021deltaPercent(close, deltaPercent, emaFastLen):
-    # print("df_ohlcv_closevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    # print(df_ohlcv_close)
     ema_100 = vbt.MA.run(close, 100).ma.to_numpy()
-    emaFast = vbt.MA.run(close, 100).ma.to_numpy()
+    emaFast = vbt.MA.run(close, emaFastLen).ma.to_numpy()
 
     # Percentage Increase = [ (Final Value - Starting Value) / |Starting Value| ] × 100
     pi = ((emaFast - ema_100) / ema_100) * 100
-    # finalMinusStarting = np.subtract(emaFast, ema_100)
-    # startingAbsolute = np.absolute(ema_100)
-    # fDividedByS = np.divide(finalMinusStarting, startingAbsolute)
-    # pi = np.multiply(fDividedByS, 100)
-    print("pi")
-    print(pi)
-    print("pi shape vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    print(pi.shape)
-    deltaPercent_bool = np.where(pi > deltaPercent,  1, 0)
-    deltaPercent_bool = np.where(pi < deltaPercent, -1, 0)
-    return deltaPercent_bool
-# print(fn_10021deltaPercent(16.82, 0.5, 21))
+    # roll 1 forward via y-axis to get previous date
+    piRoll = np.roll(pi, 1, axis=0)
+
+    # crossOver = piRoll < deltaPercent < pi:
+    crossed = np.where( (piRoll <  deltaPercent) & ( deltaPercent < pi), 1, 0)
+    # crossUnder:
+    crossed = np.where( (piRoll > -deltaPercent) & (-deltaPercent > pi), -1, crossed)
+
+    return crossed
+    # return pi, piRoll, crossed
+# print(fn_10021deltaPercent(df_ohlcv_close, 0.05, 21))
+# quit()
 
 # IndicatorFactory (what to pass into the fn)22222222222222222222222222222222222
-# 
 ind_10021deltaPercent = vbt.IndicatorFactory(
     class_name="cn_10021deltaPercent",
     short_name="sn",
     input_names=["close"],
     param_names=["deltaPercent","emaFastLen"],
-    output_names=["on_signal"]
+    output_names=["crossed"]
 ).from_apply_func(
     fn_10021deltaPercent, 
     deltaPercent = 0.5, 
@@ -71,22 +68,24 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 # run indicator, get results for entries/exits 333333333333333333333333333333333
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
-    deltaPercent = [1.0, 0.5, 0.2, 0.1], 
-    emaFastLen = [9, 21, 55],
+    # force defaults-------
+    # deltaPercent = [1.0, 0.5], #[1.0, 0.5, 0.2, 0.1]
+    # emaFastLen = [21, 55], #[9, 21, 55]
     param_product=True
 )
 
-print("results.on_signalvvvvvvvvvvvvvvvvvvvvvvvvv")
-print(results.on_signal)
+# print("results.on_signalvvvvvvvvvvvvvvvvvvvvvvvvv")
+# print(results.crossed)
 
 # create entries/exits 444444444444444444444444444444444444444444444444444444444
-entries         = results.on_signal ==  1
-short_entries   = results.on_signal == -1
-
-
-print("entries/short_entries vvvvvvvvvvvvvvvvvvvvvvvvv")
-print(entries      )
-print(short_entries)
+# crossover
+entries         = results.crossed ==  1
+short_entries   = results.crossed == -1
+# print("entries/short_entries vvvvvvvvvvvvvvvvvvvvvvvvv")
+# print(entries)
+# print(short_entries)
+entries.to_csv('c:/temp/entries.csv')
+short_entries.to_csv('c:/temp/short_entries.csv', '\t')
 
 
 pf = vbt.Portfolio.from_signals(
@@ -95,45 +94,65 @@ pf = vbt.Portfolio.from_signals(
         exits = False,
         short_entries = short_entries, 
         short_exits = False,
-        sl_stop=0.10,
-        tp_stop=0.10
-        
+        tp_stop=0.05,
+        sl_stop=0.02,
+        upon_opposite_entry='ignore'
+
 #         # fixed_fees=
 
-#         # sl_stop
-#         # sl_trail
-#         # tp_stop
 #         # stop_entry_price
 #         # stop_exit_price
 #         # upon_stop_exit
 #         # upon_stop_update 
-#    adjust_sl_func_nb=no_adjust_sl_func_nb,
-#     adjust_sl_args=(),
-#     adjust_tp_func_nb=no_adjust_tp_func_nb,
-#     adjust_tp_args=(),
-        ) 
-print("pf.total_return()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv") #ok
-pf.total_return().sort_values()
-print(pf.total_return()) #ok
-# print("'pf.stats(metrics=['total_return', 'win_rate'], column=1)'") #ok
-# print(pf.stats(metrics=['total_return', 'win_rate'], column=1)) #ok
-print(pf.stats(column=0)) #ok
-# pf.plot_trades(column=0))
-# pf.plot(column=0).show() #nope
-# pf.plot_orders(column=1).show() #nope
+#       adjust_sl_func_nb=no_adjust_sl_func_nb,
+#       adjust_sl_args=(),
+#       adjust_tp_func_nb=no_adjust_tp_func_nb,
+#       adjust_tp_args=(),
+    ) 
 
+# pf stats----------------------------------------------------------------------
+print(pf.stats(column=0))
+print(pf.stats(metrics=['total_return', 
+                        'win_rate' ,
+                        'profit_factor'
+                        ], column=0)) #ok
 
-# pf[0].qs.plot_snapshot(column=0)
+# pf trades stats---------------------------------------------------------------                  
+print(pf.orders.stats(column=0))
+print(pf.orders.stats(metrics=['total_records', 
+                        'total_buy_orders' ,
+                        'total_sell_orders'
+                        ], column=0)) #ok
 
-
-
-
-
-# # # print(pf.stats(column=10))
-# # print(pf.stats(agg_func=None))
-print(datetime.datetime.utcnow())
+# write both stats to file
 
 
 
+# charts------------------------------------------------------------------------
+lWx = 'width=1920, height=951'
+pf2 = pf[pf.total_return().idxmax()]#  coin-specific
+# 3 )ord,pnl,cum)
+pf2.plot().update_layout(lWx).show() 
+# boxes
+pf2.plot_trades().update_layout(width=1720, height=851).show() 
+
+
+# lists: entry/exits/trades/positions/orders (closedPNL)------------------------
+
+df_tradesList   = pf.entry_trades.records_readable
+df_positionList = pf.positions.records_readable
+df_tradesList.to_csv('c:/temp/trades.csv')
+df_positionList.to_csv('c:/temp/positions.csv')
+
+
+
+
+
+
+
+
+
+
+print("end:::", datetime.datetime.utcnow())
 # # # entry, tp, sl, fees
 # ---

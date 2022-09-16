@@ -5,9 +5,11 @@ FROM
     tb_ohlcv 
 WHERE
     (
-    vc_coin = '1000000NFT' OR 
+    -- vc_coin = '1000000NFT' 
+    -- OR 
 --     vc_coin = 'XMR' OR
-    vc_coin = 'ZEN' )
+    vc_coin = 'ZEN'
+     )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
