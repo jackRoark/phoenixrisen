@@ -111,43 +111,47 @@ pf = vbt.Portfolio.from_signals(
     ) 
 
 # pf stats----------------------------------------------------------------------
-print(pf.stats(column=0))
-print(pf.stats(metrics=['total_return', 
-                        'win_rate' ,
-                        'profit_factor'
-                        ], column=0)) #ok
+# print(pf.stats(column=0))
+str_stats = pf.stats(column=0).to_string()
+# print(str_stats)
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats.txt", "w")
+f.write(str_stats)
+f.close()
 
+str_metrics = pf.stats(metrics=['start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                        ], column=0).to_string()
+f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/stats.txt", "a")  # append mode
+f_metrics1.write("\n\n" + str_metrics)
+f_metrics1.close()
+quit()
 # pf trades stats---------------------------------------------------------------                  
-print(pf.orders.stats(column=0))
+str_ordersStats = pf.orders.stats(column=0).to_string()
+print(str_ordersStats)
+
+f = open("D:/_/gitRepos/phoenixRisen/ta/ordersStats.txt", "w")
+f.write(str_ordersStats)
+f.close()
 print(pf.orders.stats(metrics=['total_records', 
                         'total_buy_orders' ,
                         'total_sell_orders'
                         ], column=0)) #ok
-
-# write both stats to file
-
-
-
 # charts------------------------------------------------------------------------
 lWx = 'width=1920, height=951'
 pf2 = pf[pf.total_return().idxmax()]#  coin-specific
 # 3 )ord,pnl,cum)
-pf2.plot().update_layout(lWx).show() 
+pf2.plot().update_layout(width=1720, height=851).show() 
 # boxes
 pf2.plot_trades().update_layout(width=1720, height=851).show() 
 
 
 # lists: entry/exits/trades/positions/orders (closedPNL)------------------------
-
 df_tradesList   = pf.entry_trades.records_readable
 df_positionList = pf.positions.records_readable
 df_tradesList.to_csv('c:/temp/trades.csv')
 df_positionList.to_csv('c:/temp/positions.csv')
-
-
-
-
-
 
 
 

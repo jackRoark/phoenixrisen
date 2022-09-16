@@ -1,0 +1,19 @@
+Start                2022-05-30 09:15:00
+End                  2022-09-09 15:00:00
+Period                 102 days 05:50:00
+Total Records                        352
+Total Buy Orders                     176
+Total Sell Orders                    176
+Min Size                        2.905267
+Max Size                        7.774555
+Avg Size                        4.587144
+Avg Buy Size                    4.587144
+Avg Sell Size                   4.587144
+Avg Buy Price                  16.651136
+Avg Sell Price                 16.621364
+Total Fees                           0.0
+Min Fees                             0.0
+Max Fees                             0.0
+Avg Fees                             0.0
+Avg Buy Fees                         0.0
+Avg Sell Fees                        0.0

@@ -30,6 +30,9 @@ emaFast = vbt.MA.run(df_ohlcv_close, 21).ma
 ema_100_np = vbt.MA.run(df_ohlcv_close, 100).ma.to_numpy()
 emaFast_np = vbt.MA.run(df_ohlcv_close, 21).ma.to_numpy()
 
+# Percentage Increase = [ (Final Value - Starting Value) / |Starting Value| ] × 100
+# pi = ((emaFast - ema_100) / ema_100) * 100
+
 mul_DF = ema_100 * emaFast
 mul_NP = ema_100_np * emaFast_np
 
