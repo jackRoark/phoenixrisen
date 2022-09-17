@@ -1,0 +1,32 @@
+**total_return** on all parameters combinations for all coins
+(then sorted DESC afterwards)
+
+sn_deltaPercent  sn_emaFastLen  vc_coin
+1.0              9              XMR        0.199300
+                                ZEN        0.173854
+                 21             XMR        0.129037
+                                ZEN       -0.094000
+0.5              9              XMR        0.165449
+                                ZEN        0.033101
+                 21             XMR        0.156606
+                                ZEN        0.022629
+Name: total_return, dtype: float64
+
+sn_deltaPercent  sn_emaFastLen  vc_coin
+1.0              9              XMR        0.199300
+                                ZEN        0.173854
+0.5              9              XMR        0.165449
+                 21             XMR        0.156606
+1.0              21             XMR        0.129037
+0.5              9              ZEN        0.033101
+                 21             ZEN        0.022629
+1.0              21             ZEN       -0.094000
+Name: total_return, dtype: float64
+
+start time:::2022-09-17 17:50:28.388378
+  end time:::2022-09-17 17:50:39.548130
+
+Start Value         800.000000
+End Value           878.597645
+Total Return [%]      9.824706
+Win Rate [%]         54.983923

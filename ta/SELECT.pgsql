@@ -7,7 +7,7 @@ WHERE
     (
     -- vc_coin = '1000000NFT' 
     -- OR 
---     vc_coin = 'XMR' OR
+    vc_coin = 'XMR' OR
     vc_coin = 'ZEN'
      )
 AND 
@@ -23,6 +23,6 @@ ORDER BY
     in_spacetime desc
 
 -- don't forget to turn this fucker off:
--- LIMIT 10001
+LIMIT 10000
 -- and also extra date in SELECT
 ;

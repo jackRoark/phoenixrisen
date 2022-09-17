@@ -1,3 +1,4 @@
+#region: foo
 #region: data
 ''' combining vectorbtTwo_thad.py and vectorbtThree_thad.py  (indicatorFacory + 
 e,sl,tp)
@@ -9,9 +10,10 @@ import datetime, time
 import talib 
 import config_ta
 print("waiting...")
-print("start", datetime.datetime.utcnow(), flush=True)
-# SELECT_4months
-f = open("ta/SELECT.pgsql")
+timeStart = datetime.datetime.utcnow()
+print("start", timeStart, flush=True)
+f = open("ta/SELECT.pgsql")         #dev
+# f = open("ta/SELECT_4months.pgsql") #prod
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -43,9 +45,9 @@ def fn_10021deltaPercent(close, deltaPercent, emaFastLen):
     piRoll = np.roll(pi, 1, axis=0)
 
     # crossOver = piRoll < deltaPercent < pi:
-    crossed = np.where( (piRoll <  deltaPercent) & ( deltaPercent < pi), 1, 0)
+    crossed = np.where( (piRoll <  deltaPercent) & ( deltaPercent < pi), -1, 0)  # OPPOSITE ------------------------------------------------------------
     # crossUnder:
-    crossed = np.where( (piRoll > -deltaPercent) & (-deltaPercent > pi), -1, crossed)
+    crossed = np.where( (piRoll > -deltaPercent) & (-deltaPercent > pi), 1, crossed)
 
     return crossed
     # return pi, piRoll, crossed
@@ -69,8 +71,8 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
     # force defaults-------
-    # deltaPercent = [1.0, 0.5], #[1.0, 0.5, 0.2, 0.1]
-    # emaFastLen = [21, 55], #[9, 21, 55]
+    deltaPercent = [1.0, 0.5], #[1.0, 0.5, 0.2, 0.1]
+    emaFastLen = [9, 21], #[9, 21, 55]
     param_product=True
 )
 
@@ -94,8 +96,8 @@ pf = vbt.Portfolio.from_signals(
         exits = False,
         short_entries = short_entries, 
         short_exits = False,
-        tp_stop=0.05,
-        sl_stop=0.02,
+        tp_stop=0.0125,
+        sl_stop=0.010,
         upon_opposite_entry='ignore'
 
 #         # fixed_fees=
@@ -110,41 +112,143 @@ pf = vbt.Portfolio.from_signals(
 #       adjust_tp_args=(),
     ) 
 
-# pf stats----------------------------------------------------------------------
-# print(pf.stats(column=0))
-str_stats = pf.stats(column=0).to_string()
-# print(str_stats)
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats.txt", "w")
-f.write(str_stats)
+#endregion
+# pf parameters and metrics=====================================================
+# all parameters on a specific metric, sorted by params, 
+totalReturns = pf.total_return()
+# then sorted by metric DESC
+totalReturns_sorted = totalReturns.sort_values(ascending=False)
+# write both to "totalReturns.txt" total first, then append
+f = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns.txt", "w")
+f.write("**total_return** on all parameters combinations for all coins\n"
+        "(then sorted DESC afterwards)\n\n" +
+        str(totalReturns) + "\n\n" + 
+        str(totalReturns_sorted) +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow())
+        )
 f.close()
-
-str_metrics = pf.stats(metrics=['start_value', 
+# metrics (just 4) on ALL coins together agg_func
+str_metricsStatsPortfolio = pf.stats(metrics=[
+                        'start_value', 
                         'end_value' ,
                         'total_return' ,
                         'win_rate'
-                        ], column=0).to_string()
-f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/stats.txt", "a")  # append mode
-f_metrics1.write("\n\n" + str_metrics)
+                        ], group_by=True).to_string()
+# append to above file
+f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns.txt", "a")  # append mode
+f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
 f_metrics1.close()
-quit()
-# pf trades stats---------------------------------------------------------------                  
-str_ordersStats = pf.orders.stats(column=0).to_string()
-print(str_ordersStats)
 
-f = open("D:/_/gitRepos/phoenixRisen/ta/ordersStats.txt", "w")
-f.write(str_ordersStats)
+# pf stats (portfolio/trades/orders)============================================
+stats_portfolio = pf.stats(group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "w")
+f.write("\n\n" + stats_portfolio)
 f.close()
-print(pf.orders.stats(metrics=['total_records', 
-                        'total_buy_orders' ,
-                        'total_sell_orders'
-                        ], column=0)) #ok
+# intead of stats again for trades, just get metrics for
+# the ones not found in stats for portfolio above             
+stats_trades = pf.trades.stats(group_by=True)  
+# print(stats_trades)
+str_metricsStatsTrades = pf.trades.stats(metrics=[
+                    'first_trade_start',
+                    'last_trade_end',
+                    'coverage',
+                    'overlap_coverage',
+                    'total_records',
+                    'total_long_trades',
+                    'total_short_trades',
+                    'winning_streak',
+                    'losing_streak',
+                    'sqn'
+                    ], group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "a")  # append mode
+f.write("\n\n\nfrom TRADES.stats, not found above:\n\n" + str_metricsStatsTrades)
+f.close()
+# and the same goes for orders
+str_metricsStatsOrders = pf.orders.stats(metrics=[
+                    'total_buy_orders',
+                    'total_sell_orders',
+                    'min_size',
+                    'max_size',
+                    'avg_size',
+                    'avg_buy_size',
+                    'avg_sell_size',
+                    'avg_buy_price',
+                    'avg_sell_price',
+                    'total_fees',
+                    'min_fees',
+                    'max_fees',
+                    'avg_fees',
+                    'avg_buy_fees',
+                    'avg_sell_fees'
+                    ], group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "a")  # append mode
+f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" + 
+        str_metricsStatsOrders +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow()))
+f.close()
+
+# pf stats (portfolio/trades/orders)==WINNER only===============================
+# and the winner is:
+indexOfMax = totalReturns.idxmax()
+stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "w")
+f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
+f.close()
+str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
+                    'first_trade_start',
+                    'last_trade_end',
+                    'coverage',
+                    'overlap_coverage',
+                    'total_records',
+                    'total_long_trades',
+                    'total_short_trades',
+                    'winning_streak',
+                    'losing_streak',
+                    'sqn'
+                    ]).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
+f.close()
+str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
+                    'total_buy_orders',
+                    'total_sell_orders',
+                    'min_size',
+                    'max_size',
+                    'avg_size',
+                    'avg_buy_size',
+                    'avg_sell_size',
+                    'avg_buy_price',
+                    'avg_sell_price',
+                    'total_fees',
+                    'min_fees',
+                    'max_fees',
+                    'avg_fees',
+                    'avg_buy_fees',
+                    'avg_sell_fees'
+                    ]).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
+        str_metricsStatsOrders_WINNER +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow()))
+f.close()
+
+
+
+
+# all set above these lines ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quit()
+
 # charts------------------------------------------------------------------------
 lWx = 'width=1920, height=951'
 pf2 = pf[pf.total_return().idxmax()]#  coin-specific
-# 3 )ord,pnl,cum)
-pf2.plot().update_layout(width=1720, height=851).show() 
+# 3 charts (ord,pnl,cum)
+pf2.plot().update_layout(width=1820, height=851).show() 
 # boxes
-pf2.plot_trades().update_layout(width=1720, height=851).show() 
+pf2.plot_trades().update_layout(width=1820, height=851).show() 
 
 
 # lists: entry/exits/trades/positions/orders (closedPNL)------------------------
@@ -153,10 +257,3 @@ df_positionList = pf.positions.records_readable
 df_tradesList.to_csv('c:/temp/trades.csv')
 df_positionList.to_csv('c:/temp/positions.csv')
 
-
-
-
-
-print("end:::", datetime.datetime.utcnow())
-# # # entry, tp, sl, fees
-# ---

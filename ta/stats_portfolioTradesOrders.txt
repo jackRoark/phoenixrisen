@@ -1,0 +1,66 @@
+
+
+Start                               2022-08-23 06:25:00
+End                                 2022-09-09 15:00:00
+Period                                 17 days 08:40:00
+Start Value                                       800.0
+End Value                                    878.597645
+Total Return [%]                               9.824706
+Benchmark Return [%]                           2.111725
+Max Gross Exposure [%]                     70222.098124
+Total Fees Paid                                     0.0
+Max Drawdown [%]                               5.743186
+Max Drawdown Duration                   6 days 20:05:00
+Total Trades                                        314
+Total Closed Trades                                 311
+Total Open Trades                                     3
+Open Trade PnL                                 2.014459
+Win Rate [%]                                  54.983923
+Best Trade [%]                                  2.77542
+Worst Trade [%]                               -2.836005
+Avg Winning Trade [%]                           1.49134
+Avg Losing Trade [%]                          -1.297878
+Avg Winning Trade Duration    0 days 03:33:42.807017543
+Avg Losing Trade Duration     0 days 03:52:55.714285714
+Profit Factor                                  1.383024
+Expectancy                                     0.246248
+Sharpe Ratio                                   7.854292
+Calmar Ratio                                  107.47728
+Omega Ratio                                    1.082811
+Sortino Ratio                                 11.349376
+
+
+from TRADES.stats, not found above:
+
+First Trade Start     2022-08-24 01:25:00
+Last Trade End        2022-09-09 03:30:00
+Coverage                 15 days 00:25:00
+Overlap Coverage         12 days 14:25:00
+Total Records                         314
+Total Long Trades                     149
+Total Short Trades                    165
+Max Win Streak                         10
+Max Loss Streak                         7
+SQN                              2.795008
+
+
+from ORDERS.stats, not found above:
+
+Total Buy Orders     311.000000
+Total Sell Orders    314.000000
+Min Size               0.652991
+Max Size               8.414911
+Avg Size               4.080878
+Avg Buy Size           4.097017
+Avg Sell Size          4.064892
+Avg Buy Price         74.390804
+Avg Sell Price        75.477898
+Total Fees             0.000000
+Min Fees               0.000000
+Max Fees               0.000000
+Avg Fees               0.000000
+Avg Buy Fees           0.000000
+Avg Sell Fees          0.000000
+
+start time:::2022-09-17 17:50:28.388378
+  end time:::2022-09-17 17:50:48.495791
