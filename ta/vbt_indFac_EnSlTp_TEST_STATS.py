@@ -5,12 +5,17 @@ e,sl,tp)
 '''
 import vectorbt as vbt
 import pandas as pd
+pd.set_option('display.max_rows', 1001)
+pd.set_option('display.max_columns', 1002)
+pd.set_option('display.width', 1003)
+pd.set_option('display.max_colwidth', 150)
 import numpy as np
 import datetime, time
 import talib 
 import config_ta
 print("waiting...")
-print("start", datetime.datetime.utcnow(), flush=True)
+timeStart = datetime.datetime.utcnow()
+print("start", timeStart, flush=True)
 f = open("ta/SELECT.pgsql")         #dev
 # f = open("ta/SELECT_4months.pgsql") #prod
 psSql_select = f.read()
@@ -70,8 +75,8 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
     # force defaults-------
-    deltaPercent = [1.0, 0.5], #[1.0, 0.5, 0.2, 0.1]
-    emaFastLen = [9, 21], #[9, 21, 55]
+    deltaPercent = [1.0, 0.5, 0.2, 0.1], #[1.0, 0.5, 0.2, 0.1]
+    emaFastLen = [9, 21, 55], #[9, 21, 55]
     param_product=True
 )
 
@@ -85,8 +90,8 @@ short_entries   = results.crossed == -1
 # print("entries/short_entries vvvvvvvvvvvvvvvvvvvvvvvvv")
 # print(entries)
 # print(short_entries)
-entries.to_csv('c:/temp/entries.csv')
-short_entries.to_csv('c:/temp/short_entries.csv', '\t')
+# entries.to_csv('c:/temp/entries.csv')
+# short_entries.to_csv('c:/temp/short_entries.csv', '\t')
 
 
 pf = vbt.Portfolio.from_signals(
@@ -112,82 +117,51 @@ pf = vbt.Portfolio.from_signals(
     ) 
 
 #endregion
-timeStart = datetime.datetime.utcnow()#already there
+
+
 
 totalReturns = pf.total_return()#already there
-indexOfMax = totalReturns.idxmax()
+indexOfMax = totalReturns.idxmax()#already there
 
-
+str_metricsStatsPortfolio = pf[indexOfMax].stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                        ], group_by=True).to_string()
+# append to above file
+f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns_WINNER.txt", "a")  # append mode
+f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
+f_metrics1.close()
 
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
 f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "w")
 f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
 f.close()
-str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
-                    'first_trade_start',
-                    'last_trade_end',
-                    'coverage',
-                    'overlap_coverage',
-                    'total_records',
-                    'total_long_trades',
-                    'total_short_trades',
-                    'winning_streak',
-                    'losing_streak',
-                    'sqn'
-                    ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
-f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
-f.close()
-str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
-                    'total_buy_orders',
-                    'total_sell_orders',
-                    'min_size',
-                    'max_size',
-                    'avg_size',
-                    'avg_buy_size',
-                    'avg_sell_size',
-                    'avg_buy_price',
-                    'avg_sell_price',
-                    'total_fees',
-                    'min_fees',
-                    'max_fees',
-                    'avg_fees',
-                    'avg_buy_fees',
-                    'avg_sell_fees'
-                    ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
-f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
-        str_metricsStatsOrders_WINNER +  "\n\n" + 
-        "start time:::" + str(timeStart) + "\n" +
-        "  end time:::" + str(datetime.datetime.utcnow()))
-f.close()
 
-
-
-
-
-
-
-
+totalReturns.to_csv('c:/temp/totalReturns.csv')
+print(totalReturns)
 
 
 
 quit()
 
-indexOfMax = totalReturns.idxmax()
-print(indexOfMax)
-statsOfMax = pf[indexOfMax].stats()
-print(statsOfMax)
+# save for later vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+totalReturns = pf.total_return()#already there
+indexOfMax = totalReturns.idxmax()#already there
+# orders list for all coins...
+df_tradesList          = pf.entry_trades.records_readable
+# ...and just winner
+df_tradesList_WINNER   = pf[indexOfMax].entry_trades.records_readable
+# big stats table one line for each param combination and all the metrics...
+print(pf.stats(agg_func=None).sort_values(by='Total Return [%]', ascending=False))
+# ...sort by a column in this list...
+headers = list(pf.stats(agg_func=None).columns.values)
+print(headers)
+# ...but if you're gonna get the csv for sheets, fuckit
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-# average of all
-print(pf.stats(group_by=True))
 
-# all individually
-print(pf.stats(agg_func=None))
-
-pf = vbt.Portfolio.from_signals(btc_price, entries, exits)
-print('pf.total_profit():::\n')
-print(pf.total_profit().to_string())
 print(pf.total_profit().max())
 print(pf.total_profit().idxmax())
 

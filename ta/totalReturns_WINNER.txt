@@ -1,0 +1,6 @@
+
+
+Start Value         100.000000
+End Value           113.243474
+Total Return [%]     13.243474
+Win Rate [%]         75.000000

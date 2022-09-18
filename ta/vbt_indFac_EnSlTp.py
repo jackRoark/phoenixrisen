@@ -12,8 +12,8 @@ import config_ta
 print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
-f = open("ta/SELECT.pgsql")         #dev
-# f = open("ta/SELECT_4months.pgsql") #prod
+# f = open("ta/SELECT.pgsql")         #dev
+f = open("ta/SELECT_4months.pgsql") #prod
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -71,8 +71,8 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
     # force defaults-------
-    deltaPercent = [1.0, 0.5], #[1.0, 0.5, 0.2, 0.1]
-    emaFastLen = [9, 21], #[9, 21, 55]
+    deltaPercent = [1.0, 0.5, 0.2, 0.1], #[1.0, 0.5, 0.2, 0.1]
+    emaFastLen = [9, 21, 55], #[9, 21, 55]
     param_product=True
 )
 
@@ -83,12 +83,6 @@ results = ind_10021deltaPercent.run(
 # crossover
 entries         = results.crossed ==  1
 short_entries   = results.crossed == -1
-# print("entries/short_entries vvvvvvvvvvvvvvvvvvvvvvvvv")
-# print(entries)
-# print(short_entries)
-entries.to_csv('c:/temp/entries.csv')
-short_entries.to_csv('c:/temp/short_entries.csv', '\t')
-
 
 pf = vbt.Portfolio.from_signals(
         df_ohlcv_close, 
@@ -235,25 +229,20 @@ f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" +
         "  end time:::" + str(datetime.datetime.utcnow()))
 f.close()
 
+# lists: entry/exits/trades/positions/orders (closedPNL)========================
+entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/entries.csv')
+short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/short_entries.csv')
+df_tradesList = pf[indexOfMax].entry_trades.records_readable
+df_ordersList = pf[indexOfMax].orders.records_readable
+allParamStats = pf.stats(agg_func=None)
+df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/trades.csv')
+df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/orders.csv') 
+allParamStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/allParamStats.csv') 
 
-
-
-# all set above these lines ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-quit()
-
-# charts------------------------------------------------------------------------
-lWx = 'width=1920, height=951'
-pf2 = pf[pf.total_return().idxmax()]#  coin-specific
+# charts========================================================================
 # 3 charts (ord,pnl,cum)
-pf2.plot().update_layout(width=1820, height=851).show() 
+pf[indexOfMax].plot().update_layout(width=1820, height=851).show() 
 # boxes
-pf2.plot_trades().update_layout(width=1820, height=851).show() 
+pf[indexOfMax].plot_trades().update_layout(width=1820, height=851).show() 
 
-
-# lists: entry/exits/trades/positions/orders (closedPNL)------------------------
-df_tradesList   = pf.entry_trades.records_readable
-df_positionList = pf.positions.records_readable
-df_tradesList.to_csv('c:/temp/trades.csv')
-df_positionList.to_csv('c:/temp/positions.csv')
-
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

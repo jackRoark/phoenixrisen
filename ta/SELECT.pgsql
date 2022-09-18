@@ -7,8 +7,12 @@ WHERE
     (
     -- vc_coin = '1000000NFT' 
     -- OR 
-    vc_coin = 'XMR' OR
-    vc_coin = 'ZEN'
+    vc_coin = 'XRP' OR
+    vc_coin = 'ADA' OR
+    vc_coin = 'AVAX' OR
+    vc_coin = 'DAO' OR
+    vc_coin = 'SOL' OR
+    vc_coin = 'XLM'
      )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
