@@ -108,12 +108,13 @@ pf = vbt.Portfolio.from_signals(
 
 #endregion
 # pf parameters and metrics=====================================================
-# all parameters on a specific metric, sorted by params, 
+# ====(parameters on ALL metrics in under "lists" below)========================
+# all parameters on a specific metric, sorted/grouped by params, 
 totalReturns = pf.total_return()
 # then sorted by metric DESC
 totalReturns_sorted = totalReturns.sort_values(ascending=False)
-# write both to "totalReturns.txt" total first, then append
-f = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns.txt", "w")
+# write both to "totalReturns.txt" total first, then append...
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "w")
 f.write("**total_return** on all parameters combinations for all coins\n"
         "(then sorted DESC afterwards)\n\n" +
         str(totalReturns) + "\n\n" + 
@@ -122,7 +123,7 @@ f.write("**total_return** on all parameters combinations for all coins\n"
         "  end time:::" + str(datetime.datetime.utcnow())
         )
 f.close()
-# metrics (just 4) on ALL coins together agg_func
+# ...metrics (just 4) on ALL coins together for a summary
 str_metricsStatsPortfolio = pf.stats(metrics=[
                         'start_value', 
                         'end_value' ,
@@ -130,13 +131,14 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
                         'win_rate'
                         ], group_by=True).to_string()
 # append to above file
-f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns.txt", "a")  # append mode
+f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "a")  # append mode
 f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
 f_metrics1.close()
 
 # pf stats (portfolio/trades/orders)============================================
+#region: foo
 stats_portfolio = pf.stats(group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "w")
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "w")
 f.write("\n\n" + stats_portfolio)
 f.close()
 # intead of stats again for trades, just get metrics for
@@ -155,7 +157,7 @@ str_metricsStatsTrades = pf.trades.stats(metrics=[
                     'losing_streak',
                     'sqn'
                     ], group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "a")  # append mode
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
 f.write("\n\n\nfrom TRADES.stats, not found above:\n\n" + str_metricsStatsTrades)
 f.close()
 # and the same goes for orders
@@ -176,18 +178,19 @@ str_metricsStatsOrders = pf.orders.stats(metrics=[
                     'avg_buy_fees',
                     'avg_sell_fees'
                     ], group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders.txt", "a")  # append mode
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
 f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" + 
         str_metricsStatsOrders +  "\n\n" + 
         "start time:::" + str(timeStart) + "\n" +
         "  end time:::" + str(datetime.datetime.utcnow()))
 f.close()
+#endregion
 
 # pf stats (portfolio/trades/orders)==WINNER only===============================
 # and the winner is:
 indexOfMax = totalReturns.idxmax()
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "w")
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "w")
 f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
 f.close()
 str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
@@ -202,7 +205,7 @@ str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
                     'losing_streak',
                     'sqn'
                     ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
 f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
 f.close()
 str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
@@ -222,22 +225,28 @@ str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
                     'avg_buy_fees',
                     'avg_sell_fees'
                     ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
 f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
         str_metricsStatsOrders_WINNER +  "\n\n" + 
         "start time:::" + str(timeStart) + "\n" +
         "  end time:::" + str(datetime.datetime.utcnow()))
 f.close()
+str_metricsStatsPortfolio = pf.stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                        ], group_by=True).to_string()
 
 # lists: entry/exits/trades/positions/orders (closedPNL)========================
-entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/entries.csv')
-short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/short_entries.csv')
+entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 df_tradesList = pf[indexOfMax].entry_trades.records_readable
 df_ordersList = pf[indexOfMax].orders.records_readable
 allParamStats = pf.stats(agg_func=None)
-df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/trades.csv')
-df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/orders.csv') 
-allParamStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/allParamStats.csv') 
+df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+allParamStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamStats.csv') 
 
 # charts========================================================================
 # 3 charts (ord,pnl,cum)

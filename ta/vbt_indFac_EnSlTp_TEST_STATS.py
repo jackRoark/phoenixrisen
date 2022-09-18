@@ -117,33 +117,63 @@ pf = vbt.Portfolio.from_signals(
     ) 
 
 #endregion
-
+# test here vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 
 
 totalReturns = pf.total_return()#already there
 indexOfMax = totalReturns.idxmax()#already there
 
-str_metricsStatsPortfolio = pf[indexOfMax].stats(metrics=[
-                        'start_value', 
-                        'end_value' ,
-                        'total_return' ,
-                        'win_rate'
-                        ], group_by=True).to_string()
-# append to above file
-f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/totalReturns_WINNER.txt", "a")  # append mode
-f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
-f_metrics1.close()
-
+# and the winner is:
+indexOfMax = totalReturns.idxmax()
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
 f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "w")
 f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
 f.close()
+str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
+                    'first_trade_start',
+                    'last_trade_end',
+                    'coverage',
+                    'overlap_coverage',
+                    'total_records',
+                    'total_long_trades',
+                    'total_short_trades',
+                    'winning_streak',
+                    'losing_streak',
+                    'sqn'
+                    ]).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
+f.close()
+str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
+                    'total_buy_orders',
+                    'total_sell_orders',
+                    'min_size',
+                    'max_size',
+                    'avg_size',
+                    'avg_buy_size',
+                    'avg_sell_size',
+                    'avg_buy_price',
+                    'avg_sell_price',
+                    'total_fees',
+                    'min_fees',
+                    'max_fees',
+                    'avg_fees',
+                    'avg_buy_fees',
+                    'avg_sell_fees'
+                    ]).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
+f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
+        str_metricsStatsOrders_WINNER +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow()))
+f.close()
 
-totalReturns.to_csv('c:/temp/totalReturns.csv')
-print(totalReturns)
 
 
 
+
+
+# test here vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 quit()
 
 # save for later vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv

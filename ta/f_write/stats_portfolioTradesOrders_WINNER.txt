@@ -1,0 +1,66 @@
+test save [WINNER: (0.1, 55, 'DAO')]
+
+Start                         2022-09-03 20:10:00
+End                           2022-09-09 15:00:00
+Period                            5 days 18:55:00
+Start Value                                 100.0
+End Value                              113.243474
+Total Return [%]                        13.243474
+Benchmark Return [%]                    18.075117
+Max Gross Exposure [%]                      100.0
+Total Fees Paid                               0.0
+Max Drawdown [%]                         1.727982
+Max Drawdown Duration             1 days 03:25:00
+Total Trades                                   16
+Total Closed Trades                            16
+Total Open Trades                               0
+Open Trade PnL                                0.0
+Win Rate [%]                                 75.0
+Best Trade [%]                           2.294118
+Worst Trade [%]                         -1.561596
+Avg Winning Trade [%]                     1.47407
+Avg Losing Trade [%]                    -1.271301
+Avg Winning Trade Duration        0 days 05:03:45
+Avg Losing Trade Duration         0 days 01:30:00
+Profit Factor                            3.421267
+Expectancy                               0.827717
+Sharpe Ratio                            18.354302
+Calmar Ratio                        147342.678594
+Omega Ratio                              1.440308
+Sortino Ratio                           31.593669
+
+
+[WINNER] from TRADES.stats, not found above:
+
+First Trade Start     2022-09-04 04:45:00
+Last Trade End        2022-09-09 08:15:00
+Coverage                  2 days 18:45:00
+Overlap Coverage          0 days 00:00:00
+Total Records                          16
+Total Long Trades                       9
+Total Short Trades                      7
+Max Win Streak                          5
+Max Loss Streak                         1
+SQN                              2.487313
+
+
+[WINNER] from ORDERS.stats, not found above:
+
+Total Buy Orders     16.000000
+Total Sell Orders    16.000000
+Min Size             57.772058
+Max Size             64.269359
+Avg Size             61.048692
+Avg Buy Size         61.048692
+Avg Sell Size        61.048692
+Avg Buy Price         1.745688
+Avg Sell Price        1.759375
+Total Fees            0.000000
+Min Fees              0.000000
+Max Fees              0.000000
+Avg Fees              0.000000
+Avg Buy Fees          0.000000
+Avg Sell Fees         0.000000
+
+start time:::2022-09-18 09:37:54.003434
+  end time:::2022-09-18 09:38:19.089211
