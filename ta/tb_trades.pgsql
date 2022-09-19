@@ -1,21 +1,27 @@
 SELECT "index", 
-"sn_deltaPercent", "sn_emaFastLen", "vc_coin", 
-ROUND("Total Return [%]"::DECIMAL, 2) as "Total Return [%]", 
-ROUND("Win Rate [%]"::DECIMAL, 2) as "Win Rate [%]",  
-"Start", "End", "Period", 
-"Start Value", 
-TRUNC("End Value"::numeric, 2) as "End Value", 
-TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "Max Drawdown [%]",
-"Max Drawdown Duration", "Total Trades"
--- , 
--- "Best Trade [%]", "Worst Trade [%]", "Avg Winning Trade [%]", "Avg Losing Trade [%]", "Avg Winning Trade Duration", "Avg Losing Trade Duration", "Profit Factor"
+    ROUND("Entry Trade Id"::DECIMAL, 2),
+    "Column",
+    ROUND("Size"::DECIMAL, 2),
+    "Entry Timestamp",
+    ROUND("Avg Entry Price"::DECIMAL, 2),
+    ROUND("Entry Fees"::DECIMAL, 2),
+    "Exit Timestamp",
+    ROUND("Avg Exit Price"::DECIMAL, 2),
+    ROUND("Exit Fees"::DECIMAL, 2),
+    ROUND("PnL"::DECIMAL, 2),
+    ROUND("Return"::DECIMAL, 2),
+    "Direction",
+    "Status",
+    "Position Id"
 FROM tb_trades
-ORDER BY
-    -- "sn_deltaPercent",	"sn_emaFastLen",	"vc_coin"
-    "Max Drawdown Duration" DESC
+-- ORDER BY
+
+--  DESC
 LIMIT 140
-    SELECT column_name, data_type
+/*
+    SELECT column_name--, data_type
   FROM information_schema.columns
  WHERE table_schema = 'public'
    AND table_name   = 'tb_trades'
      ; 
+*/
