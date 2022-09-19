@@ -1,6 +1,8 @@
 -- starting date for update
 -- delete incomplete day and make that the start date
--- I found which date near the end still had 129 results
+-- I found which date near the end still had 129 results->what?!
+
+--is delete still needed now that there's a constraint on the table?
 SELECT 
     to_timestamp(in_spacetime/1000),
     *
@@ -11,7 +13,7 @@ WHERE
         '2022-08-08 18:55:00.00-00') * 1000
 ORDER BY
     in_spacetime ASC
-LIMIT 200 
+LIMIT 2 
 
 ;
 

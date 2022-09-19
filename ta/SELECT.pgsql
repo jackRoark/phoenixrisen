@@ -5,14 +5,14 @@ FROM
     tb_ohlcv 
 WHERE
     (
-    -- vc_coin = '1000000NFT' 
+    vc_coin = 'INJ' 
     -- OR 
-    vc_coin = 'XRP' OR
-    vc_coin = 'ADA' OR
-    vc_coin = 'AVAX' OR
-    vc_coin = 'DAO' OR
-    vc_coin = 'SOL' OR
-    vc_coin = 'XLM'
+    -- vc_coin = 'XRP' OR
+    -- vc_coin = 'ADA' OR
+    -- vc_coin = 'AVAX' OR
+    -- vc_coin = 'DAO' OR
+    -- vc_coin = 'SOL' OR
+    -- vc_coin = 'XLM'
      )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
@@ -27,6 +27,6 @@ ORDER BY
     in_spacetime desc
 
 -- don't forget to turn this fucker off:
-LIMIT 10000
+-- LIMIT 10000
 -- and also extra date in SELECT
 ;

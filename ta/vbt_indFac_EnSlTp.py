@@ -250,8 +250,8 @@ allParamStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamStats.csv')
 
 # charts========================================================================
 # 3 charts (ord,pnl,cum)
-pf[indexOfMax].plot().update_layout(width=1820, height=851).show() 
+pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER').show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851).show() 
+pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title='WINNER').show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

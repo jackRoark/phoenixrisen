@@ -1,0 +1,29 @@
+Start                               2022-08-23 06:25:00 Start                               2022-08-23 06:25:00   
+End                                 2022-09-09 15:00:00 End                                 2022-09-09 15:00:00   
+Period                                 17 days 08:40:00 Period                                 17 days 08:40:00   
+Start Value                                       800.0     First Trade Start                   2022-08-24 01:25:00   
+End Value                                    878.597645     Last Trade End                      2022-09-09 03:30:00   
+Total Return [%]                               9.824706     Coverage                               15 days 00:25:00   
+Benchmark Return [%]                           2.111725     Overlap Coverage                       12 days 14:25:00   
+Max Gross Exposure [%]                     70222.098124     Total Records                                       314   
+Total Fees Paid                                     0.0     Total Long Trades                                   149   
+Max Drawdown [%]                               5.743186     Total Short Trades                                  165   
+Max Drawdown Duration                   6 days 20:05:00 Total Closed Trades                                 311   
+Total Trades                                        314 Total Open Trades                                     3   
+Total Closed Trades                                 311 Open Trade PnL                                 2.014459   
+Total Open Trades                                     3 Win Rate [%]                                  54.983923   
+Open Trade PnL                                 2.014459     Max Win Streak                                       10   
+Win Rate [%]                                  54.983923     Max Loss Streak                                       7   
+Best Trade [%]                                  2.77542 Best Trade [%]                                  2.77542   
+Worst Trade [%]                               -2.836005 Worst Trade [%]                               -2.836005   
+Avg Winning Trade [%]                           1.49134 Avg Winning Trade [%]                           1.49134   
+Avg Losing Trade [%]                          -1.297878 Avg Losing Trade [%]                          -1.297878   
+Avg Winning Trade Duration    0 days 03:33:42.807017543 Avg Winning Trade Duration    0 days 03:33:42.807017543   
+Avg Losing Trade Duration     0 days 03:52:55.714285714 Avg Losing Trade Duration     0 days 03:52:55.714285714   
+Profit Factor                                  1.383024 Profit Factor                                  1.383024   
+Expectancy                                     0.246248 Expectancy                                     0.246248   
+Sharpe Ratio                                   7.854292     SQN                                            2.795008   
+Calmar Ratio                                  107.47728 Name: group, dtype: object   
+Omega Ratio                                    1.082811 
+Sortino Ratio                                 11.349376
+Name: group, dtype: object

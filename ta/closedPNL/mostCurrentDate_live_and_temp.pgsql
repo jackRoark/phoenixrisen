@@ -1,6 +1,6 @@
 SELECT COUNT(*) FROM tb_txsClosedPNL_temp
 
-;SELECT 
+SELECT 
     ts_opened, ts_closed, vc_symbol,
     dp_priceopen, dp_priceClose, 
     in_totalsize, dp_pnlrealised, dp_roi 
@@ -19,3 +19,6 @@ ORDER BY
     ts_opened DESC
 LIMIT
     7
+
+-- now insert into live: 
+-- INSERT INTO tb_ SELECT.pgsql

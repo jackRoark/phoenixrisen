@@ -1,3 +1,4 @@
+# from scratch_jsonFromUrl.py
 # see also jupyter:requests url json
 # see also these tags in filenames: phemex constants instruments markets ccxt products
 # v2 has gold and seems to have more stuff 6/12/22 6:51P Sunday

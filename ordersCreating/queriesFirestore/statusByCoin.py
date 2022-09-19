@@ -1,5 +1,5 @@
 # see also statusUpdateAll.py for upserting all or scratch_insert_status.py for 
-# upserting one
+# upserting one; and fn_firestoreInsert.py/fn_listOfCoins(returnThisMany=129)
 import firebase_admin, json
 from firebase_admin import credentials
 from firebase_admin import firestore
@@ -22,7 +22,7 @@ status_documents = db.collection("status") \
 # |||||||||||||||||||||||||||||||||||
 doSingleCoinOnly = False
 thisCoin = 'knc'
-forPostgres = False
+forPostgres = True
 
 list_statuses = []
 list_coinsForPostgres = []
@@ -100,8 +100,8 @@ for status_doc in status_documents:
 if not doSingleCoinOnly and not forPostgres:
     print(df_statuses) 
 if forPostgres:
-    print(len(list_coinsForPostgres[:-129]))
-    print(list_coinsForPostgres[:-129])
+    print(len(list_coinsForPostgres[:-4]))
+    print(list_coinsForPostgres[:-4])
     # ^^^ removed last 4: 'tomo', 'LUNA', 'BUB', 'dunnoYet'
 print("^^^^^^^^^^^^^^^^^^^^^^^^^^^", __file__, "^^^^^^^^^^^^^^^^^^^^^^^^^^^")
 

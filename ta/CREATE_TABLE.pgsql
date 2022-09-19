@@ -1,3 +1,6 @@
+/*creating CONSTRAINT, UNIQUE for upserting
+import csv (COPY)
+*/
 alter tb_ohlcv, tb_txsClosedPNL_TEMP, 
 
 CREATE TABLE tb_txsClosedPNL(
@@ -38,8 +41,25 @@ CREATE TABLE tb_txsClosedPNL_TEMP(
 
 -- first docker (copy over to docker)
 docker cp "C:/temp/closedPNL 220611-220708_174937.csv" cn-timescaleDB:/closedPNL_test.csv
+docker cp "C:\temp\Export Closed PNL History (1).csv" cn-timescaleDB:/tmp/closedPNL_220910_103707.csv;
+docker cp "C:\temp\Export Closed PNL History.csv"     cn-timescaleDB:/tmp/closedPNL_220910_103721.csv
+--or
+docker cp "C:\temp\Export Closed PNL History.csv"     cn-timescaleDB:/home/postgres/CSVs/closedPNL_220910_103707.csv;
+docker cp "C:\temp\Export Closed PNL History (1).csv" cn-timescaleDB:/home/postgres/CSVs/closedPNL_220910_103721.csv
+
+-- empty the temp table first
+DELETE FROM tb_txsClosedPNL_TEMP;
+
 -- \COPY company from './tutorial_sample_company.csv' DELIMITER ',' CSV HEADER;
 \COPY tb_txsClosedPNL_TEMP from "home../closedPNL 220611-220708_174937.csv" DELIMITER ',' CSV HEADER;
+\COPY tb_txsClosedPNL_TEMP from "home/postgres/CSVs/closedPNL_220910_103707.csv" DELIMITER ',' CSV HEADER;
+\COPY tb_txsClosedPNL_TEMP from "home/postgres/CSVs/closedPNL_220910_103721.csv" DELIMITER ',' CSV HEADER;
+\COPY tb_txsClosedPNL_TEMP from "CSVs/closedPNL_220910_103721.csv" DELIMITER ',' CSV HEADER;
+-- fuck the above, just do the following whether one or more:
+--vvvvvvvvvvvvvvvvvvvvv all csvs at the same time:
+\COPY tb_txsClosedPNL_TEMP FROM PROGRAM 'awk FNR-1 /home/postgres/CSVs/closedPNL_220910*.csv | cat' DELIMITER ',' CSV;
+--^^^^^^^^^^^^^^^^^^^^^
+--check it: mostCurrentDate_live_and_temp.pgsql
 
 INSERT INTO TABLE1 (id, col_1, col_2, col_3)
 SELECT id, 'data1', 'data2', 'data3'

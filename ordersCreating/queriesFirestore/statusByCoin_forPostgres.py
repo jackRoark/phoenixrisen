@@ -1,5 +1,8 @@
 ''' from statusByCoin for klineLoop__execute_values.py
-moved to fn_firestoreInsert
+moved to fn_firestoreInsert:
+# for postgres tb_ohlcv
+def fn_listOfCoins(returnThisMany=129):
+see also: getLiveCoinsListPhemex.py
 '''
 import firebase_admin, json
 from firebase_admin import credentials

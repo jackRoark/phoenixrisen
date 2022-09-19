@@ -1,5 +1,7 @@
 /*
 stuff done on cli
+CREATE TABLE, hypertable, INDEX, etc, but see CREATE_TABLE.pgsql for UNIQUE
+CONSTRAINT
 */
 
 --1-----------------------------------------------------------------------------
