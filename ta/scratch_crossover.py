@@ -33,6 +33,8 @@ df_ohlcv_close = df_ohlcv.copy().\
 #                 .last()\
 #                 .unstack()\
 #                 .T
+# -->instead of creating another dataframe, you could've used shift() on the line
+# below, but even better is to use numpy's version of shift(), which is roll()
 
 
 emaFastLen = 21
