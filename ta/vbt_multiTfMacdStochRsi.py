@@ -42,81 +42,53 @@ df_ohlcv_close30m = df_ohlcv.copy()\
                 .T 
 
 # close as df
+# print("vvvvvvvvvvvvvvv df_ohlcv_close5m vvvvvvvvvvvvvv")
 # print(df_ohlcv_close5m)
-# print(df_ohlcv_close30m)
+print(df_ohlcv_close30m)
+quit()
 # close as np
-np_ohlcv_close5m  = df_ohlcv_close5m.to_numpy()
-np_ohlcv_close30m = df_ohlcv_close30m.to_numpy()
+# np_ohlcv_close5m  = df_ohlcv_close5m.to_numpy()
+# np_ohlcv_close30m = df_ohlcv_close30m.to_numpy()
 # print(np_ohlcv_close5m)
 # print(np_ohlcv_close30m)
 
+# macd 30 min===================================================================
+# BASE
+macdBASE_np_30 = vbt.MACD.run(
+                close=df_ohlcv_close30m,
+                fast_window=12,
+                slow_window=26,
+                signal_window=9,
+                macd_ewm=False,
+                signal_ewm=False,
+                short_name='sn_macd30',
+                hide_params=None,
+                hide_default=True
+)
 
-theseRSIs_np_30 = vbt.MACD.run(
-    close=np_ohlcv_close30m,
-    fast_window=12,
-    slow_window=26,
-    signal_window=9,
-    macd_ewm=False,
-    signal_ewm=False,
-    short_name='sn_macd30',
-    hide_params=None,
-    hide_default=True
-).macd
-#region: foo
-# theseRSIs_np_30_roll5 = vbt.MACD.run(
-#     close=np_ohlcv_close30m.roll(5),
-#     fast_window=12,
-#     slow_window=26,
-#     signal_window=9,
-#     macd_ewm=False,
-#     signal_ewm=False,
-#     short_name='sn_macd30r5',
-#     hide_params=None,
-#     hide_default=True
-# ).macd
+macdMACD_np_30 = macdBASE_np_30.macd.to_numpy()
+macdSGNL_np_30 = macdBASE_np_30.signal.to_numpy()
+macdHIST_np_30 = macdMACD_np_30 - macdSGNL_np_30
+# print('vvvvvvvvvvvvvvvvvvvvv macdMACD_np_30 vvvvvvvvvvvvvvvvvvvvvv')
+# print(macdMACD_np_30)
+# print('vvvvvvvvvvvvvvvvvvvvvv macdSIGNAL_np_30 vvvvvvvvvvvvvvvvvvvvv')
+# print(macdSGNL_np_30)
+# print('vvvvvvvvvvvvvvvvvvvvvv macdHIST_np_30 vvvvvvvvvvvvvvvvvvvvvv')
+# print(macdHIST_np_30)#.to_numpy()[-10:,:]
+# roll roll roll roll roll roll roll roll roll roll roll roll roll roll roll roll 
+macdMACD_np_30_roll1 = np.roll(macdBASE_np_30.macd  , 1, axis=0)
+macdSGNL_np_30_roll1 = np.roll(macdBASE_np_30.signal, 1, axis=0)
+macdHIST_np_30_roll1 = macdMACD_np_30_roll1 - macdSGNL_np_30_roll1
+# print('vvvvvvvvvvvvvvvvvvvvv macdMACD_np_30_roll1 vvvvvvvvvvvvvvvvvvvvvv')
+# print(macdMACD_np_30_roll1[-10:,:])
+# print('vvvvvvvvvvvvvvvvvvvvvv macdSGNL_np_30_roll1 vvvvvvvvvvvvvvvvvvvvv')
+# print(macdSGNL_np_30_roll1[-10:,:])
+# print('vvvvvvvvvvvvvvvvvvvvvv macdHIST_np_30_roll1 vvvvvvvvvvvvvvvvvvvvvv')
+# print(macdHIST_np_30_roll1[-10:,:])
 
-#endregion
-theseRSIs_np_30_roll5 = np.roll(theseRSIs_np_30, 1, axis=0)
-#region: foo
-# theseRSIs_np = vbt.ma mac .nb.macd_apply_nb(
-#     close=df_ohlcv_close30m,
-#     fast_window=12,
-#     slow_window=26,
-#     signal_window=9,
-#     macd_ewm=True,
-#     signal_ewm=True)
-#endregion
-theseRSIs_np_5m = vbt.MACD.run(
-    np_ohlcv_close5m,
-    fast_window=12,
-    slow_window=26,
-    signal_window=9,
-    macd_ewm=False,
-    signal_ewm=False,
-    short_name='sn_macd',
-    hide_params=None,
-    hide_default=True
-).macd
-
-print('vvvvvvvvvvvvvvvvvvvvvvtheseRSIs_np_30vvvvvvvvvvvvvvvvvvvvvv')
-print(theseRSIs_np_30.to_numpy()[-10:,:])
-print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')
-print('vvvvvvvvvvvvvvvvvvvvvvtheseRSIs_np_30_roll5vvvvvvvvvvvvvvvvvv')
-print(theseRSIs_np_30_roll5[-10:,:])
-print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')
+hist30Increase = macdHIST_np_30_roll1 < macdHIST_np_30 
+print(hist30Increase)
 
 quit()
-# macd_apply_nb(
-#     close=df_ohlcv_close30m,
-#     fast_window=12,
-#     slow_window=26,
-#     signal_window=9,
-#     macd_ewm=True,
-#     signal_ewm=True,
-#     adjust,
-#     cache_dict
-# )
-
-# .run
-# rolling_mean_nb 
-# vbt.nb.rolling_mean_nb
+long  == stoch_crossover  & hist30Increase & rsiGT50
+short == stoch_crossunder & hist30Decrease & rsiLT50
