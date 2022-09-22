@@ -2,7 +2,7 @@
 moved to fn_firestoreInsert:
 # for postgres tb_ohlcv
 def fn_listOfCoins(returnThisMany=129):
-see also: getLiveCoinsListPhemex.py
+see also: getLiveCoinsListPhemex.py and fn_thisSideOpen in fn_firestoreInsert.py
 '''
 import firebase_admin, json
 from firebase_admin import credentials

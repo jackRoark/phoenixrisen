@@ -11,6 +11,16 @@ pf.orders.buy.count()
 pf.stats(metrics=['sharpe_ratio', 'sortino_ratio'], column=10)
 pf.stats(column=0)
 
+help(vbt.MA.run)
+
+pf[pf.total_return().idxmax()].plot().show()
+
+pf[pf.total_return().idxmax()].plot_trades().show() #ok
+pf[pf.total_return().idxmax()].plot_orders().show() #ok
+
+df.to_csv
+pf.stats(agg_func=None) ? combine all coins?-->no, LIST all coins/param combinations
+
 
 Portfolio.from_signals(
     close,

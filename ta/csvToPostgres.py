@@ -1,3 +1,4 @@
+# from SO 21018256
 import pandas as pd
 from sqlalchemy import create_engine
 import config_ta
@@ -5,5 +6,8 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 
 # engine = create_engine('postgresql://username:password@localhost:5432/mydatabase')
 engine = connection_SQLAlchemy
-df=pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-df.to_sql('tb_trades', engine)
+filenameOhneExt = "allParamsStats"
+fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
+tableName = "tb_" + filenameOhneExt
+df=pd.read_csv(fullPath)
+df.to_sql(tableName, engine)

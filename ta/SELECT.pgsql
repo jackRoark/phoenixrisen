@@ -5,14 +5,15 @@ FROM
     tb_ohlcv 
 WHERE
     (
-    vc_coin = 'INJ' 
-    -- OR 
-    -- vc_coin = 'XRP' OR
+    vc_coin = 'CVX' 
+    OR 
+    vc_coin = 'IMX' OR
     -- vc_coin = 'ADA' OR
     -- vc_coin = 'AVAX' OR
     -- vc_coin = 'DAO' OR
     -- vc_coin = 'SOL' OR
-    -- vc_coin = 'XLM'
+    -- vc_coin = 'XLM' OR
+    vc_coin = 'BIT'
      )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
@@ -21,8 +22,8 @@ AND
 AND 
     -- most recent date common to all coins (groupDate.pgsql)
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        -- '2022-05-30 09:15:00.00-00') * 1000
-        '2022-09-09 15:00:00.00-00') * 1000
+        '2022-09-20 13:55:00.00-00') * 1000
+
 ORDER BY
     in_spacetime desc
 

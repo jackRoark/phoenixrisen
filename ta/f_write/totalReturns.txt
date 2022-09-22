@@ -1,38 +1,9 @@
 **total_return** on all parameters combinations for all coins
 (then sorted DESC afterwards)
 
-sn_deltaPercent  sn_emaFastLen  vc_coin   
-1.0              9              1000000NFT    0.444063
-                                100000SHIB    0.037581
-                                1000DENT      0.369234
-                                1000HOT       0.151834
-                                1000REEF      0.762070
-                                                ...   
-0.1              55             YGG           0.014271
-                                ZEC          -0.167370
-                                ZEN           0.086889
-                                ZIL          -0.305460
-                                ZRX           0.172147
-Name: total_return, Length: 1548, dtype: float64
+see db tb_allParamsStats
 
-sn_deltaPercent  sn_emaFastLen  vc_coin  
-0.2              9              INJ          671583.712769
-0.5              9              INJ          358554.082183
-0.1              9              INJ          272658.181443
-1.0              9              INJ           76339.844901
-0.2              9              BIT            1508.814979
-                                                 ...      
-                 55             ZIL              -0.485274
-0.5              21             DASH             -0.487409
-0.2              55             100PEOPLE        -0.492257
-0.1              55             GALA             -0.555491
-                                GAL              -0.555491
-Name: total_return, Length: 1548, dtype: float64
-
-start time:::2022-09-18 03:01:13.956941
-  end time:::2022-09-18 03:02:05.478329
-
-Start Value         1.548000e+05
-End Value           1.385593e+08
-Total Return [%]    8.940859e+04
-Win Rate [%]        4.805492e+01
+Start Value         154800.000000
+End Value           210392.614969
+Total Return [%]        35.912542
+Win Rate [%]            48.591822

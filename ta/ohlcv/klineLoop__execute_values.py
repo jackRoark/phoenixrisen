@@ -2,13 +2,14 @@
 implement execute_values in klineInsertLoop
 functionalize
 '''
-import config_ta
 from datetime import datetime as dt, timezone
+from time import sleep
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+sys.path.append('D:/_/gitRepos/phoenixRisen/ta')
 from fns_misc import *
 from fn_firestoreInsert import *
-from time import sleep
+import config_ta
 
 # ccxt constants----------------------------------------------------------------
 #region: foo
@@ -41,7 +42,7 @@ cursor = connection.cursor()
 
 # other constants for the loop--------------------------------------------------
 # str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
-str_startDate0 = '22.08.08 19:00:00.000' #this should be the UTC time you want to start...
+str_startDate0 = '22.09.09 15:00:00.000' #this should be the UTC time you want to start...
 # ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
 # ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
 # object is in local timezone. see SO 8777753

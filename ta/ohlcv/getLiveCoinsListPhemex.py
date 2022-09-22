@@ -1,4 +1,5 @@
 '''from fn_phemexSymbolFromTVsymbol
+MOVED to fn_liveCoins() inside of fns_misc.py
 '''
 import requests
 
@@ -11,8 +12,7 @@ counter = 1
 for product in json_phemex["data"]["products"]:
     symbolPhemex   = product.get("symbol")
     settleCurrency = product.get("settleCurrency")
-    status         = product.get("status")
-    
+    status         = product.get("status")   
 
     if (
         settleCurrency == "USD"    and

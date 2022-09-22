@@ -112,17 +112,18 @@ pf = vbt.Portfolio.from_signals(
 # all parameters on a specific metric, sorted/grouped by params, 
 totalReturns = pf.total_return()
 # then sorted by metric DESC
-totalReturns_sorted = totalReturns.sort_values(ascending=False)
+# totalReturns_sorted = totalReturns.sort_values(ascending=False)
 # write both to "totalReturns.txt" total first, then append...
 f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "w")
 f.write("**total_return** on all parameters combinations for all coins\n"
         "(then sorted DESC afterwards)\n\n" +
-        str(totalReturns) + "\n\n" + 
-        str(totalReturns_sorted) +  "\n\n" + 
-        "start time:::" + str(timeStart) + "\n" +
-        "  end time:::" + str(datetime.datetime.utcnow())
+        # str(totalReturns) + "\n\n" + 
+        # str(totalReturns_sorted) +  "\n\n" + 
+        "see db tb_allParamsStats" 
         )
 f.close()
+#see bottom, "# lists:..."
+
 # ...metrics (just 4) on ALL coins together for a summary
 str_metricsStatsPortfolio = pf.stats(metrics=[
                         'start_value', 
@@ -239,19 +240,23 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
                         ], group_by=True).to_string()
 
 # lists: entry/exits/trades/positions/orders (closedPNL)========================
-entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
-short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
+# entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+# short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 df_tradesList = pf[indexOfMax].entry_trades.records_readable
 df_ordersList = pf[indexOfMax].orders.records_readable
-allParamStats = pf.stats(agg_func=None)
+df_allParamsStats = pf.stats(agg_func=None)
+
 df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
 df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
-allParamStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamStats.csv') 
+df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamStats.csv') 
 
 # charts========================================================================
 # 3 charts (ord,pnl,cum)
-pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER').show() 
+pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title='WINNER').show() 
+pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+print("timeStart", timeStart)
+print("time__End", datetime.datetime.utcnow())

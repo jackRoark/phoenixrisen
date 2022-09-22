@@ -8,7 +8,7 @@
 
 import requests
 import math
-
+phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 # from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
 # get phemex symbol, which is sometimes prefixed with a "u":  
 # 100JASMYUSDPERP --> u100JASMYUSD
@@ -19,7 +19,7 @@ import math
 # btc --> uBTCUSD
 # nft --> u1000000NFTUSD
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
-    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+    json_phemex = requests.get(phemexEndpoint).json()
     symbolRoot = tvSymbol.replace("PERP", "").upper()
     foundSymbol = "dunnoYet"
 
@@ -49,7 +49,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
 def fn_intialAndMaintMargin(symbol):
-    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+    json_phemex = requests.get(phemexEndpoint).json()
     risklimitS = json_phemex["data"]['riskLimits']
     counter = 0
 
@@ -71,7 +71,7 @@ def fn_intialAndMaintMargin(symbol):
     
 # from scratch_getContractSize.py (originally in myFunctions.py)
 def fn_contractSize(phemexSymbol):
-    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+    json_phemex = requests.get(phemexEndpoint).json()
 
     for product in json_phemex["data"]["products"]:
         if (
@@ -143,7 +143,7 @@ def fn_contractQty():
     a = 1
     return a
 
-
+# texting myself ordercreate errors
 def send_simple_message(subject, body):
     API_key      = '17d3684db5c09e444411ccf98ef82e47-18e06deb-9ef5a85b'
     domain       = 'sandbox79d01c2d2ad141c884df89fceaae65df.mailgun.org'
@@ -162,3 +162,22 @@ def send_simple_message(subject, body):
             "text"   : body,
             }
         )
+
+def fn_liveCoins():
+    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+    list_liveCoins = []
+    counter = 1
+    for product in json_phemex["data"]["products"]:
+        symbolPhemex   = product.get("symbol")
+        settleCurrency = product.get("settleCurrency")
+        status         = product.get("status")   
+
+        if (
+            settleCurrency == "USD"    and
+            status         == "Listed"
+            ):
+            counter += 1
+            thisCoin = symbolPhemex.replace('USD', '')
+            # print(counter, thisCoin)
+            list_liveCoins.append(thisCoin)
+    return list_liveCoins

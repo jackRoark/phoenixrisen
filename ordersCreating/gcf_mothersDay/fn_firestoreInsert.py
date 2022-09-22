@@ -92,7 +92,7 @@ def fn_thisSideOpen(side, coin):
     return thisBoolText
 
 # for postgres tb_ohlcv
-def fn_listOfCoins(returnThisMany=129):
+def fn_listOfCoins(returnThisMany=129, forComparingToLive=False):
     doc_ref = db.collection('status') \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
     .limit(150) \
@@ -104,6 +104,11 @@ def fn_listOfCoins(returnThisMany=129):
     for doc in doc_ref:  
         # turn document snapshot into dict:
         this_coin    = doc.id
+        if forComparingToLive and (
+            this_coin[0:2] == '10'
+            or
+            this_coin[0:3] == 'BTC'):
+            this_coin = 'u' + this_coin
         list_coinsForPostgres.append(this_coin)
 
     return list_coinsForPostgres[:-cutThisManyFromTheBack]
