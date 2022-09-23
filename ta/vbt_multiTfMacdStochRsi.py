@@ -44,14 +44,27 @@ df_ohlcv_close30m = df_ohlcv.copy()\
 # close as df
 # print("vvvvvvvvvvvvvvv df_ohlcv_close5m vvvvvvvvvvvvvv")
 # print(df_ohlcv_close5m)
-print(df_ohlcv_close30m)
+print("vvvvvvvvvvvvvvv df_ohlcv_close5m.tail(20) vvvvvvvvvvvvvv")
+print(df_ohlcv_close5m.tail(20))
+print("vvvvvvvvvvvvvvv df_ohlcv_close30m.tail(20) vvvvvvvvvvvvvv")
+print(df_ohlcv_close30m.tail(20))
+
+df_ohlcv_close30m_filledIn, _ = df_ohlcv_close30m.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')
+print("vvvvvvvvvvvvvvv df_ohlcv_close30m_filledIn.tail(20) vvvvvvvvvvvvvv")
+print(df_ohlcv_close30m_filledIn.tail(20))
+
+np_ohlcv_close30m_filledIn = df_ohlcv_close30m_filledIn.to_numpy()
+print("vvvvvvvvvvvvvvv np.roll(np_ohlcv_close30m_filledIn, 6, axis=0)[-20:] vvvvvvvvvvvvvv")
+print(np.roll(np_ohlcv_close30m_filledIn, 6, axis=0)[-20:])
+
+
 quit()
 # close as np
 # np_ohlcv_close5m  = df_ohlcv_close5m.to_numpy()
 # np_ohlcv_close30m = df_ohlcv_close30m.to_numpy()
 # print(np_ohlcv_close5m)
 # print(np_ohlcv_close30m)
-
+s
 # macd 30 min===================================================================
 # BASE
 macdBASE_np_30 = vbt.MACD.run(
@@ -86,9 +99,9 @@ macdHIST_np_30_roll1 = macdMACD_np_30_roll1 - macdSGNL_np_30_roll1
 # print('vvvvvvvvvvvvvvvvvvvvvv macdHIST_np_30_roll1 vvvvvvvvvvvvvvvvvvvvvv')
 # print(macdHIST_np_30_roll1[-10:,:])
 
-hist30Increase = macdHIST_np_30_roll1 < macdHIST_np_30 
+hist30Increase == macdHIST_np_30_roll1 < macdHIST_np_30 
 print(hist30Increase)
 
 quit()
-long  == stoch_crossover  & hist30Increase & rsiGT50
-short == stoch_crossunder & hist30Decrease & rsiLT50
+long  == stoch_crossover  &     stochLT50 &     hist30Increase &     rsiGT50
+short == stoch_crossunder & np.logical_not(stochLT50)  & someFunction(hist30Increase) & someFunction(rsiGT50)
