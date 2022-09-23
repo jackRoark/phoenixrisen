@@ -76,33 +76,15 @@ macdSGNL_np_30_roll6 = np.roll(macdBASE_indResults.signal, 6, axis=0)
 macdHIST_np_30_roll6 = macdMACD_np_30_roll6 - macdSGNL_np_30_roll6
 # the increase is either true or false
 hist30Increase = macdHIST_np_30_roll6 < macdHIST_np_30
-
 # stoch cross===================================================================
-# stochBASE_indResults = vbt.STOCH.run(
-#                 high=df_ohlcv_high5m,
-#                 low=df_ohlcv_low5m,
-#                 close=df_ohlcv_close5m,
-#                 k_window=13,
-#                 d_window=3,
-#                 d_ewm=False,
-#                 short_name='sn_stoch',
-#                 hide_params=None,
-#                 hide_default=True)
-# stochK = stochBASE_indResults.percent_k
-# stockD = stochBASE_indResults.percent_d
-# print('stochK----------------------------------------')
-# print(stochK.tail())
-# print('stochD----------------------------------------')
-# print(stockD.tail())
-
+# from soheil v=uv4wRxJLmPU
 periodK = 13
 smoothK = 8
 periodD = 3
-
+# from tradingview
 # k_pre = ta.stoch(close, high, low, periodK)
 # k = ta.sma(k_pre, smoothK)
 # d = ta.sma(k, periodD)
-
 k_pre = vbt.STOCH.run(
                 high=df_ohlcv_high5m,
                 low=df_ohlcv_low5m,
@@ -127,18 +109,11 @@ d = vbt.MA.run(
                 short_name='sn_ma_d',
                 hide_params=None,
                 hide_default=True)
-
-# print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')
-# print(k.ma)
-# print('ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd')
-# print(d.ma)
-
-# stoch_crossover = k_pre.percent_k_crossed_above(
-#                                 d.ma,
-#                                 level_name=None,
-#                                 allow_multiple=True)
 stoch_crossover = k.ma_crossed_above(d)
-print(stoch_crossover)
+
+# stoch LT 50===================================================================
+stochLT50 = k.ma < 50
+print(stochLT50)
 
 
 quit()
