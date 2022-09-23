@@ -27,9 +27,21 @@ sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
-# MY data-----------------------------------------------------------------------
+# close 5m, 30m=================================================================
 df_ohlcv_close5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_close']\
+                .resample('5min')\
+                .last()\
+                .unstack()\
+                .T 
+df_ohlcv_high5m = df_ohlcv.copy()\
+                .groupby('vc_coin')['dp_high']\
+                .resample('5min')\
+                .last()\
+                .unstack()\
+                .T 
+df_ohlcv_low5m = df_ohlcv.copy()\
+                .groupby('vc_coin')['dp_low']\
                 .resample('5min')\
                 .last()\
                 .unstack()\
@@ -40,35 +52,12 @@ df_ohlcv_close30m = df_ohlcv.copy()\
                 .last()\
                 .unstack()\
                 .T 
-
-# close as df
-# print("vvvvvvvvvvvvvvv df_ohlcv_close5m vvvvvvvvvvvvvv")
-# print(df_ohlcv_close5m)
-print("vvvvvvvvvvvvvvv df_ohlcv_close5m.tail(20) vvvvvvvvvvvvvv")
-print(df_ohlcv_close5m.tail(20))
-print("vvvvvvvvvvvvvvv df_ohlcv_close30m.tail(20) vvvvvvvvvvvvvv")
-print(df_ohlcv_close30m.tail(20))
-
-df_ohlcv_close30m_filledIn, _ = df_ohlcv_close30m.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')
-print("vvvvvvvvvvvvvvv df_ohlcv_close30m_filledIn.tail(20) vvvvvvvvvvvvvv")
-print(df_ohlcv_close30m_filledIn.tail(20))
-
-np_ohlcv_close30m_filledIn = df_ohlcv_close30m_filledIn.to_numpy()
-print("vvvvvvvvvvvvvvv np.roll(np_ohlcv_close30m_filledIn, 6, axis=0)[-20:] vvvvvvvvvvvvvv")
-print(np.roll(np_ohlcv_close30m_filledIn, 6, axis=0)[-20:])
-
-
-quit()
-# close as np
-# np_ohlcv_close5m  = df_ohlcv_close5m.to_numpy()
-# np_ohlcv_close30m = df_ohlcv_close30m.to_numpy()
-# print(np_ohlcv_close5m)
-# print(np_ohlcv_close30m)
-s
 # macd 30 min===================================================================
+# spread 30m data throughout 5m intervals (used for this macd only)
+df_ohlcv_close30m_filledIn, _ = df_ohlcv_close30m.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')
 # BASE
-macdBASE_np_30 = vbt.MACD.run(
-                close=df_ohlcv_close30m,
+macdBASE_indResults = vbt.MACD.run(
+                close=df_ohlcv_close30m_filledIn,
                 fast_window=12,
                 slow_window=26,
                 signal_window=9,
@@ -76,32 +65,87 @@ macdBASE_np_30 = vbt.MACD.run(
                 signal_ewm=False,
                 short_name='sn_macd30',
                 hide_params=None,
-                hide_default=True
-)
-
-macdMACD_np_30 = macdBASE_np_30.macd.to_numpy()
-macdSGNL_np_30 = macdBASE_np_30.signal.to_numpy()
+                hide_default=True)
+# the 3 values
+macdMACD_np_30 = macdBASE_indResults.macd.to_numpy()
+macdSGNL_np_30 = macdBASE_indResults.signal.to_numpy()
 macdHIST_np_30 = macdMACD_np_30 - macdSGNL_np_30
-# print('vvvvvvvvvvvvvvvvvvvvv macdMACD_np_30 vvvvvvvvvvvvvvvvvvvvvv')
-# print(macdMACD_np_30)
-# print('vvvvvvvvvvvvvvvvvvvvvv macdSIGNAL_np_30 vvvvvvvvvvvvvvvvvvvvv')
-# print(macdSGNL_np_30)
-# print('vvvvvvvvvvvvvvvvvvvvvv macdHIST_np_30 vvvvvvvvvvvvvvvvvvvvvv')
-# print(macdHIST_np_30)#.to_numpy()[-10:,:]
-# roll roll roll roll roll roll roll roll roll roll roll roll roll roll roll roll 
-macdMACD_np_30_roll1 = np.roll(macdBASE_np_30.macd  , 1, axis=0)
-macdSGNL_np_30_roll1 = np.roll(macdBASE_np_30.signal, 1, axis=0)
-macdHIST_np_30_roll1 = macdMACD_np_30_roll1 - macdSGNL_np_30_roll1
-# print('vvvvvvvvvvvvvvvvvvvvv macdMACD_np_30_roll1 vvvvvvvvvvvvvvvvvvvvvv')
-# print(macdMACD_np_30_roll1[-10:,:])
-# print('vvvvvvvvvvvvvvvvvvvvvv macdSGNL_np_30_roll1 vvvvvvvvvvvvvvvvvvvvv')
-# print(macdSGNL_np_30_roll1[-10:,:])
-# print('vvvvvvvvvvvvvvvvvvvvvv macdHIST_np_30_roll1 vvvvvvvvvvvvvvvvvvvvvv')
-# print(macdHIST_np_30_roll1[-10:,:])
+# the 3 values, previous
+macdMACD_np_30_roll6 = np.roll(macdBASE_indResults.macd  , 6, axis=0)
+macdSGNL_np_30_roll6 = np.roll(macdBASE_indResults.signal, 6, axis=0)
+macdHIST_np_30_roll6 = macdMACD_np_30_roll6 - macdSGNL_np_30_roll6
+# the increase is either true or false
+hist30Increase = macdHIST_np_30_roll6 < macdHIST_np_30
 
-hist30Increase == macdHIST_np_30_roll1 < macdHIST_np_30 
-print(hist30Increase)
+# stoch cross===================================================================
+# stochBASE_indResults = vbt.STOCH.run(
+#                 high=df_ohlcv_high5m,
+#                 low=df_ohlcv_low5m,
+#                 close=df_ohlcv_close5m,
+#                 k_window=13,
+#                 d_window=3,
+#                 d_ewm=False,
+#                 short_name='sn_stoch',
+#                 hide_params=None,
+#                 hide_default=True)
+# stochK = stochBASE_indResults.percent_k
+# stockD = stochBASE_indResults.percent_d
+# print('stochK----------------------------------------')
+# print(stochK.tail())
+# print('stochD----------------------------------------')
+# print(stockD.tail())
+
+periodK = 13
+smoothK = 8
+periodD = 3
+
+# k_pre = ta.stoch(close, high, low, periodK)
+# k = ta.sma(k_pre, smoothK)
+# d = ta.sma(k, periodD)
+
+k_pre = vbt.STOCH.run(
+                high=df_ohlcv_high5m,
+                low=df_ohlcv_low5m,
+                close=df_ohlcv_close5m,
+                k_window=periodK,
+                d_window=periodD,
+                d_ewm=False,
+                short_name='sn_stoch',
+                hide_params=None,
+                hide_default=True)
+k = vbt.MA.run(
+                close=k_pre.percent_k,
+                window=smoothK,
+                ewm=False,
+                short_name='sn_ma_k',
+                hide_params=None,
+                hide_default=True)
+d = vbt.MA.run(
+                close=k.ma,
+                window=periodD,
+                ewm=False,
+                short_name='sn_ma_d',
+                hide_params=None,
+                hide_default=True)
+
+print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')
+print(k.ma)
+print('ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd')
+print(d.ma)
+
 
 quit()
-long  == stoch_crossover  &     stochLT50 &     hist30Increase &     rsiGT50
-short == stoch_crossunder & np.logical_not(stochLT50)  & someFunction(hist30Increase) & someFunction(rsiGT50)
+
+
+stoch_crossover = stochBASE_indResults.percent_k_crossed_above(
+                                stochBASE_indResults.percent_d,
+                                level_name=None,
+                                allow_multiple=True)
+
+# print(stoch_crossover)
+
+# the function 11111111111111111111111111111111111111111111111111111111111111111
+
+long  == stoch_crossover  &                stochLT50 &                 hist30Increase  &                rsiGT50
+# crossUNDER this time and NOT true for the rest
+short == stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Increase) & np.logical_not(rsiGT50)
