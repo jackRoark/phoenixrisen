@@ -128,21 +128,20 @@ d = vbt.MA.run(
                 hide_params=None,
                 hide_default=True)
 
-print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')
-print(k.ma)
-print('ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd')
-print(d.ma)
+# print('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk')
+# print(k.ma)
+# print('ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd')
+# print(d.ma)
+
+# stoch_crossover = k_pre.percent_k_crossed_above(
+#                                 d.ma,
+#                                 level_name=None,
+#                                 allow_multiple=True)
+stoch_crossover = k.ma_crossed_above(d)
+print(stoch_crossover)
 
 
 quit()
-
-
-stoch_crossover = stochBASE_indResults.percent_k_crossed_above(
-                                stochBASE_indResults.percent_d,
-                                level_name=None,
-                                allow_multiple=True)
-
-# print(stoch_crossover)
 
 # the function 11111111111111111111111111111111111111111111111111111111111111111
 
