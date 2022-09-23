@@ -5,15 +5,15 @@ FROM
     tb_ohlcv 
 WHERE
     (
-    vc_coin = 'CVX' 
+    vc_coin = 'XRP' 
     OR 
-    vc_coin = 'IMX' OR
-    -- vc_coin = 'ADA' OR
+    vc_coin = 'ADA' OR
+    vc_coin = 'DOT' OR
     -- vc_coin = 'AVAX' OR
     -- vc_coin = 'DAO' OR
-    -- vc_coin = 'SOL' OR
+    vc_coin = 'MATIC' OR
     -- vc_coin = 'XLM' OR
-    vc_coin = 'BIT'
+    vc_coin = 'SOL'
      )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
