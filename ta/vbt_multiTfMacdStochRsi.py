@@ -109,24 +109,33 @@ d = vbt.MA.run(
                 short_name='sn_ma_d',
                 hide_params=None,
                 hide_default=True)
-stoch_crossover  = k.ma_crossed_above(d)
-stoch_crossunder = k.ma_crossed_below(d)
+stoch_crossover  = k.ma_crossed_above(d).to_numpy()
+stoch_crossunder = k.ma_crossed_below(d).to_numpy()
 # stoch LT 50===================================================================
-stochLT50 = k.ma < 50
+stochLT50 = (k.ma < 50).to_numpy()
 # rsi GT 50=====================================================================
 # talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
 # h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
-
 RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
 rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
-# print(rsi_indicResults.real)
+rsiGT50 = (rsi_indicResults.real > 50).to_numpy()
 
 
-rsiGT50 = rsi_indicResults.real > 50
-print(rsiGT50.tail(50))
-quit()
 
 # the function 11111111111111111111111111111111111111111111111111111111111111111
+
+print('stoch_crossovervvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+print(stoch_crossover)
+print('stoch_crossundervvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+print(stoch_crossunder)
+print('stochLT50vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+print(stochLT50)
+print('hist30Increasevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+print(hist30Increase)
+print('rsiGT50vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+print(rsiGT50)
+
+quit()
 # all must be true for long
 long  == stoch_crossover  &                stochLT50 &                 hist30Increase  &                rsiGT50
 # crossUNDER this time and NOT true for the rest
