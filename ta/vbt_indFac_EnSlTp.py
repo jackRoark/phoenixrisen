@@ -63,6 +63,7 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
     output_names=["crossed"]
 ).from_apply_func(
     fn_10021deltaPercent, 
+    # defaults-----:
     deltaPercent = 0.5, 
     emaFastLen = 21
 )
@@ -70,7 +71,7 @@ ind_10021deltaPercent = vbt.IndicatorFactory(
 # run indicator, get results for entries/exits 333333333333333333333333333333333
 results = ind_10021deltaPercent.run(
     df_ohlcv_close, 
-    # force defaults-------
+    # force defaults by commenting below-------
     deltaPercent = [1.0, 0.5, 0.2, 0.1], #[1.0, 0.5, 0.2, 0.1]
     emaFastLen = [9, 21, 55], #[9, 21, 55]
     param_product=True
@@ -84,6 +85,10 @@ results = ind_10021deltaPercent.run(
 entries         = results.crossed ==  1
 short_entries   = results.crossed == -1
 
+print(entries)
+print(short_entries)
+quit()
+# portfolio takes in entries/exits 555555555555555555555555555555555555555555555 
 pf = vbt.Portfolio.from_signals(
         df_ohlcv_close, 
         entries = entries, 
