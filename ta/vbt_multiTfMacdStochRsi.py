@@ -52,6 +52,7 @@ df_ohlcv_close30m = df_ohlcv.copy()\
                 .last()\
                 .unstack()\
                 .T 
+# the function 11111111111111111111111111111111111111111111111111111111111111111
 # macd 30 min===================================================================
 # spread 30m data throughout 5m intervals (used for this macd only)
 df_ohlcv_close30m_filledIn, _ = df_ohlcv_close30m.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')
@@ -122,21 +123,17 @@ rsiGT50 = (rsi_indicResults.real > 50).to_numpy()
 
 
 
-# the function 11111111111111111111111111111111111111111111111111111111111111111
 
-print('stoch_crossovervvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-print(stoch_crossover)
-print('stoch_crossundervvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-print(stoch_crossunder)
-print('stochLT50vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-print(stochLT50)
-print('hist30Increasevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-print(hist30Increase)
-print('rsiGT50vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-print(rsiGT50)
 
-quit()
 # all must be true for long
-long  == stoch_crossover  &                stochLT50 &                 hist30Increase  &                rsiGT50
+long  = stoch_crossover  &                stochLT50 &                 hist30Increase  &                rsiGT50
+
+# print('long.sum():::', long.sum())
+# print('np.count_nonzero(long):::', np.count_nonzero(long))
+# print(long.shape)
+
 # crossUNDER this time and NOT true for the rest
-short == stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Increase) & np.logical_not(rsiGT50)
+short = stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Increase) & np.logical_not(rsiGT50)
+# print(short)
+print('short.sum():::::::::::::::', short.sum())
+print('np.count_nonzero(short):::', np.count_nonzero(short))
