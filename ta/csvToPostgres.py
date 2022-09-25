@@ -4,10 +4,14 @@ from sqlalchemy import create_engine
 import config_ta
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 
+# sql = "DROP TABLE tb_allParamsStats"
+# dropResult = connection_SQLAlchemy.execute(sql).fetchall()
+# quit()
+
 # engine = create_engine('postgresql://username:password@localhost:5432/mydatabase')
 engine = connection_SQLAlchemy
 filenameOhneExt = "allParamsStats" #||||||||||||||||||||
 fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
 tableName = "tb_" + filenameOhneExt
 df=pd.read_csv(fullPath)
-df.to_sql(tableName, engine)
+df.to_sql(tableName, engine, if_exists='replace')

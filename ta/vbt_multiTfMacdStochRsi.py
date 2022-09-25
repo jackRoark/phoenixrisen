@@ -124,18 +124,28 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     stoch_crossover  = k.ma_crossed_above(d).to_numpy()
     stoch_crossunder = k.ma_crossed_below(d).to_numpy()
     # stoch LT 50===============================================================
-    stochLT50 = (k.ma < stochCrossee).to_numpy()
+    # for long, stoch is below 50, heading up. a negative delta ("stochCrossee") 
+    # will tighten it and give less signals, but might increase return. 
+    stochMidlineLong  = 50 + stochCrossee # -35 = 15: gotta cross up from under 15
+    stochMidlineBoolBull = (k.ma < stochMidlineLong ).to_numpy()
+    stochMidlineShort = 50 - stochCrossee # +35 = 85: gotta cross down from above 85
+    stochMidlineBoolBear = (k.ma > stochMidlineShort).to_numpy()
     # rsi GT 50=================================================================
     # talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
     # h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
     RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
     rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
-    rsiGT50 = (rsi_indicResults.real > rsiCrossee).to_numpy()
+    # for long, rsi above 50 is required. a positive delta will tighten it and 
+    # give less signals
+    rsiMidlineLong  = 50 + stochCrossee # +35 = 85: gotta be above 85
+    rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
+    rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
+    rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
     # entries/exits=============================================================
     # all must be true for long
-    side = np.where((stoch_crossover  &                stochLT50 &                 hist30Option  &                rsiGT50 ),  1, 0   )
-    # crossUNDER this time and NOT true for the rest                                                                 
-    side = np.where((stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Option) & np.logical_not(rsiGT50)), -1, side)
+    side = np.where((stoch_crossover  & stochMidlineBoolBull &                hist30Option ),  1, 0   )
+    # crossUNDER this time and NOT False for the rest-->it's just the hist now
+    side = np.where((stoch_crossunder & stochMidlineBoolBear & np.logical_not(hist30Option)), -1, side)
     return side
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_soheilAdvanced5min = vbt.IndicatorFactory(
@@ -147,15 +157,15 @@ ind_soheilAdvanced5min = vbt.IndicatorFactory(
 ).from_apply_func(
     fn_soheilAdvanced5min, 
     # defaults-----:
-    stochCrossee = 50, 
-    rsiCrossee = 50, 
+    stochCrossee = -15, 
+    rsiCrossee   = 0, 
     macdOption = 'increase')
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_soheilAdvanced5min.run(
     df_ohlcv_close5m, 
     # force defaults by commenting below-------
-    # stochCrossee = np.arange(20, 81, 10, int), #[20,30,40,50,60,70,80]
-    # rsiCrossee   = np.arange(20, 81, 10, int),
+    # stochCrossee = np.arange(-35, 36, 10, int), #[-35, -25, -15,  -5,   5,  15,  25,  35]
+    # rsiCrossee   = np.arange(-35, 36, 10, int),
     # macdOption   = ['increase', 'positive', 'eliminate'], #['increase', 'positive', 'eliminate']
     param_product=True)
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
