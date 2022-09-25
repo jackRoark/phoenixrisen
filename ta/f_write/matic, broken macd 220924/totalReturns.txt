@@ -1,0 +1,9 @@
+**total_return** on all parameters combinations for all coins
+(then sorted DESC afterwards)
+
+see db tb_allParamsStats
+
+Start Value         500.000000
+End Value           705.471805
+Total Return [%]     41.094361
+Win Rate [%]         47.074468

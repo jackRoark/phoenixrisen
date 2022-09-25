@@ -1,0 +1,66 @@
+[WINNER: MATIC]
+
+Start                               2022-05-30 09:15:00
+End                                 2022-09-20 13:55:00
+Period                                113 days 04:45:00
+Start Value                                       100.0
+End Value                                    207.528241
+Total Return [%]                             107.528241
+Benchmark Return [%]                          17.675159
+Max Gross Exposure [%]                            100.0
+Total Fees Paid                                     0.0
+Max Drawdown [%]                              15.855049
+Max Drawdown Duration                  30 days 11:10:00
+Total Trades                                        418
+Total Closed Trades                                 418
+Total Open Trades                                     0
+Open Trade PnL                                      0.0
+Win Rate [%]                                       50.0
+Best Trade [%]                                 4.615385
+Worst Trade [%]                               -2.970297
+Avg Winning Trade [%]                           1.63283
+Avg Losing Trade [%]                          -1.260839
+Avg Winning Trade Duration    0 days 01:43:31.004784688
+Avg Losing Trade Duration     0 days 02:11:24.688995215
+Profit Factor                                  1.246958
+Expectancy                                     0.257245
+Sharpe Ratio                                   4.421369
+Calmar Ratio                                  60.102199
+Omega Ratio                                    1.080202
+Sortino Ratio                                  6.834065
+
+
+[WINNER] from TRADES.stats, not found above:
+
+First Trade Start     2022-05-30 11:55:00
+Last Trade End        2022-09-20 13:15:00
+Coverage                 34 days 02:20:00
+Overlap Coverage          0 days 00:00:00
+Total Records                         418
+Total Long Trades                     204
+Total Short Trades                    214
+Max Win Streak                          8
+Max Loss Streak                         6
+SQN                               2.13255
+
+
+[WINNER] from ORDERS.stats, not found above:
+
+Total Buy Orders     418.000000
+Total Sell Orders    418.000000
+Min Size             147.926511
+Max Size             370.911986
+Avg Size             240.787234
+Avg Buy Size         240.787234
+Avg Sell Size        240.787234
+Avg Buy Price          0.698122
+Avg Sell Price         0.699220
+Total Fees             0.000000
+Min Fees               0.000000
+Max Fees               0.000000
+Avg Fees               0.000000
+Avg Buy Fees           0.000000
+Avg Sell Fees          0.000000
+
+start time:::2022-09-24 13:52:28.932265
+  end time:::2022-09-24 13:53:00.627016

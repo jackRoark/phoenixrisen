@@ -14,8 +14,8 @@ import config_ta
 print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
-f = open("ta/SELECT.pgsql")         #dev
-# f = open("ta/SELECT_4months.pgsql") #prod
+# f = open("ta/SELECT.pgsql")         #dev
+f = open("ta/SELECT_4months.pgsql") #prod
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -27,7 +27,7 @@ sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
-# close 5m, 30m=================================================================
+# ohlcv 5m, 30m 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 df_ohlcv_close5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_close']\
                 .resample('5min')\
@@ -52,43 +52,8 @@ df_ohlcv_close30m = df_ohlcv.copy()\
                 .last()\
                 .unstack()\
                 .T 
-
-
-
-
-
-
-
-# MACD = vbt.MACD                
-macdBASE_indResults = vbt.MACD.run(
-                close=df_ohlcv_close30m,
-                fast_window=12,
-                slow_window=26,
-                signal_window=9,
-                macd_ewm=False,
-                signal_ewm=False,
-                short_name='sn_macd30',
-                hide_params=None,
-                hide_default=True)
-# 30 only
-MACD_30_macd = macdBASE_indResults.macd
-MACD_30_sgnl = macdBASE_indResults.signal
-# 30 aligned with 5
-MACD_30_5_macd, _ = MACD_30_macd.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
-MACD_30_5_sgnl, _ = MACD_30_sgnl.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
-print(MACD_30_5_sgnl.tail(20))
-
-
-quit()
-
-
-
-# the 3 values
-
-
-
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee):
+def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     # macd 30 min===============================================================
     # BASE
     macdBASE_indResults = vbt.MACD.run(
@@ -101,16 +66,28 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee):
                     short_name='sn_macd30',
                     hide_params=None,
                     hide_default=True)
-    # the 3 values
-    macdMACD_np_30 = macdBASE_indResults.macd.to_numpy()
-    macdSGNL_np_30 = macdBASE_indResults.signal.to_numpy()
-    macdHIST_np_30 = macdMACD_np_30 - macdSGNL_np_30
+    # 30 only
+    MACD_30_macd = macdBASE_indResults.macd
+    MACD_30_sgnl = macdBASE_indResults.signal
+    # 30 aligned with 5; the 3 values
+    MACD_30_5_macd, _ = MACD_30_macd.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
+    MACD_30_5_sgnl, _ = MACD_30_sgnl.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
+    MACD_30_5_hist    = MACD_30_5_macd - MACD_30_5_sgnl
     # the 3 values, previous
-    macdMACD_np_30_roll6 = np.roll(macdBASE_indResults.macd  , 6, axis=0)
-    macdSGNL_np_30_roll6 = np.roll(macdBASE_indResults.signal, 6, axis=0)
-    macdHIST_np_30_roll6 = macdMACD_np_30_roll6 - macdSGNL_np_30_roll6
+    MACD_30_5_macd_roll6 = np.roll(MACD_30_5_macd.to_numpy(), 6, axis=0)
+    MACD_30_5_sgnl_roll6 = np.roll(MACD_30_5_sgnl.to_numpy(), 6, axis=0)
+    MACD_30_5_hist_roll6 = MACD_30_5_macd_roll6 - MACD_30_5_sgnl_roll6
     # the increase is either true or false
-    hist30Increase = macdHIST_np_30_roll6 < macdHIST_np_30
+    # hist30Increase = MACD_30_5_hist_roll6 < MACD_30_5_hist
+    hist30Option = None
+    if macdOption == 'increase':
+        hist30Option = MACD_30_5_hist_roll6 < MACD_30_5_hist
+    elif macdOption == 'positive':
+        hist30Option = MACD_30_5_hist > 0
+    elif macdOption == 'eliminate':
+        hist30Option = True
+    else:
+        hist30Option == "error"
     # stoch cross===============================================================
     # from soheil v=uv4wRxJLmPU
     periodK = 13
@@ -147,37 +124,39 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee):
     stoch_crossover  = k.ma_crossed_above(d).to_numpy()
     stoch_crossunder = k.ma_crossed_below(d).to_numpy()
     # stoch LT 50===============================================================
-    stochLT50 = (k.ma < 50).to_numpy()
+    stochLT50 = (k.ma < stochCrossee).to_numpy()
     # rsi GT 50=================================================================
     # talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
     # h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
     RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
     rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
-    rsiGT50 = (rsi_indicResults.real > 50).to_numpy()
+    rsiGT50 = (rsi_indicResults.real > rsiCrossee).to_numpy()
     # entries/exits=============================================================
     # all must be true for long
-    side = np.where((stoch_crossover  &                stochLT50 &                 hist30Increase  &                rsiGT50 ),  1, 0   )
+    side = np.where((stoch_crossover  &                stochLT50 &                 hist30Option  &                rsiGT50 ),  1, 0   )
     # crossUNDER this time and NOT true for the rest                                                                 
-    side = np.where((stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Increase) & np.logical_not(rsiGT50)), -1, side)
+    side = np.where((stoch_crossunder & np.logical_not(stochLT50) & np.logical_not(hist30Option) & np.logical_not(rsiGT50)), -1, side)
     return side
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_soheilAdvanced5min = vbt.IndicatorFactory(
     class_name="cn_soheilAdvanced5min",
     short_name="sn",
     input_names=["close"],#I'm not passing in the 4 diff price arrays
-    param_names=["stochCrossee","rsiCrossee"],
+    param_names=["stochCrossee","rsiCrossee", "macdOption"],
     output_names=["side"]
 ).from_apply_func(
     fn_soheilAdvanced5min, 
     # defaults-----:
     stochCrossee = 50, 
-    rsiCrossee = 50)
+    rsiCrossee = 50, 
+    macdOption = 'increase')
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_soheilAdvanced5min.run(
     df_ohlcv_close5m, 
     # force defaults by commenting below-------
     # stochCrossee = np.arange(20, 81, 10, int), #[20,30,40,50,60,70,80]
-    # rsiCrossee =  np.arange(20, 81, 10, int),
+    # rsiCrossee   = np.arange(20, 81, 10, int),
+    # macdOption   = ['increase', 'positive', 'eliminate'], #['increase', 'positive', 'eliminate']
     param_product=True)
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries         = results.side ==  1
@@ -190,10 +169,9 @@ pf = vbt.Portfolio.from_signals(
         exits = False,
         short_entries = short_entries, 
         short_exits = False,
-        tp_stop=0.0125,
-        sl_stop=0.010,
-        upon_opposite_entry='ignore') 
-        
+        tp_stop=0.0126, #0.020 0.0126
+        sl_stop=0.0100, #0.015 0.0110
+        upon_opposite_entry='ignore')         
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 
@@ -279,8 +257,14 @@ f.close()
 indexOfMax = totalReturns.idxmax()
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
 f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "w")
+str_metricsStatsOrders_WINNER = pf[indexOfMax].stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                    ]).to_string()
+f.write(str_metricsStatsOrders_WINNER +  "\n\n")
 f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
-f.close()
 str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
                     'first_trade_start',
                     'last_trade_end',
@@ -293,9 +277,7 @@ str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
                     'losing_streak',
                     'sqn'
                     ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
 f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
-f.close()
 str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
                     'total_buy_orders',
                     'total_sell_orders',
@@ -313,7 +295,6 @@ str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
                     'avg_buy_fees',
                     'avg_sell_fees'
                     ]).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "a")  # append mode
 f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
         str_metricsStatsOrders_WINNER +  "\n\n" + 
         "start time:::" + str(timeStart) + "\n" +
@@ -327,23 +308,28 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
                         ], group_by=True).to_string()
 
 # lists: entry/exits/trades/positions/orders (closedPNL)========================
+# switch these 2 on/off
 # entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
 # short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
-df_tradesList = pf[indexOfMax].entry_trades.records_readable
-df_ordersList = pf[indexOfMax].orders.records_readable
-df_allParamsStats = pf.stats(agg_func=None)
 
-df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
-df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamStats.csv') 
+# df_tradesList = pf[indexOfMax].entry_trades.records_readable
+# df_ordersList = pf[indexOfMax].orders.records_readable
+# df_allParamsStats = pf.stats(agg_func=None)
+# switch these 3 on/off
+# df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+# df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+# df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv') 
 
 # charts========================================================================
 # 3 charts (ord,pnl,cum)
 pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() 
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
+df_allParamsStats = pf.stats(agg_func=None)
+df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv') 
+
