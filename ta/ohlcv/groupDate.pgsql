@@ -1,5 +1,7 @@
-/*what was the last date that was fully completed, iow, all 129 coins exist 
-for that date, so that we can beging getting starting with the following date
+/* get date to start downloading more ohlcv from. (to update in
+klineLoop__execute_values.py)
+what was the last date that was fully completed, iow, all 129 coins exist 
+for that date, so that we can begin getting starting with the following date
 (don't include each coin's respective first day, since I was off by 4 hours when
 I first began populating this db. refer to coinsStartDates.pgsql)
 */

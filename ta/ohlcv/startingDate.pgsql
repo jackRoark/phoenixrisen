@@ -1,3 +1,4 @@
+-- DEPRECATED
 -- starting date for update
 -- delete incomplete day and make that the start date
 -- I found which date near the end still had 129 results->what?!
@@ -12,7 +13,7 @@ WHERE
 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
         '2022-08-08 18:55:00.00-00') * 1000
 ORDER BY
-    in_spacetime ASC
+    in_spacetime DESC
 LIMIT 2 
 
 ;

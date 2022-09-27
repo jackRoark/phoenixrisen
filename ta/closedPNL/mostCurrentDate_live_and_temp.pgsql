@@ -1,3 +1,5 @@
+used when exporting closedPNL from phemex transaction history
+
 SELECT COUNT(*) FROM tb_txsClosedPNL_temp
 
 SELECT 

@@ -1,6 +1,8 @@
 '''from  execute_values.py and klineInsertLoop.py
 implement execute_values in klineInsertLoop
 functionalize
+run like this:
+D:\_\gitRepos\phoenixRisen>py -3.10 D:\_\gitRepos\phoenixRisen\ta\ohlcv\klineLoop__execute_values.py 
 '''
 from datetime import datetime as dt, timezone
 from time import sleep
@@ -42,7 +44,7 @@ cursor = connection.cursor()
 
 # other constants for the loop--------------------------------------------------
 # str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
-str_startDate0 = '22.09.09 15:00:00.000' #this should be the UTC time you want to start...
+str_startDate0 = '22.09.26 19:50:00.000' #this should be the UTC time you want to start...
 # ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
 # ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
 # object is in local timezone. see SO 8777753
@@ -121,8 +123,8 @@ for coin in coins:
         linesToAdd = numberOfKlines * 5 * 60 * 1000
         # ep_startDate = ep_startDate + lines2000 ----old
         ep_startDate = ep_startDate + linesToAdd
-        print(f"5 s, after increment <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        sleep(5)
+        print(f"10 s, after increment <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
+        sleep(10)
         # print(f".6 sec done waiting   <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         
         # print('^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^')

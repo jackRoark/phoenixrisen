@@ -1,0 +1,71 @@
+Start Value         100.000000
+End Value           763.523720
+Total Return [%]    663.523720
+Win Rate [%]         56.615385
+
+[WINNER: THETA]
+
+Start                               2022-05-30 09:15:00
+End                                 2022-09-20 13:55:00
+Period                                113 days 04:45:00
+Start Value                                       100.0
+End Value                                     763.52372
+Total Return [%]                              663.52372
+Benchmark Return [%]                         -17.255217
+Max Gross Exposure [%]                            100.0
+Total Fees Paid                                     0.0
+Max Drawdown [%]                              14.265491
+Max Drawdown Duration                  13 days 21:05:00
+Total Trades                                        651
+Total Closed Trades                                 650
+Total Open Trades                                     1
+Open Trade PnL                                -0.740566
+Win Rate [%]                                  56.615385
+Best Trade [%]                                 4.945516
+Worst Trade [%]                                -2.82436
+Avg Winning Trade [%]                          1.549886
+Avg Losing Trade [%]                          -1.276258
+Avg Winning Trade Duration    0 days 01:58:10.760869565
+Avg Losing Trade Duration     0 days 01:48:25.319148936
+Profit Factor                                  1.470763
+Expectancy                                     1.021945
+Sharpe Ratio                                   9.491522
+Calmar Ratio                                4917.039797
+Omega Ratio                                     1.13253
+Sortino Ratio                                 14.236549
+
+
+[WINNER] from TRADES.stats, not found above:
+
+First Trade Start     2022-05-30 12:20:00
+Last Trade End        2022-09-20 13:55:00
+Coverage                 51 days 14:25:00
+Overlap Coverage          0 days 00:00:00
+Total Records                         651
+Total Long Trades                     292
+Total Short Trades                    359
+Max Win Streak                         10
+Max Loss Streak                         6
+SQN                              4.020837
+
+
+[WINNER] from ORDERS.stats, not found above:
+
+Total Buy Orders     651.000000
+Total Sell Orders    650.000000
+Min Size              71.293928
+Max Size             777.693471
+Avg Size             302.822639
+Avg Buy Size         303.158848
+Avg Sell Size        302.485913
+Avg Buy Price          1.266080
+Avg Sell Price         1.270652
+Total Fees             0.000000
+Min Fees               0.000000
+Max Fees               0.000000
+Avg Fees               0.000000
+Avg Buy Fees           0.000000
+Avg Sell Fees          0.000000
+
+start time:::2022-09-25 20:40:31.659007
+  end time:::2022-09-25 20:41:38.453296

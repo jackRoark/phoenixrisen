@@ -1,7 +1,7 @@
 # from SO 21018256
 import pandas as pd
-from sqlalchemy import create_engine
 import config_ta
+from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 
 # sql = "DROP TABLE tb_allParamsStats"
