@@ -14,8 +14,8 @@ import config_ta
 print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
-f = open("ta/SELECT.pgsql")         #dev ------------
-# f = open("ta/SELECT_4months.pgsql") #prod -----------
+# f = open("ta/SELECT.pgsql")         #dev ------------
+f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -72,35 +72,28 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     # print(MACD_30_macd.head(100))
     # print(MACD_30_sgnl.head(100))
     # 30 aligned with 5; the 3 values
-    MACD_30_5_macd, _ = MACD_30_macd.align(df_ohlcv_close5m, broadcast_axis=0, method='bfill', join='right')  
-    MACD_30_5_sgnl, _ = MACD_30_sgnl.align(df_ohlcv_close5m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_30_5_macd, _ = MACD_30_macd.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
+    MACD_30_5_sgnl, _ = MACD_30_sgnl.align(df_ohlcv_close5m, broadcast_axis=0, method='ffill', join='right')  
     MACD_30_5_hist    = MACD_30_5_macd - MACD_30_5_sgnl
-    print(MACD_30_5_macd.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00'])
-    
-    # # the calculations are for up to xx:59, so xx:00 has just started and hasn't 
-    # # closed yet, so use previous group. it matches tradingview this way
-    # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv  macd vvvv")
-    # print(MACD_30_5_macd.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00'].shift(6))
-
-    # print("signalvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sigmal vvvv")
-    # print(MACD_30_5_sgnl.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00'].shift(6))
-
-    # print("MACD_30_5_hist.loc[mask]vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv hist vvvv")
-    # print(MACD_30_5_hist.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00'].shift(6))
-
-
+    # the calculations are for up to xx:59, so xx:00 has just started and hasn't 
+    # closed yet, so use previous group. it matches tradingview this way. bbfill
+    # fucks it up even more (but vbts is based on 5m, which is more recent, so ?)
+    MACD_30_5_macd_shift6 = MACD_30_5_macd.shift(6)
+    MACD_30_5_sgnl_shift6 = MACD_30_5_sgnl.shift(6)
+    MACD_30_5_hist_shift6 = MACD_30_5_hist.shift(6)
+    # print("MACD_30_5_hist_shift6.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00']")   
+    # print(MACD_30_5_hist_shift6.loc['2022-09-25 15:50:00':'2022-09-25 17:50:00'])    
     # the 3 values, previous
-    MACD_30_5_macd_roll6 = np.roll(MACD_30_5_macd.to_numpy(), 6, axis=0)
-    MACD_30_5_sgnl_roll6 = np.roll(MACD_30_5_sgnl.to_numpy(), 6, axis=0)
+    MACD_30_5_macd_roll6 = np.roll(MACD_30_5_macd_shift6.to_numpy(), 6, axis=0)
+    MACD_30_5_sgnl_roll6 = np.roll(MACD_30_5_sgnl_shift6.to_numpy(), 6, axis=0)
     MACD_30_5_hist_roll6 = MACD_30_5_macd_roll6 - MACD_30_5_sgnl_roll6
-    print(MACD_30_5_hist_roll6.dtype)
     # the increase is either true or false
     # hist30Increase = MACD_30_5_hist_roll6 < MACD_30_5_hist
     hist30Option = None
     if macdOption == 'increase':
-        hist30Option = (MACD_30_5_hist_roll6 < MACD_30_5_hist).to_numpy()
+        hist30Option = (MACD_30_5_hist_roll6 < MACD_30_5_hist_shift6).to_numpy()
     elif macdOption == 'positive':
-        hist30Option = MACD_30_5_hist > 0
+        hist30Option = MACD_30_5_hist_shift6 > 0
     elif macdOption == 'eliminate':
         hist30Option = True
     else:
@@ -165,11 +158,11 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     side = np.where((stoch_crossunder & stochMidlineBoolBear & np.logical_not(hist30Option)), -1, side) # & rsiMidlineBoolBear
     # print(stoch_crossover, stochMidlineBoolBull, hist30Option)
     return side
-fn_soheilAdvanced5min(df_ohlcv_close5m,
-    stochCrossee = 0, 
-    rsiCrossee   = 0,
-    macdOption = 'increase')
-quit()
+# fn_soheilAdvanced5min(df_ohlcv_close5m,
+#     stochCrossee = 0, 
+#     rsiCrossee   = 0,
+#     macdOption = 'increase')
+# quit()
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_soheilAdvanced5min = vbt.IndicatorFactory(
     class_name="cn_soheilAdvanced5min",
@@ -357,9 +350,9 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 # 3 charts (ord,pnl,cum)
 # pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() -->WAS CRASHING
 names = {'variable':indexOfMax}
-pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title='WINNER_____________', ).show() 
+pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # from above
