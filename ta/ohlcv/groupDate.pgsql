@@ -3,7 +3,7 @@ klineLoop__execute_values.py)
 what was the last date that was fully completed, iow, all 129 coins exist 
 for that date, so that we can begin getting starting with the following date
 (don't include each coin's respective first day, since I was off by 4 hours when
-I first began populating this db. refer to coinsStartDates.pgsql)
+I first began populating this db.(-->why does that matter?) refer to coinsStartDates.pgsql)
 */
 -- just to see the incomplete ones----------------------------------------------
 /*

@@ -18,11 +18,6 @@ print("start", timeStart, flush=True)
 f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
-DB_HOST = '127.0.0.1'  
-DB_NAME = 'postgres'  
-DB_USER = 'postgres'      
-DB_PASS = 'p7432ttP'      
-DB_PORT = '5432'      
 sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
@@ -352,7 +347,7 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 names = {'variable':indexOfMax}
 pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
 # boxes
-# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # from above
