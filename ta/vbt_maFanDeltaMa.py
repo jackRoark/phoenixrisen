@@ -46,8 +46,8 @@ def fn_maFanDeltaMa(close, fanXfromY, deltaMa):
                     hide_default=True)
     MACD_macd = macdBASE_indResults.macd
     MACD_sgnl = macdBASE_indResults.signal
-    macd_crossover  = macdBASE_indResults.macd_crossed_above(MACD_sgnl)   
-    macd_crossunder = macdBASE_indResults.macd_crossed_below(MACD_sgnl)  
+    macd_crossover  = macdBASE_indResults.macd_crossed_above(MACD_sgnl).to_numpy()
+    macd_crossunder = macdBASE_indResults.macd_crossed_below(MACD_sgnl).to_numpy()
     # MAs for fanXfromY and deltaMA ============================================
     ma5_df = vbt.MA.run(
                     close=close,
@@ -80,110 +80,68 @@ def fn_maFanDeltaMa(close, fanXfromY, deltaMa):
     ma5_np = ma5_df.to_numpy()
     ma21_np = ma21_df.to_numpy()
     ma55_np = ma55_df.to_numpy()
-    ma200_np = ma200_df.to_numpy()
-    
+    ma200_np = ma200_df.to_numpy()    
     # fanXfromY ================================================================
     if fanXfromY == 'fan3from5':
-        fanXfromY_long  = ma5_np > ma21_np > ma55_np
-        fanXfromY_short = ma5_np < ma21_np < ma55_np
+        fanXfromY_long  = (ma5_np > ma21_np) & (ma21_np > ma55_np)
+        fanXfromY_short = (ma5_np < ma21_np) & (ma21_np < ma55_np)
     elif fanXfromY == 'fan4from5':
-        fanXfromY_long  = ma5_np > ma21_np > ma55_np > ma200_np
-        fanXfromY_short = ma5_np < ma21_np < ma55_np < ma200_np
+        fanXfromY_long  = (ma5_np > ma21_np) & (ma21_np > ma55_np) & (ma55_np > ma200_np)
+        fanXfromY_short = (ma5_np < ma21_np) & (ma21_np < ma55_np) & (ma55_np < ma200_np)
     elif fanXfromY == 'fan3from21':
-        fanXfromY_long  = ma21_np > ma55_np > ma200_np
-        fanXfromY_short = ma21_np < ma55_np < ma200_np
+        fanXfromY_long  =                      (ma21_np > ma55_np) & (ma55_np > ma200_np)
+        fanXfromY_short =                      (ma21_np < ma55_np) & (ma55_np < ma200_np)
     else:
-        pass
-    print('fanXfromY_long')
-    print(fanXfromY_long.tail(11))
-    print('fanXfromY_short')
-    print(fanXfromY_short.tail(11))
-    return 1
-fn_maFanDeltaMa(df_ohlcv_close5m,
+        pass    
+    # deltaMa ==================================================================
+    #  the difference in ema21 value from current to x bars back, in percentage
+    deltaMA21_08bars = ma21_df - ma21_df.shift(8)
+    deltaMA21_08bars_percent = deltaMA21_08bars * 100 / ma21_df
+    # deltaMA05_02bars = ta.change(current05, 2)
+    # deltaMA05_02bars_percent = deltaMA05_02bars * 100 / current05
+    deltaMa_bull = (deltaMA21_08bars_percent >  deltaMa/10)
+    deltaMa_bear = (deltaMA21_08bars_percent < -deltaMa/10)
+
+    print(type(macd_crossover))#df
+    print(type(fanXfromY_long))#np
+    print(type(deltaMa_bull))#df
+
+    # for entries/exits=========================================================
+    # all must be true for long
+    side = np.where( (macd_crossover  & fanXfromY_long  & deltaMa_bull),  1, 0   )
+    # crossUNDER this time and true for the rest
+    side = np.where( (macd_crossunder & fanXfromY_short & deltaMa_bear), -1, side)
+    # ^^^didn't actually need .to_numpy() for the dfs for above to work..hmmm...
+ 
+    # print('macd_crossover  , fanXfromY_long  , deltaMa_bull')
+    # print(macd_crossover  , fanXfromY_long  , deltaMa_bull)
+    # print('macd_crossunder , fanXfromY_short , deltaMa_bear')
+    # print(macd_crossunder , fanXfromY_short , deltaMa_bear)
+
+    return side
+print(fn_maFanDeltaMa(df_ohlcv_close5m,
     fanXfromY = 'fan3from21', 
-    deltaMa   = 2)
+    deltaMa   = 2)[-100:])
 quit()
 '''
-    # stoch cross===============================================================
-    # from soheil v=uv4wRxJLmPU
-    periodK = 13
-    smoothK = 8
-    periodD = 3
-    # from tradingview
-    # k_pre = ta.stoch(close, high, low, periodK)
-    # k = ta.sma(k_pre, smoothK)
-    # d = ta.sma(k, periodD)
-    k_pre = vbt.STOCH.run(
-                    high=df_ohlcv_high5m,
-                    low=df_ohlcv_low5m,
-                    close=df_ohlcv_close5m,
-                    k_window=periodK,
-                    d_window=periodD,
-                    d_ewm=False,
-                    short_name='sn_stoch',
-                    hide_params=None,
-                    hide_default=True)
-    k = vbt.MA.run(
-                    close=k_pre.percent_k,
-                    window=smoothK,
-                    ewm=False,
-                    short_name='sn_ma_k',
-                    hide_params=None,
-                    hide_default=True)
-    d = vbt.MA.run(
-                    close=k.ma,
-                    window=periodD,
-                    ewm=False,
-                    short_name='sn_ma_d',
-                    hide_params=None,
-                    hide_default=True)
-    stoch_crossover  = k.ma_crossed_above(d).to_numpy()
-    stoch_crossunder = k.ma_crossed_below(d).to_numpy()
-    # stoch LT 50===============================================================
-    # for long, stoch is below 50, heading up. a negative delta ("stochCrossee") 
-    # will tighten it and give less signals, but might increase return. 
-    stochMidlineLong  = 50 + stochCrossee # -35 = 15: gotta cross up from under 15
-    stochMidlineBoolBull = (k.ma < stochMidlineLong ).to_numpy()
-    stochMidlineShort = 50 - stochCrossee # +35 = 85: gotta cross down from above 85
-    stochMidlineBoolBear = (k.ma > stochMidlineShort).to_numpy()
-    #### rsi GT 50=================================================================
-    #### talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
-    #### h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
-    ###RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
-    ###rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
-    #### for long, rsi above 50 is required. a positive delta will tighten it and 
-    #### give less signals
-    ###rsiMidlineLong  = 50 + stochCrossee # +35 = 85: gotta be above 85
-    ###rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
-    ###rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
-    ###rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
-    # entries/exits=============================================================
-    # all must be true for long
-    side = np.where((stoch_crossover  & stochMidlineBoolBull &                hist30Option ),  1, 0   ) # & rsiMidlineBoolBull
-    # crossUNDER this time and NOT False for the rest-->it's just the hist now                     #     
-    side = np.where((stoch_crossunder & stochMidlineBoolBear & np.logical_not(hist30Option)), -1, side) # & rsiMidlineBoolBear
-    # print(stoch_crossover, stochMidlineBoolBull, hist30Option)
-    return side
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
-ind_soheilAdvanced5min = vbt.IndicatorFactory(
+ind_maFanDeltaMa = vbt.IndicatorFactory(
     class_name="cn_soheilAdvanced5min",
     short_name="sn",
     input_names=["close"],#I'm not passing in the other 3 price arrays
     param_names=["stochCrossee","rsiCrossee", "macdOption"],
     output_names=["side"]
 ).from_apply_func(
-    fn_soheilAdvanced5min, 
+    fn_maFanDeltaMa, 
     # defaults-----:
-    stochCrossee = 0, 
-    rsiCrossee   = 0,
-    macdOption = 'increase')
+    fanXfromY = fan3from21, 
+    deltaMa =  4)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
-results = ind_soheilAdvanced5min.run(
+results = ind_maFanDeltaMa.run(
     df_ohlcv_close5m, 
     # force defaults by commenting below-------
-    # stochCrossee = [-20, 0, 20], #np.arange(-35, 36, 10, int), #[-35, -25, -15,  -5,   5,  15,  25,  35]
-    # rsiCrossee   = np.arange(-35, 36, 10, int),
-    # macdOption   = ['increase', 'positive', 'eliminate'], #['increase', 'positive', 'eliminate']
+    fanXfromY = fan3from5, 
+    deltaMa =  np.arange(1,5,1,int), #[1 2 3 4])
     param_product=True)
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries         = results.side ==  1
