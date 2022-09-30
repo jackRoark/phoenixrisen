@@ -146,7 +146,7 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     ###rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
     ###rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
     ###rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
-    # entries/exits=============================================================
+    # for entries/exits=========================================================
     # all must be true for long
     side = np.where((stoch_crossover  & stochMidlineBoolBull &                hist30Option ),  1, 0   ) # & rsiMidlineBoolBull
     # crossUNDER this time and NOT False for the rest-->it's just the hist now                     #     
@@ -345,14 +345,15 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 # 3 charts (ord,pnl,cum)
 # pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() -->WAS CRASHING
 names = {'variable':indexOfMax}
-pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
+# pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # from above
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
+quit()
 df_allParamsStats = pf.stats(agg_func=None)
 df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv') 
 

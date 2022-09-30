@@ -15,8 +15,8 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-f = open("ta/SELECT.pgsql")         #dev ------------
-# f = open("ta/SELECT_4months.pgsql") #prod -----------
+# f = open("ta/SELECT.pgsql")         #dev ------------
+f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 sql                   = psSql_select
@@ -101,51 +101,36 @@ def fn_maFanDeltaMa(close, fanXfromY, deltaMa):
     # deltaMA05_02bars_percent = deltaMA05_02bars * 100 / current05
     deltaMa_bull = (deltaMA21_08bars_percent >  deltaMa/10)
     deltaMa_bear = (deltaMA21_08bars_percent < -deltaMa/10)
-
-    print(type(macd_crossover))#df
-    print(type(fanXfromY_long))#np
-    print(type(deltaMa_bull))#df
-
     # for entries/exits=========================================================
     # all must be true for long
     side = np.where( (macd_crossover  & fanXfromY_long  & deltaMa_bull),  1, 0   )
     # crossUNDER this time and true for the rest
     side = np.where( (macd_crossunder & fanXfromY_short & deltaMa_bear), -1, side)
     # ^^^didn't actually need .to_numpy() for the dfs for above to work..hmmm...
- 
-    # print('macd_crossover  , fanXfromY_long  , deltaMa_bull')
-    # print(macd_crossover  , fanXfromY_long  , deltaMa_bull)
-    # print('macd_crossunder , fanXfromY_short , deltaMa_bear')
-    # print(macd_crossunder , fanXfromY_short , deltaMa_bear)
-
     return side
-print(fn_maFanDeltaMa(df_ohlcv_close5m,
-    fanXfromY = 'fan3from21', 
-    deltaMa   = 2)[-100:])
-quit()
-'''
+    
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_maFanDeltaMa = vbt.IndicatorFactory(
-    class_name="cn_soheilAdvanced5min",
-    short_name="sn",
-    input_names=["close"],#I'm not passing in the other 3 price arrays
-    param_names=["stochCrossee","rsiCrossee", "macdOption"],
-    output_names=["side"]
+        class_name="cn_maFanDeltaMa",
+        short_name="sn",
+        input_names=["close"],#I'm not passing in the other 3 price arrays
+        param_names=["fanXfromY","deltaMa"],
+        output_names=["side"]
 ).from_apply_func(
-    fn_maFanDeltaMa, 
-    # defaults-----:
-    fanXfromY = fan3from21, 
-    deltaMa =  4)
+        fn_maFanDeltaMa, 
+        # defaults-----:
+        fanXfromY = 'fan3from5', 
+        deltaMa =  2)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_maFanDeltaMa.run(
-    df_ohlcv_close5m, 
-    # force defaults by commenting below-------
-    fanXfromY = fan3from5, 
-    deltaMa =  np.arange(1,5,1,int), #[1 2 3 4])
-    param_product=True)
+        df_ohlcv_close5m, 
+        # force defaults by commenting below-------
+        fanXfromY = ['fan3from5', 'fan4from5', 'fan3from21'], 
+        deltaMa =  np.arange(1,5,1,int), #[1 2 3 4])
+        param_product=True)
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
-entries         = results.side ==  1
-short_entries   = results.side == -1
+entries       = results.side ==  1
+short_entries = results.side == -1
 
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
@@ -308,7 +293,7 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 # charts========================================================================
 # 3 charts (ord,pnl,cum)
 # pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() -->WAS CRASHING
-names = {'variable':indexOfMax}
+names = {'variable':f'{indexOfMax[0]}_{indexOfMax[1]}_{indexOfMax[2]}'}
 pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
 # boxes
 pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
@@ -331,4 +316,3 @@ fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
 tableName = "tb_" + filenameOhneExt
 df=pd.read_csv(fullPath)
 df.to_sql(tableName, engine, if_exists='replace')
-'''

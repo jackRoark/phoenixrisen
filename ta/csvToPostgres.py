@@ -1,4 +1,6 @@
 # from SO 21018256
+# moved inside template
+# should be include?
 import pandas as pd
 import config_ta
 from sqlalchemy import create_engine
