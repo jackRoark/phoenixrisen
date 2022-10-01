@@ -96,47 +96,19 @@ results = ind_rsi3atr3.run(
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries       = results.side ==  1
 short_entries = results.side == -1
-SLs           = results.bandUpper
-TPs           = results.bandLower
 
-exits = vbt.OHLCSTX.run(
-                    entries,
-                    open=df_ohlcv_close5m,
-                    high=df_ohlcv_high5m,
-                    low=df_ohlcv_low5m,
-                    close=df_ohlcv_close5m,
-                    sl_stop=SLs,
-                    ).exits    
-short_exits = vbt.OHLCSTX.run(
-                    short_entries,
-                    open=df_ohlcv_close5m,
-                    high=df_ohlcv_high5m,
-                    low=df_ohlcv_low5m,
-                    close=df_ohlcv_close5m,
-                    tp_stop=TPs,
-                    ).exits    
-
-# print("entries")
-# print(entries)
-# print("short_entries")
-# print(short_entries)
-# print("exits")
-# print(exits.head(100))
-# print("short_exits")  
-# print(short_exits.head(100))  
-
-# quit()
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
         df_ohlcv_close5m, 
         entries       = entries, 
-        exits         = exits,
+        exits         = False,
         short_entries = short_entries, 
-        short_exits   = short_exits
-        ,
+        short_exits   = False,
+        tp_stop=1-results.bandUpper/df_ohlcv_close5m,
+        sl_stop=1-results.bandLower/df_ohlcv_close5m,
+        upon_opposite_entry='ignore'
         # tp_stop=0.0126, #0.020 0.0126
         # sl_stop=0.0100, #0.015 0.0110
-        upon_opposite_entry='ignore'
         )         
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
