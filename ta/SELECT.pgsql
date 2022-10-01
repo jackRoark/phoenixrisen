@@ -7,11 +7,11 @@ WHERE
     (
     vc_coin = 'XRP' 
     OR 
-    -- vc_coin = 'ADA' OR
-    -- vc_coin = 'DOT' OR
-    -- vc_coin = 'AVAX' OR
-    -- vc_coin = 'MATIC' OR
-    -- vc_coin = 'XLM' OR
+    vc_coin = 'ADA' OR
+    vc_coin = 'DOT' OR
+    vc_coin = 'AVAX' OR
+    vc_coin = 'MATIC' OR
+    vc_coin = 'XLM' OR
     vc_coin = 'SOL'
      )
 AND 

@@ -11,7 +11,6 @@ import numpy as np
 import datetime, time
 import talib 
 import config_ta
-from numba import njit
 print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
@@ -43,9 +42,6 @@ df_ohlcv_low5m = df_ohlcv.copy()\
                 .last()\
                 .unstack()\
                 .T 
-df_ohlcv_close5m = df_ohlcv_close5m.to_numpy()
-df_ohlcv_high5m  = df_ohlcv_high5m.to_numpy()
-df_ohlcv_low5m   = df_ohlcv_low5m.to_numpy()
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
 def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):    
     # rsi ======================================================================
@@ -74,20 +70,6 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     # slTp = np.where(close > bandUpper,  1, 0   )
     # slTp = np.where(close < bandLower, -1, slTp)
     return side, bandUpper, bandLower
-    
-# print(fn_rsi3atr3(df_ohlcv_close5m,
-#     rsiWindow     = 3, 
-#     rsiBoundary   = 10,
-#     atrMultiplier = 3)[0])
-# print(fn_rsi3atr3(df_ohlcv_close5m,
-#     rsiWindow     = 3, 
-#     rsiBoundary   = 10,
-#     atrMultiplier = 3)[1])
-# print(fn_rsi3atr3(df_ohlcv_close5m,
-#     rsiWindow     = 3, 
-#     rsiBoundary   = 10,
-#     atrMultiplier = 3)[2])
-# quit()
 
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_rsi3atr3 = vbt.IndicatorFactory(
@@ -110,13 +92,29 @@ results = ind_rsi3atr3.run(
         # rsiBoundary   = [10, 15],
         # atrMultiplier = [2, 3, 4], 
         param_product=True)
+
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries       = results.side ==  1
 short_entries = results.side == -1
-# exits         = results.slTp ==  1
-short_exits   = results.slTp == -1
-tp_stop       = (results.bandUpper).to_numpy()
-sl_stop       = (results.bandLower).to_numpy()
+SLs           = results.bandUpper
+TPs           = results.bandLower
+
+exits = vbt.OHLCSTX.run(
+                    entries,
+                    open=df_ohlcv_close5m,
+                    high=df_ohlcv_high5m,
+                    low=df_ohlcv_low5m,
+                    close=df_ohlcv_close5m,
+                    sl_stop=SLs,
+                    ).exits    
+short_exits = vbt.OHLCSTX.run(
+                    short_entries,
+                    open=df_ohlcv_close5m,
+                    high=df_ohlcv_high5m,
+                    low=df_ohlcv_low5m,
+                    close=df_ohlcv_close5m,
+                    tp_stop=TPs,
+                    ).exits    
 
 # print("entries")
 # print(entries)
@@ -127,50 +125,19 @@ sl_stop       = (results.bandLower).to_numpy()
 # print("short_exits")  
 # print(short_exits.head(100))  
 
-# print(tp_stop)
-# print(sl_stop)
 # quit()
-@njit
-def adjust_sl_func_nb(c):
-    # atr ======================================================================
-    atr = atr_apply_nb(
-                high=df_ohlcv_high5m,
-                low=df_ohlcv_low5m,
-                close=close,
-                window=14)
-    # atr = atr_indicResults.real
-    bandLower = (df_ohlcv_close5m - atr * 3).to_numpy()    
-    a = 1
-    if a == 1:
-        return bandLower
-    return c.curr_stop
-# @njit
-# def adjust_tp_func_nb(c):
-#     ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
-#     atr_indicResults = ATR_indic.run(
-#                     high=df_ohlcv_high5m,
-#                     low=df_ohlcv_low5m,
-#                     close=df_ohlcv_close5m,
-#                     timeperiod=14)
-#     atr = atr_indicResults.real
-#     bandUpper = (df_ohlcv_close5m + atr * 3).to_numpy() 
-#     a = 1
-#     if a == 1:
-#         return bandUpper
-#     return c.curr_stop
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
         df_ohlcv_close5m, 
         entries       = entries, 
-        exits         = False,
+        exits         = exits,
         short_entries = short_entries, 
-        short_exits   = False,
-        # tp_stop       = tp_stop, #0.0126, #0.020 0.0126
-        # sl_stop       = sl_stop, #0.0100, #0.015 0.0110
-        adjust_sl_func_nb=adjust_sl_func_nb, 
-        # adjust_tp_func_nb=adjust_tp_func_nb,
-        # stop_entry_price='price',
-        upon_opposite_entry='ignore')         
+        short_exits   = short_exits
+        ,
+        # tp_stop=0.0126, #0.020 0.0126
+        # sl_stop=0.0100, #0.015 0.0110
+        upon_opposite_entry='ignore'
+        )         
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 
@@ -311,12 +278,12 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 # entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
 # short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 
-df_tradesList = pf[indexOfMax].entry_trades.records_readable
-df_ordersList = pf[indexOfMax].orders.records_readable
+# df_tradesList = pf[indexOfMax].entry_trades.records_readable
+# df_ordersList = pf[indexOfMax].orders.records_readable
 # df_allParamsStats = pf.stats(agg_func=None)-->MOVED DOWN
 # switch these 3 on/off
-df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+# df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+# df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
 # df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')-->MOVED DOWN
 
 # charts========================================================================

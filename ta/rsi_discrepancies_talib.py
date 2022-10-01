@@ -68,3 +68,20 @@ print(talib.get_functions())
 
 print('get_function_groups')
 print(talib.get_function_groups())
+
+
+# from some other scratch
+talib_indicators = vbt.IndicatorFactory.get_talib_indicators() 
+for talib_indicator in talib_indicators:
+    if talib_indicator.find('RSI') > -1:
+        print(talib_indicator)
+    else:
+        # print("nothing")
+        pass
+
+
+# adxResults = vbt.ADX.run(
+
+    
+print("timeStart", timeStart)
+print("time__End", datetime.datetime.utcnow())

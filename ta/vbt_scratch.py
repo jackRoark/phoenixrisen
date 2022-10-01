@@ -11,6 +11,7 @@ timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 import talib 
 import config_ta
+from numba import njit
 #### f = open("ta/SELECT.pgsql")         #dev ------------
 ###f = open("ta/SELECT_4months.pgsql") #prod -----------
 ###psSql_select = f.read()
@@ -52,18 +53,50 @@ import config_ta
 # begin here below =============================================================
 
 
+entries = pd.Series([True, False, False, False, False, False])
+price = pd.DataFrame({
+    'open': [10, 11, 12, 11, 10, 9],
+    'high': [11, 12, 13, 12, 11, 10],
+    'low': [9, 10, 11, 10, 9, 8],
+    'close': [109, 191, 192, 119, 190, 99]
+})
+ohlcstx = vbt.OHLCSTX.run(
+    entries,
+    price['open'], price['high'], price['low'], price['close']
+    ,
+    # sl_stop=[0.1*3, 0.1, np.nan],
+    # sl_trail=[False, True, False],
+    tp_stop=[5, 6, 0.1]
+    )
 
-talib_indicators = vbt.IndicatorFactory.get_talib_indicators() 
-for talib_indicator in talib_indicators:
-    if talib_indicator.find('RSI') > -1:
-        print(talib_indicator)
-    else:
-        # print("nothing")
-        pass
+print(ohlcstx.entries)
+print(ohlcstx.exits)
+print(ohlcstx.stop_price)
+print(ohlcstx)
+# print(price['close'])
 
 
-# adxResults = vbt.ADX.run(
+# ==============================================================================
 
-    
-print("timeStart", timeStart)
-print("time__End", datetime.datetime.utcnow())
+@njit
+def adjust_sl_func_nb(c):
+    a = 1
+    b = 0
+    if a == 1:
+        return b, False
+    return c.curr_stop, c.curr_trail
+@njit
+def adjust_tp_func_nb(d):
+    a = 1
+    b = 13.5
+    if a == 1:
+        return b
+    return d.curr_stop
+
+close = pd.Series([310, 131, 132, 133, 143])
+pf = vbt.Portfolio.from_signals(
+            close, 
+            adjust_sl_func_nb=adjust_sl_func_nb, 
+            adjust_tp_func_nb=adjust_tp_func_nb
+            )
+print(pf.asset_flow())
