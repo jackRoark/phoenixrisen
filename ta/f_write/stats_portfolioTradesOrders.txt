@@ -1,66 +1,62 @@
 
 
-Start                         2022-09-09 00:00:00
-End                           2022-09-30 07:20:00
-Period                           21 days 07:25:00
-Start Value                                 700.0
-End Value                              686.908177
-Total Return [%]                         -1.87026
-Benchmark Return [%]                     2.909461
-Max Gross Exposure [%]                      100.0
-Total Fees Paid                               0.0
-Max Drawdown [%]                         15.94892
-Max Drawdown Duration            10 days 22:05:00
-Total Trades                                    7
-Total Closed Trades                             0
-Total Open Trades                               7
-Open Trade PnL                         -13.091823
-Win Rate [%]                                  NaN
-Best Trade [%]                                NaN
-Worst Trade [%]                               NaN
-Avg Winning Trade [%]                         NaN
-Avg Losing Trade [%]                          NaN
-Avg Winning Trade Duration                    NaT
-Avg Losing Trade Duration                     NaT
-Profit Factor                                 NaN
-Expectancy                                    NaN
-Sharpe Ratio                            -0.038402
-Calmar Ratio                            -1.732452
-Omega Ratio                              0.999654
-Sortino Ratio                           -0.058147
+Start                           0.000000
+End                             9.000000
+Period                         10.000000
+Start Value                   200.000000
+End Value                     200.365459
+Total Return [%]                0.182730
+Benchmark Return [%]            0.643331
+Max Gross Exposure [%]        100.000000
+Total Fees Paid                 0.000000
+Max Drawdown [%]                0.136020
+Max Drawdown Duration           5.000000
+Total Trades                    4.000000
+Total Closed Trades             2.000000
+Total Open Trades               2.000000
+Open Trade PnL                  0.754060
+Win Rate [%]                    0.000000
+Best Trade [%]                  0.000000
+Worst Trade [%]                -0.388601
+Avg Winning Trade [%]                NaN
+Avg Losing Trade [%]           -0.388601
+Avg Winning Trade Duration           NaN
+Avg Losing Trade Duration       1.000000
+Profit Factor                   0.000000
+Expectancy                     -0.388601
 
 
 from TRADES.stats, not found above:
 
-First Trade Start     2022-09-09 00:15:00
-Last Trade End        2022-09-30 07:20:00
-Coverage                 21 days 07:10:00
-Overlap Coverage         21 days 07:10:00
-Total Records                           7
-Total Long Trades                       0
-Total Short Trades                      7
-Max Win Streak                       <NA>
-Max Loss Streak                      <NA>
-SQN                                   NaN
+First Trade Start     1.0
+Last Trade End        9.0
+Coverage              9.0
+Overlap Coverage      3.0
+Total Records         4.0
+Total Long Trades     1.0
+Total Short Trades    3.0
+Max Win Streak        0.0
+Max Loss Streak       1.0
+SQN                  -1.0
 
 
 from ORDERS.stats, not found above:
 
-Total Buy Orders       0.000000
-Total Sell Orders      7.000000
-Min Size               2.931863
-Max Size             951.474786
-Avg Size             227.085444
-Avg Buy Size                NaN
-Avg Sell Size        227.085444
-Avg Buy Price               NaN
-Avg Sell Price         8.958186
+Total Buy Orders       3.000000
+Total Sell Orders      3.000000
+Min Size               5.800464
+Max Size             129.533679
+Avg Size             108.410056
+Avg Buy Size          87.954993
+Avg Sell Size        128.865118
+Avg Buy Price          6.263333
+Avg Sell Price         0.774000
 Total Fees             0.000000
 Min Fees               0.000000
 Max Fees               0.000000
 Avg Fees               0.000000
-Avg Buy Fees                NaN
+Avg Buy Fees           0.000000
 Avg Sell Fees          0.000000
 
-start time:::2022-10-01 23:38:16.360367
-  end time:::2022-10-01 23:38:44.319239
+start time:::2022-10-02 17:12:42.836132
+  end time:::2022-10-02 17:13:02.558270

@@ -11,6 +11,7 @@ import numpy as np
 import datetime, time
 import talib 
 import config_ta
+from numba import njit, jit
 print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
@@ -96,20 +97,39 @@ results = ind_rsi3atr3.run(
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries       = results.side ==  1
 short_entries = results.side == -1
+np_exits = (results.bandLower).to_numpy()
+# print(np_exits)
+# quit()
+@jit(nopython=False)
+def adjust_sl_func_nb(c,*adjust_sl_args):
+    x = np_bandUpper[c.i,c.init_i]
+    y = np_ohlc_close5m[c.i,c.init_i]
+    current_profit = (c.val_price_now - c.init_price) / c.init_price
+    print(c.i,c.init_i, x, y, c.val_price_now)
+    if current_profit < 100:
+        return x, False
+    return c.curr_price, c.curr_trail
 
+
+entries_ = entries.to_numpy()[-10:,0:]
+short_entries_ = short_entries.to_numpy()[-10:,0:]
+np_ohlc_close5m = df_ohlcv_close5m.to_numpy()[-10:,0:]
+np_bandUpper    = (results.bandUpper).to_numpy()[-10:,0:]
+np_bandLower    = (results.bandLower).to_numpy()[-10:,0:]
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
-        df_ohlcv_close5m, 
-        entries       = entries, 
+        np_ohlc_close5m, 
+        entries       = entries_, 
         exits         = False,
-        short_entries = short_entries, 
+        short_entries = short_entries_, 
         short_exits   = False,
-        tp_stop=1-results.bandUpper/df_ohlcv_close5m,
-        sl_stop=1-results.bandLower/df_ohlcv_close5m,
-        upon_opposite_entry='ignore'
-        # tp_stop=0.0126, #0.020 0.0126
-        # sl_stop=0.0100, #0.015 0.0110
+        upon_opposite_entry='ignore',
+        adjust_sl_func_nb=adjust_sl_func_nb
+        ,adjust_sl_args=(np_ohlc_close5m, np_bandUpper)
+        # adjust_tp_func_nb=no_adjust_tp_func_nb,
+        # adjust_tp_args=()
         )         
+quit()
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 

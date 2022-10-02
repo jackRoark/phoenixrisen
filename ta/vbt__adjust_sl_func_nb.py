@@ -51,16 +51,20 @@ df_ohlcv_low5m = df_ohlcv.copy()\
 ###                .unstack()\
 ###                .T 
 # begin here below =============================================================
-print(type(df_ohlcv_close5m))
-quit()
-close = pd.Series([10, 11, 12, 11, 10])
+np_ohlc_close5m = df_ohlcv_close5m.to_numpy()
+np_ohlcv_high5m = df_ohlcv_high5m.to_numpy()
+np_ohlcv_low5m = df_ohlcv_low5m.to_numpy()
 @njit
 def adjust_sl_func_nb(c):
-    atr = atr_apply_nb(
-                high=df_ohlcv_high5m,
-                low=df_ohlcv_low5m,
-                close=close,
-                window=14)
+    atr = vbt.indicators.nb.atr_apply_nb(
+                high=np_ohlcv_high5m,
+                low=np_ohlcv_low5m,
+                close=np_ohlc_close5m,
+                window=14,
+                ewm=False, 
+                adjust=False,
+                tr=None,
+                cache_dict=None)
     current_profit = (c.val_price_now - c.init_price) / c.init_price
     if current_profit >= 0.40:
         return 0.25, True
@@ -70,27 +74,24 @@ def adjust_sl_func_nb(c):
         return 0.07, True
     return c.curr_stop, c.curr_trail
 
-
-print(adjust_sl_func_nb(close))
-quit()
-
-
+close = pd.Series([10, 11, 12, 11, 10])
 pf = vbt.Portfolio.from_signals(
-    close, 
-    adjust_sl_func_nb=adjust_sl_func_nb
-    )
+            close, 
+            adjust_sl_func_nb=adjust_sl_func_nb
+            )
 print(pf.asset_flow())
 print(pf.orders.records_readable)
+print(pf.trades.records_readable)
 
 
 
-
+quit()
 
 
 @njit
 def adjust_sl_func_nb(c):
     # atr ======================================================================
-    atr = atr_apply_nb(
+    atr = vbt.indicators.nb.atr_apply_nb(
                 high=df_ohlcv_high5m,
                 low=df_ohlcv_low5m,
                 close=close,
@@ -119,3 +120,4 @@ print(pf.asset_flow())
 print(pf.orders.records_readable)
 print(adjust_sl_func_nb())
 print(adjust_tp_func_nb())
+
