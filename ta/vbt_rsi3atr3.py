@@ -51,8 +51,7 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     rsi_indicResults = RSI_indic.run(close, rsiWindow)
     # rsiBoundary
     rsiBoundaryBull = (rsi_indicResults.real <=        rsiBoundary ).to_numpy()
-    rsiBoundaryBear = (rsi_indicResults.real >= (100 - rsiBoundary)).to_numpy()    
-    
+    rsiBoundaryBear = (rsi_indicResults.real >= (100 - rsiBoundary)).to_numpy()        
     # atr ======================================================================
     ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
     atr_indicResults = ATR_indic.run(
@@ -62,23 +61,24 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
                     timeperiod=14)
     atr = atr_indicResults.real
     bandUpper = (close + atr * atrMultiplier).to_numpy()
-    bandLower = (close - atr * atrMultiplier).to_numpy()
-    
+    bandLower = (close - atr * atrMultiplier).to_numpy()    
     # for entries===============================================================
-    side = np.where( (rsiBoundaryBull),  1, 0   )
-    side = np.where( (rsiBoundaryBear), -1, side)
+    side = np.where(rsiBoundaryBull,  1, 0   )
+    side = np.where(rsiBoundaryBear, -1, side)
     # for exits=================================================================
-    # slTp = np.where(close > bandUpper,  1, 0   )
-    # slTp = np.where(close < bandLower, -1, slTp)
-    return side, bandUpper, bandLower
-
+    tp   = np.where(rsiBoundaryBull, bandUpper, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(rsiBoundaryBear, bandLower, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(rsiBoundaryBull, bandLower, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(rsiBoundaryBear, bandUpper, sl) # if bear, sl is down (if no bear, then leave what above said (bull or nothing))
+    # they get spit out as dfs again
+    return side, tp, sl
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_rsi3atr3 = vbt.IndicatorFactory(
         class_name="cn_rsi3atr3",
         short_name="sn",
         input_names=["close"],#I'm not passing in the other 3 price arrays
         param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplier'],
-        output_names=["side", "bandUpper", "bandLower"]
+        output_names=["side", "tp", "sl"]
 ).from_apply_func(
         fn_rsi3atr3, 
         # defaults-----:
@@ -87,7 +87,7 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
         atrMultiplier = 3)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_rsi3atr3.run(
-        df_ohlcv_close5m, 
+        close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
         # rsiWindow     = [2, 3],
         # rsiBoundary   = [10, 15],
@@ -95,14 +95,51 @@ results = ind_rsi3atr3.run(
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
-entries       = results.side ==  1
-short_entries = results.side == -1
-np_exits = (results.bandLower).to_numpy()
-# print(np_exits)
-# quit()
+df_entries       = results.side ==  1
+df_short_entries = results.side == -1
+df_tp            = results.tp
+df_sl            = results.sl
+
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
+print(df_entries.iloc[15:44]    )
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
+print(df_short_entries.iloc[15:44])
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
+print(df_tp.iloc[15:44]           )
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
+print(df_sl.iloc[15:44]           )
+
+np_entries       =       df_entries.to_numpy()[15:44,0:]
+np_short_entries = df_short_entries.to_numpy()[15:44,0:]
+np_tp            =            df_tp.to_numpy()[15:44,0:]
+np_sl            =            df_sl.to_numpy()[15:44,0:]
+
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp")
+print(np_entries      )
+print(np_short_entries)
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
+print(np_tp           )
+print(np_sl           )
+quit()
+
+
+np_entries       =          entries.to_numpy()[20:30,0:]
+np_short_entries =    short_entries.to_numpy()[20:30,0:]
+np_exits         =            exits.to_numpy()[20:30,0:]
+np_short_exits   =      short_exits.to_numpy()[20:30,0:]
+
+np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[20:30,0:]
+
+# entries_        = entries.to_numpy()[20:30,0:]
+# short_entries_  = short_entries.to_numpy()[20:30,0:]
+# np_ohlc_close5m = df_ohlcv_close5m.to_numpy()[20:30,0:]
+# np_bandUpper    = (results.bandUpper).to_numpy()[20:30,0:]
+# np_bandLower    = (results.bandLower).to_numpy()[20:30,0:]
+
+
 @jit(nopython=False)
 def adjust_sl_func_nb(c,*adjust_sl_args):
-    x = np_bandUpper[c.i,c.init_i]
+    x = np_sl[c.i,c.init_i]
     y = np_ohlc_close5m[c.i,c.init_i]
     current_profit = (c.val_price_now - c.init_price) / c.init_price
     print(c.i,c.init_i, x, y, c.val_price_now)
@@ -110,22 +147,16 @@ def adjust_sl_func_nb(c,*adjust_sl_args):
         return x, False
     return c.curr_price, c.curr_trail
 
-
-entries_ = entries.to_numpy()[-10:,0:]
-short_entries_ = short_entries.to_numpy()[-10:,0:]
-np_ohlc_close5m = df_ohlcv_close5m.to_numpy()[-10:,0:]
-np_bandUpper    = (results.bandUpper).to_numpy()[-10:,0:]
-np_bandLower    = (results.bandLower).to_numpy()[-10:,0:]
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
-        np_ohlc_close5m, 
-        entries       = entries_, 
+        close         = np_ohlc_close5m, 
+        entries       = np_entries_, 
         exits         = False,
-        short_entries = short_entries_, 
+        short_entries = np_short_entries_, 
         short_exits   = False,
         upon_opposite_entry='ignore',
         adjust_sl_func_nb=adjust_sl_func_nb
-        ,adjust_sl_args=(np_ohlc_close5m, np_bandUpper)
+        ,adjust_sl_args=(np_ohlc_close5m, np_sl)
         # adjust_tp_func_nb=no_adjust_tp_func_nb,
         # adjust_tp_args=()
         )         
