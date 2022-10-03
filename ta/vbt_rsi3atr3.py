@@ -101,40 +101,36 @@ df_tp            = results.tp
 df_sl            = results.sl
 
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
-# print(df_entries.iloc[0:28]    )
+# print(df_entries.iloc[14:43]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
-# print(df_short_entries.iloc[0:28])
+# print(df_short_entries.iloc[14:43])
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-# print(df_tp.iloc[0:28]           )
+# print(df_tp.iloc[14:43]           )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-# print(df_sl.iloc[0:28]           )
+# print(df_sl.iloc[14:43]           )
 
-np_entries       =       df_entries.to_numpy()[0:28,0:]
-np_short_entries = df_short_entries.to_numpy()[0:28,0:]
-np_tp            =            df_tp.to_numpy()[0:28,0:]
-np_sl            =            df_sl.to_numpy()[0:28,0:]
+np_entries       =       df_entries.to_numpy()[14:43,0:]
+np_short_entries = df_short_entries.to_numpy()[14:43,0:]
+np_tp            =            df_tp.to_numpy()[14:43,0:]
+np_sl            =            df_sl.to_numpy()[14:43,0:]
 
-np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[0:28,0:]
+np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[14:43,0:]
 
 
 
-@jit(nopython=False)
-def adjust_sl_func_nb(c,*adjust_sl_args):
-    sl      = np_sl[c.i,c.col]
-    close5m = np_ohlc_close5m[c.i,c.col]
-    current_profit = (c.val_price_now - c.init_price) / c.init_price
-    # print(c.i,c.init_i, sl, close5m, c.val_price_now)
+@njit
+def adjust_sl_func_nb(c, *adjust_sl_args):
+    sl_orig   = np_sl[c.i, c.col]
+    close_now = c.val_price_now
+    sl_stop   = abs((sl_orig - close_now)/close_now)
     print(c.i, c.col, 
-        'position_now::'   , c.position_now,
-        'closePrice_now::' , c.val_price_now, 
-        'stopPrice_orig::' , c.init_price, 
-        'stopPrice_now::'  , c.curr_price,
-        'stopPercent_now::', c.curr_stop, 
-        'stockPirce_new::' , sl)
-
-    if current_profit < 100:
-        return sl, False
-    return c.curr_price, c.curr_trail
+        'sl_orig  :::', sl_orig   ,
+        'close_now:::', close_now ,
+        'sl_stop  :::', sl_stop   
+        )
+    # if sl_orig+1 > sl_orig:
+    #     return sl_stop, False
+    return sl_stop, False
 
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
