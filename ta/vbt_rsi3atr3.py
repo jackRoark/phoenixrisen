@@ -100,59 +100,48 @@ df_short_entries = results.side == -1
 df_tp            = results.tp
 df_sl            = results.sl
 
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
-print(df_entries.iloc[15:44]    )
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
-print(df_short_entries.iloc[15:44])
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-print(df_tp.iloc[15:44]           )
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-print(df_sl.iloc[15:44]           )
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
+# print(df_entries.iloc[0:28]    )
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
+# print(df_short_entries.iloc[0:28])
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
+# print(df_tp.iloc[0:28]           )
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
+# print(df_sl.iloc[0:28]           )
 
-np_entries       =       df_entries.to_numpy()[15:44,0:]
-np_short_entries = df_short_entries.to_numpy()[15:44,0:]
-np_tp            =            df_tp.to_numpy()[15:44,0:]
-np_sl            =            df_sl.to_numpy()[15:44,0:]
+np_entries       =       df_entries.to_numpy()[0:28,0:]
+np_short_entries = df_short_entries.to_numpy()[0:28,0:]
+np_tp            =            df_tp.to_numpy()[0:28,0:]
+np_sl            =            df_sl.to_numpy()[0:28,0:]
 
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp")
-print(np_entries      )
-print(np_short_entries)
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-print(np_tp           )
-print(np_sl           )
-quit()
+np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[0:28,0:]
 
-
-np_entries       =          entries.to_numpy()[20:30,0:]
-np_short_entries =    short_entries.to_numpy()[20:30,0:]
-np_exits         =            exits.to_numpy()[20:30,0:]
-np_short_exits   =      short_exits.to_numpy()[20:30,0:]
-
-np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[20:30,0:]
-
-# entries_        = entries.to_numpy()[20:30,0:]
-# short_entries_  = short_entries.to_numpy()[20:30,0:]
-# np_ohlc_close5m = df_ohlcv_close5m.to_numpy()[20:30,0:]
-# np_bandUpper    = (results.bandUpper).to_numpy()[20:30,0:]
-# np_bandLower    = (results.bandLower).to_numpy()[20:30,0:]
 
 
 @jit(nopython=False)
 def adjust_sl_func_nb(c,*adjust_sl_args):
-    x = np_sl[c.i,c.init_i]
-    y = np_ohlc_close5m[c.i,c.init_i]
+    sl      = np_sl[c.i,c.col]
+    close5m = np_ohlc_close5m[c.i,c.col]
     current_profit = (c.val_price_now - c.init_price) / c.init_price
-    print(c.i,c.init_i, x, y, c.val_price_now)
+    # print(c.i,c.init_i, sl, close5m, c.val_price_now)
+    print(c.i, c.col, 
+        'position_now::'   , c.position_now,
+        'closePrice_now::' , c.val_price_now, 
+        'stopPrice_orig::' , c.init_price, 
+        'stopPrice_now::'  , c.curr_price,
+        'stopPercent_now::', c.curr_stop, 
+        'stockPirce_new::' , sl)
+
     if current_profit < 100:
-        return x, False
+        return sl, False
     return c.curr_price, c.curr_trail
 
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
         close         = np_ohlc_close5m, 
-        entries       = np_entries_, 
+        entries       = np_entries, 
         exits         = False,
-        short_entries = np_short_entries_, 
+        short_entries = np_short_entries, 
         short_exits   = False,
         upon_opposite_entry='ignore',
         adjust_sl_func_nb=adjust_sl_func_nb
