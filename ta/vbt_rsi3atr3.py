@@ -16,8 +16,8 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-f = open("ta/SELECT.pgsql")         #dev ------------
-# f = open("ta/SELECT_4months.pgsql") #prod -----------
+# f = open("ta/SELECT.pgsql")         #dev ------------
+f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 sql                   = psSql_select
@@ -109,43 +109,54 @@ df_sl            = results.sl
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
 # print(df_sl.iloc[14:43]           )
 
-np_entries       =       df_entries.to_numpy()[14:43,0:]
-np_short_entries = df_short_entries.to_numpy()[14:43,0:]
-np_tp            =            df_tp.to_numpy()[14:43,0:]
-np_sl            =            df_sl.to_numpy()[14:43,0:]
+np_entries       =       df_entries.to_numpy()#[14:43,0:]
+np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
+np_tp            =            df_tp.to_numpy()#[14:43,0:]
+np_sl            =            df_sl.to_numpy()#[14:43,0:]
 
-np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()[14:43,0:]
-
-
+np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()#[14:43,0:]
 
 @njit
 def adjust_sl_func_nb(c, *adjust_sl_args):
     sl_orig   = np_sl[c.i, c.col]
     close_now = c.val_price_now
     sl_stop   = abs((sl_orig - close_now)/close_now)
-    print(c.i, c.col, 
-        'sl_orig  :::', sl_orig   ,
-        'close_now:::', close_now ,
-        'sl_stop  :::', sl_stop   
-        )
-    # if sl_orig+1 > sl_orig:
-    #     return sl_stop, False
-    return sl_stop, False
+    # print(c.i, c.col, 
+    #     'sl_orig  :::', sl_orig   ,
+    #     'close_now:::', close_now ,
+    #     'sl_stop  :::', sl_stop   
+    #     )
+    if sl_orig+1 > sl_orig:
+        return sl_stop, False
+    return c.curr_stop, c.curr_trail
+@njit
+def adjust_tp_func_nb(c, *adjust_tp_args):
+    tp_orig   = np_sl[c.i, c.col]
+    close_now = c.val_price_now
+    tp_stop   = abs((tp_orig - close_now)/close_now)
+    # print(c.i, c.col, 
+    #     'tp_orig  :::', tp_orig   ,
+    #     'close_now:::', close_now ,
+    #     'tp_stop  :::', tp_stop   
+    #     )
+    if tp_orig+1 > tp_orig:
+        return tp_stop
+    return c.curr_stop
 
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
-        close         = np_ohlc_close5m, 
-        entries       = np_entries, 
+        close         = df_ohlcv_close5m, 
+        entries       = df_entries, 
         exits         = False,
-        short_entries = np_short_entries, 
+        short_entries = df_short_entries, 
         short_exits   = False,
         upon_opposite_entry='ignore',
-        adjust_sl_func_nb=adjust_sl_func_nb
-        ,adjust_sl_args=(np_ohlc_close5m, np_sl)
-        # adjust_tp_func_nb=no_adjust_tp_func_nb,
-        # adjust_tp_args=()
+        adjust_sl_func_nb=adjust_sl_func_nb,
+        adjust_sl_args=(np_ohlc_close5m, np_sl),
+        adjust_tp_func_nb=adjust_tp_func_nb,
+        adjust_tp_args=(np_ohlc_close5m, np_tp)
         )         
-quit()
+# quit()
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 
@@ -286,12 +297,12 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 # entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
 # short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 
-# df_tradesList = pf[indexOfMax].entry_trades.records_readable
-# df_ordersList = pf[indexOfMax].orders.records_readable
+df_tradesList = pf[indexOfMax].entry_trades.records_readable
+df_ordersList = pf[indexOfMax].orders.records_readable
 # df_allParamsStats = pf.stats(agg_func=None)-->MOVED DOWN
 # switch these 3 on/off
-# df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-# df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
 # df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')-->MOVED DOWN
 
 # charts========================================================================
