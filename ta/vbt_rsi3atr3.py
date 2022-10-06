@@ -16,8 +16,8 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-# f = open("ta/SELECT.pgsql")         #dev ------------
-f = open("ta/SELECT_4months.pgsql") #prod -----------
+f = open("ta/SELECT.pgsql")         #dev ------------
+# f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 sql                   = psSql_select
@@ -76,7 +76,7 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
 ind_rsi3atr3 = vbt.IndicatorFactory(
         class_name="cn_rsi3atr3",
         short_name="sn",
-        input_names=["close"],#I'm not passing in the other 3 price arrays
+        input_names=["close"],#I'm not passing in the other 3 price arrays-->you should
         param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplier'],
         output_names=["side", "tp", "sl"]
 ).from_apply_func(
@@ -100,45 +100,81 @@ df_short_entries = results.side == -1
 df_tp            = results.tp
 df_sl            = results.sl
 
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv high")
+# print(df_ohlcv_high5m.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
-# print(df_entries.iloc[14:43]    )
+# print(df_entries.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
-# print(df_short_entries.iloc[14:43])
+# print(df_short_entries.iloc[0:160])
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-# print(df_tp.iloc[14:43]           )
+# print(df_tp.iloc[0:300]           )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-# print(df_sl.iloc[14:43]           )
+# print(df_sl.iloc[0:300]           )
+# quit()
 
 np_entries       =       df_entries.to_numpy()#[14:43,0:]
 np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
 np_tp            =            df_tp.to_numpy()#[14:43,0:]
 np_sl            =            df_sl.to_numpy()#[14:43,0:]
 
-np_ohlc_close5m  = df_ohlcv_close5m.to_numpy()#[14:43,0:]
+np_ohlc_close5m = df_ohlcv_close5m.to_numpy()#[14:43,0:]
+np_ohlc_high5m  = df_ohlcv_high5m.to_numpy()#[14:43,0:]
+np_ohlc_low5m   = df_ohlcv_low5m.to_numpy()#[14:43,0:]
 
 @njit
 def adjust_sl_func_nb(c, *adjust_sl_args):
-    sl_orig   = np_sl[c.i, c.col]
-    close_now = c.val_price_now
-    sl_stop   = abs((sl_orig - close_now)/close_now)
+    sl_orig    = np_sl[c.i, c.col]
+    close_orig = np_ohlc_close5m[c.init_i, c.col]
+    high_now   = np_ohlc_high5m[c.i, c.col]
+    low_now    = np_ohlc_low5m[c.i, c.col]
+    close_now  = c.val_price_now
+    if   sl_orig > close_orig:
+        sl_adj = sl_orig - (high_now - close_now)
+    elif sl_orig < close_orig:
+        sl_adj = sl_orig + (close_now - low_now)
+    else:
+        print('error', sl_orig , close_orig, high_now, low_now)
+    sl_stop   = abs((sl_adj - close_now)/close_now)
     # print(c.i, c.col, 
-    #     'sl_orig  :::', sl_orig   ,
-    #     'close_now:::', close_now ,
-    #     'sl_stop  :::', sl_stop   
-    #     )
+    #     '      sl_orig   :::', sl_orig  , 
+    #     '______high_now  :::', high_now , 
+    #     '______close_orig:::', close_orig , 
+    #     '______low_now   :::', low_now  , 
+    #     '______close_now :::', close_now, 
+    #     '______sl_adj    :::', sl_adj,  
+    #     '______sl_stop   :::', sl_stop  
+    #     )        
     if sl_orig+1 > sl_orig:
         return sl_stop, False
     return c.curr_stop, c.curr_trail
 @njit
 def adjust_tp_func_nb(c, *adjust_tp_args):
-    tp_orig   = np_sl[c.i, c.col]
-    close_now = c.val_price_now
-    tp_stop   = abs((tp_orig - close_now)/close_now)
-    # print(c.i, c.col, 
-    #     'tp_orig  :::', tp_orig   ,
-    #     'close_now:::', close_now ,
-    #     'tp_stop  :::', tp_stop   
-    #     )
+    tp_orig    = np_tp[c.i, c.col]
+    tp_origA    = np_tp[c.init_i, c.col]
+    close_orig = np_ohlc_close5m[c.init_i, c.col]
+    high_now   = np_ohlc_high5m[c.i, c.col]
+    low_now    = np_ohlc_low5m[c.i, c.col]
+    close_now  = c.val_price_now
+    # bring the tp past the high, down to the close...
+    if   tp_orig > close_orig:
+        tp_adj = tp_orig - (high_now - close_now)
+    # ...or up to the close, past the low, if it's a lower
+    elif tp_orig < close_orig:
+        tp_adj = tp_orig + (close_now - low_now)
+    else:
+        print('error', tp_orig , close_orig, high_now, low_now)
+    # now turn the tp into a percentage delta
+    tp_stop   = abs((tp_adj - close_now)/close_now)
+    print(c.i, c.col, 
+        '      tp_orig   :::', tp_orig  , 
+        '______tp_origA  :::', tp_origA  , 
+        '______high_now  :::', high_now , 
+        '______close_orig:::', close_orig , 
+        '______low_now   :::', low_now  , 
+        '______close_now :::', close_now, 
+        '______tp_adj    :::', tp_adj,  
+        '______tp_stop   :::', tp_stop 
+        )        
     if tp_orig+1 > tp_orig:
         return tp_stop
     return c.curr_stop
@@ -148,15 +184,15 @@ pf = vbt.Portfolio.from_signals(
         close         = df_ohlcv_close5m, 
         entries       = df_entries, 
         exits         = False,
-        short_entries = df_short_entries, 
+        short_entries = False, 
         short_exits   = False,
         upon_opposite_entry='ignore',
         adjust_sl_func_nb=adjust_sl_func_nb,
-        adjust_sl_args=(np_ohlc_close5m, np_sl),
+        adjust_sl_args=(np_ohlc_high5m, np_ohlc_low5m, np_sl),
         adjust_tp_func_nb=adjust_tp_func_nb,
-        adjust_tp_args=(np_ohlc_close5m, np_tp)
+        adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
         )         
-# quit()
+quit()
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 

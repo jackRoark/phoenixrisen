@@ -1,71 +1,71 @@
 Start Value         100.000000
-End Value           167.641472
-Total Return [%]     67.641472
-Win Rate [%]         60.958904
+End Value           109.310847
+Total Return [%]      9.310847
+Win Rate [%]         59.793814
 
-[WINNER: ETC]
+[WINNER: DOT]
 
-Start                               2022-09-07 09:20:00
+Start                               2022-09-09 00:00:00
 End                                 2022-09-30 07:20:00
-Period                                 22 days 22:05:00
+Period                                 21 days 07:25:00
 Start Value                                       100.0
-End Value                                    167.641472
-Total Return [%]                              67.641472
-Benchmark Return [%]                         -18.466491
+End Value                                    109.310847
+Total Return [%]                               9.310847
+Benchmark Return [%]                         -12.104763
 Max Gross Exposure [%]                            100.0
 Total Fees Paid                                     0.0
-Max Drawdown [%]                              25.615702
-Max Drawdown Duration                   6 days 17:15:00
-Total Trades                                        147
-Total Closed Trades                                 146
-Total Open Trades                                     1
-Open Trade PnL                                -0.120519
-Win Rate [%]                                  60.958904
-Best Trade [%]                                 5.023761
-Worst Trade [%]                               -5.534844
-Avg Winning Trade [%]                          1.915274
-Avg Losing Trade [%]                          -2.021423
-Avg Winning Trade Duration    0 days 02:53:49.213483146
-Avg Losing Trade Duration     0 days 02:39:28.421052631
-Profit Factor                                  1.489756
-Expectancy                                     0.464123
-Sharpe Ratio                                   8.341205
-Calmar Ratio                               14609.020497
-Omega Ratio                                    1.095905
-Sortino Ratio                                 11.767967
+Max Drawdown [%]                              13.652042
+Max Drawdown Duration                  16 days 05:50:00
+Total Trades                                         97
+Total Closed Trades                                  97
+Total Open Trades                                     0
+Open Trade PnL                                      0.0
+Win Rate [%]                                  59.793814
+Best Trade [%]                                 2.713116
+Worst Trade [%]                               -3.945826
+Avg Winning Trade [%]                          1.069412
+Avg Losing Trade [%]                          -1.340276
+Avg Winning Trade Duration    0 days 02:46:43.448275862
+Avg Losing Trade Duration     0 days 02:00:15.384615384
+Profit Factor                                  1.175826
+Expectancy                                     0.095988
+Sharpe Ratio                                   2.983635
+Calmar Ratio                                  26.330979
+Omega Ratio                                     1.03947
+Sortino Ratio                                  4.074416
 
 
 [WINNER] from TRADES.stats, not found above:
 
-First Trade Start     2022-09-07 10:15:00
-Last Trade End        2022-09-30 07:20:00
-Coverage                 17 days 01:35:00
+First Trade Start     2022-09-09 13:10:00
+Last Trade End        2022-09-30 07:05:00
+Coverage                  9 days 23:20:00
 Overlap Coverage          0 days 00:00:00
-Total Records                         147
-Total Long Trades                      72
-Total Short Trades                     75
-Max Win Streak                         10
-Max Loss Streak                         7
-SQN                              2.154293
+Total Records                          97
+Total Long Trades                      97
+Total Short Trades                      0
+Max Win Streak                          5
+Max Loss Streak                         3
+SQN                              0.704236
 
 
 [WINNER] from ORDERS.stats, not found above:
 
-Total Buy Orders     146.000000
-Total Sell Orders    147.000000
-Min Size               2.653622
-Max Size               6.025934
-Avg Size               3.858405
-Avg Buy Size           3.850982
-Avg Sell Size          3.865777
-Avg Buy Price         32.690753
-Avg Sell Price        32.775578
-Total Fees             0.000000
-Min Fees               0.000000
-Max Fees               0.000000
-Avg Fees               0.000000
-Avg Buy Fees           0.000000
-Avg Sell Fees          0.000000
+Total Buy Orders     97.000000
+Total Sell Orders    97.000000
+Min Size             12.818869
+Max Size             16.971099
+Avg Size             15.050016
+Avg Buy Size         15.050016
+Avg Sell Size        15.050016
+Avg Buy Price         6.735866
+Avg Sell Price        6.741742
+Total Fees            0.000000
+Min Fees              0.000000
+Max Fees              0.000000
+Avg Fees              0.000000
+Avg Buy Fees          0.000000
+Avg Sell Fees         0.000000
 
-start time:::2022-10-03 22:24:08.606563
-  end time:::2022-10-03 22:24:34.568602
+start time:::2022-10-06 07:51:28.430725
+  end time:::2022-10-06 07:51:55.970435

@@ -7,13 +7,14 @@ WHERE
     (
     -- vc_coin = 'XRP' 
     -- OR 
-    vc_coin = 'ADA' OR
-    vc_coin = 'DOT' OR
-    vc_coin = 'AVAX' OR
-    vc_coin = 'MATIC' 
-    OR
-    vc_coin = 'XLM' OR
-    vc_coin = 'SOL'
+    -- vc_coin = 'ADA' OR
+    vc_coin = 'DOT'
+    --  OR
+    -- vc_coin = 'AVAX' OR
+    -- vc_coin = 'MATIC' 
+    -- OR
+    -- vc_coin = 'XLM' OR
+    -- vc_coin = 'SOL'
      )
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
@@ -26,7 +27,7 @@ AND
         -- '2022-09-20 13:55:00.00-00') * 1000
         '2022-09-30 07:20:00.00-00') * 1000--check groupDate.pgsql
 ORDER BY
-    in_spacetime desc
+    in_spacetime 
 
 -- don't forget to turn this fucker off:
 -- LIMIT 10000
