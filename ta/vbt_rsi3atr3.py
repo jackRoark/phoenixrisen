@@ -148,23 +148,23 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
         return sl_stop, False
     return c.curr_stop, c.curr_trail
 @njit
-def adjust_tp_func_nb(c, *adjust_tp_args):
-    tp_orig    = np_tp[c.i, c.col]
-    tp_origA    = np_tp[c.init_i, c.col]
-    close_orig = np_ohlc_close5m[c.init_i, c.col]
-    high_now   = np_ohlc_high5m[c.i, c.col]
-    low_now    = np_ohlc_low5m[c.i, c.col]
-    close_now  = c.val_price_now
-    # bring the tp past the high, down to the close...
-    if   tp_orig > close_orig:
-        tp_adj = tp_orig - (high_now - close_now)
-    # ...or up to the close, past the low, if it's a lower
-    elif tp_orig < close_orig:
-        tp_adj = tp_orig + (close_now - low_now)
-    else:
-        print('error', tp_orig , close_orig, high_now, low_now)
-    # now turn the tp into a percentage delta
-    tp_stop   = abs((tp_adj - close_now)/close_now)
+def adjust_tp_func_nb(c, *adjust_tp_args):                           # aborting the "bring upper/lower to close"            
+    tp_orig    = np_tp[c.i, c.col]                                   # got too complicated and wouldn't even 
+    tp_origA   = np_tp[c.init_i, c.col]                              # work right because the profit gets fucked
+    close_orig = np_ohlc_close5m[c.init_i, c.col]                    # when you move the tp. see "bring upper/lower to 
+    high_now   = np_ohlc_high5m[c.i, c.col]                          # close" google drawing.
+    low_now    = np_ohlc_low5m[c.i, c.col]                           # the "i" v. "i_init" was confusing but I know you
+    close_now  = c.val_price_now                                     # can use it to delta order entryorder exit
+    # bring the tp past the high, down to the close...               # see i_init.txt 
+    if   tp_orig > close_orig:                                       #  
+        tp_adj = tp_orig - (high_now - close_now)                    #  
+    # ...or up to the close, past the low, if it's a lower           #  
+    elif tp_orig < close_orig:                                       #  
+        tp_adj = tp_orig + (close_now - low_now)                     #  
+    else:                                                            #  
+        print('error', tp_orig , close_orig, high_now, low_now)      #  
+    # now turn the tp into a percentage delta                        #  
+    tp_stop   = abs((tp_adj - close_now)/close_now)                  #  
     print(c.i, c.col, 
         '      tp_orig   :::', tp_orig  , 
         '______tp_origA  :::', tp_origA  , 
