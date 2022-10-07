@@ -136,7 +136,9 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
     # calculated by me at time of entry
     sl_stopPrice_orig = np_sl[c.init_i, c.col]
     # from time of exit
-    close_now         = c.val_price_now
+    # close_now         = c.val_price_now
+    # I don't know why but it turns out you have to add/sub the percentage to the current stop price, not the current close
+    close_now         = c.curr_price
     # stop must adjust per new close (difference as a percentage)
     sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)/close_now)
     sl_stop            = sl_stopPercent_new
@@ -156,6 +158,7 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
 def adjust_tp_func_nb(c, *adjust_tp_args):                  
     tp_stopPrice_orig = np_tp[c.init_i, c.col]                     
     close_now         = c.val_price_now                      
+    close_now         = c.init_price # see comment above, however, don't have curr_price so using init_price
     tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
     tp_stop            = tp_stopPercent_new
     if 2 == 2:
