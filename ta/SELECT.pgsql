@@ -25,7 +25,7 @@ AND
     -- most recent date common to all coins (groupDate.pgsql)
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
         -- '2022-09-20 13:55:00.00-00') * 1000
-        '2022-09-30 07:20:00.00-00') * 1000--check groupDate.pgsql
+        '2022-09-18 07:20:00.00-00') * 1000--check groupDate.pgsql
 ORDER BY
     in_spacetime 
 

@@ -24,6 +24,16 @@ sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
+# put in misc functions
+# # dataframe to sql table =======================================================
+# dfToCreateTableWith = df_ohlcv
+# nameForTable       = "df_ohlcv"
+# tableName = "tb_" + nameForTable
+# from sqlalchemy import create_engine
+# connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+# engine = connection_SQLAlchemy
+# dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')
+# quit()
 # ohlcv 5m 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 df_ohlcv_close5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_close']\
@@ -123,59 +133,32 @@ np_ohlc_low5m   = df_ohlcv_low5m.to_numpy()#[14:43,0:]
 
 @njit
 def adjust_sl_func_nb(c, *adjust_sl_args):
-    sl_orig    = np_sl[c.i, c.col]
-    close_orig = np_ohlc_close5m[c.init_i, c.col]
-    high_now   = np_ohlc_high5m[c.i, c.col]
-    low_now    = np_ohlc_low5m[c.i, c.col]
-    close_now  = c.val_price_now
-    if   sl_orig > close_orig:
-        sl_adj = sl_orig - (high_now - close_now)
-    elif sl_orig < close_orig:
-        sl_adj = sl_orig + (close_now - low_now)
-    else:
-        print('error', sl_orig , close_orig, high_now, low_now)
-    sl_stop   = abs((sl_adj - close_now)/close_now)
-    # print(c.i, c.col, 
-    #     '      sl_orig   :::', sl_orig  , 
-    #     '______high_now  :::', high_now , 
-    #     '______close_orig:::', close_orig , 
-    #     '______low_now   :::', low_now  , 
-    #     '______close_now :::', close_now, 
-    #     '______sl_adj    :::', sl_adj,  
-    #     '______sl_stop   :::', sl_stop  
-    #     )        
-    if sl_orig+1 > sl_orig:
+    # calculated by me at time of entry
+    sl_stopPrice_orig = np_sl[c.init_i, c.col]
+    # from time of exit
+    close_now         = c.val_price_now
+    # stop must adjust per new close (difference as a percentage)
+    sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)/close_now)
+    sl_stop            = sl_stopPercent_new
+    # if not np.isnan(c.curr_price):                           # BUY     tv     SELL
+    #     print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
+    #     print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
+    #     print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
+    #     print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
+    #     print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
+    #     print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
+    #     print("sl_stopPercent_new  ::", sl_stopPercent_new)
+    if 1 == 1:
         return sl_stop, False
     return c.curr_stop, c.curr_trail
+# just keep in mind that these funtions affect only the entry and exits, but it does after both at the same time
 @njit
-def adjust_tp_func_nb(c, *adjust_tp_args):                           # aborting the "bring upper/lower to close"            
-    tp_orig    = np_tp[c.i, c.col]                                   # got too complicated and wouldn't even 
-    tp_origA   = np_tp[c.init_i, c.col]                              # work right because the profit gets fucked
-    close_orig = np_ohlc_close5m[c.init_i, c.col]                    # when you move the tp. see "bring upper/lower to 
-    high_now   = np_ohlc_high5m[c.i, c.col]                          # close" google drawing.
-    low_now    = np_ohlc_low5m[c.i, c.col]                           # the "i" v. "i_init" was confusing but I know you
-    close_now  = c.val_price_now                                     # can use it to delta order entryorder exit
-    # bring the tp past the high, down to the close...               # see i_init.txt 
-    if   tp_orig > close_orig:                                       #  
-        tp_adj = tp_orig - (high_now - close_now)                    #  
-    # ...or up to the close, past the low, if it's a lower           #  
-    elif tp_orig < close_orig:                                       #  
-        tp_adj = tp_orig + (close_now - low_now)                     #  
-    else:                                                            #  
-        print('error', tp_orig , close_orig, high_now, low_now)      #  
-    # now turn the tp into a percentage delta                        #  
-    tp_stop   = abs((tp_adj - close_now)/close_now)                  #  
-    print(c.i, c.col, 
-        '      tp_orig   :::', tp_orig  , 
-        '______tp_origA  :::', tp_origA  , 
-        '______high_now  :::', high_now , 
-        '______close_orig:::', close_orig , 
-        '______low_now   :::', low_now  , 
-        '______close_now :::', close_now, 
-        '______tp_adj    :::', tp_adj,  
-        '______tp_stop   :::', tp_stop 
-        )        
-    if tp_orig+1 > tp_orig:
+def adjust_tp_func_nb(c, *adjust_tp_args):                  
+    tp_stopPrice_orig = np_tp[c.init_i, c.col]                     
+    close_now         = c.val_price_now                      
+    tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
+    tp_stop            = tp_stopPercent_new
+    if 2 == 2:
         return tp_stop
     return c.curr_stop
 
@@ -192,7 +175,7 @@ pf = vbt.Portfolio.from_signals(
         adjust_tp_func_nb=adjust_tp_func_nb,
         adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
         )         
-quit()
+# quit()
 # pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
 # ====(parameters on ALL metrics in under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 
