@@ -1,0 +1,1039 @@
+c.i, c.col ::::::::: 2047 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.86
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.007789605249306743
+
+c.i, c.col ::::::::: 2048 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.858
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.007500246720653776
+
+c.i, c.col ::::::::: 2049 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.866
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.008656669386869152
+
+c.i, c.col ::::::::: 2050 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.887
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.011679496444060333
+
+c.i, c.col ::::::::: 2051 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.886
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.011535970376160914
+
+c.i, c.col ::::::::: 2052 0
+c.init_i, c.col ::  :: 2042 0
+sl_stopPrice_orig   :: 6.806563307989756
+close_now           :: 6.9
+curr_price          :: 6.867
+init_price,         :: 6.867
+sl_stopPercent_new  :: 0.01354154956670207
+
+c.i, c.col ::::::::: 2088 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.905
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.005955783985374585
+
+c.i, c.col ::::::::: 2089 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.906
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.006099723199972627
+
+c.i, c.col ::::::::: 2090 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.89
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.0037916819185792373
+
+c.i, c.col ::::::::: 2091 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.906
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.006099723199972627
+
+c.i, c.col ::::::::: 2092 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.906
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.006099723199972627
+
+c.i, c.col ::::::::: 2093 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.907
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.006243620735342593
+
+c.i, c.col ::::::::: 2094 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.907
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.006243620735342593
+
+c.i, c.col ::::::::: 2095 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.905
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.005955783985374585
+
+c.i, c.col ::::::::: 2096 0
+c.init_i, c.col ::  :: 2087 0
+sl_stopPrice_orig   :: 6.863875311580989
+close_now           :: 6.92
+curr_price          :: 6.896
+init_price,         :: 6.896
+sl_stopPercent_new  :: 0.008110504106793525
+
+c.i, c.col ::::::::: 2165 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.879
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.006807978180139594
+
+c.i, c.col ::::::::: 2166 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.868
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.005217251296036843
+
+c.i, c.col ::::::::: 2167 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.874
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.006085551629499618
+
+c.i, c.col ::::::::: 2168 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.873
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.005940940186407817
+
+c.i, c.col ::::::::: 2169 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.862
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.004347432512559138
+
+c.i, c.col ::::::::: 2170 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.854
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.003185305208809571
+
+c.i, c.col ::::::::: 2171 0
+c.init_i, c.col ::  :: 2164 0
+sl_stopPrice_orig   :: 6.832167918098819
+close_now           :: 6.837
+curr_price          :: 6.874
+init_price,         :: 6.874
+sl_stopPercent_new  :: 0.0007067547025274904
+
+c.i, c.col ::::::::: 2214 0
+c.init_i, c.col ::  :: 2213 0
+sl_stopPrice_orig   :: 6.681899105754874
+close_now           :: 6.757
+curr_price          :: 6.759
+init_price,         :: 6.759
+sl_stopPercent_new  :: 0.011114532225118528
+
+c.i, c.col ::::::::: 2215 0
+c.init_i, c.col ::  :: 2213 0
+sl_stopPrice_orig   :: 6.681899105754874
+close_now           :: 6.771
+curr_price          :: 6.759
+init_price,         :: 6.759
+sl_stopPercent_new  :: 0.013159192769919677
+
+c.i, c.col ::::::::: 2216 0
+c.init_i, c.col ::  :: 2213 0
+sl_stopPrice_orig   :: 6.681899105754874
+close_now           :: 6.787
+curr_price          :: 6.759
+init_price,         :: 6.759
+sl_stopPercent_new  :: 0.015485618718892905
+
+c.i, c.col ::::::::: 2217 0
+c.init_i, c.col ::  :: 2213 0
+sl_stopPrice_orig   :: 6.681899105754874
+close_now           :: 6.804
+curr_price          :: 6.759
+init_price,         :: 6.759
+sl_stopPercent_new  :: 0.017945457707984492
+
+c.i, c.col ::::::::: 2336 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.986
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0065669289127105865
+
+c.i, c.col ::::::::: 2337 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.984
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0062824406334759985
+
+c.i, c.col ::::::::: 2338 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.989
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006993356042952679
+
+c.i, c.col ::::::::: 2339 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.993
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007561356411296541
+
+c.i, c.col ::::::::: 2340 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.993
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007561356411296541
+
+c.i, c.col ::::::::: 2341 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.993
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007561356411296541
+
+c.i, c.col ::::::::: 2342 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.994
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007703254987731794
+
+c.i, c.col ::::::::: 2343 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.986
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0065669289127105865
+
+c.i, c.col ::::::::: 2344 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.984
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0062824406334759985
+
+c.i, c.col ::::::::: 2345 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.985
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006424705137322363
+
+c.i, c.col ::::::::: 2346 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.99
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007135417079284207
+
+c.i, c.col ::::::::: 2347 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.974
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004857551675393833
+
+c.i, c.col ::::::::: 2348 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.976
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005142856276404296
+
+c.i, c.col ::::::::: 2349 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.98
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005712974983409285
+
+c.i, c.col ::::::::: 2350 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.977
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005285447238669442
+
+c.i, c.col ::::::::: 2351 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.977
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005285447238669442
+
+c.i, c.col ::::::::: 2352 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.99
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007135417079284207
+
+c.i, c.col ::::::::: 2353 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.989
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006993356042952679
+
+c.i, c.col ::::::::: 2354 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 6.991
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.007277437474495215
+
+c.i, c.col ::::::::: 2355 0
+c.init_i, c.col ::  :: 2335 0
+sl_stopPrice_orig   :: 6.940123434615804
+close_now           :: 7.023
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.011800735495400267
+
+c.i, c.col ::::::::: 2367 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.99
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005319772051362029
+
+c.i, c.col ::::::::: 2368 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.984
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004465235773055607
+
+c.i, c.col ::::::::: 2369 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.988
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005035089673586263
+
+c.i, c.col ::::::::: 2370 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.987
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004892687367828892
+
+c.i, c.col ::::::::: 2371 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.998
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006456874341100398
+
+c.i, c.col ::::::::: 2372 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.98
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0038947287448453864
+
+c.i, c.col ::::::::: 2373 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.987
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004892687367828892
+
+c.i, c.col ::::::::: 2374 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.99
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005319772051362029
+
+c.i, c.col ::::::::: 2375 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.997
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006314878753611585
+
+c.i, c.col ::::::::: 2376 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.997
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.006314878753611585
+
+c.i, c.col ::::::::: 2377 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.993
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005746490295870255
+
+c.i, c.col ::::::::: 2378 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.986
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004750244294162631
+
+c.i, c.col ::::::::: 2379 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.986
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.004750244294162631
+
+c.i, c.col ::::::::: 2380 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.992
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005604291567365613
+
+c.i, c.col ::::::::: 2381 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.99
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005319772051362029
+
+c.i, c.col ::::::::: 2382 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.989
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.005177451228934075
+
+c.i, c.col ::::::::: 2383 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.976
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.003323567465455899
+
+c.i, c.col ::::::::: 2384 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.973
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.002894766476268498
+
+c.i, c.col ::::::::: 2385 0
+c.init_i, c.col ::  :: 2366 0
+sl_stopPrice_orig   :: 6.95281479336098
+close_now           :: 6.964
+curr_price          :: 6.984
+init_price,         :: 6.984
+sl_stopPercent_new  :: 0.0016061468464992508
+
+
+
+
+
+BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY 
+c.i, c.col   ::::::::: 2431 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.969
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.004409410026444702
+
+c.i, c.col ::::::::: 2432 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.98
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.005978392331560637
+
+c.i, c.col ::::::::: 2433 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.974
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.005123197372281764
+
+c.i, c.col ::::::::: 2434 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.976
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.005408425813402064
+
+c.i, c.col ::::::::: 2435 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.984
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.006547705967109509
+
+c.i, c.col ::::::::: 2436 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.982
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.006263130689529222
+
+c.i, c.col ::::::::: 2437 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.983
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.006405438704610121
+
+c.i, c.col ::::::::: 2438 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.977
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.0055509787120959055
+
+c.i, c.col ::::::::: 2439 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.977
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.0055509787120959055
+
+c.i, c.col ::::::::: 2440 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.983
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.006405438704610121
+
+c.i, c.col ::::::::: 2441 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.98
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.005978392331560637
+
+c.i, c.col ::::::::: 2442 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.983
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.006405438704610121
+
+c.i, c.col ::::::::: 2443 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.978
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.005693490752979734
+
+c.i, c.col ::::::::: 2444 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.975
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.0052658320393250855
+
+
+SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL 
+c.i, c.col :::::  :::: 2445 0
+c.init_i, c.col ::  :: 2430 0
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.946
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.0011127524437507274
+
+
+
+
+
+
+
+
+c.i, c.col ::::::::: 2534 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.097
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.005907295039504991
+
+c.i, c.col ::::::::: 2535 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.096
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.005767203057407919
+
+c.i, c.col ::::::::: 2536 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.105
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.0070266112449496035
+
+c.i, c.col ::::::::: 2537 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.106
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.00716634856394123
+
+c.i, c.col ::::::::: 2538 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.106
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.00716634856394123
+
+c.i, c.col ::::::::: 2539 0
+c.init_i, c.col ::  :: 2533 0
+sl_stopPrice_orig   :: 7.0550759271046335
+close_now           :: 7.113
+curr_price          :: 7.092
+init_price,         :: 7.092
+sl_stopPercent_new  :: 0.008143409657720643
+
+c.i, c.col ::::::::: 2564 0
+c.init_i, c.col ::  :: 2563 0
+sl_stopPrice_orig   :: 7.093701078274646
+close_now           :: 7.118
+curr_price          :: 7.118
+init_price,         :: 7.118
+sl_stopPercent_new  :: 0.0034137288178357175
+
+c.i, c.col ::::::::: 2565 0
+c.init_i, c.col ::  :: 2563 0
+sl_stopPrice_orig   :: 7.093701078274646
+close_now           :: 7.108
+curr_price          :: 7.118
+init_price,         :: 7.118
+sl_stopPercent_new  :: 0.002011665971490428
+
+c.i, c.col ::::::::: 2566 0
+c.init_i, c.col ::  :: 2563 0
+sl_stopPrice_orig   :: 7.093701078274646
+close_now           :: 7.081
+curr_price          :: 7.118
+init_price,         :: 7.118
+sl_stopPercent_new  :: 0.0017936842641781221
+
+c.i, c.col ::::::::: 2594 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.023
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.006659914098787579
+
+c.i, c.col ::::::::: 2595 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.001
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.0035384340402493655
+
+c.i, c.col ::::::::: 2596 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.004
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.003965245105052118
+
+c.i, c.col ::::::::: 2597 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.008
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.0045337580930059195
+
+c.i, c.col ::::::::: 2598 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.004
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.003965245105052118
+
+c.i, c.col ::::::::: 2599 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.004
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.003965245105052118
+
+c.i, c.col ::::::::: 2600 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.017
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.005810542499043156
+
+c.i, c.col ::::::::: 2601 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.014
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.005385311764440506
+
+c.i, c.col ::::::::: 2602 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.01
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.0048177712861319924
+
+c.i, c.col ::::::::: 2603 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 7.004
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.003965245105052118
+
+c.i, c.col ::::::::: 2604 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 6.998
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.00311125703283591
+
+c.i, c.col ::::::::: 2605 0
+c.init_i, c.col ::  :: 2593 0
+sl_stopPrice_orig   :: 6.9762274232842145
+close_now           :: 6.997
+curr_price          :: 7.019
+init_price,         :: 7.019
+sl_stopPercent_new  :: 0.002968783295095807
+
+c.i, c.col ::::::::: 2624 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.965
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.004118416111722474
+
+c.i, c.col ::::::::: 2625 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.962
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.0036892801232615503
+
+c.i, c.col ::::::::: 2626 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.963
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.0038323665400182747
+
+c.i, c.col ::::::::: 2627 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.975
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.005546203328766569
+
+c.i, c.col ::::::::: 2628 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.978
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.00597374150446359
+
+c.i, c.col ::::::::: 2629 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.975
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.005546203328766569
+
+c.i, c.col ::::::::: 2630 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.975
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.005546203328766569
+
+c.i, c.col ::::::::: 2631 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.986
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.007112048127418685
+
+c.i, c.col ::::::::: 2632 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.987
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.007254153172770469
+
+c.i, c.col ::::::::: 2633 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.989
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.007538241267441272
+
+c.i, c.col ::::::::: 2634 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.986
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.007112048127418685
+
+c.i, c.col ::::::::: 2635 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.982
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.006543220884867857
+
+c.i, c.col ::::::::: 2636 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.978
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.00597374150446359
+
+c.i, c.col ::::::::: 2637 0
+c.init_i, c.col ::  :: 2623 0
+sl_stopPrice_orig   :: 6.936315231781853
+close_now           :: 6.95
+curr_price          :: 6.973
+init_price,         :: 6.973
+sl_stopPercent_new  :: 0.001969031398294582
+
+c.i, c.col ::::::::: 2639 0
+c.init_i, c.col ::  :: 2638 0
+sl_stopPrice_orig   :: 6.921168720997876
+close_now           :: 6.964
+curr_price          :: 6.95
+init_price,         :: 6.95
+sl_stopPercent_new  :: 0.0061503846930103575
+
+c.i, c.col ::::::::: 2640 0
+c.init_i, c.col ::  :: 2638 0
+sl_stopPrice_orig   :: 6.921168720997876
+close_now           :: 6.971
+curr_price          :: 6.95
+init_price,         :: 6.95
+sl_stopPercent_new  :: 0.00714836881396124
+
+c.i, c.col ::::::::: 2670 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.992
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.0035284041173297706
+
+c.i, c.col ::::::::: 2671 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.993
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.0036708996980366207
+
+c.i, c.col ::::::::: 2672 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.994
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.003813354530793471
+
+c.i, c.col ::::::::: 2673 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.994
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.003813354530793471
+
+c.i, c.col ::::::::: 2674 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.995
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.003955768633076465
+
+c.i, c.col ::::::::: 2675 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.995
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.003955768633076465
+
+c.i, c.col ::::::::: 2676 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 6.996
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.004098142022351372
+
+c.i, c.col ::::::::: 2677 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 7.002
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.004951528361663745
+
+c.i, c.col ::::::::: 2678 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 7.003
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.005093617248089373
+
+c.i, c.col ::::::::: 2679 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 7.003
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.005093617248089373
+
+c.i, c.col ::::::::: 2680 0
+c.init_i, c.col ::  :: 2669 0
+sl_stopPrice_orig   :: 6.96732939841163
+close_now           :: 7.003
+curr_price          :: 6.994
+init_price,         :: 6.994
+sl_stopPercent_new  :: 0.005093617248089373
+
+(venv_vectorbt) D:\_\gitRepos\phoenixRisen>

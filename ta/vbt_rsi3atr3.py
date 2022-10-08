@@ -24,16 +24,35 @@ sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
-# put in misc functions
-# # dataframe to sql table =======================================================
-# dfToCreateTableWith = df_ohlcv
-# nameForTable       = "df_ohlcv"
-# tableName = "tb_" + nameForTable
-# from sqlalchemy import create_engine
-# connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-# engine = connection_SQLAlchemy
-# dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')
-# quit()
+
+
+## # ***this goes direct from df to sql table, however...
+## # put in misc functions
+## # dataframe to sql table =======================================================
+## dfToCreateTableWith = df_ohlcv
+## nameForTable       = "df_ohlcv"
+## tableName = "tb_" + nameForTable
+## from sqlalchemy import create_engine
+## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+## engine = connection_SQLAlchemy
+## dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')
+## quit()
+
+## # ***...however, going to csv first, then to sql, inserts an "index" column
+## # from df to csv
+## df_ohlcv.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/toCsvFirstThenToSql.csv')
+## # from cvsToPostgres.py=========================================================
+## from sqlalchemy import create_engine
+## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+## engine = connection_SQLAlchemy
+## filenameOhneExt = "toCsvFirstThenToSql"
+## fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
+## tableName = "tb_" + filenameOhneExt
+## df=pd.read_csv(fullPath)
+## df.to_sql(tableName, engine, if_exists='replace')
+## quit()
+
+
 # ohlcv 5m 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 df_ohlcv_close5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_close']\
@@ -79,7 +98,7 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     tp   = np.where(rsiBoundaryBull, bandUpper, 0 ) # if bull, tp is up   (if no bull, no order (for now))
     tp   = np.where(rsiBoundaryBear, bandLower, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
     sl   = np.where(rsiBoundaryBull, bandLower, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
-    sl   = np.where(rsiBoundaryBear, bandUpper, sl) # if bear, sl is down (if no bear, then leave what above said (bull or nothing))
+    sl   = np.where(rsiBoundaryBear, bandUpper, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
     # they get spit out as dfs again
     return side, tp, sl
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
@@ -137,30 +156,83 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
     sl_stopPrice_orig = np_sl[c.init_i, c.col]
     # from time of exit
     # close_now         = c.val_price_now
-    # I don't know why but it turns out you have to add/sub the percentage to the current stop price, not the current close
+    # I don't know why but it turns out you have to add/sub the percentage to 
+    # the current stop price, not the current close
     close_now         = c.curr_price
     # stop must adjust per new close (difference as a percentage)
-    sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)/close_now)
+    sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)      /close_now)
+
+    sl_stopPercent_val = abs((sl_stopPrice_orig - c.val_price_now)/c.val_price_now)
+    sl_stopPercent_cur = abs((sl_stopPrice_orig - c.curr_price)   /c.curr_price)
+    sl_stopPercent_ini = abs((sl_stopPrice_orig - c.init_price)   /c.init_price)
+
+    sl_stopPRICE_val_val = sl_stopPercent_val * c.val_price_now + c.val_price_now
+    sl_stopPRICE_val_cur = sl_stopPercent_val * c.curr_price    + c.curr_price
+    sl_stopPRICE_val_ini = sl_stopPercent_val * c.init_price    + c.init_price
+
+    sl_stopPRICE_cur_val = sl_stopPercent_cur * c.val_price_now + c.val_price_now
+    sl_stopPRICE_cur_cur = sl_stopPercent_cur * c.curr_price    + c.curr_price
+    sl_stopPRICE_cur_ini = sl_stopPercent_cur * c.init_price    + c.init_price
+
+    sl_stopPRICE_ini_val = sl_stopPercent_ini * c.val_price_now + c.val_price_now
+    sl_stopPRICE_ini_cur = sl_stopPercent_ini * c.curr_price    + c.curr_price
+    sl_stopPRICE_ini_ini = sl_stopPercent_ini * c.init_price    + c.init_price
+
+
+
+
+
     sl_stop            = sl_stopPercent_new
-    # if not np.isnan(c.curr_price):                           # BUY     tv     SELL
-    #     print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
-    #     print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
-    #     print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
-    #     print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
-    #     print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
-    #     print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
-    #     print("sl_stopPercent_new  ::", sl_stopPercent_new)
+    print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    print("sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv")
+    if not np.isnan(c.curr_price):                           # BUY     tv     SELL
+        print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
+        print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
+        print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
+        print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
+        print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
+        print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
+        # print("sl_stopPercent_new  ::", sl_stopPercent_new)
+        print("sl_stopPercent_val  ::", sl_stopPercent_val)
+        print("sl_stopPercent_cur  ::", sl_stopPercent_cur)
+        print("sl_stopPercent_ini  ::", sl_stopPercent_ini)
+        print("sl_stopPRICE_val_val::", sl_stopPRICE_val_val)
+        print("sl_stopPRICE_val_cur::", sl_stopPRICE_val_cur)
+        print("sl_stopPRICE_val_ini::", sl_stopPRICE_val_ini)
+        print("sl_stopPRICE_cur_val::", sl_stopPRICE_cur_val)
+        print("sl_stopPRICE_cur_cur::", sl_stopPRICE_cur_cur)
+        print("sl_stopPRICE_cur_ini::", sl_stopPRICE_cur_ini)
+        print("sl_stopPRICE_ini_val::", sl_stopPRICE_ini_val)
+        print("sl_stopPRICE_ini_cur::", sl_stopPRICE_ini_cur)
+        print("sl_stopPRICE_ini_ini::", sl_stopPRICE_ini_ini)
+
+    else:
+        print("curr_price was nan")
     if 1 == 1:
         return sl_stop, False
     return c.curr_stop, c.curr_trail
-# just keep in mind that these funtions affect only the entry and exits, but it does after both at the same time
+# just keep in mind that these funtions affect only the entry and exits, but 
+# they do indeed after both at the same time
 @njit
 def adjust_tp_func_nb(c, *adjust_tp_args):                  
     tp_stopPrice_orig = np_tp[c.init_i, c.col]                     
-    close_now         = c.val_price_now                      
+    tp_stopPrice_origB = np_tp[c.i, c.col]                     
+    # close_now         = c.val_price_now                      
     close_now         = c.init_price # see comment above, however, don't have curr_price so using init_price
     tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
     tp_stop            = tp_stopPercent_new
+    print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    # if not np.isnan(c.curr_price):                         
+    print("\nc.i, c.col :::::::::", c.i,      c.col   )
+    print("c.init_i, c.col ::  ::", c.init_i, c.col   )
+    print("tp_stopPrice_orig   ::", tp_stopPrice_orig )
+    print("tp_stopPrice_origB  ::", tp_stopPrice_origB )
+    print("close_now           ::", close_now         )
+    print("c.val_price_now     ::", c.val_price_now   )
+    print("init_price,         ::", c.init_price,     )
+    print("curr_stop,          ::", c.curr_stop,     )
+    print("tp_stopPercent_new  ::", tp_stopPercent_new)
+    print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
     if 2 == 2:
         return tp_stop
     return c.curr_stop
@@ -170,7 +242,7 @@ pf = vbt.Portfolio.from_signals(
         close         = df_ohlcv_close5m, 
         entries       = df_entries, 
         exits         = False,
-        short_entries = False, 
+        short_entries = False,#df_short_entries, 
         short_exits   = False,
         upon_opposite_entry='ignore',
         adjust_sl_func_nb=adjust_sl_func_nb,
@@ -316,8 +388,8 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 
 # lists: entry/exits/trades/positions/orders (closedPNL)========================
 # switch these 2 on/off
-# entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
-# short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
+df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 
 df_tradesList = pf[indexOfMax].entry_trades.records_readable
 df_ordersList = pf[indexOfMax].orders.records_readable

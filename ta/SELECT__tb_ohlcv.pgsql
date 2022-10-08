@@ -27,7 +27,7 @@ AND
         -- '2022-09-20 13:55:00.00-00') * 1000
         '2022-09-18 07:20:00.00-00') * 1000--check groupDate.pgsql
 ORDER BY
-    in_spacetime DESC
+    in_spacetime 
 
 -- don't forget to turn this fucker off:
 -- LIMIT 10000
