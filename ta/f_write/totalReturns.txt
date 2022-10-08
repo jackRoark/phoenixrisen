@@ -4,6 +4,6 @@
 see db tb_allParamsStats
 
 Start Value         100.000000
-End Value           102.558984
-Total Return [%]      2.558984
-Win Rate [%]         58.974359
+End Value           105.734285
+Total Return [%]      5.734285
+Win Rate [%]               NaN

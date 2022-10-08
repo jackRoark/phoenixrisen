@@ -90,17 +90,36 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
                     timeperiod=14)
     atr = atr_indicResults.real
     bandUpper = (close + atr * atrMultiplier).to_numpy()
-    bandLower = (close - atr * atrMultiplier).to_numpy()    
+    bandLower = (close - atr * atrMultiplier).to_numpy() 
+    # replace nans
+    bandUpper_ohneNaNs = np.nan_to_num(bandUpper)   
+    bandLower_ohneNaNs = np.nan_to_num(bandLower)   
     # for entries===============================================================
     side = np.where(rsiBoundaryBull,  1, 0   )
     side = np.where(rsiBoundaryBear, -1, side)
     # for exits=================================================================
-    tp   = np.where(rsiBoundaryBull, bandUpper, 0 ) # if bull, tp is up   (if no bull, no order (for now))
-    tp   = np.where(rsiBoundaryBear, bandLower, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
-    sl   = np.where(rsiBoundaryBull, bandLower, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
-    sl   = np.where(rsiBoundaryBear, bandUpper, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+    tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNs, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNs, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNs, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNs, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+
+    # if tp != 0 and tp != 1:  
+    #     print(rsiBoundaryBull, rsiBoundaryBear, bandUpper, bandLower)
+    #     quit()
+
+    return tp
+res = fn_rsi3atr3(df_ohlcv_close5m,
+    rsiWindow     = 3, 
+    rsiBoundary   = 10,
+    atrMultiplier = 2)
+print(res[0:5,0:])
+quit()
+   
+   
+       
+    
     # they get spit out as dfs again
-    return side, tp, sl
+    # return side, tp, sl
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_rsi3atr3 = vbt.IndicatorFactory(
         class_name="cn_rsi3atr3",
@@ -127,19 +146,18 @@ results = ind_rsi3atr3.run(
 df_entries       = results.side ==  1
 df_short_entries = results.side == -1
 df_tp            = results.tp
-df_sl            = results.sl
-
+df_sl            = results.sl_stop
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv high")
 # print(df_ohlcv_high5m.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
 # print(df_entries.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
 # print(df_short_entries.iloc[0:160])
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-print(df_tp.iloc[0:300]           )
-print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-print(df_sl.iloc[0:300]           )
-quit()
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
+# print(df_tp_ohneNaN.iloc[0:300]           )
+# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
+# print(df_sl_ohneNaN.iloc[0:300]           )
+# quit()
 
 np_entries       =       df_entries.to_numpy()#[14:43,0:]
 np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
@@ -163,18 +181,18 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
     sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)      /close_now)
 
     sl_stop            = sl_stopPercent_new
-    print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    print("sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv")
-    if not np.isnan(c.curr_price):                           # BUY     tv     SELL
-        print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
-        print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
-        print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
-        print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
-        print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
-        print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
-        print("sl_stopPercent_new  ::", sl_stopPercent_new)
-    else:
-        print("curr_price was nan")
+    ### print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### print("sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### if not np.isnan(c.curr_price):                           # BUY     tv     SELL
+    ###     print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
+    ###     print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
+    ###     print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
+    ###     print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
+    ###     print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
+    ###     print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
+    ###     print("sl_stopPercent_new  ::", sl_stopPercent_new)
+    ### else:
+    ###     print("curr_price was nan")
     if 1 == 1:
         return sl_stop, False
     return c.curr_stop, c.curr_trail
@@ -198,27 +216,27 @@ def adjust_tp_func_nb(c, *adjust_tp_args):
     tp_stopPRICE_ini_val = tp_stopPercent_ini * c.val_price_now + c.val_price_now
     tp_stopPRICE_ini_ini = tp_stopPercent_ini * c.init_price    + c.init_price######
 
-    print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    # if not np.isnan(c.curr_price):                         
-    print("\nc.i, c.col :::::::::", c.i,      c.col   )
-    print("c.init_i, c.col ::  ::", c.init_i, c.col   )
-    print("tp_stopPrice_orig   ::", tp_stopPrice_orig )
-    print("tp_stopPrice_origB  ::", tp_stopPrice_origB)
-    print("close_now           ::", close_now         )
-    print("c.val_price_now     ::", c.val_price_now   )
-    print("init_price,         ::", c.init_price,     )
-    print("curr_stop,          ::", "n/a on tp       ")
-    print("tp_stopPercent_new  ::", tp_stopPercent_new)
-
-    print("tp_stopPercent_val  ::", tp_stopPercent_val)
-    print("tp_stopPercent_ini  ::", tp_stopPercent_ini)
-
-    print("tp_stopPRICE_val_val::", tp_stopPRICE_val_val)#
-    print("tp_stopPRICE_val_ini::", tp_stopPRICE_val_ini)
-
-    print("tp_stopPRICE_ini_val::", tp_stopPRICE_ini_val)
-    print("tp_stopPRICE_ini_ini::", tp_stopPRICE_ini_ini)#
-    print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+    ### print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### # if not np.isnan(c.curr_price):                         
+    ### print("\nc.i, c.col :::::::::", c.i,      c.col   )
+    ### print("c.init_i, c.col ::  ::", c.init_i, c.col   )
+    ### print("tp_stopPrice_orig   ::", tp_stopPrice_orig )
+    ### print("tp_stopPrice_origB  ::", tp_stopPrice_origB)
+    ### print("close_now           ::", close_now         )
+    ### print("c.val_price_now     ::", c.val_price_now   )
+    ### print("init_price,         ::", c.init_price,     )
+    ### print("curr_stop,          ::", "n/a on tp       ")
+    ### print("tp_stopPercent_new  ::", tp_stopPercent_new)
+    ### 
+    ### print("tp_stopPercent_val  ::", tp_stopPercent_val)
+    ### print("tp_stopPercent_ini  ::", tp_stopPercent_ini)
+    ### 
+    ### print("tp_stopPRICE_val_val::", tp_stopPRICE_val_val)#
+    ### print("tp_stopPRICE_val_ini::", tp_stopPRICE_val_ini)
+    ### 
+    ### print("tp_stopPRICE_ini_val::", tp_stopPRICE_ini_val)
+    ### print("tp_stopPRICE_ini_ini::", tp_stopPRICE_ini_ini)#
+    ### print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
     if 2 == 2:
         return tp_stop
     return c.curr_stop
@@ -228,7 +246,7 @@ pf = vbt.Portfolio.from_signals(
         close         = df_ohlcv_close5m, 
         entries       = df_entries, 
         exits         = False,
-        short_entries = False,#df_short_entries, 
+        short_entries = df_short_entries, 
         short_exits   = False,
         upon_opposite_entry='ignore',
         adjust_sl_func_nb=adjust_sl_func_nb,
