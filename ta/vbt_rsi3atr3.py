@@ -135,11 +135,11 @@ df_sl            = results.sl
 # print(df_entries.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
 # print(df_short_entries.iloc[0:160])
-# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-# print(df_tp.iloc[0:300]           )
-# print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-# print(df_sl.iloc[0:300]           )
-# quit()
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
+print(df_tp.iloc[0:300]           )
+print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
+print(df_sl.iloc[0:300]           )
+quit()
 
 np_entries       =       df_entries.to_numpy()#[14:43,0:]
 np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
@@ -162,26 +162,6 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
     # stop must adjust per new close (difference as a percentage)
     sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)      /close_now)
 
-    sl_stopPercent_val = abs((sl_stopPrice_orig - c.val_price_now)/c.val_price_now)
-    sl_stopPercent_cur = abs((sl_stopPrice_orig - c.curr_price)   /c.curr_price)
-    sl_stopPercent_ini = abs((sl_stopPrice_orig - c.init_price)   /c.init_price)
-
-    sl_stopPRICE_val_val = sl_stopPercent_val * c.val_price_now + c.val_price_now
-    sl_stopPRICE_val_cur = sl_stopPercent_val * c.curr_price    + c.curr_price
-    sl_stopPRICE_val_ini = sl_stopPercent_val * c.init_price    + c.init_price
-
-    sl_stopPRICE_cur_val = sl_stopPercent_cur * c.val_price_now + c.val_price_now
-    sl_stopPRICE_cur_cur = sl_stopPercent_cur * c.curr_price    + c.curr_price
-    sl_stopPRICE_cur_ini = sl_stopPercent_cur * c.init_price    + c.init_price
-
-    sl_stopPRICE_ini_val = sl_stopPercent_ini * c.val_price_now + c.val_price_now
-    sl_stopPRICE_ini_cur = sl_stopPercent_ini * c.curr_price    + c.curr_price
-    sl_stopPRICE_ini_ini = sl_stopPercent_ini * c.init_price    + c.init_price
-
-
-
-
-
     sl_stop            = sl_stopPercent_new
     print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
     print("sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv")
@@ -192,20 +172,7 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
         print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
         print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
         print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
-        # print("sl_stopPercent_new  ::", sl_stopPercent_new)
-        print("sl_stopPercent_val  ::", sl_stopPercent_val)
-        print("sl_stopPercent_cur  ::", sl_stopPercent_cur)
-        print("sl_stopPercent_ini  ::", sl_stopPercent_ini)
-        print("sl_stopPRICE_val_val::", sl_stopPRICE_val_val)
-        print("sl_stopPRICE_val_cur::", sl_stopPRICE_val_cur)
-        print("sl_stopPRICE_val_ini::", sl_stopPRICE_val_ini)
-        print("sl_stopPRICE_cur_val::", sl_stopPRICE_cur_val)
-        print("sl_stopPRICE_cur_cur::", sl_stopPRICE_cur_cur)
-        print("sl_stopPRICE_cur_ini::", sl_stopPRICE_cur_ini)
-        print("sl_stopPRICE_ini_val::", sl_stopPRICE_ini_val)
-        print("sl_stopPRICE_ini_cur::", sl_stopPRICE_ini_cur)
-        print("sl_stopPRICE_ini_ini::", sl_stopPRICE_ini_ini)
-
+        print("sl_stopPercent_new  ::", sl_stopPercent_new)
     else:
         print("curr_price was nan")
     if 1 == 1:
@@ -215,23 +182,42 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
 # they do indeed after both at the same time
 @njit
 def adjust_tp_func_nb(c, *adjust_tp_args):                  
-    tp_stopPrice_orig = np_tp[c.init_i, c.col]                     
+    tp_stopPrice_orig  = np_tp[c.init_i, c.col]       #CORRECT              
     tp_stopPrice_origB = np_tp[c.i, c.col]                     
     # close_now         = c.val_price_now                      
     close_now         = c.init_price # see comment above, however, don't have curr_price so using init_price
     tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
     tp_stop            = tp_stopPercent_new
+
+    tp_stopPercent_val = abs((tp_stopPrice_orig - c.val_price_now)/c.val_price_now)
+    tp_stopPercent_ini = abs((tp_stopPrice_orig - c.init_price)   /c.init_price)
+
+    tp_stopPRICE_val_val = tp_stopPercent_val * c.val_price_now + c.val_price_now###
+    tp_stopPRICE_val_ini = tp_stopPercent_val * c.init_price    + c.init_price
+
+    tp_stopPRICE_ini_val = tp_stopPercent_ini * c.val_price_now + c.val_price_now
+    tp_stopPRICE_ini_ini = tp_stopPercent_ini * c.init_price    + c.init_price######
+
     print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
     # if not np.isnan(c.curr_price):                         
     print("\nc.i, c.col :::::::::", c.i,      c.col   )
     print("c.init_i, c.col ::  ::", c.init_i, c.col   )
     print("tp_stopPrice_orig   ::", tp_stopPrice_orig )
-    print("tp_stopPrice_origB  ::", tp_stopPrice_origB )
+    print("tp_stopPrice_origB  ::", tp_stopPrice_origB)
     print("close_now           ::", close_now         )
     print("c.val_price_now     ::", c.val_price_now   )
     print("init_price,         ::", c.init_price,     )
-    print("curr_stop,          ::", c.curr_stop,     )
+    print("curr_stop,          ::", "n/a on tp       ")
     print("tp_stopPercent_new  ::", tp_stopPercent_new)
+
+    print("tp_stopPercent_val  ::", tp_stopPercent_val)
+    print("tp_stopPercent_ini  ::", tp_stopPercent_ini)
+
+    print("tp_stopPRICE_val_val::", tp_stopPRICE_val_val)#
+    print("tp_stopPRICE_val_ini::", tp_stopPRICE_val_ini)
+
+    print("tp_stopPRICE_ini_val::", tp_stopPRICE_ini_val)
+    print("tp_stopPRICE_ini_ini::", tp_stopPRICE_ini_ini)#
     print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
     if 2 == 2:
         return tp_stop

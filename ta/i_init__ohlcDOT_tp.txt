@@ -1,0 +1,96 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+
+
+BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY BUY 
+sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv
+96  2430    2022-09-17 10:30:00 DOT 6.972
+
+c.i, c.col ::::::::: 2431 0
+c.init_i, c.col ::  :: 2430 0 <-----------ENTRY (this one)
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.972
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.004837805288911825
+tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv
+
+c.i, c.col ::::::::: 2431 0
+c.init_i, c.col ::  :: 2430 0
+tp_stopPrice_orig   :: 7.005729178474294
+tp_stopPrice_origB  :: 7.004605665726129
+close_now           :: 6.972
+c.val_price_now     :: 6.969
+init_price,         :: 6.972
+curr_stop,          :: n/a on tp
+tp_stopPercent_new  :: 0.004837805288911825
+tp_stopPercent_val  :: 0.005270365687228204
+tp_stopPercent_ini  :: 0.004837805288911825
+tp_stopPRICE_val_val:: 7.005729178474294  ~CORRECT
+tp_stopPRICE_val_ini:: 7.008744989571356
+tp_stopPRICE_ini_val:: 7.002714665058427
+tp_stopPRICE_ini_ini:: 7.005729178474294  ~CORRECT
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+
+!!! new, correct exit
+SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL SELL 
+sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv
+117 2451    2022-09-17 12:15:00 DOT 6.926
+
+c.i, c.col ::::::::::: 2451 0 <-----------EXIT (this one)
+c.init_i, c.col ::  :: 2430 0 <-----------ENTRY
+sl_stopPrice_orig   :: 6.938270821525707
+close_now           :: 6.972
+curr_price          :: 6.972
+init_price,         :: 6.972
+sl_stopPercent_new  :: 0.004837805288911825
+
+tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv
+c.i, c.col ::::::::::: 2451 0 <-----------EXIT (this one)
+c.init_i, c.col ::  :: 2430 0 <-----------ENTRY
+tp_stopPrice_orig   :: 7.005729178474294    ~CORRECT
+tp_stopPrice_origB  :: 0.0
+close_now           :: 6.972
+c.val_price_now     :: 6.926             ~CORRECT
+init_price,         :: 6.972
+curr_stop,          :: n/a on tp
+tp_stopPercent_new  :: 0.004837805288911825
+tp_stopPercent_val  :: 0.011511576447342405
+tp_stopPercent_ini  :: 0.004837805288911825
+tp_stopPRICE_val_val:: 7.005729178474294     ~CORRECT
+tp_stopPRICE_val_ini:: 7.052258710990872
+tp_stopPRICE_ini_val:: 6.9595066394310034
+tp_stopPRICE_ini_ini:: 7.005729178474294     ~CORRECT
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+either val, val, val
+or ini, ini, ini
+
+
+tp_stopPrice_orig    = np_tp[c.init_i, c.col]                                    #CORRECT           
+tp_stopPercent_ini   = abs((tp_stopPrice_orig - c.init_price)/c.init_price)      
+tp_stopPRICE_ini_ini = (tp_stopPercent_ini * c.init_price) + c.init_price        ######
+
