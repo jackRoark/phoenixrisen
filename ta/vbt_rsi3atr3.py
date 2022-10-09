@@ -80,7 +80,10 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     rsi_indicResults = RSI_indic.run(close, rsiWindow)
     # rsiBoundary
     rsiBoundaryBull = (rsi_indicResults.real <=        rsiBoundary ).to_numpy()
-    rsiBoundaryBear = (rsi_indicResults.real >= (100 - rsiBoundary)).to_numpy()        
+    rsiBoundaryBear = (rsi_indicResults.real >= (100 - rsiBoundary)).to_numpy()
+    # first 14 should not order in case any nans later in first 14 of bandupper/lower        
+    rsiBoundaryBull[0:14] = False
+    rsiBoundaryBear[0:14] = False
     # atr ======================================================================
     ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
     atr_indicResults = ATR_indic.run(
@@ -91,7 +94,7 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     atr = atr_indicResults.real
     bandUpper = (close + atr * atrMultiplier).to_numpy()
     bandLower = (close - atr * atrMultiplier).to_numpy() 
-    # replace nans
+    # replace nans mit zeros
     bandUpper_ohneNaNs = np.nan_to_num(bandUpper)   
     bandLower_ohneNaNs = np.nan_to_num(bandLower)   
     # for entries===============================================================
@@ -102,24 +105,8 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
     tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNs, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
     sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNs, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
     sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNs, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
-
-    # if tp != 0 and tp != 1:  
-    #     print(rsiBoundaryBull, rsiBoundaryBear, bandUpper, bandLower)
-    #     quit()
-
-    return tp
-res = fn_rsi3atr3(df_ohlcv_close5m,
-    rsiWindow     = 3, 
-    rsiBoundary   = 10,
-    atrMultiplier = 2)
-print(res[0:5,0:])
-quit()
-   
-   
-       
-    
     # they get spit out as dfs again
-    # return side, tp, sl
+    return side, tp, sl
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
 ind_rsi3atr3 = vbt.IndicatorFactory(
         class_name="cn_rsi3atr3",
@@ -138,7 +125,7 @@ results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
         # rsiWindow     = [2, 3],
-        # rsiBoundary   = [10, 15],
+        # rsiBoundary   = [5, 10, 15, 20],
         # atrMultiplier = [2, 3, 4], 
         param_product=True)
 
@@ -146,7 +133,7 @@ results = ind_rsi3atr3.run(
 df_entries       = results.side ==  1
 df_short_entries = results.side == -1
 df_tp            = results.tp
-df_sl            = results.sl_stop
+df_sl            = results.sl
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv high")
 # print(df_ohlcv_high5m.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
@@ -154,9 +141,9 @@ df_sl            = results.sl_stop
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter short")
 # print(df_short_entries.iloc[0:160])
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv tp tp tp tp" )
-# print(df_tp_ohneNaN.iloc[0:300]           )
+# print(df_tp.iloc[0:300]           )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv sl sl sl sl ")
-# print(df_sl_ohneNaN.iloc[0:300]           )
+# print(df_sl.iloc[0:300]           )
 # quit()
 
 np_entries       =       df_entries.to_numpy()#[14:43,0:]
@@ -405,9 +392,9 @@ df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv')
 
 # charts========================================================================
 # 3 charts (ord,pnl,cum)
-# pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title='WINNER_____________').show() -->WAS CRASHING
-names = {'variable':f'{indexOfMax[0]}_{indexOfMax[1]}_{indexOfMax[2]}'}
-pf[indexOfMax].plot_cum_returns(width=1820, height=250, xaxis_title=names['variable']).show() 
+pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() -->WAS CRASHING
+names = {'variable':f'{str(indexOfMax)}'}
+pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
 # boxes
 pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 

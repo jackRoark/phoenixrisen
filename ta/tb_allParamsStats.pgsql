@@ -15,8 +15,8 @@ TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "Max Drawdown [%]",
 -- ,"Best Trade [%]", "Worst Trade [%]", "Avg Winning Trade [%]", "Avg Losing Trade [%]" 
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 FROM "tb_allParamsStats"-- 'SOL',
--- WHERE 
---     -- vc_coin IN('STORJ', 'CHZ', 'ZEC', 'MATIC', 'IMX', 'BAKE' )
+WHERE 
+    vc_coin NOT IN('100RVN', '100JASMY', 'AR', 'XLM', 'DAO', 'APE' )
 --     -- "Total Trades" > 300 AND
 --     "Total Return [%]" > 0
 ORDER BY
