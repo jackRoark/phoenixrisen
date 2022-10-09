@@ -21,7 +21,8 @@ WHERE
         (
             SELECT 
                         "vc_coin" 
-                ,ROUND(max("Total Return [%]")::DECIMAL, 2) as "Total Return [%]"
+                -- ,ROUND(max("Total Return [%]")::DECIMAL, 2) as "Total Return [%]" -->don't format in clauses!
+               ,max("Total Return [%]")
             FROM 
                 "tb_allParamsStats"
             GROUP BY
@@ -29,5 +30,11 @@ WHERE
         )
 
 ORDER BY
-    "Total Return [%]" DESC 
+    -- "Total Return [%]" DESC ,
 
+       "sn_atrMultiplier",
+       "sn_rsiBoundary",
+       "sn_rsiWindow",
+       
+       "vc_coin" 
+-- 2, 20, 2

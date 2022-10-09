@@ -124,9 +124,9 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
-        rsiWindow     = [2, 4, 7], #[2, 3, 4, 5, 7]
-        rsiBoundary   = [3, 5, 10, 15, 20], #
-        atrMultiplier = [2, 2.5, 3, 4],       #
+        rsiWindow     = [2], #[2, 3, 4, 5, 7]
+        rsiBoundary   = [20], #[2, 20, 2]
+        atrMultiplier = [2], #[2, 2.5, 3, 4]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
