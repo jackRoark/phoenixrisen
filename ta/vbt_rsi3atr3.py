@@ -26,7 +26,7 @@ df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetim
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 
 
-## # ***this goes direct from df to sql table, however...
+## # ***this goes directly from df to sql table, however...
 ## # put in misc functions
 ## # dataframe to sql table =======================================================
 ## dfToCreateTableWith = df_ohlcv
@@ -124,9 +124,9 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
-        # rsiWindow     = [2, 3],
-        # rsiBoundary   = [5, 10, 15, 20],
-        # atrMultiplier = [2, 3, 4], 
+        rsiWindow     = [2, 4, 7], #[2, 3, 4, 5, 7]
+        rsiBoundary   = [3, 5, 10, 15, 20], #
+        atrMultiplier = [2, 2.5, 3, 4],       #
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
@@ -322,7 +322,7 @@ f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" +
 f.close()
 #endregion
 
-# pf stats (portfolio/trades/orders)==WINNER only===============================
+# pf stats (portfolio/trades/orders)=====**** WINNER only ****==================
 # and the winner is:
 indexOfMax = totalReturns.idxmax()
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
@@ -377,23 +377,24 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
                         'win_rate'
                         ], group_by=True).to_string()
 
-# lists: entry/exits/trades/positions/orders (closedPNL)========================
-# switch these 2 on/off
-df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
-df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
-
-df_tradesList = pf[indexOfMax].entry_trades.records_readable
-df_ordersList = pf[indexOfMax].orders.records_readable
-# df_allParamsStats = pf.stats(agg_func=None)-->MOVED DOWN
-# switch these 3 on/off
-df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
-# df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')-->MOVED DOWN
+### # lists: entry/exits/trades/positions/orders (closedPNL)========================
+### # switch these 2 on/off
+### df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+### df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
+### 
+### df_tradesList = pf[indexOfMax].entry_trades.records_readable
+### df_ordersList = pf[indexOfMax].orders.records_readable
+### # df_allParamsStats = pf.stats(agg_func=None)-->MOVED DOWN
+### # switch these 3 on/off
+### df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+### df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+### # df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')-->MOVED DOWN
 
 # charts========================================================================
-# 3 charts (ord,pnl,cum)
-pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() -->WAS CRASHING
 names = {'variable':f'{str(indexOfMax)}'}
+# 3 charts (ord,pnl,cum)
+pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
+# cum returns
 pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
 # boxes
 pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
