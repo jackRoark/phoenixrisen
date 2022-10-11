@@ -2,6 +2,11 @@
 # for technical analysis in tradingview
 # generate coordinates to use in boxes.pine to see past trades
 # gotta run third.py first
+import pandas as pd
+pd.set_option('display.max_rows', 1001)
+pd.set_option('display.max_columns', 500)
+pd.set_option('display.width', 1000)
+pd.set_option('display.max_colwidth', 150)
 import re
 import firebase_admin, json
 from firebase_admin import credentials

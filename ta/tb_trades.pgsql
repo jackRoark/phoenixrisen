@@ -1,35 +1,21 @@
-SELECT "index", 
-    "Entry Trade Id",
-    "Column",
-    ROUND("Size"::DECIMAL, 2)"Size",
-    "Entry Timestamp",
-    ROUND("Avg Entry Price"::DECIMAL, 2)"Avg Entry Price",
-    ROUND("Entry Fees"::DECIMAL, 2)"Entry Fees",
-    "Exit Timestamp",
-    ROUND("Avg Exit Price"::DECIMAL, 2)"Avg Exit Price",
-    ROUND("Exit Fees"::DECIMAL, 2)"Exit Fees",
-    ROUND("PnL"::DECIMAL, 2)"PnL",
-    ceiling("Return"*10000)"Return",
-    CASE WHEN "Return" > 0 THEN '$$$$$$$$$$$$$$$$$$$$$$$' END,
-    "Direction",
-    "Status",
-    "Position Id"
-FROM tb_trades
-WHERE
-    "Entry Timestamp" < '2022-09-01 02:05:00'	
-    OR
-    "Entry Trade Id" = 809
--- ORDER BY
+-- CONNECTION: name=posgres
+SELECT 
+--"index", 
+    "Entry Trade Id"           entry_trade_id, 
+    "Column"                   column, --
+    ROUND("Size"::DECIMAL, 2)  size,
+    "Entry Timestamp"          entry_timestamp, 
+    "Exit Timestamp"           exit_timestamp,
+    
+    EXTRACT(EPOCH FROM 
+        -- first convert the text date to a timestamp
+        TO_TIMESTAMP("Exit Timestamp", 'YYYY/MM/DD/HH24:MI:ss')
+    ) * 1000 as in_spacetime, 
+    -- you didn't have to do above here. you could've done it later in py, see this_thisTimeBarClose_epoch
 
---  DESC
--- LIMIT 140
-/*
-    SELECT column_name--, data_type
-  FROM information_schema.columns
- WHERE table_schema = 'public'
-   AND table_name   = 'tb_trades'
-     ; 
-SELECT sum("Return")
--- SELECT avg("Size")
+    ROUND("Avg Entry Price"::DECIMAL, 4)avg_entry_price,
+    ROUND("Avg Exit Price"::DECIMAL, 4) avg_exit_price, 
+    ROUND("PnL"::DECIMAL, 2)            pnl,
+    "Direction"                         direction
 FROM tb_trades
-*/
+

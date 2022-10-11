@@ -25,6 +25,7 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 
+#region: df to sql, csv
 
 ## # ***this goes directly from df to sql table, however...
 ## # put in misc functions
@@ -52,6 +53,7 @@ df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 ## df.to_sql(tableName, engine, if_exists='replace')
 ## quit()
 
+#endregion
 
 # ohlcv 5m 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 df_ohlcv_close5m = df_ohlcv.copy()\
@@ -117,15 +119,15 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
 ).from_apply_func(
         fn_rsi3atr3, 
         # defaults-----:
-        rsiWindow     = 3, 
-        rsiBoundary   = 10,
-        atrMultiplier = 3)
+        rsiWindow     = 2, 
+        rsiBoundary   = 5,
+        atrMultiplier = 2.5)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
         rsiWindow     = [2], #[2, 3, 4, 5, 7]
-        rsiBoundary   = [20], #[2, 20, 2]
+        rsiBoundary   = [20], #[3, 5, 10, 15, 20]
         atrMultiplier = [2], #[2, 2.5, 3, 4]
         param_product=True)
 
@@ -134,6 +136,8 @@ df_entries       = results.side ==  1
 df_short_entries = results.side == -1
 df_tp            = results.tp
 df_sl            = results.sl
+#region: printing
+
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv high")
 # print(df_ohlcv_high5m.iloc[0:160]    )
 # print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv enter long")
@@ -146,6 +150,7 @@ df_sl            = results.sl
 # print(df_sl.iloc[0:300]           )
 # quit()
 
+#endregion
 np_entries       =       df_entries.to_numpy()#[14:43,0:]
 np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
 np_tp            =            df_tp.to_numpy()#[14:43,0:]
@@ -325,6 +330,7 @@ f.close()
 # pf stats (portfolio/trades/orders)=====**** WINNER only ****==================
 # and the winner is:
 indexOfMax = totalReturns.idxmax()
+indexOfMax = (2, 20, 2, 'ATOM')
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
 f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "w")
 str_metricsStatsOrders_WINNER = pf[indexOfMax].stats(metrics=[
@@ -377,20 +383,20 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
                         'win_rate'
                         ], group_by=True).to_string()
 
-### # lists: entry/exits/trades/positions/orders (closedPNL)========================
-### # switch these 2 on/off
-### df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
-### df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
-### 
-### df_tradesList = pf[indexOfMax].entry_trades.records_readable
-### df_ordersList = pf[indexOfMax].orders.records_readable
-### # df_allParamsStats = pf.stats(agg_func=None)-->MOVED DOWN
-### # switch these 3 on/off
-### df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
-### df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
-### # df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')-->MOVED DOWN
+# lists: entry/exits/trades/positions/orders (closedPNL)========================
+# switch these 2 on/off
+df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
+# dfs of trades/orders/allParamsStats
+df_tradesList = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date formaat
+df_ordersList = pf[indexOfMax].orders.records_readable
+df_allParamsStats = pf.stats(agg_func=None)
+# csvs of trades/orders/allParamsStats
+df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')
 
-# charts========================================================================
+#  charts========================================================================
 names = {'variable':f'{str(indexOfMax)}'}
 # 3 charts (ord,pnl,cum)
 pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
@@ -400,20 +406,30 @@ pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['varia
 pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-# from above
+
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
-df_allParamsStats = pf.stats(agg_func=None)
-df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv') 
 
 
 
-# from cvsToPostgres.py=========================================================
+
+# csv to sql table (from cvsToPostgres.py)======================================
+# current only using for trades-------------------------------------------------
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine = connection_SQLAlchemy
-filenameOhneExt = "allParamsStats"
+filenameOhneExt = "trades"
 fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
 tableName = "tb_" + filenameOhneExt
 df=pd.read_csv(fullPath)
 df.to_sql(tableName, engine, if_exists='replace')
+
+# dataframe to sql table =======================================================
+# currently only using for allParamsStats---------------------------------------
+dfToCreateTableWith = df_allParamsStats
+nameForTable       = "allParamsStats"
+tableName = "tb_" + nameForTable
+from sqlalchemy import create_engine
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine = connection_SQLAlchemy
+dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')
