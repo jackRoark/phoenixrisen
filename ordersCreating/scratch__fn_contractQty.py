@@ -15,7 +15,7 @@ import math
 # from fns_misc import *
 # ======================================================================= symbol
 # coming from json from webhook
-symbol_tradingView = 'XRPUSDPERP'
+symbol_tradingView = 'BTCUSDPERP'
 # coin = symbol_tradingView.replace("USDPERP", "")
 # symbol_ccxt   = coin.upper() + "/USD:USD"
 symbol_phemex = fn_phemexSymbolFromTVsymbol(symbol_tradingView)
@@ -73,13 +73,23 @@ takerFee       = contractCost * 0.0006
 # cost of one OM with fee
 contractCost_wFee = contractCost + takerFee
 # max number of contracts I can buy with my power 
-maxQtyBuyContracts_gross = leveragedPower / contractCost_wFee
+maxQtyBuyContracts_gross   = leveragedPower / contractCost_wFee
+maxQtyBuyContracts_grossNF = leveragedPower / contractCost
 # can only buy whole number 
-maxQtyBuyContracts = math.floor(maxQtyBuyContracts_gross)
+maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
+maxQtyBuyContractsNF = math.floor(maxQtyBuyContracts_grossNF)
 # cost of order buying max full contracts 
-orderCost   = maxQtyBuyContracts * contractCost
-# actual amount slightly less than the 3%
-myFinalCost    = orderCost/maxLeverage
+orderCost   = maxQtyBuyContracts   * contractCost
+orderCostNF = maxQtyBuyContractsNF * contractCost
+# initial margin
+initialMargin = fn_intialAndMaintMargin(symbol_phemex).get('initialMargin')
+# actual amount that's supposed to be slightly less than the 3%, but anyway
+# adding the fee * 2 + initialMargin to estimate other fees as per formula see
+# onenote:...attempt to match cost on console aborted
+myFinalCost    = (orderCostNF/maxLeverage) + (maxQtyBuyContractsNF * takerFee * 2 + initialMargin)
+# finalCost is what percent of the balance
+finalCostOver3p = myFinalCost / balanceFree
+
 
 print(
         f'3% of balance     = ${balance3p}\n'
@@ -89,8 +99,13 @@ print(
         f'contractCost_wFee = ${contractCost_wFee}\n'
         f'maxQtyBuyContracts_gross = {maxQtyBuyContracts_gross}\n'
         f'maxQtyBuyContracts       = {maxQtyBuyContracts}\n'
-        f'orderCost   = ${orderCost}\n'
-        f'myFinalCost = ${myFinalCost}\n'
+        f'orderCost   =  ${orderCost}\n'
+        f'maxQtyBuyContracts_grossNF = {maxQtyBuyContracts_grossNF}\n'
+        f'maxQtyBuyContractsNF       = {maxQtyBuyContractsNF}\n'
+        f'orderCostNF   =  ${orderCostNF}\n'
+        f'myFinalCost =  ${myFinalCost}\n'
+        f'initialMargin = {initialMargin}\n'
+        f'finalCostOver3p = {finalCostOver3p}\n'
         )
 '''
 {{{subtract fee from leveragedPower}}}

@@ -88,6 +88,7 @@ def fn_contractSize(phemexSymbol):
     return contractSize 
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
+# (for max leverage see fn_intialAndMaintMargin(symbol))
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
 def fn_optimalLeverage(symbolPhemex, entry, sl):    
     # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
