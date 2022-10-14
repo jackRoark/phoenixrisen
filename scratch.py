@@ -5,7 +5,7 @@ AdjustSLContext(
     val_price_now, # Latest valuation price.              ||closePrice_now
     init_i,        # Index of the row of the initial stop
     init_price,    # Price of the initial stop.           ||stopPrice_orig 
-
+                   # what you add/subtract to, to get tp/sl
                 curr_i,     # Index of the row of the updated stop      
                 curr_price, # Current stop price.         ||stopPrice_now
 

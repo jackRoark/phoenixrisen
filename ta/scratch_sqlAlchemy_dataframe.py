@@ -24,8 +24,8 @@ df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', i
 for i in range(0, len(df_trades)):
     print(df_trades.iloc[i]['size'], df_trades.iloc[i]['pnl'], int(df_trades.iloc[i]['in_spacetime']))
 
-# print(
-#     f"box{int(df_trades['in_spacetime'])}"
-#      , 
-#      file=open('D:/_/gitRepos/phoenixRisen/ta/boxFiles/test.txt', 'a')
-# )
+print(
+    f"box{int(df_trades['in_spacetime'])}"
+     , 
+     file=open('D:/_/gitRepos/phoenixRisen/ta/boxFiles/test.txt', 'a')
+)

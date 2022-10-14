@@ -4,13 +4,20 @@
 # import sys
 # sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 # from myFunctions import *
+
+# might also want to add this to the bottom so you can ctrl+clcik to open the 
+# json file:
+# printed1 = fn_jsonResultsToFile("balance", balance, True, False, False)
+# print("printed:: balance: ", printed1)
+
+
 import datetime
 import json
 import re
 import requests
 
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
-def fn_jsonResultsToFile(name, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
+def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
 
     thisNow = datetime.datetime.now()
     if inboundIsJSON:
@@ -23,7 +30,7 @@ def fn_jsonResultsToFile(name, theData, inboundIsJSON=True, appendDateSuffix=Tru
         spacetime = ""
 
     thisDirectory = "D:/_/gitRepos/phoenixRisen/jsonReturned/"
-    thisFileName  = thisDirectory + name + spacetime + ext
+    thisFileName  = thisDirectory + nameForFile + spacetime + ext
     # inboundIsJSON = True
 
     # from _ttps://stackoverflow.com/questions/12309269/how-do-i-write-json-data-to-a-file

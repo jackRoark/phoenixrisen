@@ -1,4 +1,3 @@
-
 import vectorbt as vbt
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
@@ -52,32 +51,18 @@ from numba import njit
 ###                .T 
 # begin here below =============================================================
 
+stops = [np.float32(x / 1000) for x in range(1, 101)]
+exits = vbt.OHLCSTX.run(entries,
+                       open=ohlcv['Open'],
+                       high=ohlcv['High'],
+                       low=ohlcv['Low'],
+                       close=ohlcv['Close'],
+                       sl_stop=stops,
+                       sl_trail=True,
+                       reverse=True,
+                       stop_type=None,
+                       stop_price=None
+                       ).exits
 
-entries = pd.Series([True, False, False, False, False, False])
-price = pd.DataFrame({
-    'high': [99, 88, 77, 22, 55, 66],
-    'close':[22, 22, 23, 22, 22, 20]
-    ,
-    'open': [10, 11, 12, 11, 10,  9],
-    'low':  [ 1,  2,  3,  4,  5,  6]
-})
-thisClose = price['close']
-TPs = thisClose * 2
-# print(TPs)
-# quit()
-# print(price)
-ohlcstx = vbt.OHLCSTX.run(
-    entries,
-    open=price['open'], high=price['high'], low=price['low'], 
-    close = TPs
-    # ,
-    # sl_stop=[0.1*3, 0.1, np.nan],
-    # sl_trail=[False, True, False],
-    # tp_stop=[5, 6, 0.1]
-    )
-
-# print(ohlcstx.entries)
-print(ohlcstx.exits)
-# print(ohlcstx.stop_price)
-# print(ohlcstx)
-# print(price['close']
+pf = vbt.Portfolio.from_signals(
+        close, adjust_sl_func_nb=adjust_sl_func_nb)

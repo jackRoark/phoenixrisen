@@ -135,17 +135,17 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     stochMidlineBoolBull = (k.ma < stochMidlineLong ).to_numpy()
     stochMidlineShort = 50 - stochCrossee # +35 = 85: gotta cross down from above 85
     stochMidlineBoolBear = (k.ma > stochMidlineShort).to_numpy()
-    #### rsi GT 50=================================================================
-    #### talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
-    #### h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
-    ###RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
-    ###rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
-    #### for long, rsi above 50 is required. a positive delta will tighten it and 
-    #### give less signals
-    ###rsiMidlineLong  = 50 + stochCrossee # +35 = 85: gotta be above 85
-    ###rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
-    ###rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
-    ###rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
+    # rsi GT 50=================================================================
+    # talib gives better results than vbt.RSI ex: ADA: almost, DOT: exact
+    # h-ttps://github.com/polakowo/vectorbt/issues/113#issuecomment-798974097
+    RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
+    rsi_indicResults = RSI_indic.run(df_ohlcv_close5m)
+    # for long, rsi above 50 is required. a positive delta will tighten it and 
+    # give less signals
+    rsiMidlineLong  = 50 + stochCrossee # +35 = 85: gotta be above 85
+    rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
+    rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
+    rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
     # for entries/exits=========================================================
     # all must be true for long
     side = np.where((stoch_crossover  & stochMidlineBoolBull &                hist30Option ),  1, 0   ) # & rsiMidlineBoolBull

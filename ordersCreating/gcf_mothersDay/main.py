@@ -120,6 +120,7 @@ def fn_orderCreate_response(request):
 
         # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #region: foo
+        # this was a big deal when I was using isolated but now with margin, it's simply setting the leverage to 0
         # ~~~~set risk
         # ---------can't with ccxt? no need?
         # ~~~~set leverage
@@ -130,7 +131,7 @@ def fn_orderCreate_response(request):
         elif short_EntrySLm_TPl:
             dict_optimalLev = fn_optimalLeverage(symbol, close, price_sl_S)
         else:
-            dict_optimalLev = "not a passed--don't need leverage"
+            dict_optimalLev = "not a 'passed'--don't need leverage"
 
         # set and add lev to jsonFromTV and tradingview-recomm if not a failed
         if long_EntrySLm_TPl or short_EntrySLm_TPl:
@@ -139,7 +140,8 @@ def fn_orderCreate_response(request):
             cross = True
             if cross:
                 setThisLev = 100 # whatever. it will be overwritten with the next line
-                params = {"leverage": 0}
+                params = {"leverage": 0} # 0 = cross @ max
+                # for recording only I guess
                 dict_optimalLev['marginUsedInstead'] = True
             else:
                 setThisLev = dict_optimalLev.get("newLev")

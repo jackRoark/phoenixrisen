@@ -54,17 +54,19 @@ df_ohlcv_low5m = df_ohlcv.copy()\
 np_ohlc_close5m = df_ohlcv_close5m.to_numpy()
 np_ohlcv_high5m = df_ohlcv_high5m.to_numpy()
 np_ohlcv_low5m = df_ohlcv_low5m.to_numpy()
+# atr ======================================================================
+ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
+atr_indicResults = ATR_indic.run(
+                high=df_ohlcv_high5m,
+                low=df_ohlcv_low5m,
+                close=close,
+                timeperiod=14)
+atr = atr_indicResults.real
+bandUpper = (close + atr * atrMultiplier).to_numpy()
+bandLower = (close - atr * atrMultiplier).to_numpy()
+
 @njit
 def adjust_sl_func_nb(c):
-    atr = vbt.indicators.nb.atr_apply_nb(
-                high=np_ohlcv_high5m,
-                low=np_ohlcv_low5m,
-                close=np_ohlc_close5m,
-                window=14,
-                ewm=False, 
-                adjust=False,
-                tr=None,
-                cache_dict=None)
     current_profit = (c.val_price_now - c.init_price) / c.init_price
     if current_profit >= 0.40:
         return 0.25, True
@@ -74,10 +76,12 @@ def adjust_sl_func_nb(c):
         return 0.07, True
     return c.curr_stop, c.curr_trail
 
+
 close = pd.Series([10, 11, 12, 11, 10])
 pf = vbt.Portfolio.from_signals(
             close, 
-            adjust_sl_func_nb=adjust_sl_func_nb
+            adjust_sl_func_nb=adjust_sl_func_nb, 
+            adjust_sl_args=(bandUpper)
             )
 print(pf.asset_flow())
 print(pf.orders.records_readable)

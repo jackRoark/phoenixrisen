@@ -5,6 +5,8 @@
 # sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 # from fns_misc import *
 # or just above line if in same dir
+# or try this new way!:
+# from gcf_mothersDay import fns_misc  <--dpesn't work for functions?
 
 import requests
 import math
@@ -58,17 +60,20 @@ def fn_intialAndMaintMargin(symbol):
             symbol            = risklimit.get('symbol')
             initialMargin     = float(risklimit['riskLimits'][0].get('initialMargin').replace("%",""))/100
             maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMargin').replace("%",""))/100
+            maxLeverage       = 1/initialMargin# added to dict to use in scratch_getContractSize.py
             dict_intialAndMaintMargin = {
                                         "symbol": symbol,
                                         "initialMargin": initialMargin,
-                                        "maintenanceMargin": maintenanceMargin
+                                        "maintenanceMargin": maintenanceMargin,
+                                        "maxLeverage": maxLeverage
                                         }
             break
         else:
-            dict_intialAndMaintMargin = f"{counter}.) {symbol} didn't return jack shit"
+            dict_intialAndMaintMargin = f"{counter}.) {symbol} returned jack shit"
         counter += 1
     return dict_intialAndMaintMargin
-    
+
+# tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
@@ -95,7 +100,7 @@ def fn_optimalLeverage(symbolPhemex, entry, sl):
     contractSize  = fn_contractSize(symbolPhemex)
     contractQty   = fn_contractQty()
     value         = contractSize * entry * contractQty
-    leverage = 1/initialMargin# for original LIQ (for debug)
+    leverage    = 1/initialMargin# for original LIQ (for debug)
 
     # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if entry > sl:

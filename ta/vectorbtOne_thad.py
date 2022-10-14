@@ -56,3 +56,9 @@ wr = portfolio.trades.win_rate()
 wr_onlyLINK =wr[ wr.index.isin(["LINK-USD"], level="symbol")]
 print(wr)
 print(wr_onlyLINK)
+
+
+
+*****************
+
+see thad again looping numpy

@@ -4,7 +4,7 @@
 # from leverage.py, leveragesGet.py
 import requests
 import json
-import config
+from gcf_mothersDay import config  
 import ccxt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
@@ -22,7 +22,7 @@ exchange = ccxt.phemex({
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 counter = 1
 justOne    = True
-thisCoin   = 'eth'
+thisCoin   = 'link'
 thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
 
 # for product in json_phemex["data"]["products"]:
@@ -43,10 +43,11 @@ for risklimit in risklimitS:
             print(f'{counter}.) {symbol}, {initialMargin}/{maintenanceMargin}, maxLev: {maxLeverage}')
             
             # now change it===========================================
-            thisLeverage = 18 # whatever. it will be overwritten wtih next line
-            params = {"leverage": 18}
+            thisLeverage = 77 # whatever. it will be overwritten wtih next line
+            # see: https://github.com/phemex/phemex-api-docs/blob/master/Public-Contract-API-en.md#marginModeAndLeverage
+            params = {"leverage": 0}# "symbol": thisSymbol, , "leverageEr": 700000000
             # thisSymbol   = fn_phemexSymbolFromTVsymbol(thisCoin)
-            thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol, params)
+            thisLeverageResponse = exchange.setLeverage(thisLeverage, thisSymbol, params) # "leverage" here overrides
             print("thisLeverageResponse: ", thisLeverageResponse)
     
     # all```````````````````````````````````````````````````````````
