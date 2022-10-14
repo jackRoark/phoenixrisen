@@ -15,7 +15,7 @@ import math
 # from fns_misc import *
 # ======================================================================= symbol
 # coming from json from webhook
-symbol_tradingView = 'BTCUSDPERP'
+symbol_tradingView = 'DOTUSDPERP'
 # coin = symbol_tradingView.replace("USDPERP", "")
 # symbol_ccxt   = coin.upper() + "/USD:USD"
 symbol_phemex = fn_phemexSymbolFromTVsymbol(symbol_tradingView)
@@ -88,7 +88,7 @@ initialMargin = fn_intialAndMaintMargin(symbol_phemex).get('initialMargin')
 # onenote:...attempt to match cost on console aborted
 myFinalCost    = (orderCostNF/maxLeverage) + (maxQtyBuyContractsNF * takerFee * 2 + initialMargin)
 # finalCost is what percent of the balance
-finalCostOver3p = myFinalCost / balanceFree
+actualPinteadOf3p = (myFinalCost / balanceFree)
 
 
 print(
@@ -105,7 +105,7 @@ print(
         f'orderCostNF   =  ${orderCostNF}\n'
         f'myFinalCost =  ${myFinalCost}\n'
         f'initialMargin = {initialMargin}\n'
-        f'finalCostOver3p = {finalCostOver3p}\n'
+        f'actualPinteadOf3p = {actualPinteadOf3p}\n'
         )
 '''
 {{{subtract fee from leveragedPower}}}

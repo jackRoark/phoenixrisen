@@ -144,11 +144,6 @@ def fn_optimalLeverage(symbolPhemex, entry, sl):
 
     return dict_optimalLev_oldLIQ
 
-# number of contracts calculated for 3% of account or a fix number of contracts?
-def fn_contractQty():
-    a = 1
-    return a
-
 # texting myself ordercreate errors
 def send_simple_message(subject, body):
     API_key      = '17d3684db5c09e444411ccf98ef82e47-18e06deb-9ef5a85b'
