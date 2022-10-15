@@ -31,8 +31,8 @@ from fns_misc import *
 print(__file__)
 # two ways to query|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #                  ||||||||||||||||||||||||||||||||||||||||||||| don't forget to look at != 24
-returnAll       = False
-howManyReturned = 500
+returnAll       = True
+howManyReturned = 100
 thisCoin        = "100rvn"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
@@ -59,7 +59,7 @@ for signal in signals:
         signal.id[-11:-9]      != "24"    
         # and
         # signal.get("m_sr")[:6] == 'passed' 
-            and
+            # and
             # (
             # signal.id[-7:-6] == "3"  #and #thirty-something (it's the 3 in tens digit of the day)
             # or  
@@ -69,7 +69,7 @@ for signal in signals:
             # )
         # signal.id              == 'MANA_220624-1735' #or
         # signal.id              == 'ASTR_240622-0351' or  
-        signal.id[-8:-7]       == "9"      #month of june
+        # signal.id[-8:-7]       == "9"      #month of june
         ):
         # SIGNAL HEADERS-------------------------------------------------------------
         df_signals = pd.DataFrame(columns = [

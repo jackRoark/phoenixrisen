@@ -22,7 +22,7 @@ status_documents = db.collection("status") \
 # |||||||||||||||||||||||||||||||||||
 doSingleCoinOnly = False
 thisCoin = 'knc'
-forPostgres = True
+forPostgres = False
 
 list_statuses = []
 list_coinsForPostgres = []

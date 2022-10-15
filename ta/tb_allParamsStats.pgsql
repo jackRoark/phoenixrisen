@@ -38,8 +38,8 @@ ORDER by
 --     "vc_coin"
     -- "Total Return [%]" DESC, "sn_stochCrossee"-- , "sn_rsiCrossee"
     -- "Max Drawdown Duration" DESC
-    -- "Win Rate [%]" DESC
-    "Total Return [%]" DESC 
+     "Win Rate [%]" DESC
+--    "Total Return [%]" DESC 
     -- "Profit Factor" DESC
 -- LIMIT 140
 /*
@@ -49,3 +49,5 @@ WHERE table_schema = 'public'
 AND table_name   = 'tb_allParamsStats'
 ; 
 */
+--     select --sum() 
+     

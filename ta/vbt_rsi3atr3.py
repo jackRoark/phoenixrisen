@@ -128,7 +128,7 @@ results = ind_rsi3atr3.run(
         # force defaults by commenting below-------
         rsiWindow     = [2], #[2, 3, 4, 5, 7]
         rsiBoundary   = [20], #[3, 5, 10, 15, 20]
-        atrMultiplier = [2], #[2, 2.5, 3, 4]
+        atrMultiplier = [2, 3, 4], #[2, 2.5, 3, 4]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
@@ -330,7 +330,7 @@ f.close()
 # pf stats (portfolio/trades/orders)=====**** WINNER only ****==================
 # and the winner is:
 indexOfMax = totalReturns.idxmax()
-indexOfMax = (2, 20, 2, 'ATOM')
+indexOfMax = (indexOfMax)
 stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
 f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "w")
 str_metricsStatsOrders_WINNER = pf[indexOfMax].stats(metrics=[

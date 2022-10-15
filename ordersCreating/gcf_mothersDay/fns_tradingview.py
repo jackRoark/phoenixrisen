@@ -3,7 +3,7 @@ sys.path.append('C:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python310\\
 # don't know why but I had to do above-->the above folder is not where ccxt is (?)
 from tradingview_ta import TA_Handler, Interval
 # ~~~~~~~~
-print(__file__)
+# print(__file__)
 
 # get tradingview recomm and insert as nested
 def fn_insert_tvRecomm_into_jsonFromTV(jsonFromTV):

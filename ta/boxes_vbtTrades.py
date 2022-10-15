@@ -1,6 +1,7 @@
 # from boxes_allSignals.py
 # instead of creating these boxes from signals, we're creating from vbt trades
 # whichever coin was the winner in vbt_rsi3atr3.py (see bottom)
+# it queries tb_trades, which gets created is vbt_rsi3atr3.py run
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)

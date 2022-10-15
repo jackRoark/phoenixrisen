@@ -10,7 +10,7 @@ print(__file__)
 
 status_documents = db.collection("status") \
 .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-.limit(300) \
+.limit(5) \
 .get()
 
 counter = 1
