@@ -12,8 +12,8 @@ db = firestore.client()
 
 print(__file__)
 
-thisCoin = "APE"
-thisSymbol = thisCoin + "USD"
+thisCoin = "dot"
+thisSymbol = thisCoin.upper() + "USD"
 
 # orderBy aa_ returns only aa_
 ocResponses_docs = db.collection("ordersCreated") \

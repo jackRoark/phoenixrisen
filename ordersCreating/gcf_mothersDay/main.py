@@ -18,18 +18,7 @@ def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "7432"
 
     # tradingview vars 1/2``````````````````````````````````````````````````````````````````````````````````````````````
-    # jsonFromTV = request.get_json()
-    # debug:
-    jsonFromTV = {
-    "ticker": "DOTUSDPERP",
-    "side": "short",
-    "thisTimeBarClose": "2022.10.15 18:25:00",
-    "thisTimeBarCloseUnix": "1665858300000",
-    "bandUpper": "6.0776126284",
-    "close": "6.044",
-    "bandLower": "6.0103873716"
-}
-    
+    jsonFromTV = request.get_json()   
     tv_ticker           =       jsonFromTV.get("ticker")  
     tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
@@ -130,7 +119,7 @@ def fn_orderCreate_response(request):
             thisErrorMessage = str(e)
             fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
     
-        # ``````````````````````````````````````````````tp`````````````short
+        # ``````````````````````````````````````````````tp`````````````short 
         type   = "Limit"
         side   =  "Buy"
         amount = amountContracts
