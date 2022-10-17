@@ -165,7 +165,7 @@ def send_simple_message(subject, body):
         )
 
 def fn_liveCoins():
-    json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
+    json_phemex = requests.get(phemexEndpoint).json()
     list_liveCoins = []
     counter = 1
     for product in json_phemex["data"]["products"]:

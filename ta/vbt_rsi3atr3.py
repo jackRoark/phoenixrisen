@@ -16,7 +16,7 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-f = open("ta/SELECT.pgsql")         #dev ------------
+f = open("SELECT.pgsql")         #dev ------------
 # f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
@@ -128,7 +128,7 @@ results = ind_rsi3atr3.run(
         # force defaults by commenting below-------
         rsiWindow     = [2], #[2, 3, 4, 5, 7]
         rsiBoundary   = [20], #[3, 5, 10, 15, 20]
-        atrMultiplier = [2, 3, 4], #[2, 2.5, 3, 4]
+        atrMultiplier = [2], #[2, 2.5, 3, 4]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
@@ -399,11 +399,11 @@ df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.c
 #  charts========================================================================
 names = {'variable':f'{str(indexOfMax)}'}
 # 3 charts (ord,pnl,cum)
-pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
+# pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
 # cum returns
 pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
 # boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

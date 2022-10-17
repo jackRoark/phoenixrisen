@@ -2,11 +2,10 @@
 from fn_firestoreInsert import *
     # firebase_admin
     # fns_misc
-import config
 import datetime
 from fns_ccxt import *
-    # ccxt_kit
-        # sys 
+    # ccxt_kit xxxxx
+        # sys xxxxxx
         # ccxt
     # fns_misc
 from fns_tradingview import *
@@ -17,12 +16,11 @@ from time import sleep
 def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "7432"
 
-    # tradingview vars 1/2``````````````````````````````````````````````````````````````````````````````````````````````
+    # tradingview vars ````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
     tv_ticker           =       jsonFromTV.get("ticker")  
     tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
-    tv_timeBarCloseUnix =   int(jsonFromTV.get("thisTimeBarCloseUnix"))
     tv_bandUpper        =       jsonFromTV.get("bandUpper")
     tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
@@ -40,27 +38,25 @@ def fn_orderCreate_response(request):
                                 and not fn_positionAlreadyOpen(symbol)
                                 and amountContracts > 0
                                 else False)
-
-    # tradingview vars 2/2`````````````````````````````````````````````````````````````````````````````````````````````
-
     signalID   = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
-
     lastOrMark = "ByLastPrice"
-
     price_tp_L = tv_bandUpper
     price_sl_L = tv_bandLower
-    
     price_sl_S = tv_bandUpper
     price_tp_S = tv_bandLower
         
-    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvv LEVERAGE vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    # leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
     setThisLev = 100 # whatever. it will be overwritten with the next line
     params = {"leverage": 0} # 0 = cross @ max\=
     thisLeverageResponse = exchange.setLeverage(setThisLev, symbol, params)
     print("thisLeverageResponse: ", thisLeverageResponse)
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ LEVERAGE end^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-    # 1st insert (from order response)==============================================================================
+    # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````
+    # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
+    fn_firestoreInsert_tv(signalID, jsonFromTV) 
+
+
+    # 1st insert (from order response)==================================================================================
     if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
         
         # ``````````````````````````````````````````````sl``````````````long
@@ -136,16 +132,19 @@ def fn_orderCreate_response(request):
             thisErrorMessage = str(e)
             fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
 
-    else:
-        # failed, fn_positionAlreadyOpen and fn_thisSideOpen=False are what 
-        # end up here
+    else:#|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR
+        # neither short nor long. wtf? record error
         debug_thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:\n' \
-                                                f'tv__side::{tv_side}\n' \
-                                                f'long_EntrySLm_TPl::{long_EntrySLm_TPl}\n' \
-                                                f'short_EntrySLm_TPl::{short_EntrySLm_TPl}\n' \
-                                                f'fn_positionAlreadyOpen: {str(fn_positionAlreadyOpen(symbol))}\n' \
-                                                f'amountContracts: {amountContracts}\n' \
-                                                f'"tv_side" == "long: {tv_side}\n' \
+                                                f'long_EntrySLm_TPl     ::{long_EntrySLm_TPl}\n' \
+                                                f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}\n' \
+                                                f'tv_side               ::{tv_side}\n' \
+                                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}\n' \
+                                                f'amountContracts       ::{amountContracts}\n' 
+        thisErrorMessage = (f'tv_side::{tv_side}'
+                            f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}'
+                            f'amountContracts::{amountContracts}'
+                            )
+        fn_firestoreInsert_error("neitherShortNorLong", signalID, thisErrorMessage) 
    
     # orderCreate end ``````````````````````````````````````````````````````````````````````
     return debug_thisMarketID_for_scnd_orderDetails_e

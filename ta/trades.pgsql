@@ -15,7 +15,8 @@ select *
 -- Status
 -- Position Id
 
-from tb_trades;
+from tb_trades
+order by "Return" DESC
 /*
 SELECT column_name, data_type
 FROM information_schema.columns

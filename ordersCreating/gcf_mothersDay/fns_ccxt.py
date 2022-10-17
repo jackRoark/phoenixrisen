@@ -1,7 +1,27 @@
 # functions that query ccxt
 # # first one from openOrdersPositions.py
 
-from ccxt_kit import exchange
+# from ccxt_kit import exchange
+# above didn't work on gcf
+# import sys
+# # the directory to import from (same dir)-->but why?
+# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/')
+# from gcf_mothersDay import config  
+import ccxt
+import config
+    # sub-account eins
+global exchange
+exchange = ccxt.phemex({
+    'apiKey': config.API_KEY__PHEMEX,
+    'secret': config.SECRET_KEY__PHEMEX,
+    'options': {
+        'defaultType': 'swap',
+        'enableRateLimit': True,
+        'verbose': True
+    }
+})
+markets = exchange.load_markets()
+
 from fns_misc import fn_intialAndMaintMargin, fn_contractSize
 import math
 

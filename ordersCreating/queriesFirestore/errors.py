@@ -16,7 +16,7 @@ endDate = DatetimeWithNanoseconds(2022,7, 26, 6, 21, 2, 926000, tzinfo=datetime.
 error_documents = db.collection("errors") \
     .where('serverTimestamp', '>', endDate) \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(300) \
+    .limit(4) \
     .get()
 
 counter = 1

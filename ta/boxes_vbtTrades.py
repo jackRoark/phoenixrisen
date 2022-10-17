@@ -19,7 +19,7 @@ import config_ta
 print(__file__)
 
 # query ========================================================================================
-f = open("ta/tb_trades.pgsql") 
+f = open("tb_trades.pgsql") 
 psSql_queryFile = f.read()
 f.close()
 sql                   = psSql_queryFile

@@ -49,6 +49,7 @@ def fn_firestoreInsert_error(comingFrom, signalID, errorMessage):
 # email then quit after first error
     thisSubject = f'error when creating order at {comingFrom}'
     mailResponse = send_simple_message(thisSubject, errorMessage).text
+    print(mailResponse)
     quit()
 
 # response PLUS merge 3 fields (response + signalID, comingFrom, spacetime)
@@ -114,3 +115,7 @@ def fn_listOfCoins(returnThisMany=129, forComparingToLive=False):
 
     return list_coinsForPostgres[:-cutThisManyFromTheBack]
     
+# asfd = fn_listOfCoins(returnThisMany=129, forComparingToLive=True)
+# print(asfd)
+# print(len(asfd))
+# get live instead using tickers?

@@ -19,7 +19,7 @@ if select4:
     signal_documents = db.collection("signals") \
         .where('ticker', '==', thisTicker) \
         .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
-        .limit(100) \
+        .limit(5) \
         .get()
     for signal_doc in signal_documents:  
         if signal_doc.get("m_sr")[:6] == 'passed':
