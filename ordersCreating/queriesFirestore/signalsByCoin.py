@@ -9,8 +9,8 @@ select4 = True # signals
 select2 = False #order response
 select3 = False #both 
 
-thisCoin = "SOL"
-thisTicker = thisCoin + "USDPERP"
+thisCoin = "near"
+thisTicker = thisCoin.upper() + "USDPERP"
 
 print(__file__)
 counter = 1

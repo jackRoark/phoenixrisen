@@ -5,29 +5,9 @@ FROM
     tb_ohlcv 
 WHERE 
     -- vc_coin NOT IN('100RVN', '100JASMY', 'AR', 'XLM', 'DAO', 'APE' )
-        -- vc_coin IN ('BTC','ETH','XRP','UNI','1000LUNC','ADA','STORJ','ATOM','LINK','1000RSR','SUSHI','DOT','1000REEF','ENS','100LINA','OCEAN','CHZ','LTC','100RVN','SOL','ALGO','GMT','DYDX','MKR','MTL','OGN','SFP','XLM','ETC','BNB','AVAX','TRX','API3','COTI','CHR','KAVA','AR')
-vc_coin IN (
-'LTC',
-'COTI',
-'AR',
-'OGN',
-'DOT',
-'SOL',
-'XLM',
-'MTL',
-'UNI',
-'OCEAN',
-'STORJ',
-'100LINA',
-'TRX',
-'API3',
-'BNB',
-'AVAX',
-'GMT'
-)
-
-        -- AND
-        -- vc_coin NOT IN ('100RVN')
+        vc_coin IN ('BTC','ETH','XRP','UNI','1000LUNC','ADA','STORJ','ATOM','LINK','1000RSR','SUSHI','DOT','1000REEF','ENS','100LINA','OCEAN','CHZ','LTC','100RVN','SOL','ALGO','GMT','DYDX','MKR','MTL','OGN','SFP','XLM','ETC','BNB','AVAX','TRX','API3','COTI','CHR','KAVA','AR')
+        AND
+        vc_coin NOT IN ('100RVN')
 AND 
     -- oldest date common to all coins (coinsStartDates.pgsql)
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 

@@ -1,7 +1,7 @@
 
 print(__file__)
 
-from b import *
+# from b import *
 
 print('c content')
 def f_c():
@@ -10,7 +10,7 @@ def f_c():
 c_var = 'c_var'
 
 
-print(a_var)
-print(b_var)
-print(c_var)
-print(d_var)
+# print(a_var)
+# print(b_var)
+# print(c_var)
+# print(d_var)

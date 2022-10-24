@@ -2,16 +2,21 @@
 from fn_firestoreInsert import *
     # firebase_admin
     # fns_misc
+import ccxt
+import config
 import datetime
-from fns_ccxt import *
-    # ccxt_kit xxxxx
-        # sys xxxxxx
-        # ccxt
-    # fns_misc
-from fns_tradingview import *
-    # sys
-    # tradingview_ta
 from time import sleep
+from fns_tradingview import *
+from fns_misc import *
+exchange = ccxt.phemex({
+    'apiKey': config.API_KEY__PHEMEX,
+    'secret': config.SECRET_KEY__PHEMEX,
+    'options': {
+        'defaultType': 'swap'
+    }
+})
+exchange.load_markets()
+from fns_ccxt import *
 
 def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "7432"
@@ -29,6 +34,9 @@ def fn_orderCreate_response(request):
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close)
 
+    if fn_positionAlreadyOpen(symbol):
+        # print("fn_positionAlreadyOpen::", fn_positionAlreadyOpen)
+        # quit() 
     # orderCreate *condition*``````````````````````````````````````````````````````````````````````````````````````````
     long_EntrySLm_TPl  = (True if tv_side == 'long'
                                 and not fn_positionAlreadyOpen(symbol) 

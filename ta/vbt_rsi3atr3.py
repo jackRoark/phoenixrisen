@@ -16,7 +16,8 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-f = open("SELECT.pgsql")         #dev ------------
+f = open("SELECT.pgsql")            #dev ------------
+# f = open("SELECT_singleCoin.pgsql")            #dev ------------
 # f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
@@ -126,9 +127,9 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
-        rsiWindow     = [2], #[2, 3, 4, 5, 7]
-        rsiBoundary   = [20], #[3, 5, 10, 15, 20]
-        atrMultiplier = [2], #[2, 2.5, 3, 4]
+        rsiWindow     = [7], #[2, 3, 4, 5, 7]
+        rsiBoundary   = [10, 20], #[3, 5, 10, 15, 20]
+        atrMultiplier = [3, 4], #[2, 2.5, 3, 4]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
