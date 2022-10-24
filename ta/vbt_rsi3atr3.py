@@ -16,8 +16,8 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-f = open("SELECT.pgsql")            #dev ------------
-# f = open("SELECT_singleCoin.pgsql")            #dev ------------
+# f = open("SELECT.pgsql")            #dev ------------
+f = open("SELECT_singleCoin.pgsql")            #dev ------------
 # f = open("ta/SELECT_4months.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
@@ -76,7 +76,7 @@ df_ohlcv_low5m = df_ohlcv.copy()\
                 .unstack()\
                 .T 
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):    
+def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplierTP, atrMultiplierSL):    
     # rsi ======================================================================
     # rsiWindow
     RSI_indic = vbt.IndicatorFactory.from_talib('RSI')
@@ -95,19 +95,23 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplier):
                     close=close,
                     timeperiod=14)
     atr = atr_indicResults.real
-    bandUpper = (close + atr * atrMultiplier).to_numpy()
-    bandLower = (close - atr * atrMultiplier).to_numpy() 
+    bandUpperTP = (close + atr * atrMultiplierTP).to_numpy()
+    bandLowerTP = (close - atr * atrMultiplierTP).to_numpy() 
+    bandUpperSL = (close + atr * atrMultiplierSL).to_numpy()
+    bandLowerSL = (close - atr * atrMultiplierSL).to_numpy() 
     # replace nans mit zeros
-    bandUpper_ohneNaNs = np.nan_to_num(bandUpper)   
-    bandLower_ohneNaNs = np.nan_to_num(bandLower)   
+    bandUpper_ohneNaNsTP = np.nan_to_num(bandUpperTP)   
+    bandLower_ohneNaNsTP = np.nan_to_num(bandLowerTP)  
+    bandUpper_ohneNaNsSL = np.nan_to_num(bandUpperSL)   
+    bandLower_ohneNaNsSL = np.nan_to_num(bandLowerSL)   
     # for entries===============================================================
     side = np.where(rsiBoundaryBull,  1, 0   )
     side = np.where(rsiBoundaryBear, -1, side)
     # for exits=================================================================
-    tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNs, 0 ) # if bull, tp is up   (if no bull, no order (for now))
-    tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNs, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
-    sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNs, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
-    sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNs, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+    tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNsSL, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNsSL, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
     # they get spit out as dfs again
     return side, tp, sl
 # IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
@@ -115,21 +119,23 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
         class_name="cn_rsi3atr3",
         short_name="sn",
         input_names=["close"],#I'm not passing in the other 3 price arrays-->you should
-        param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplier'],
+        param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplierTP', 'atrMultiplierSL'],
         output_names=["side", "tp", "sl"]
 ).from_apply_func(
         fn_rsi3atr3, 
         # defaults-----:
         rsiWindow     = 2, 
-        rsiBoundary   = 5,
-        atrMultiplier = 2.5)
+        rsiBoundary   = 20,
+        atrMultiplierTP = 3,
+        atrMultiplierSL = 2)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close5m, 
         # force defaults by commenting below-------
-        rsiWindow     = [7], #[2, 3, 4, 5, 7]
-        rsiBoundary   = [10, 20], #[3, 5, 10, 15, 20]
-        atrMultiplier = [3, 4], #[2, 2.5, 3, 4]
+        rsiWindow     = [2], #[2, 3, 4, 5, 7]
+        rsiBoundary   = [20], #[3, 5, 10, 15, 20]
+        atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
+        atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
@@ -194,20 +200,20 @@ def adjust_sl_func_nb(c, *adjust_sl_args):
 @njit
 def adjust_tp_func_nb(c, *adjust_tp_args):                  
     tp_stopPrice_orig  = np_tp[c.init_i, c.col]       #CORRECT              
-    tp_stopPrice_origB = np_tp[c.i, c.col]                     
+    # tp_stopPrice_origB = np_tp[c.i, c.col]                     
     # close_now         = c.val_price_now                      
     close_now         = c.init_price # see comment above, however, don't have curr_price so using init_price
     tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
     tp_stop            = tp_stopPercent_new
 
-    tp_stopPercent_val = abs((tp_stopPrice_orig - c.val_price_now)/c.val_price_now)
-    tp_stopPercent_ini = abs((tp_stopPrice_orig - c.init_price)   /c.init_price)
+    # tp_stopPercent_val = abs((tp_stopPrice_orig - c.val_price_now)/c.val_price_now)
+    # tp_stopPercent_ini = abs((tp_stopPrice_orig - c.init_price)   /c.init_price)
 
-    tp_stopPRICE_val_val = tp_stopPercent_val * c.val_price_now + c.val_price_now###
-    tp_stopPRICE_val_ini = tp_stopPercent_val * c.init_price    + c.init_price
+    # tp_stopPRICE_val_val = tp_stopPercent_val * c.val_price_now + c.val_price_now###
+    # tp_stopPRICE_val_ini = tp_stopPercent_val * c.init_price    + c.init_price
 
-    tp_stopPRICE_ini_val = tp_stopPercent_ini * c.val_price_now + c.val_price_now
-    tp_stopPRICE_ini_ini = tp_stopPercent_ini * c.init_price    + c.init_price######
+    # tp_stopPRICE_ini_val = tp_stopPercent_ini * c.val_price_now + c.val_price_now
+    # tp_stopPRICE_ini_ini = tp_stopPercent_ini * c.init_price    + c.init_price######
 
     ### print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
     ### # if not np.isnan(c.curr_price):                         
