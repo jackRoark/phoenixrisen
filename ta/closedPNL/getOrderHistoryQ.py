@@ -14,7 +14,7 @@ exchange = ccxt.phemex({
         'defaultType': 'swap'
     }
 })
-# exchange.load_markets()
+exchange.load_markets()
 
 # fetchAcc = exchange.fetchAccounts()
 # print(fetchAcc)
@@ -22,15 +22,15 @@ exchange = ccxt.phemex({
 # print(exchange.has['fetchMyTrades'])
 
 # print(fn_phemexSymbolFromTVsymbol('aave'))
-# thisSymbol = fn_phemexSymbolFromTVsymbol('gal')
+thisSymbol = fn_phemexSymbolFromTVsymbol('sushi')
 # print(exchange.fetch_my_trades(symbol=thisSymbol))
 
 
 
 
-# jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
-# printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
-# print("open this file for json returned: ", printed2)
-phemSymbol = fn_phemexSymbolFromTVsymbol('ren')
-print(phemSymbol)
-print(fn_positionAlreadyOpen(phemSymbol))
+jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
+printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
+print("open this file for json returned: ", printed2)
+# phemSymbol = fn_phemexSymbolFromTVsymbol('ren')
+# print(phemSymbol)
+# print(fn_positionAlreadyOpen(phemSymbol))

@@ -1,0 +1,1130 @@
+[
+    {
+        "info": {
+            "transactTimeNs": "1666860305338373797",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "10",
+            "execPriceEp": "16720",
+            "orderQty": "10",
+            "priceEp": "17230",
+            "execValueEv": "167200",
+            "feeRateEr": "60000",
+            "execFeeEv": "101",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "04ee8e04-54fd-56a2-8ee7-5ef4e15d211d",
+            "orderID": "307e249b-1d3a-44f5-96bf-de0f26f9413c",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "04ee8e04-54fd-56a2-8ee7-5ef4e15d211d",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666860305338,
+        "datetime": "2022-10-27T08:45:05.338Z",
+        "order": "307e249b-1d3a-44f5-96bf-de0f26f9413c",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.672,
+        "amount": 10.0,
+        "cost": 167200.0,
+        "fee": {
+            "cost": 101.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 101.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666861644523851196",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "10",
+            "execPriceEp": "16640",
+            "orderQty": "10",
+            "priceEp": "12480",
+            "execValueEv": "166400",
+            "feeRateEr": "60000",
+            "execFeeEv": "100",
+            "closedSize": "10",
+            "closedPnlEv": "-800",
+            "ordType": "Stop",
+            "execID": "420ccdd0-48f5-5f0d-8f94-97f7cea56e6a",
+            "orderID": "4d4f2473-22da-43bb-9b5f-3a2524fbc037",
+            "clOrdID": "4d4f2473-22da-43bb-9b5f-3a2524fbc037",
+            "execStatus": "TakerFill"
+        },
+        "id": "420ccdd0-48f5-5f0d-8f94-97f7cea56e6a",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666861644523,
+        "datetime": "2022-10-27T09:07:24.523Z",
+        "order": "4d4f2473-22da-43bb-9b5f-3a2524fbc037",
+        "type": "Stop",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.664,
+        "amount": 10.0,
+        "cost": 166400.0,
+        "fee": {
+            "cost": 100.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 100.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666863905071960417",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16660",
+            "orderQty": "6",
+            "priceEp": "17140",
+            "execValueEv": "99960",
+            "feeRateEr": "60000",
+            "execFeeEv": "60",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "10db7679-a6a1-5b0f-a46c-b054f9a6cbeb",
+            "orderID": "c1638677-9d00-4509-ab80-7ce8874bde78",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "10db7679-a6a1-5b0f-a46c-b054f9a6cbeb",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666863905071,
+        "datetime": "2022-10-27T09:45:05.071Z",
+        "order": "c1638677-9d00-4509-ab80-7ce8874bde78",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.666,
+        "amount": 6.0,
+        "cost": 99960.0,
+        "fee": {
+            "cost": 60.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 60.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666865196389581665",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16540",
+            "orderQty": "6",
+            "priceEp": "12400",
+            "execValueEv": "99240",
+            "feeRateEr": "60000",
+            "execFeeEv": "60",
+            "closedSize": "6",
+            "closedPnlEv": "-720",
+            "ordType": "Stop",
+            "execID": "6671916c-862d-5e7c-99bf-6e96ce3588a2",
+            "orderID": "f1d15242-412a-4bdd-aa12-de23c622d10b",
+            "clOrdID": "f1d15242-412a-4bdd-aa12-de23c622d10b",
+            "execStatus": "TakerFill"
+        },
+        "id": "6671916c-862d-5e7c-99bf-6e96ce3588a2",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666865196389,
+        "datetime": "2022-10-27T10:06:36.389Z",
+        "order": "f1d15242-412a-4bdd-aa12-de23c622d10b",
+        "type": "Stop",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.654,
+        "amount": 6.0,
+        "cost": 99240.0,
+        "fee": {
+            "cost": 60.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 60.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666865409777548261",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "9",
+            "execPriceEp": "16500",
+            "orderQty": "9",
+            "priceEp": "16970",
+            "execValueEv": "148500",
+            "feeRateEr": "60000",
+            "execFeeEv": "90",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "8d5c984f-3b5a-5a5e-bc95-69ccb2f35564",
+            "orderID": "1bb3394e-7fe5-4079-a2f5-0b15e2dda342",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "8d5c984f-3b5a-5a5e-bc95-69ccb2f35564",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666865409777,
+        "datetime": "2022-10-27T10:10:09.777Z",
+        "order": "1bb3394e-7fe5-4079-a2f5-0b15e2dda342",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.65,
+        "amount": 9.0,
+        "cost": 148500.0,
+        "fee": {
+            "cost": 90.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 90.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666869353924432181",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "9",
+            "execPriceEp": "16750",
+            "orderQty": "9",
+            "priceEp": "16750",
+            "execValueEv": "150750",
+            "feeRateEr": "10000",
+            "execFeeEv": "16",
+            "closedSize": "9",
+            "closedPnlEv": "2250",
+            "ordType": "Limit",
+            "execID": "8a521d90-cb7c-53c9-9244-40faf21eff6b",
+            "orderID": "eeb43451-8bc2-4a98-817e-180b83c7d555",
+            "clOrdID": "a tp long",
+            "execStatus": "MakerFill"
+        },
+        "id": "8a521d90-cb7c-53c9-9244-40faf21eff6b",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666869353924,
+        "datetime": "2022-10-27T11:15:53.924Z",
+        "order": "eeb43451-8bc2-4a98-817e-180b83c7d555",
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": "maker",
+        "price": 1.675,
+        "amount": 9.0,
+        "cost": 150750.0,
+        "fee": {
+            "cost": 16.0,
+            "rate": 0.0001,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 16.0,
+                "rate": 0.0001,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666871404069959911",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "8",
+            "execPriceEp": "16480",
+            "orderQty": "8",
+            "priceEp": "16970",
+            "execValueEv": "131840",
+            "feeRateEr": "60000",
+            "execFeeEv": "80",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "445cde41-08d4-55b4-8835-8bc23b2567a8",
+            "orderID": "c99b427d-1250-4762-8d91-1d3be3813499",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "445cde41-08d4-55b4-8835-8bc23b2567a8",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666871404069,
+        "datetime": "2022-10-27T11:50:04.069Z",
+        "order": "c99b427d-1250-4762-8d91-1d3be3813499",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.648,
+        "amount": 8.0,
+        "cost": 131840.0,
+        "fee": {
+            "cost": 80.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 80.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666872858434566048",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "8",
+            "execPriceEp": "16340",
+            "orderQty": "8",
+            "priceEp": "12250",
+            "execValueEv": "130720",
+            "feeRateEr": "60000",
+            "execFeeEv": "79",
+            "closedSize": "8",
+            "closedPnlEv": "-1120",
+            "ordType": "Stop",
+            "execID": "1b269e6b-7dbf-51ed-944c-830d080b5b4d",
+            "orderID": "f1b9f4f0-0452-4eb6-a25b-239cb9d5450b",
+            "clOrdID": "f1b9f4f0-0452-4eb6-a25b-239cb9d5450b",
+            "execStatus": "TakerFill"
+        },
+        "id": "1b269e6b-7dbf-51ed-944c-830d080b5b4d",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666872858434,
+        "datetime": "2022-10-27T12:14:18.434Z",
+        "order": "f1b9f4f0-0452-4eb6-a25b-239cb9d5450b",
+        "type": "Stop",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.634,
+        "amount": 8.0,
+        "cost": 130720.0,
+        "fee": {
+            "cost": 79.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 79.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666875618654818015",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16830",
+            "orderQty": "6",
+            "priceEp": "16330",
+            "execValueEv": "100980",
+            "feeRateEr": "60000",
+            "execFeeEv": "61",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "4a513984-b058-50b9-8d37-f7909e15be21",
+            "orderID": "ba2f07d1-e293-42a2-9d34-634bf563f9bc",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "4a513984-b058-50b9-8d37-f7909e15be21",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666875618654,
+        "datetime": "2022-10-27T13:00:18.654Z",
+        "order": "ba2f07d1-e293-42a2-9d34-634bf563f9bc",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.683,
+        "amount": 6.0,
+        "cost": 100980.0,
+        "fee": {
+            "cost": 61.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 61.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666878713669126492",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16440",
+            "orderQty": "6",
+            "priceEp": "16440",
+            "execValueEv": "98640",
+            "feeRateEr": "10000",
+            "execFeeEv": "10",
+            "closedSize": "6",
+            "closedPnlEv": "2340",
+            "ordType": "Limit",
+            "execID": "93d36b6b-eea4-5b22-8b81-cbb274151771",
+            "orderID": "c2d54aa6-f6e3-4a97-a238-3d26685e729a",
+            "clOrdID": "a tp short",
+            "execStatus": "MakerFill"
+        },
+        "id": "93d36b6b-eea4-5b22-8b81-cbb274151771",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666878713669,
+        "datetime": "2022-10-27T13:51:53.669Z",
+        "order": "c2d54aa6-f6e3-4a97-a238-3d26685e729a",
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": "maker",
+        "price": 1.644,
+        "amount": 6.0,
+        "cost": 98640.0,
+        "fee": {
+            "cost": 10.0,
+            "rate": 0.0001,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 10.0,
+                "rate": 0.0001,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666879250173268821",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16350",
+            "orderQty": "6",
+            "priceEp": "16860",
+            "execValueEv": "98100",
+            "feeRateEr": "60000",
+            "execFeeEv": "59",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "53a43c75-c7f5-54e5-8202-49902ea1971d",
+            "orderID": "68c34d77-f656-4644-a046-ca8c55f23d35",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "53a43c75-c7f5-54e5-8202-49902ea1971d",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666879250173,
+        "datetime": "2022-10-27T14:00:50.173Z",
+        "order": "68c34d77-f656-4644-a046-ca8c55f23d35",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.635,
+        "amount": 6.0,
+        "cost": 98100.0,
+        "fee": {
+            "cost": 59.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 59.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666882832739203008",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16170",
+            "orderQty": "6",
+            "priceEp": "12120",
+            "execValueEv": "97020",
+            "feeRateEr": "60000",
+            "execFeeEv": "59",
+            "closedSize": "6",
+            "closedPnlEv": "-1080",
+            "ordType": "Stop",
+            "execID": "a71c8896-df60-5eae-ac73-372aa7fc1bcd",
+            "orderID": "63ed29ef-a1ee-48be-b969-6494232ba269",
+            "clOrdID": "63ed29ef-a1ee-48be-b969-6494232ba269",
+            "execStatus": "TakerFill"
+        },
+        "id": "a71c8896-df60-5eae-ac73-372aa7fc1bcd",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666882832739,
+        "datetime": "2022-10-27T15:00:32.739Z",
+        "order": "63ed29ef-a1ee-48be-b969-6494232ba269",
+        "type": "Stop",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.617,
+        "amount": 6.0,
+        "cost": 97020.0,
+        "fee": {
+            "cost": 59.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 59.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666885554512768476",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "8",
+            "execPriceEp": "16230",
+            "orderQty": "8",
+            "priceEp": "16750",
+            "execValueEv": "129840",
+            "feeRateEr": "60000",
+            "execFeeEv": "78",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "9f5742a6-84ff-575e-ae08-71f39777f406",
+            "orderID": "40492366-f26e-4aee-9c94-0d0ce18c9b44",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "9f5742a6-84ff-575e-ae08-71f39777f406",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666885554512,
+        "datetime": "2022-10-27T15:45:54.512Z",
+        "order": "40492366-f26e-4aee-9c94-0d0ce18c9b44",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.623,
+        "amount": 8.0,
+        "cost": 129840.0,
+        "fee": {
+            "cost": 78.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 78.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666897229341069324",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "8",
+            "execPriceEp": "16580",
+            "orderQty": "8",
+            "priceEp": "16580",
+            "execValueEv": "132640",
+            "feeRateEr": "10000",
+            "execFeeEv": "14",
+            "closedSize": "8",
+            "closedPnlEv": "2800",
+            "ordType": "Limit",
+            "execID": "4daeea02-bf4b-56c2-9069-c0ae3af27fab",
+            "orderID": "4659cadc-f3a9-4465-acb7-a793d4c698fb",
+            "clOrdID": "a tp long",
+            "execStatus": "MakerFill"
+        },
+        "id": "4daeea02-bf4b-56c2-9069-c0ae3af27fab",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666897229341,
+        "datetime": "2022-10-27T19:00:29.341Z",
+        "order": "4659cadc-f3a9-4465-acb7-a793d4c698fb",
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": "maker",
+        "price": 1.658,
+        "amount": 8.0,
+        "cost": 132640.0,
+        "fee": {
+            "cost": 14.0,
+            "rate": 0.0001,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 14.0,
+                "rate": 0.0001,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666898107179374190",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "16730",
+            "orderQty": "7",
+            "priceEp": "16250",
+            "execValueEv": "117110",
+            "feeRateEr": "60000",
+            "execFeeEv": "71",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "2383a130-95cb-5109-800a-9d4d6a9d9241",
+            "orderID": "3a08df07-52f5-4a58-8933-8a34c6d1e617",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "2383a130-95cb-5109-800a-9d4d6a9d9241",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666898107179,
+        "datetime": "2022-10-27T19:15:07.179Z",
+        "order": "3a08df07-52f5-4a58-8933-8a34c6d1e617",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.673,
+        "amount": 7.0,
+        "cost": 117110.0,
+        "fee": {
+            "cost": 71.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 71.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666898310032809791",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "16830",
+            "orderQty": "7",
+            "priceEp": "21030",
+            "execValueEv": "117810",
+            "feeRateEr": "60000",
+            "execFeeEv": "71",
+            "closedSize": "7",
+            "closedPnlEv": "-700",
+            "ordType": "Stop",
+            "execID": "fc6f28fb-9088-5e8e-937a-0e430bd463b3",
+            "orderID": "9ffcca5c-7f45-4728-ba67-f7c1621802d3",
+            "clOrdID": "9ffcca5c-7f45-4728-ba67-f7c1621802d3",
+            "execStatus": "TakerFill"
+        },
+        "id": "fc6f28fb-9088-5e8e-937a-0e430bd463b3",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666898310032,
+        "datetime": "2022-10-27T19:18:30.032Z",
+        "order": "9ffcca5c-7f45-4728-ba67-f7c1621802d3",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.683,
+        "amount": 7.0,
+        "cost": 117810.0,
+        "fee": {
+            "cost": 71.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 71.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666898404475247999",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "16820",
+            "orderQty": "7",
+            "priceEp": "16330",
+            "execValueEv": "117740",
+            "feeRateEr": "60000",
+            "execFeeEv": "71",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "93da2dcb-ad73-5e32-b4b4-1df333685061",
+            "orderID": "161f37e4-bdc9-495f-be9d-9a29e7eb3bdd",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "93da2dcb-ad73-5e32-b4b4-1df333685061",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666898404475,
+        "datetime": "2022-10-27T19:20:04.475Z",
+        "order": "161f37e4-bdc9-495f-be9d-9a29e7eb3bdd",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.682,
+        "amount": 7.0,
+        "cost": 117740.0,
+        "fee": {
+            "cost": 71.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 71.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666898447106307975",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "16900",
+            "orderQty": "7",
+            "priceEp": "21120",
+            "execValueEv": "118300",
+            "feeRateEr": "60000",
+            "execFeeEv": "71",
+            "closedSize": "7",
+            "closedPnlEv": "-560",
+            "ordType": "Stop",
+            "execID": "aea57f60-6fb3-560b-bbbe-cc7290515306",
+            "orderID": "109a3438-6744-4b47-b79f-b09f2a5f5e07",
+            "clOrdID": "109a3438-6744-4b47-b79f-b09f2a5f5e07",
+            "execStatus": "TakerFill"
+        },
+        "id": "aea57f60-6fb3-560b-bbbe-cc7290515306",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666898447106,
+        "datetime": "2022-10-27T19:20:47.106Z",
+        "order": "109a3438-6744-4b47-b79f-b09f2a5f5e07",
+        "type": "Stop",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.69,
+        "amount": 7.0,
+        "cost": 118300.0,
+        "fee": {
+            "cost": 71.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 71.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666898714074726636",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16930",
+            "orderQty": "6",
+            "priceEp": "16430",
+            "execValueEv": "101580",
+            "feeRateEr": "60000",
+            "execFeeEv": "61",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "8663291e-6d59-5678-8de8-5edc80cd682d",
+            "orderID": "7d405705-7158-4548-b658-d21b3547161e",
+            "clOrdID": "an entry and a sl - short",
+            "execStatus": "TakerFill"
+        },
+        "id": "8663291e-6d59-5678-8de8-5edc80cd682d",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666898714074,
+        "datetime": "2022-10-27T19:25:14.074Z",
+        "order": "7d405705-7158-4548-b658-d21b3547161e",
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.693,
+        "amount": 6.0,
+        "cost": 101580.0,
+        "fee": {
+            "cost": 61.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 61.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666900865517217740",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "6",
+            "execPriceEp": "16630",
+            "orderQty": "6",
+            "priceEp": "16630",
+            "execValueEv": "99780",
+            "feeRateEr": "10000",
+            "execFeeEv": "10",
+            "closedSize": "6",
+            "closedPnlEv": "1800",
+            "ordType": "Limit",
+            "execID": "e3181d79-3e99-507e-a130-57f1c00c1981",
+            "orderID": "07686588-be89-401e-b79c-2a5d1e54a96c",
+            "clOrdID": "a tp short",
+            "execStatus": "MakerFill"
+        },
+        "id": "e3181d79-3e99-507e-a130-57f1c00c1981",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666900865517,
+        "datetime": "2022-10-27T20:01:05.517Z",
+        "order": "07686588-be89-401e-b79c-2a5d1e54a96c",
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": "maker",
+        "price": 1.663,
+        "amount": 6.0,
+        "cost": 99780.0,
+        "fee": {
+            "cost": 10.0,
+            "rate": 0.0001,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 10.0,
+                "rate": 0.0001,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666902009370340218",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "16160",
+            "orderQty": "7",
+            "priceEp": "16690",
+            "execValueEv": "113120",
+            "feeRateEr": "60000",
+            "execFeeEv": "68",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "73f086ab-6be0-5361-be0d-a36f03e1a91e",
+            "orderID": "6bade219-b985-40a2-b649-0b402df9251a",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "73f086ab-6be0-5361-be0d-a36f03e1a91e",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666902009370,
+        "datetime": "2022-10-27T20:20:09.370Z",
+        "order": "6bade219-b985-40a2-b649-0b402df9251a",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.616,
+        "amount": 7.0,
+        "cost": 113120.0,
+        "fee": {
+            "cost": 68.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 68.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666902208115611804",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "7",
+            "execPriceEp": "15850",
+            "orderQty": "7",
+            "priceEp": "11880",
+            "execValueEv": "110950",
+            "feeRateEr": "60000",
+            "execFeeEv": "67",
+            "closedSize": "7",
+            "closedPnlEv": "-2170",
+            "ordType": "Stop",
+            "execID": "f8628414-47d6-5df8-9f97-e31a41d3bf4b",
+            "orderID": "1776b572-e5f7-4354-a923-37411ab20b77",
+            "clOrdID": "1776b572-e5f7-4354-a923-37411ab20b77",
+            "execStatus": "TakerFill"
+        },
+        "id": "f8628414-47d6-5df8-9f97-e31a41d3bf4b",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666902208115,
+        "datetime": "2022-10-27T20:23:28.115Z",
+        "order": "1776b572-e5f7-4354-a923-37411ab20b77",
+        "type": "Stop",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.585,
+        "amount": 7.0,
+        "cost": 110950.0,
+        "fee": {
+            "cost": 67.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 67.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666902303910528352",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Buy",
+            "tradeType": "Trade",
+            "execQty": "13",
+            "execPriceEp": "16050",
+            "orderQty": "13",
+            "priceEp": "16560",
+            "execValueEv": "208650",
+            "feeRateEr": "60000",
+            "execFeeEv": "126",
+            "closedSize": "0",
+            "closedPnlEv": "0",
+            "ordType": "Market",
+            "execID": "61ac060e-225f-5459-a506-bedd4fe852c3",
+            "orderID": "8ea8a4fc-ecae-4f62-b71d-4a6844e4c315",
+            "clOrdID": "an entry and an sl - long",
+            "execStatus": "TakerFill"
+        },
+        "id": "61ac060e-225f-5459-a506-bedd4fe852c3",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666902303910,
+        "datetime": "2022-10-27T20:25:03.910Z",
+        "order": "8ea8a4fc-ecae-4f62-b71d-4a6844e4c315",
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.605,
+        "amount": 13.0,
+        "cost": 208650.0,
+        "fee": {
+            "cost": 126.0,
+            "rate": 0.0006,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 126.0,
+                "rate": 0.0006,
+                "currency": null
+            }
+        ]
+    },
+    {
+        "info": {
+            "transactTimeNs": "1666902614375784979",
+            "symbol": "SUSHIUSD",
+            "currency": "USD",
+            "action": "New",
+            "side": "Sell",
+            "tradeType": "Trade",
+            "execQty": "13",
+            "execPriceEp": "16330",
+            "orderQty": "13",
+            "priceEp": "16330",
+            "execValueEv": "212290",
+            "feeRateEr": "10000",
+            "execFeeEv": "22",
+            "closedSize": "13",
+            "closedPnlEv": "3640",
+            "ordType": "Limit",
+            "execID": "c81e43e9-3406-5b82-bf93-4a0cf5c21b60",
+            "orderID": "c4e45b67-3e33-458a-a92d-93dc4e5b7e19",
+            "clOrdID": "a tp long",
+            "execStatus": "MakerFill"
+        },
+        "id": "c81e43e9-3406-5b82-bf93-4a0cf5c21b60",
+        "symbol": "SUSHI/USD:USD",
+        "timestamp": 1666902614375,
+        "datetime": "2022-10-27T20:30:14.375Z",
+        "order": "c4e45b67-3e33-458a-a92d-93dc4e5b7e19",
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": "maker",
+        "price": 1.633,
+        "amount": 13.0,
+        "cost": 212290.0,
+        "fee": {
+            "cost": 22.0,
+            "rate": 0.0001,
+            "currency": null
+        },
+        "fees": [
+            {
+                "cost": 22.0,
+                "rate": 0.0001,
+                "currency": null
+            }
+        ]
+    }
+]

@@ -37,4 +37,21 @@ HAVING
     COUNT(in_spacetime) = 129  -->it won't be this anymore
 ORDER BY
     in_spacetime DESC
-LIMIT 4 ;
+LIMIT 5 ;
+
+-- check if any missing
+SELECT 
+    to_timestamp(in_spacetime/1000),
+    COUNT(in_spacetime)
+FROM
+    tb_ohlcv 
+-- WHERE
+-- 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
+--         '2022-06-16 00:00:00.00-00') * 1000
+GROUP BY
+    in_spacetime
+HAVING
+    COUNT(in_spacetime) < 129  -->it won't be this anymore
+ORDER BY
+    in_spacetime DESC
+LIMIT 14 ;

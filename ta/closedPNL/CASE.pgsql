@@ -19,22 +19,23 @@ SELECT
     SUM(case when dp_roi > 0 then 1 else 0 end)                         as count_positive,
     SUM(case when dp_roi < 0 then 1 else 0 end)                         as count_negative,
     COUNT(dp_roi)                                                       as count_all ,
-    ROUND(SUM(case when dp_roi > 0 then 1 else 0 end) / COUNT(dp_roi)::numeric 
-    ROUND(SUM(case w
-    ROUND(SUM(case when dp_roi > 0 then 1 else 0 end) / COUNT(dp_roi)::numeric * 100, 2)-100 as negrate
+    -- ROUND(SUM(case when dp_roi > 0 then 1 else 0 end) / COUNT(dp_roi)::numeric 
+    -- ROUND(SUM(case w
+    ROUND(SUM(case when dp_roi > 0 then 1 else 0 end) / COUNT(dp_roi)::numeric * 100, 2)-100 as negrate,
     -- min(ts_opened) min__ts_opened , max(ts_closed) min__ts_closed
     max(ts_opened) max__ts_openedd
 FROM
     tb_txsClosedPNL
 WHERE
-   (
-        ts_opened > '2022-07-01'
-        AND 
-        ts_opened < '2022-09-07T14:25:47.495Z'
-    )OR(
-        ts_opened > '2022-09-10'
-    )
+--    (
+--         ts_opened > '2022-07-01'
+--         AND 
+--         ts_opened < '2022-09-07T14:25:47.495Z'
+--     )OR(
+--         ts_opened > '2022-09-10'
+--     )
     -- AND   vc_-- symbol <> 'AVAXUSD'
+     ts_opened > '2022-10-27'
 GROUP BY    
     vc_symbol
     -- ,
@@ -49,26 +50,8 @@ ORDER BY
     -- count_positive
    --  rate DES,
  
-    ,  --  nt_all DESC
+    -- ,  --  nt_all DESC
     -- vc_symbol
     -- sum_negatives
     -- negrate ASC
-   min_-- max__ts_opened DESC36.36	2022-07-31T18:50:10.000Z
-36.36	2022-07-31T18:50:10.000Z
-C4	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-63.64	-36.36	2022-07-31T18:50:10.000Z
-64	-36.36	2022-07-31T18:50:10.000Z
-.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-64	-36.36	2022-07-31T18:50:10.000Z5
-	6.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-	63.64	-36.36	2022-07-31T18:50:10.000Z
-63.64	-36.36	2022-07-31T18:50:10.000Z
+    total_roi DESC

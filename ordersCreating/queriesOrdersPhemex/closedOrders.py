@@ -8,7 +8,8 @@
 #region: import,exchange
 import ccxt
 import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
 import config
 import json
 
@@ -21,10 +22,10 @@ exchange = ccxt.phemex({
 })
 #endregion
 
-symbol = 'GALA/USD:USD'
+symbol = 'SUSHI/USD:USD'
 
 positions_list = exchange.fetchClosedOrders(symbol)
-
+print(len(positions_list))
 counter = 1
 for position in positions_list:
     # print just some...

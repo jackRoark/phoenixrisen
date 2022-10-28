@@ -122,7 +122,8 @@ for signal in signals:
 
         df_signals.loc[counter_s] = [
             signal.id,
-            signal.get("m_sr"),
+            # signal.get("m_sr"),
+            float(signal.get("bandUpper")),
             float(signal.get("bandUpper")),
             float(signal.get("close")),
             float(signal.get("bandLower").replace("x","")), #I accidentally entered an x via insomnia somewhere

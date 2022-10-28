@@ -63,7 +63,7 @@ def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
     doc_ref.set({'aa_comingFrom'   : comingFrom  }, merge=True)
     doc_ref.set({'aa_spacetimeUTC' : spacetimeUTC}, merge=True)
     
-# update coin status coming from either orderCreate or cross21200
+# upsert coin status coming from either orderCreate or cross21200
 # not using with rsi3atr3
 def fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom):
     doc_ref = db.collection('status').document(coin)
