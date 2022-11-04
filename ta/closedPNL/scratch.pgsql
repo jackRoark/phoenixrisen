@@ -9,6 +9,7 @@ WHERE
 AND
     abs(dp_roi) > 1
 
+
     /*
     
     SELECT * FROM tb_txsClosedPNL LIMIT 2

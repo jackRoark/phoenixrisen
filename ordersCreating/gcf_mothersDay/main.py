@@ -34,7 +34,8 @@ def fn_orderCreate_response(request):
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close)
 
-    signalID   = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
+    subAcctName = config.SUB_ACCOUNT 
+    signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
 
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
     # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
@@ -152,9 +153,9 @@ def fn_orderCreate_response(request):
                                                     f'tv_side               ::{tv_side}\n' \
                                                     f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}\n' \
                                                     f'amountContracts       ::{amountContracts}\n' 
-            thisErrorMessage = (f'tv_side::{tv_side}'
-                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}'
-                                f'amountContracts::{amountContracts}'
+            thisErrorMessage = (f'tv_side::{tv_side} \n'
+                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} \n'
+                                f'amountContracts::{amountContracts} \n'
                                 )
             fn_firestoreInsert_error("neitherShortNorLong", signalID, thisErrorMessage) 
     # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -33,7 +33,7 @@ print(__file__)
 #                  ||||||||||||||||||||||||||||||||||||||||||||| don't forget to look at != 24
 returnAll       = True
 howManyReturned = 100
-thisCoin        = "100rvn"
+thisCoin        = "tomo"
 phemexSymbol    = fn_phemexSymbolFromTVsymbol(thisCoin)
 # SIGNAL DOCS===================================================================================
 if returnAll:
@@ -122,7 +122,7 @@ for signal in signals:
 
         df_signals.loc[counter_s] = [
             signal.id,
-            # signal.get("m_sr"),
+            # signal.get("m_sr"), 
             float(signal.get("bandUpper")),
             float(signal.get("bandUpper")),
             float(signal.get("close")),
@@ -256,7 +256,7 @@ for signal in signals:
             # format  the timestamp to match OC's
             this_serverTimestamp = re.sub('[:\.\s]', '_', str(error_dict.get('serverTimestamp'))[2:26].replace(":","",1).replace("-",""))
             df_errors.loc[counter_error] = [
-                error_dict.get('signalID'    )[-4:],
+                error_dict.get('signalID'    )[-4:], #gotta change this now that there's a subAcctName suffix
                 error_dict.get('comingFrom'  ),
                 this_serverTimestamp,
                 error_dict.get('errorMessage')[:70],

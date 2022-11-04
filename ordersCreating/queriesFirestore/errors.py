@@ -16,7 +16,7 @@ endDate = DatetimeWithNanoseconds(2022,7, 26, 6, 21, 2, 926000, tzinfo=datetime.
 error_documents = db.collection("errors") \
     .where('serverTimestamp', '>', endDate) \
     .order_by('serverTimestamp', direction=firestore.Query.DESCENDING) \
-    .limit(400) \
+    .limit(4) \
     .get()
 
 counter = 1
@@ -35,7 +35,8 @@ for error_doc in error_documents:
     # genius
     # set filter to true if you want to see only when first a matches second a
     if filterHour:
-        a = error_dict.get("signalID")[:-2]
+        # a = error_dict.get("signalID")[:-2] gotta change this now that there's a subAcctName suffix
+        pass
     else:
         a = "BNB_240326-23" #same and nothing
     if a == "BNB_240326-23":

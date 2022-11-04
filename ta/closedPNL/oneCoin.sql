@@ -1,0 +1,2 @@
+--SELECT * FROM tb_txsClosedPNL WHERE vc_symbol = 'EOSUSD' and ts_opened > '2022-10-26' and dp_pnlrealised > 0;
+SELECT * FROM tb_txsClosedPNL WHERE vc_symbol = 'EOSUSD' and ts_opened > '2022-10-26' and dp_pnlrealised < 0;

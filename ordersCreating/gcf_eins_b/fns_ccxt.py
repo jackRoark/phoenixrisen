@@ -1,0 +1,59 @@
+# functions that query ccxt
+# # first one from openOrdersPositions.py
+
+# from ccxt_kit import exchange
+# above didn't work on gcf
+# import sys
+# # the directory to import from (same dir)-->but why?
+# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/')
+# from gcf_mothersDay import config  
+import ccxt
+import config
+    # sub-account eins
+global exchange
+exchange = ccxt.phemex({
+    'apiKey': config.API_KEY__PHEMEX,
+    'secret': config.SECRET_KEY__PHEMEX,
+    'options': {
+        'defaultType': 'swap',
+        'enableRateLimit': True,
+        'verbose': True
+    }
+})
+markets = exchange.load_markets()
+
+from fns_misc import fn_intialAndMaintMargin, fn_contractSize
+import math
+
+def fn_positionAlreadyOpen(phemexSymbol):
+
+    positions = exchange.fetch_positions()
+
+    openPositions_list = []
+
+    for position in positions:
+        if position.get("contracts") > 0:
+            openPositions_list.append(position['info'].get("symbol"))        
+
+    if phemexSymbol in openPositions_list:
+        return True
+    else:
+        return False
+
+# number of contracts calculated for 3% of account (from scratch_fn_contractQty)   
+def fn_contractQty(symbol_phemex, tv_close):
+    params  = {"code":"USD"}
+    balance = exchange.fetchBalance(params)
+    balanceFree  = balance['USD'].get('free')
+    maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
+    contractSize = fn_contractSize(symbol_phemex)
+    
+    balance3p      = balanceFree * .03
+    leveragedPower = balance3p * maxLeverage
+    contractCost   = contractSize * tv_close
+    maxQtyBuyContracts_gross = leveragedPower / contractCost
+    maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
+
+    return maxQtyBuyContracts
+
+# print(fn_contractQty('DOTUSD', 6.045))

@@ -21,7 +21,7 @@ FROM
 WHERE
     vc_symbol = 'SUSHIUSD'
 AND
-    ts_opened > '2022-07-01'
+    ts_opened > '2022-10-27'
 ORDER BY
     dp_roi
 

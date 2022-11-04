@@ -16,10 +16,10 @@ SELECT
 FROM   
     tb_txsClosedPNL
 WHERE
-    ts_opened > '2022-07-28'
--- AND
---     -- abs(dp_roi) > 1
---     dp_roi > 0
+    ts_opened > '2022-10-27'
+AND
+    -- abs(dp_roi) > 1
+    dp_roi > 0
 GROUP BY 
     vc_symbol--, ts_opened, ts_closed
 ORDER BY

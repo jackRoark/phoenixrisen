@@ -85,7 +85,7 @@ for signal in signals:
             ocResponse_dict = ocResponse_doc.to_dict()
             this_aa_spacetimeUTC = ocResponse_dict.get('aa_spacetimeUTC')[7:21]
             df_ocs.loc[counter_oc] = [
-                ocResponse_dict.get('aa_signalID'    )[-4:],
+                ocResponse_dict.get('aa_signalID'    )[-4:], gotta change this now that there's a subAcctName suffix
                 ocResponse_dict.get('aa_comingFrom'  ),
                 this_aa_spacetimeUTC,
                 ocResponse_dict['info'].get('orderType'),
