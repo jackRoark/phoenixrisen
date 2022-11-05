@@ -182,3 +182,13 @@ def fn_liveCoins():
             # print(counter, thisCoin)
             list_liveCoins.append(thisCoin)
     return list_liveCoins
+
+# from '2022-10-28T15:05:32+00:00' to 221028_1505
+def fn_nameFromDate(dateString):
+    boxNameFromDateEntry = (dateString[2:4] + 
+                            dateString[5:7] + 
+                            dateString[8:10] + 
+                            '_' +
+                            dateString[11:13] + 
+                            dateString[14:16] )
+    return boxNameFromDateEntry 

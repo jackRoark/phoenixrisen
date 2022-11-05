@@ -1,4 +1,5 @@
-INSERT INTO tb_txsClosedPNL (
+INSERT INTO tb_txsClosedPNL_eins (
+-- insert here..............^^^^^^^^^^
     ts_opened ,    
     ts_closed     ,
     vc_symbol     ,
@@ -23,8 +24,10 @@ INSERT INTO tb_txsClosedPNL (
         CAST(REPLACE(dp_pnlRealised, 'USD', '') as double precision),
         TRUNC(CAST( REPLACE(dp_ROI, '%', '') as DECIMAL) /100.00, 4) 
 
-    FROM tb_txsClosedPNL_TEMP
+    FROM tb_txsClosedPNL_TEMP_eins 
+-- insert here................^^^^^^^^^^
     
 ON CONFLICT DO NOTHING
 ;
 
+select * from tb_txsClosedPNL_eins

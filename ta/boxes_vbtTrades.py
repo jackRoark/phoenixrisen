@@ -1,7 +1,7 @@
 # from boxes_allSignals.py
 # instead of creating these boxes from signals, we're creating from vbt trades
 # whichever coin was the winner in vbt_rsi3atr3.py (see bottom)
-# it queries tb_trades, which gets created is vbt_rsi3atr3.py run
+# it queries tb_trades, which gets created when vbt_rsi3atr3.py run
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
 pd.set_option('display.max_columns', 500)
@@ -44,15 +44,6 @@ print(
     , file=open(thisFileName_box_as, 'w')
 )
 
-def fn_boxNameFromDate(dateString):
-    boxNameFromDateEntry = (dateString[2:4] + 
-                            dateString[5:7] + 
-                            dateString[8:10] + 
-                            '_' +
-                            dateString[11:13] + 
-                            dateString[14:16] )
-    return boxNameFromDateEntry 
-
 counter_s = 1
 for i in range(0, len(df_trades)):
     # all you need is: dates entered/exit; upper/lower; won/lost; short/long 
@@ -64,8 +55,14 @@ for i in range(0, len(df_trades)):
     outcomeLost = df_trades.iloc[i]['pnl'] <= 0
     sideLong    = df_trades.iloc[i]['direction'] == 'Long'
     sideShort   = df_trades.iloc[i]['direction'] == 'Short'
-
+  
+    print(type(dateEntered))
+    print(dateEntered)
+    quit()
+    # strptime (from-string-parse-time) requires a string and the format the 
+    # string is coming in as
     date_pattern    = '%Y-%m-%d %H:%M:%S'# how it's coming from tb
+    
     dateEntry_epoch = int(time.mktime(time.strptime(dateEntered, date_pattern))-4*60*60)*1000
                                                                                # subtract 4 hours (in seconds), then turn into milliseconds
     dateExit_epoch  = int(time.mktime(time.strptime(dateExited , date_pattern))-4*60*60)*1000
