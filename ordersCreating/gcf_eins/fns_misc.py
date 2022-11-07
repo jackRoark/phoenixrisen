@@ -1,0 +1,194 @@
+# functions used in live~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# in file calling this, insert:
+# import sys
+# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
+# from fns_misc import *
+# or just above line if in same dir
+# or try this new way!:
+# from gcf_mothersDay import fns_misc  <--dpesn't work for functions?
+
+import requests
+import math
+phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
+# from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
+# get phemex symbol, which is sometimes prefixed with a "u":  
+# 100JASMYUSDPERP --> u100JASMYUSD
+# note that this also works with just "coin" and lowercase
+# 100JASMY --> u100JASMYUSD
+# dot --> DOTUSD
+# eth --> ETHUSD
+# btc --> uBTCUSD
+# nft --> u1000000NFTUSD
+def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
+    json_phemex = requests.get(phemexEndpoint).json()
+    symbolRoot = tvSymbol.replace("PERP", "").upper()
+    foundSymbol = "dunnoYet"
+
+    for product in json_phemex["data"]["products"]:
+        symbolPhemex   = product.get("symbol")
+        settleCurrency = product.get("settleCurrency")
+        status         = product.get("status")
+        # initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
+        # maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
+
+        if (
+            settleCurrency == "USD"    and
+            status         == "Listed" and
+            symbolRoot in symbolPhemex
+            ):
+            foundSymbol = symbolPhemex 
+            
+            # once you find it, stop looking, otherwise the var will be overwritten
+            break
+            
+        else:
+
+            foundSymbol = f'{symbolRoot} not found!'
+
+    return foundSymbol
+
+# get initialMargin and maintenanceMargin which is used in liq and lev formulas
+# see scratch_fns_phemexSymbol_contractSize.py
+def fn_intialAndMaintMargin(symbol):
+    json_phemex = requests.get(phemexEndpoint).json()
+    risklimitS = json_phemex["data"]['riskLimits']
+    counter = 0
+
+    for risklimit in risklimitS:
+        if risklimit.get('symbol') == symbol:
+            symbol            = risklimit.get('symbol')
+            initialMargin     = float(risklimit['riskLimits'][0].get('initialMargin').replace("%",""))/100
+            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMargin').replace("%",""))/100
+            maxLeverage       = 1/initialMargin# added to dict to use in scratch_getContractSize.py
+            dict_intialAndMaintMargin = {
+                                        "symbol": symbol,
+                                        "initialMargin": initialMargin,
+                                        "maintenanceMargin": maintenanceMargin,
+                                        "maxLeverage": maxLeverage
+                                        }
+            break
+        else:
+            dict_intialAndMaintMargin = f"{counter}.) {symbol} returned jack shit"
+        counter += 1
+    return dict_intialAndMaintMargin
+
+# tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
+# from scratch_getContractSize.py (originally in myFunctions.py)
+def fn_contractSize(phemexSymbol):
+    json_phemex = requests.get(phemexEndpoint).json()
+
+    for product in json_phemex["data"]["products"]:
+        if (
+            # coin.upper() in product.get("symbol")  and
+            phemexSymbol == product.get("symbol")  and
+            product.get("settleCurrency") == "USD"
+           ):
+            contractSize = product.get("contractSize")
+    return contractSize 
+
+# get optimal leverage given entry and SL (from scratch_LIQ.py)
+# (for max leverage see fn_intialAndMaintMargin(symbol))
+# leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
+def fn_optimalLeverage(symbolPhemex, entry, sl):    
+    # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    entry = float(entry)
+    sl    = float(sl)
+
+    dict_margins  = fn_intialAndMaintMargin(symbolPhemex)
+    initialMargin = dict_margins.get('initialMargin')
+    maintMargin   = dict_margins.get('maintenanceMargin')
+    contractSize  = fn_contractSize(symbolPhemex)
+    contractQty   = fn_contractQty()
+    value         = contractSize * entry * contractQty
+    leverage    = 1/initialMargin# for original LIQ (for debug)
+
+    # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if entry > sl:
+        pushedOutLIQ = sl * 0.990 # see sheets:"crypo-0.995"
+        optimalLev = 1 / (  1  + maintMargin - ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
+
+        # for original LIQ (for debug)
+        liqValue = value + value * maintMargin - (value /leverage)
+        originalLIQ = liqValue /(contractQty * contractSize )#repeats but has to stay here because liqValue gets redefined below
+        # for new LIQ (for debug)
+        leverage = optimalLev
+        liqValue = value + value * maintMargin - (value /leverage)
+    # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    else:
+        pushedOutLIQ = sl * 1.010
+        optimalLev = 1 / (  -1 + maintMargin + ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
+
+        # for original LIQ (for debug)
+        liqValue = value - value * maintMargin + (value /leverage)
+        originalLIQ = liqValue /(contractQty * contractSize )
+        # for new LIQ (for debug)
+        leverage = optimalLev
+        liqValue = value - value * maintMargin + (value /leverage)
+    
+    newLIQ = liqValue /(contractQty * contractSize )# for new LIQ (for debug)
+
+    # optimalLev can't greater than maxLeverage
+    maxLev = 1/initialMargin
+    if optimalLev < maxLev:
+        newLev = math.floor(optimalLev)
+    else:
+        newLev = maxLev
+    dict_optimalLev_oldLIQ = {
+                              "optimalLev": optimalLev, 
+                              "oldLIQ": originalLIQ, 
+                              "newLIQ": newLIQ,
+                              "newLev": newLev,
+                              "marginUsedInstead": False
+                             }
+
+    return dict_optimalLev_oldLIQ
+
+# texting myself ordercreate errors
+def send_simple_message(subject, body):
+    API_key      = '17d3684db5c09e444411ccf98ef82e47-18e06deb-9ef5a85b'
+    domain       = 'sandbox79d01c2d2ad141c884df89fceaae65df.mailgun.org'
+    API_base_URL = f'https://api.mailgun.net/v3/{domain}/messages'
+
+    Authorized_Recipient_1 = "trader@oonzi.com"
+    Authorized_Recipient_2 = "6179708111@tmomail.net"
+
+    return requests.post(
+        API_base_URL,
+        auth=("api", API_key),
+        data={
+            "from"   : f'Excited User <mailgun@{domain}>',
+            "to"     : [Authorized_Recipient_1, Authorized_Recipient_2],
+            "subject": subject,
+            "text"   : body,
+            }
+        )
+
+def fn_liveCoins():
+    json_phemex = requests.get(phemexEndpoint).json()
+    list_liveCoins = []
+    counter = 1
+    for product in json_phemex["data"]["products"]:
+        symbolPhemex   = product.get("symbol")
+        settleCurrency = product.get("settleCurrency")
+        status         = product.get("status")   
+
+        if (
+            settleCurrency == "USD"    and
+            status         == "Listed"
+            ):
+            counter += 1
+            thisCoin = symbolPhemex.replace('USD', '')
+            # print(counter, thisCoin)
+            list_liveCoins.append(thisCoin)
+    return list_liveCoins
+
+# from '2022-10-28T15:05:32+00:00' to 221028_1505
+def fn_nameFromDate(dateString):
+    boxNameFromDateEntry = (dateString[2:4] + 
+                            dateString[5:7] + 
+                            dateString[8:10] + 
+                            '_' +
+                            dateString[11:13] + 
+                            dateString[14:16] )
+    return boxNameFromDateEntry 

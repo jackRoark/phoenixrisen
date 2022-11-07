@@ -67,6 +67,8 @@ for i in range(0, len(df_trades)):
     sideShort   = True if priceUpper > priceLower and outcomeWon  else False
     # was a short if......entry      < exit       and lost 
     sideShort   = True if priceUpper < priceLower and outcomeLost else sideShort
+    # ^^^ you could've avoided all this shit by using in_totalsize, which is 
+    # either positive or negative!
 
     # date & time ``````````````````````````````````````````````````````````````
     # from pandas to string 

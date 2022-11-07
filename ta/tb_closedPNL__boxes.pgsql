@@ -15,4 +15,4 @@ FROM
 WHERE
     ts_opened > '2022-10-27'
 AND
-    vc_symbol LIKE upper('api3%%')
+    vc_symbol LIKE upper('link%%')--first part only for full name
