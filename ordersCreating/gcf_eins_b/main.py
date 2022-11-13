@@ -34,7 +34,7 @@ def fn_orderCreate_response(request):
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close)
 
-    subAcctName = config.SUB_ACCOUNT
+    subAcctName = config.SUB_ACCOUNT 
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
 
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
