@@ -13,6 +13,9 @@ SELECT
 FROM   
     tb_txsClosedPNL_eins
 WHERE
-    ts_opened > '2022-10-27'
-AND
-    vc_symbol LIKE upper('link%%')--first part only for full name
+    -- ts_opened > '2022-10-27'
+    ts_opened > '2022-11-07'
+-- AND
+--     vc_symbol LIKE upper('link%%')--first part only for full name
+ORDER BY
+    ts_opened DESC
