@@ -55,7 +55,7 @@ format_spacetime_milli   = '%Y.%m.%d %H:%M:%S.%f'
 format_spacetime_micro   = '%Y.%m.%d %H:%M:%S.%f'
 format_spacetime_nano    = '%Y.%m.%d %H:%M:%S.%f'
 
-# minutes = calendar.timegm(time.strptime(spacetime_minutes,format_spacetime_minutes))
+# minutes = calendar.(time.strptime(spacetime_minutes,format_spacetime_minutes))
 # seconds = calendar.timegm(time.strptime(spacetime_seconds,format_spacetime_seconds))
 # milli   = calendar.timegm(time.strptime(spacetime_milli  ,format_spacetime_milli  ))
 # micro   = calendar.timegm(time.strptime(spacetime_micro  ,format_spacetime_micro  ))

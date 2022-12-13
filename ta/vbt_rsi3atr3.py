@@ -43,7 +43,7 @@ df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 ## # ***...however, going to csv first, then to sql, inserts an "index" column
 ## # from df to csv
 ## df_ohlcv.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/toCsvFirstThenToSql.csv')
-## # from cvsToPostgres.py=========================================================
+## # from csvToPostgres.py=========================================================
 ## from sqlalchemy import create_engine
 ## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 ## engine = connection_SQLAlchemy
@@ -420,7 +420,7 @@ print("time__End", datetime.datetime.utcnow())
 
 
 
-# csv to sql table (from cvsToPostgres.py)======================================
+# csv to sql table (from csvToPostgres.py)======================================
 # current only using for trades-------------------------------------------------
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'

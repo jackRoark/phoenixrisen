@@ -26,15 +26,17 @@ def fn_orderCreate_response(request):
     tv_ticker           =       jsonFromTV.get("ticker")  
     tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
+
     tv_bandUpper        =       jsonFromTV.get("bandUpper")
-    tv_bandLower        =       jsonFromTV.get("bandLower") 
+    tv_buyStop          = float(jsonFromTV.get("buyStop"))      
     tv_close            = float(jsonFromTV.get("close"))      
+    tv_bandLower        =       jsonFromTV.get("bandLower") 
 
     coin = tv_ticker.replace("USDPERP", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close)
-
-    subAcctName = config.SUB_ACCOUNT 
+    
+    subAcctName = 'test' #config.SUB_ACCOUNT 
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
 
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
@@ -57,12 +59,15 @@ def fn_orderCreate_response(request):
                                     and not fn_positionAlreadyOpen(symbol)
                                     and amountContracts > 0
                                     else False)
-        lastOrMark = "ByLastPrice"
-        price_tp_L = tv_bandUpper
-        price_sl_L = tv_bandLower
-        price_sl_S = tv_bandUpper
-        price_tp_S = tv_bandLower
-            
+        lastOrMark    = "ByLastPrice"
+        price_tp_L    = tv_bandUpper
+        price_sl_L    = tv_bandLower
+        price_sl_S    = tv_bandUpper
+        price_tp_S    = tv_bandLower 
+
+        price_limit   = tv_buyStop + 0.111
+        price_trigger = tv_buyStop
+
         # leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
         setThisLev = 100 # whatever. it will be overwritten with the next line
         params = {"leverage": 0} # 0 = cross @ max\=
@@ -72,12 +77,51 @@ def fn_orderCreate_response(request):
         # 1st insert (from order response)==================================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
             
-            # ``````````````````````````````````````````````sl``````````````long
-            type   = "Market"
+            # 'stopLossPrice': 
+            # price_sl_L 
+            # 'stopPrice': 
+            # price_trigger, 
+            # price_tp_L    (bandUpper)
+            # "": "6.444",
+            # "buyStop"  : "6.222",
+            # "close"    : "6.115",
+            # "bandLower": "6.000"
+
+            # ```````````````````````````````````````````e/sl```````````````long
+            type   = "Stop" # "Stop"
             side   =  "Buy"
             amount = amountContracts
             price  = None # None if market, else price_entry
             params = {
+                # take profit:
+                # buy at market:
+
+                PUT /orders/create?
+                clOrdID=<clOrdID>&
+                symbol=<symbol>&
+                reduceOnly=<reduceOnly>
+
+                closeOnTrigger=<closeOnTrigger>
+orderQty=<orderQty>
+displayQty=<displayQty>
+ordType=<ordType>
+priceEp=<priceEp>
+side=<side>
+text=<text>
+timeInForce=<timeInForce>
+stopPxEp=<stopPxEp>
+takeProfitEp=<takeProfitEp>
+stopLossEp=<stopLossEp>
+pegOffsetValueEp=<pegOffsetValueEp>
+pegPriceType=<pegPriceType>
+trailingStopEp=<trailingStopEp>
+triggerType=<triggerType>
+tpTrigger=<tpTrigger>
+tpSlTs=<tpSlTs>
+slTrigger=<slTrigger>
+
+
+                'stopPrice'    : price_trigger,
                 'stopLossPrice': price_sl_L,
                 'clOrdID': "an entry and an sl - long", 
                 "triggerType": lastOrMark
@@ -92,21 +136,21 @@ def fn_orderCreate_response(request):
                 fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
         
             # ``````````````````````````````````````````````tp``````````````long
-            type   = "Limit"
-            side   =  "Sell"
-            amount = amountContracts
-            price  = price_tp_L
-            params = {
-                'clOrdID': "a tp long",
-                "triggerType": lastOrMark, 
-                'closeOnTrigger': True
-            }
-            try:
-                thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
-            except Exception as e:
-                thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
+            # type   = "Limit"
+            # side   =  "Sell"
+            # amount = amountContracts
+            # price  = price_tp_L
+            # params = {
+            #     'clOrdID': "a tp long",
+            #     "triggerType": lastOrMark, 
+            #     'closeOnTrigger': True
+            # }
+            # try:
+            #     thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+            #     fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
+            # except Exception as e:
+            #     thisErrorMessage = str(e)
+            #     fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
 
         elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
             

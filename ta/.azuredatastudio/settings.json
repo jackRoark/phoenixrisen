@@ -1,0 +1,6 @@
+{
+    "editor.codeActionsOnSave": {
+        "task.saveBeforeRun": "prompt"
+    
+    },"task.saveBeforeRun": "prompt"
+}
