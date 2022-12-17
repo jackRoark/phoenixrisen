@@ -1,9 +1,9 @@
 WITH cte_lag21 AS(
     SELECT
         "time", high, low, close, 
-        lag("maFanBear_spread", 2) OVER  (ORDER BY "time" ASC)             as triangleS_2, -- down -2 
-        lag("maFanBear_spread", 1) OVER  (ORDER BY "time" ASC)             as triangleS_1, -- down -1
-            "maFanBear_spread"                                             as triangleS_0, -- down  0, 
+        lag("maFanBear_spread", 2) OVER  (ORDER BY "time" ASC)             as triangleS_2, -- down -2  r  
+        lag("maFanBear_spread", 1) OVER  (ORDER BY "time" ASC)             as triangleS_1, -- down -1  r 
+            "maFanBear_spread"                                             as triangleS_0, -- down  0, r   
             
         lag("bigFan_L", 2)         OVER  (ORDER BY "time" ASC)             as tic_2, --red -2 
         lag("bigFan_L", 1)         OVER  (ORDER BY "time" ASC)             as tic_1, --red -1
@@ -17,7 +17,7 @@ WITH cte_lag21 AS(
         lag("ma fan both", 1) OVER  (ORDER BY "time" ASC)                  as triangleO_1, --triangleO yellow -1
             "ma fan bear"                                                  as triangleO_0  --triangleO green   0
     FROM
-        "tb_PHEMEX_SUSHIUSDPERP_10_221110_221211"
+        "tb_PHEMEX_100PEOPLEUSDPERP_10_221110_221213"
 )
 
 SELECT 
@@ -26,9 +26,9 @@ SELECT
 FROM 
     cte_lag21
 WHERE   
-    triangleS_2 = 1 AND
-    triangleS_1 = 1 AND
-    triangleS_0 = 1 AND
+    -- triangleS_2 = 1 AND
+    -- triangleS_1 = 1 AND
+    -- triangleS_0 = 1 AND
 
     tic_2 = 1 AND
     tic_1 = 1 AND

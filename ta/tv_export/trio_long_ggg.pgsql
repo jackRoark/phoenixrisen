@@ -17,7 +17,8 @@ WITH cte_lag21 AS(
         lag("ma fan both", 1) OVER  (ORDER BY "time" ASC)                  as triangleO_1, --triangleO yellow -1
             "ma fan bull"                                                  as triangleO_0  --triangleO green   0
     FROM
-        "tb_PHEMEX_API3USDPERP_10_221110_221211"
+        "tb_PHEMEX_100PEOPLEUSDPERP_10_221212_221215"
+        -- "tb_PHEMEX_100PEOPLEUSDPERP_10_221110_221213"
 )
 
 SELECT 
@@ -26,9 +27,9 @@ SELECT
 FROM 
     cte_lag21
 WHERE   
-    -- triangleS_2 = 1 AND
-    -- triangleS_1 = 1 AND
-    -- triangleS_0 = 1 AND
+    triangleS_2 = 1 AND
+    triangleS_1 = 1 AND
+    triangleS_0 = 1 AND
 
     tic_2 = 1 AND
     tic_1 = 1 AND
