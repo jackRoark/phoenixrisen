@@ -32,7 +32,7 @@ def fn_orderCreate_response(request):
 
     coin = tv_ticker.replace("USDPERP", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    amountContracts = fn_contractQty(symbol, tv_close)
+    amountContracts = fn_contractQty(symbol, tv_close, 0.45)
 
     subAcctName = config.SUB_ACCOUNT 
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
