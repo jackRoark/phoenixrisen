@@ -45,10 +45,35 @@ cursor = connection.cursor()
 # other constants for the loop--------------------------------------------------
 # str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
 str_startDate0 = '22.10.17 13:45:00.000'#2022-10-08T05:30:00.000Z			129 #this should be the UTC time you want to start...
+# let's do above line dynamically from now on:
+sql_getStartDate0 = '''
+
+            
+    SELECT 
+        to_timestamp(in_spacetime/1000)
+    FROM
+        tb_ohlcv 
+    WHERE
+        in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
+           -- '2022-11-01 00:00:00.00-00') * 1000
+            '2022-10-15 00:00:00.00-00') * 1000
+    GROUP BY
+        in_spacetime
+    HAVING
+        COUNT(in_spacetime) < 129  -->it won't be this anymore
+    ORDER BY
+        in_spacetime ASC
+    LIMIT 1 ;
+    '''
+cursor.execute(sql_getStartDate0)
+str_startDate0 = cursor.fetchone()[0]
+
 # ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
 # ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
 # object is in local timezone. see SO 8777753
-ep_startDate0 = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').replace(tzinfo=timezone.utc).timestamp() * 1000)  
+# ep_startDate0 = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').replace(tzinfo=timezone.utc).timestamp() * 1000)  
+# now it's coming as a datetime from sql query result
+ep_startDate0 = int(str_startDate0.replace(tzinfo=timezone.utc).timestamp() * 1000)  
 # ep_endDate    = int(dt.now().timestamp() * 1000)
 ep_endDate    = int(dt.now().replace(tzinfo=timezone.utc).timestamp() * 1000)
 
@@ -59,26 +84,24 @@ ep_endDate    = int(dt.now().replace(tzinfo=timezone.utc).timestamp() * 1000)
 # coins = ['eth', 'btc', 'fil', 'woo']
 # coins = ['sol', 'xrp']
 # coins = ['dot', 'dodo', 'xmr']
-coins = fn_listOfCoins()
+# coins = fn_listOfCoins()
+# coinsLive = ['u100PEOPLE']#'sushi', 
+# coins = fn_liveCoins()
+list_liveSymbols = fn_liveSymbols()
+# list_liveSymbols = ['SUSHIUSD', 'u100PEOPLEUSD']
 
 # loop through each coin, reseting start date for each new coin=========================================================
-for coin in coins:
-
-    # reseting for each new coin
+for symbol in list_liveSymbols:
     ep_startDate = ep_startDate0
-    # # from string parse time
-    # dt_startDate = dt.strptime(str_startDate, "%m/%d/%y %H:%M:%S")
-    thisSymbol = fn_phemexSymbolFromTVsymbol(coin)
+    coin = symbol.replace('USD', '').replace('u', '')
     print(
-        f"next coin/symbol {coin}/{thisSymbol}, {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}=========================================="
+        f"next coin/symbol {symbol}/{coin}, {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}=========================================="
         )
-
-
     # fetch, then insert, a batch for every 2000-line batch (10k-mins-worth)============================================
     counter = 1
     while ep_startDate < ep_endDate:# and counter < 5
         # (fetch) kline variables```````````````````````````````````````````````
-        symbol    = thisSymbol
+        # symbol    = thisSymbol
         timeframe = '5m'
         since     = ep_startDate 
         numberOfKlines = 2000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
@@ -87,7 +110,7 @@ for coin in coins:
         # print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv', counter)
         # print(f"fetch start :         <{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}> {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
-        # print(f'    symbol::{symbol} len ::{len(list_5minKlines)}')
+        print(f'    symbol::{symbol} len ::{len(list_5minKlines)}')
         # print(list_5minKlines)
         # quit()
 

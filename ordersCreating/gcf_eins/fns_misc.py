@@ -22,7 +22,7 @@ phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 # nft --> u1000000NFTUSD
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
-    symbolRoot = tvSymbol.replace("PERP", "").upper()
+    symbolRoot = tvSymbol.replace("PERP", "").replace("u", "").upper()
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:

@@ -4,7 +4,7 @@
 # use interpreter: D:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe
 import pandas as pd
 import config_ta
-from sqlalchemy import create_engine
+# from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 
 # sql = "DROP TABLE tb_allParamsStats"

@@ -164,7 +164,7 @@ def send_simple_message(subject, body):
             }
         )
 
-def fn_liveCoins():
+def fn_liveSymbols(convertToCoinName=False):
     json_phemex = requests.get(phemexEndpoint).json()
     list_liveCoins = []
     counter = 1
@@ -178,10 +178,13 @@ def fn_liveCoins():
             status         == "Listed"
             ):
             counter += 1
-            thisCoin = symbolPhemex.replace('USD', '')
-            # print(counter, thisCoin)
+            if convertToCoinName:
+                thisCoin = symbolPhemex.replace('USD', '').replace('u', '')
+            else:
+                thisCoin = symbolPhemex
             list_liveCoins.append(thisCoin)
     return list_liveCoins
+# print(fn_liveSymbols())
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505
 def fn_nameFromDate(dateString):

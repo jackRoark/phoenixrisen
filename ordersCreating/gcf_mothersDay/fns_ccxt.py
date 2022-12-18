@@ -40,15 +40,15 @@ def fn_positionAlreadyOpen(phemexSymbol):
     else:
         return False
 
-# number of contracts calculated for 3% of account (from scratch_fn_contractQty)   
-def fn_contractQty(symbol_phemex, tv_close):
+# number of contracts calculated for 3% of account (from scratch_fn_contractQty)
+def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
     params  = {"code":"USD"}
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USD'].get('free')
     maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
     contractSize = fn_contractSize(symbol_phemex)
     
-    balance3p      = balanceFree * .03
+    balance3p      = balanceFree * percentOfAccount
     leveragedPower = balance3p * maxLeverage
     contractCost   = contractSize * tv_close
     maxQtyBuyContracts_gross = leveragedPower / contractCost

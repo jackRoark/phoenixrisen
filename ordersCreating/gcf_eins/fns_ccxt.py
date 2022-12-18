@@ -40,7 +40,7 @@ def fn_positionAlreadyOpen(phemexSymbol):
     else:
         return False
 
-# number of contracts calculated for 3% of account (from scratch_fn_contractQty)   
+# number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
     params  = {"code":"USD"}
     balance = exchange.fetchBalance(params)
