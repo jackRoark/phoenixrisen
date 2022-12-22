@@ -164,7 +164,7 @@ elif short_EntrySLm_TPl:
 
 elif long_ENTRY_breakout:
     # buy ≥ price_trigger (limit is below trigger for maker)
-    type   = "StopLimit"
+    type   = "StopLimit" # "Stop"
     side   =  "Buy"
     amount = 1
     price  = price_limit
