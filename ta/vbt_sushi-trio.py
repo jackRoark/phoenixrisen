@@ -1,5 +1,5 @@
 ''' vbt_sushi-trio.py (from vbt_rsi3atr3.py)
-
+this is the vbt version of ma-220-309
 
 '''
 import vectorbt as vbt
@@ -46,7 +46,7 @@ df_ohlcv_low10m = df_ohlcv.copy()\
                 .unstack()\
                 .T 
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-def fn_sushiTrio(close, rsiWindow, rsiBoundary, atrMultiplierTP, atrMultiplierSL):    
+def fn_sushiTrio(close, xxxxx, yyyy, atrMultiplierTP, atrMultiplierSL):    
     # atr ======================================================================
     ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
     atr_indicResults = ATR_indic.run(
@@ -77,14 +77,73 @@ def fn_sushiTrio(close, rsiWindow, rsiBoundary, atrMultiplierTP, atrMultiplierSL
     ema100_np = ema100_df.to_numpy() 
     ema055_np = ema055_df.to_numpy() 
     ema021_np = ema021_df.to_numpy() 
+    # the building blocks for the individual strats ============================
+    # triangleS (top triangle slope) --------------------------------------- 1/4
+    maFanBull_spread = (np.roll(ema005_np, 1, axis=0) < ema005_np) & (np.roll(ema009_np, 1, axis=0) < ema009_np) & (np.roll(ema013_np, 1, axis=0) < ema013_np)
+    maFanBear_spread = (np.roll(ema005_np, 1, axis=0) > ema005_np) & (np.roll(ema009_np, 1, axis=0) > ema009_np) & (np.roll(ema013_np, 1, axis=0) > ema013_np)
+    # tics (21, 55, 100) --------------------------------------------------- 2/4
+    bigFan_L = ema021_np > ema055_np & ema055_np > ema100_np
+    bigFan_S = ema021_np < ema055_np & ema055_np < ema100_np
+    # dots (55 GT/LT hist plus/minus) -------------------------------------- 3/4
+    barsBack     = 13
+    percent      = 0.001
+    percentGT    = 1+percent//1.001
+    percentLT    = 1-percent//0.999
+    historical55 = np.roll(ema055_np, barsBack, axis=0)
+    historicalPlus  = historical55 * percentGT
+    historicalMinus = historical55 * percentLT
+    current55_GT_historicalPlus  = ema055_np > historicalPlus
+    current55_LT_historicalMinus = ema055_np < historicalMinus
+    # triangleO (bottom triangle order) ------------------------------------ 4/4
+    maFanBull_order = (ema005_np > ema009_np) & (ema009_np > ema013_np)
+    maFanBear_order = (ema005_np < ema009_np) & (ema009_np < ema013_np)
+    maFanBoth_order = maFanBull_order == False & maFanBear_order == False #yellow
+
+    # the strats ===============================================================
+    trio_long_rgg = (
+        np.roll(maFanBear_spread             , 2, axis=0) & # red   triangle       
+        np.roll(maFanBull_spread             , 1, axis=0) & # green triangle         
+        np.roll(maFanBull_spread             , 0, axis=0) & # green triangle       
+        np.roll(bigFan_S                     , 2, axis=0) & # red tic
+        np.roll(bigFan_S                     , 1, axis=0) & # red tic
+        np.roll(bigFan_S                     , 0, axis=0) & # red tic
+        np.roll(current55_LT_historicalMinus , 2, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus , 1, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus , 0, axis=0) & # red dot
+        np.roll(maFanBear_order              , 2, axis=0) & # red    triangle
+        np.roll(maFanBoth_order              , 1, axis=0) & # yellow triangle
+        np.roll(maFanBull_order              , 0, axis=0)   # green  triangle
+    )
 
 
 
+
+
+
+
+
+
+
+
+
+
+    # to determine sides =======================================================
+    if stratToUse == 'trio_xyy':
+       thisStrat_bull = trio_long_rgg
+       thisStrat_bear = trio_short_grr
+    elif stratToUse == 'trio_yyy':
+        thisStrat_bull = trio_long_ggg
+        thisStrat_bear = trio_short_rrr
+    elif stratToUse == 'trio_byy':
+        thisStrat_bull =                      (ma21_np > ma55_np) & (ma55_np > ma200_np)
+        thisStrat_bear =                      (ma21_np < ma55_np) & (ma55_np < ma200_np)
+    else:
+        pass    
 
 
     # for entries===============================================================
-    side = np.where(rsiBoundaryBull,  1, 0   )
-    side = np.where(rsiBoundaryBear, -1, side)
+    side = np.where(thisStrat_long,  1, 0   )
+    side = np.where(thisStrat_short, -1, side)
     # for exits=================================================================
     tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
     tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
@@ -105,15 +164,15 @@ ind_rsi3atr3 = vbt.IndicatorFactory(
         rsiWindow     = 2, 
         rsiBoundary   = 20,
         atrMultiplierTP = 3,
-        atrMultiplierSL = 2)
+        atrMultiplierSL = 3)
 # run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
 results = ind_rsi3atr3.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        rsiWindow     = [2], #[2, 3, 4, 5, 7]
+        rsiWindow     = ['trio_rrr', 'trio_grr', 'quad'], #[2, 3, 4, 5, 7]
         rsiBoundary   = [20], #[3, 5, 10, 15, 20]
-        atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
-        atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
+        # atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
+        # atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)
 
 # create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
