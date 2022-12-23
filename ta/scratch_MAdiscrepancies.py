@@ -4,7 +4,8 @@ import numpy as np
 import datetime, time
 import talib 
 import config_ta
-f = open("ta/SELECT.pgsql")
+# f = open("ta/SELECT.pgsql")
+f = open("ta/SELECT_singleCoin.pgsql")
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -19,36 +20,37 @@ df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 # MY data-----------------------------------------------------------------------
 df_ohlcv_close = df_ohlcv.copy().\
             groupby('vc_coin')['dp_close']\
-                .resample('5min')\
+                .resample('10min')\
                 .last()\
                 .unstack()\
                 .T 
 
-ema_100 = vbt.MA.run(df_ohlcv_close, 100).ma
-emaFast = vbt.MA.run(df_ohlcv_close, 21).ma
+# THIS matches tradingview to 6 decimal places!
+ema_55 = vbt.MA.run(df_ohlcv_close, 55, ewm=True).ma
+ema_21 = vbt.MA.run(df_ohlcv_close, 21, ewm=True).ma
 
-ema_100_np = vbt.MA.run(df_ohlcv_close, 100).ma.to_numpy()
-emaFast_np = vbt.MA.run(df_ohlcv_close, 21).ma.to_numpy()
+# ema_100_np = vbt.MA.run(df_ohlcv_close, 100).ma.to_numpy()
+# emaFast_np = vbt.MA.run(df_ohlcv_close, 21).ma.to_numpy()
 
 # Percentage Increase = [ (Final Value - Starting Value) / |Starting Value| ] × 100
 # pi = ((emaFast - ema_100) / ema_100) * 100
 
-mul_DF = ema_100 * emaFast
-mul_NP = ema_100_np * emaFast_np
+# mul_DF = ema_100 * emaFast
+# mul_NP = ema_100_np * emaFast_np
 
-# print("df_ohlcv_closevvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv", df_ohlcv_close)
-# print("ema_100vvvvvvvvvvvvvvvvvvvvvvvvvvv", ema_100)
-# print("emaFastvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv", emaFast)
-print("ema_100_np vvvvvvvvvvvvvvvvvvvvvvvvvv")
-print(ema_100_np)
-print(ema_100_np.shape)
-print("emaFast_np vvvvvvvvvvvvvvvvvvvv")
-print(emaFast_np)
-print(emaFast_np.shape)
+print("df_ohlcv_close vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n", df_ohlcv_close)
+print("ema_55 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n", ema_55)
+print("ema_21 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n", ema_21)
+# print("ema_100_np vvvvvvvvvvvvvvvvvvvvvvvvvv")
+# print(ema_100_np)
+# print(ema_100_np.shape)
+# print("emaFast_np vvvvvvvvvvvvvvvvvvvv")
+# print(emaFast_np)
+# print(emaFast_np.shape)
 
-# print("mul_DF vvvvvvvvvvvvvvvvvvvv\n")
-# print(mul_DF)
-print("mul_NP vvvvvvvvvvvvvvvvvvvv\n")
-print(mul_NP)
+# # print("mul_DF vvvvvvvvvvvvvvvvvvvv\n")
+# # print(mul_DF)
+# print("mul_NP vvvvvvvvvvvvvvvvvvvv\n")
+# print(mul_NP)
 
 

@@ -1,0 +1,406 @@
+''' vbt_sushi-trio.py (from vbt_rsi3atr3.py)
+
+
+'''
+import vectorbt as vbt
+import pandas as pd
+pd.set_option('display.max_rows', 1001)
+pd.set_option('display.max_columns', 1002)
+pd.set_option('display.width', 1003)
+pd.set_option('display.max_colwidth', 150)
+import numpy as np
+import datetime, time
+import talib 
+import config_ta
+from numba import njit, jit
+print("waiting...")
+timeStart = datetime.datetime.utcnow()
+print("start", timeStart, flush=True)
+# ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
+# f = open("SELECT.pgsql")            #dev ------------
+f = open("SELECT_singleCoin.pgsql")   #dev ------------
+# f = open("ta/SELECT_4months.pgsql") #prod -----------
+psSql_select = f.read()
+f.close()
+sql                   = psSql_select
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
+# ohlcv 10m 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+df_ohlcv_close10m = df_ohlcv.copy()\
+                .groupby('vc_coin')['dp_close']\
+                .resample('10min')\
+                .last()\
+                .unstack()\
+                .T 
+df_ohlcv_high10m = df_ohlcv.copy()\
+                .groupby('vc_coin')['dp_high']\
+                .resample('10min')\
+                .max()\
+                .unstack()\
+                .T 
+df_ohlcv_low10m = df_ohlcv.copy()\
+                .groupby('vc_coin')['dp_low']\
+                .resample('10min')\
+                .min()\
+                .unstack()\
+                .T 
+# the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+def fn_sushiTrio(close, rsiWindow, rsiBoundary, atrMultiplierTP, atrMultiplierSL):    
+    # atr ======================================================================
+    ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
+    atr_indicResults = ATR_indic.run(
+                    high=df_ohlcv_high10m,
+                    low=df_ohlcv_low10m,
+                    close=close,
+                    timeperiod=14)
+    atr = atr_indicResults.real
+    bandUpperTP = (close + atr * atrMultiplierTP).to_numpy()
+    bandLowerTP = (close - atr * atrMultiplierTP).to_numpy() 
+    bandUpperSL = (close + atr * atrMultiplierSL).to_numpy()
+    bandLowerSL = (close - atr * atrMultiplierSL).to_numpy() 
+    # replace nans mit zeros
+    bandUpper_ohneNaNsTP = np.nan_to_num(bandUpperTP)   
+    bandLower_ohneNaNsTP = np.nan_to_num(bandLowerTP)  
+    bandUpper_ohneNaNsSL = np.nan_to_num(bandUpperSL)   
+    bandLower_ohneNaNsSL = np.nan_to_num(bandLowerSL)   
+    # MAs ======================================================================
+    ema005_df = vbt.MA.run(df_ohlcv_close10m,   5, ewm=True).ma
+    ema009_df = vbt.MA.run(df_ohlcv_close10m,   9, ewm=True).ma
+    ema013_df = vbt.MA.run(df_ohlcv_close10m,  13, ewm=True).ma    
+    ema100_df = vbt.MA.run(df_ohlcv_close10m, 100, ewm=True).ma
+    ema055_df = vbt.MA.run(df_ohlcv_close10m,  55, ewm=True).ma
+    ema021_df = vbt.MA.run(df_ohlcv_close10m,  21, ewm=True).ma
+    ema005_np = ema005_df.to_numpy() 
+    ema009_np = ema009_df.to_numpy() 
+    ema013_np = ema013_df.to_numpy() 
+    ema100_np = ema100_df.to_numpy() 
+    ema055_np = ema055_df.to_numpy() 
+    ema021_np = ema021_df.to_numpy() 
+
+
+
+
+
+    # for entries===============================================================
+    side = np.where(rsiBoundaryBull,  1, 0   )
+    side = np.where(rsiBoundaryBear, -1, side)
+    # for exits=================================================================
+    tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNsSL, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNsSL, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+    # they get spit out as dfs again
+    return side, tp, sl
+# IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
+ind_rsi3atr3 = vbt.IndicatorFactory(
+        class_name="cn_rsi3atr3",
+        short_name="sn",
+        input_names=["close"],#I'm not passing in the other 3 price arrays-->you should
+        param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplierTP', 'atrMultiplierSL'],
+        output_names=["side", "tp", "sl"]
+).from_apply_func(
+        fn_sushiTrio, 
+        # defaults-----:
+        rsiWindow     = 2, 
+        rsiBoundary   = 20,
+        atrMultiplierTP = 3,
+        atrMultiplierSL = 2)
+# run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
+results = ind_rsi3atr3.run(
+        close = df_ohlcv_close10m, 
+        # force defaults by commenting below-------
+        rsiWindow     = [2], #[2, 3, 4, 5, 7]
+        rsiBoundary   = [20], #[3, 5, 10, 15, 20]
+        atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
+        atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
+        param_product=True)
+
+# create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
+df_entries       = results.side ==  1
+df_short_entries = results.side == -1
+df_tp            = results.tp
+df_sl            = results.sl
+
+np_entries       =       df_entries.to_numpy()#[14:43,0:]
+np_short_entries = df_short_entries.to_numpy()#[14:43,0:]
+np_tp            =            df_tp.to_numpy()#[14:43,0:]
+np_sl            =            df_sl.to_numpy()#[14:43,0:]
+
+np_ohlc_close5m = df_ohlcv_close10m.to_numpy()#[14:43,0:]
+np_ohlc_high5m  = df_ohlcv_high10m.to_numpy()#[14:43,0:]
+np_ohlc_low5m   = df_ohlcv_low10m.to_numpy()#[14:43,0:]
+
+@njit
+def adjust_sl_func_nb(c, *adjust_sl_args):
+    # calculated by me at time of entry
+    sl_stopPrice_orig = np_sl[c.init_i, c.col]
+    # from time of exit
+    # close_now         = c.val_price_now
+    # I don't know why but it turns out you have to add/sub the percentage to 
+    # the current stop price, not the current close
+    close_now         = c.curr_price
+    # stop must adjust per new close (difference as a percentage)
+    sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)      /close_now)
+
+    sl_stop            = sl_stopPercent_new
+    ### print("vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### print("sl sl sl vvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### if not np.isnan(c.curr_price):                           # BUY     tv     SELL
+    ###     print("\nc.i, c.col :::::::::", c.i,      c.col   )# 2431 0         2445 0
+    ###     print("c.init_i, c.col ::  ::", c.init_i, c.col   )# 2430 0         2430 0
+    ###     print("sl_stopPrice_orig   ::", sl_stopPrice_orig )# 6.938   6.937  6.938 ok, but no change?
+    ###     print("close_now           ::", close_now         )# 6.969          6.946 ok! closeOrig,closeNow
+    ###     print("curr_price          ::", c.curr_price      )# 6.972   6.972  6.972 Current stop price.
+    ###     print("init_price,         ::", c.init_price,     )# 6.972          6.972 initial stop price
+    ###     print("sl_stopPercent_new  ::", sl_stopPercent_new)
+    ### else:
+    ###     print("curr_price was nan")
+    if 1 == 1:
+        return sl_stop, False
+    return c.curr_stop, c.curr_trail
+# just keep in mind that these funtions affect only the entry and exits, but 
+# they do indeed after both at the same time
+@njit
+def adjust_tp_func_nb(c, *adjust_tp_args):                  
+    tp_stopPrice_orig  = np_tp[c.init_i, c.col]       #CORRECT              
+    # tp_stopPrice_origB = np_tp[c.i, c.col]                     
+    # close_now         = c.val_price_now                      
+    close_now         = c.init_price # see comment above, however, don't have curr_price so using init_price
+    tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
+    tp_stop            = tp_stopPercent_new
+
+    # tp_stopPercent_val = abs((tp_stopPrice_orig - c.val_price_now)/c.val_price_now)
+    # tp_stopPercent_ini = abs((tp_stopPrice_orig - c.init_price)   /c.init_price)
+
+    # tp_stopPRICE_val_val = tp_stopPercent_val * c.val_price_now + c.val_price_now###
+    # tp_stopPRICE_val_ini = tp_stopPercent_val * c.init_price    + c.init_price
+
+    # tp_stopPRICE_ini_val = tp_stopPercent_ini * c.val_price_now + c.val_price_now
+    # tp_stopPRICE_ini_ini = tp_stopPercent_ini * c.init_price    + c.init_price######
+
+    ### print("tp tp tp vvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    ### # if not np.isnan(c.curr_price):                         
+    ### print("\nc.i, c.col :::::::::", c.i,      c.col   )
+    ### print("c.init_i, c.col ::  ::", c.init_i, c.col   )
+    ### print("tp_stopPrice_orig   ::", tp_stopPrice_orig )
+    ### print("tp_stopPrice_origB  ::", tp_stopPrice_origB)
+    ### print("close_now           ::", close_now         )
+    ### print("c.val_price_now     ::", c.val_price_now   )
+    ### print("init_price,         ::", c.init_price,     )
+    ### print("curr_stop,          ::", "n/a on tp       ")
+    ### print("tp_stopPercent_new  ::", tp_stopPercent_new)
+    ### 
+    ### print("tp_stopPercent_val  ::", tp_stopPercent_val)
+    ### print("tp_stopPercent_ini  ::", tp_stopPercent_ini)
+    ### 
+    ### print("tp_stopPRICE_val_val::", tp_stopPRICE_val_val)#
+    ### print("tp_stopPRICE_val_ini::", tp_stopPRICE_val_ini)
+    ### 
+    ### print("tp_stopPRICE_ini_val::", tp_stopPRICE_ini_val)
+    ### print("tp_stopPRICE_ini_ini::", tp_stopPRICE_ini_ini)#
+    ### print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+    if 2 == 2:
+        return tp_stop
+    return c.curr_stop
+
+# portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
+pf = vbt.Portfolio.from_signals(
+        close         = df_ohlcv_close5m, 
+        entries       = df_entries, 
+        exits         = False,
+        short_entries = df_short_entries, 
+        short_exits   = False,
+        upon_opposite_entry='ignore',
+        adjust_sl_func_nb=adjust_sl_func_nb,
+        adjust_sl_args=(np_ohlc_high5m, np_ohlc_low5m, np_sl),
+        adjust_tp_func_nb=adjust_tp_func_nb,
+        adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
+        )         
+# quit()
+# pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
+# ====(parameters on ALL metrics in under "lists" below)========================
+# all parameters on a specific metric, sorted/grouped by params, 
+totalReturns = pf.total_return()
+# then sorted by metric DESC
+# totalReturns_sorted = totalReturns.sort_values(ascending=False)
+# write both to "totalReturns.txt" total first, then append...
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "w")
+f.write("**total_return** on all parameters combinations for all coins\n"
+        "(then sorted DESC afterwards)\n\n" +
+        # str(totalReturns) + "\n\n" + 
+        # str(totalReturns_sorted) +  "\n\n" + 
+        "see db tb_allParamsStats" 
+        )
+f.close()
+#see bottom, "# lists:..."
+
+# ...metrics (just 4) on ALL coins together for a summary
+str_metricsStatsPortfolio = pf.stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                        ], group_by=True).to_string()
+# append to above file
+f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "a")  # append mode
+f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
+f_metrics1.close()
+
+# pf stats (portfolio/trades/orders)============================================
+#region: foo
+stats_portfolio = pf.stats(group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "w")
+f.write("\n\n" + stats_portfolio)
+f.close()
+# intead of stats again for trades, just get metrics for
+# the ones not found in stats for portfolio above             
+stats_trades = pf.trades.stats(group_by=True)  
+# print(stats_trades)
+str_metricsStatsTrades = pf.trades.stats(metrics=[
+                    'first_trade_start',
+                    'last_trade_end',
+                    'coverage',
+                    'overlap_coverage',
+                    'total_records',
+                    'total_long_trades',
+                    'total_short_trades',
+                    'winning_streak',
+                    'losing_streak',
+                    'sqn'
+                    ], group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
+f.write("\n\n\nfrom TRADES.stats, not found above:\n\n" + str_metricsStatsTrades)
+f.close()
+# and the same goes for orders
+str_metricsStatsOrders = pf.orders.stats(metrics=[
+                    'total_buy_orders',
+                    'total_sell_orders',
+                    'min_size',
+                    'max_size',
+                    'avg_size',
+                    'avg_buy_size',
+                    'avg_sell_size',
+                    'avg_buy_price',
+                    'avg_sell_price',
+                    'total_fees',
+                    'min_fees',
+                    'max_fees',
+                    'avg_fees',
+                    'avg_buy_fees',
+                    'avg_sell_fees'
+                    ], group_by=True).to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
+f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" + 
+        str_metricsStatsOrders +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow()))
+f.close()
+#endregion
+
+# pf stats (portfolio/trades/orders)=====**** WINNER only ****==================
+# and the winner is:
+indexOfMax = totalReturns.idxmax()
+indexOfMax = (indexOfMax)
+stats_portfolio_WINNER = pf[indexOfMax].stats().to_string()
+f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders_WINNER.txt", "w")
+str_metricsStatsOrders_WINNER = pf[indexOfMax].stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                    ]).to_string()
+f.write(str_metricsStatsOrders_WINNER +  "\n\n")
+f.write('[WINNER: ' + str(indexOfMax) + ']\n\n' + stats_portfolio_WINNER)
+str_metricsStatsTrades_WINNER = pf[indexOfMax].trades.stats(metrics=[
+                    'first_trade_start',
+                    'last_trade_end',
+                    'coverage',
+                    'overlap_coverage',
+                    'total_records',
+                    'total_long_trades',
+                    'total_short_trades',
+                    'winning_streak',
+                    'losing_streak',
+                    'sqn'
+                    ]).to_string()
+f.write("\n\n\n[WINNER] from TRADES.stats, not found above:\n\n" + str_metricsStatsTrades_WINNER)
+str_metricsStatsOrders_WINNER = pf[indexOfMax].orders.stats(metrics=[
+                    'total_buy_orders',
+                    'total_sell_orders',
+                    'min_size',
+                    'max_size',
+                    'avg_size',
+                    'avg_buy_size',
+                    'avg_sell_size',
+                    'avg_buy_price',
+                    'avg_sell_price',
+                    'total_fees',
+                    'min_fees',
+                    'max_fees',
+                    'avg_fees',
+                    'avg_buy_fees',
+                    'avg_sell_fees'
+                    ]).to_string()
+f.write("\n\n\n[WINNER] from ORDERS.stats, not found above:\n\n" + 
+        str_metricsStatsOrders_WINNER +  "\n\n" + 
+        "start time:::" + str(timeStart) + "\n" +
+        "  end time:::" + str(datetime.datetime.utcnow()))
+f.close()
+str_metricsStatsPortfolio = pf.stats(metrics=[
+                        'start_value', 
+                        'end_value' ,
+                        'total_return' ,
+                        'win_rate'
+                        ], group_by=True).to_string()
+
+# lists: entry/exits/trades/positions/orders (closedPNL)========================
+# switch these 2 on/off
+df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
+df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
+# dfs of trades/orders/allParamsStats
+df_tradesList = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date formaat
+df_ordersList = pf[indexOfMax].orders.records_readable
+df_allParamsStats = pf.stats(agg_func=None)
+# csvs of trades/orders/allParamsStats
+df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
+df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')
+
+#  charts========================================================================
+names = {'variable':f'{str(indexOfMax)}'}
+# 3 charts (ord,pnl,cum)
+# pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
+# cum returns
+pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
+# boxes
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+print("timeStart", timeStart)
+print("time__End", datetime.datetime.utcnow())
+
+
+
+
+# csv to sql table (from csvToPostgres.py)======================================
+# current only using for trades-------------------------------------------------
+from sqlalchemy import create_engine
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine = connection_SQLAlchemy
+filenameOhneExt = "trades"
+fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
+tableName = "tb_" + filenameOhneExt
+df=pd.read_csv(fullPath)
+df.to_sql(tableName, engine, if_exists='replace')
+
+# dataframe to sql table =======================================================
+# currently only using for allParamsStats---------------------------------------
+dfToCreateTableWith = df_allParamsStats
+nameForTable       = "allParamsStats"
+tableName = "tb_" + nameForTable
+from sqlalchemy import create_engine
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine = connection_SQLAlchemy
+dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')

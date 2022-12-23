@@ -107,6 +107,14 @@ gcloud functions deploy gcf--eins-b ^
 --allow-unauthenticated ^
 --entry-point=fn_orderCreate_response
 --------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
+gcloud functions deploy gcf--eins ^
+--runtime python39 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_orderCreate_response
+--------------------------------------------------------------------------------
 
 
 ^

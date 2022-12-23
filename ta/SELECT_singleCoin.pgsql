@@ -1,14 +1,15 @@
 SELECT 
+to_timestamp(in_spacetime/1000),
     *
 FROM
     tb_ohlcv 
 WHERE 
-   vc_coin = 'API3'
+   vc_coin IN ('100PEOPLE','SUSHI')
 AND 
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-10-06 13:40:00.00-00') * 1000
+        '2022-11-09 00:00:00.00-00') * 1000
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-10-17 13:40:00.00-00') * 1000
+        '2022-12-21 00:00:00.00-00') * 1000
 ORDER BY
     in_spacetime 

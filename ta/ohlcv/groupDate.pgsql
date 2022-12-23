@@ -23,22 +23,23 @@ ORDER BY
     in_spacetime DESC
 LIMIT 500 ; */
 -- first one is most recent date common to all coins----------------------------
+
 SELECT 
-    to_timestamp(in_spacetime/1000),
-    COUNT(in_spacetime)
+    to_timestamp(in_spacetime/1000)
 FROM
     tb_ohlcv 
--- WHERE
--- 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
---         '2022-06-16 00:00:00.00-00') * 1000
+WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-09 00:00:00.00-00') * 1000
+    AND
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-12-20 23:55:00.00-00') * 1000
 GROUP BY
     in_spacetime
 HAVING
-    COUNT(in_spacetime) >= 129  -->it won't be this anymore
+    COUNT(in_spacetime) < 143  -->it won't be this anymore
 ORDER BY
-    in_spacetime DESC
-LIMIT 5 ;
-
+    in_spacetime ASC
+LIMIT 1 ;
+/*
 -- check if any missing---------------------------------------------------------
 SELECT 
     to_timestamp(in_spacetime/1000),
@@ -87,23 +88,78 @@ GROUP BY
 ORDER BY
     -- howManyThisDateRange DESC
     vc_coin DESC
-
+*/
 
 SELECT 
-    to_timestamp(in_spacetime/1000) as thisTimeStamp,
+    -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
     vc_coin ,
-    COUNT(*)
+    COUNT(*) as numBars, 
+    60/5*24*17 as supposedToBe, 
+    to_timestamp(min(in_spacetime)/1000),
+    to_timestamp(max(in_spacetime)/1000)
 FROM
     tb_ohlcv 
 WHERE
-    (
-    vc_coin LIKE '%people%'
-    OR 
-    vc_coin LIKE '%PEOPLE%'
-    )
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-10-01 00:00:00.00-00') * 1000
     AND
-	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP '2022-10-17 13:35:00.00-00') * 1000
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-10-17 23:55:00.00-00') * 1000
 GROUP BY
-    in_spacetime, vc_coin
+    vc_coin
 ORDER BY
-    thisTimeStamp
+    numBars ASC
+--------------------------------------------------------------------------------
+SELECT 
+    -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
+    vc_coin ,
+    COUNT(*) as numBars, 
+    60/5*24*31 as supposedToBe, 
+    to_timestamp(min(in_spacetime)/1000) as minTS,
+    to_timestamp(max(in_spacetime)/1000) as maxTS
+FROM
+    tb_ohlcv 
+WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-09 00:00:00.00-00') * 1000
+    AND
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-30 23:55:00.00-00') * 1000
+GROUP BY
+    vc_coin    
+HAVING
+    60/5*24*31 <> COUNT(*)
+ORDER BY
+    maxTS ASC
+------------------------------ single ------------------------------------------
+SELECT 
+    to_timestamp(max(in_spacetime)/1000) as maxTS
+FROM
+    tb_ohlcv 
+WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-01 00:00:00.00-00') * 1000
+    AND
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-12-01 23:55:00.00-00') * 1000
+  
+HAVING
+    60/5*21*2 <> COUNT(*)
+ORDER BY
+    maxTS ASC
+    ---------
+    SELECT 
+EXTRACT(EPOCH FROM TIMESTAMP 
+           -- '2022-11-01 00:00:00.00-00') * 1000
+            '2022-11-01 00:00:00.00-00') * 1000 as in_spacetime
+
+            
+    SELECT 
+        to_timestamp(in_spacetime/1000)
+    FROM
+        tb_ohlcv 
+    WHERE
+        in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
+           -- '2022-11-01 00:00:00.00-00') * 1000
+            '2022-11-01 00:00:00.00-00') * 1000
+    GROUP BY
+        in_spacetime
+    HAVING
+        COUNT(in_spacetime) < 129  -->it won't be this anymore
+    ORDER BY
+        in_spacetime ASC
+    LIMIT 1 ;

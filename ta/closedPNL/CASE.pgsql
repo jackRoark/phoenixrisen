@@ -1,3 +1,4 @@
+-- for analysing tb_txsClosedPNL
 SELECT
     vc_symbol                                                              as coin,
 

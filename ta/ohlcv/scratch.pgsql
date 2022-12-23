@@ -1,13 +1,9 @@
 SELECT     
-    to_timestamp(min(in_spacetime)/1000) as dateFirstBar, --<----------------------------------the min is in here
-    vc_coin
+     to_timestamp(in_spacetime/1000), *
 FROM
     tb_ohlcv 
-GROUP BY
-    vc_coin
--- HAVING
--- 	min(in_spacetime) > EXTRACT(EPOCH FROM TIMESTAMP 
---         '2021-01-02 18:55:00.00-00') * 1000
+WHERE
+    vc_coin LIKE '%PEOPLE%'
 ORDER BY
-    dateFirstBar DESC
+    in_spacetime DESC
 LIMIT 500 

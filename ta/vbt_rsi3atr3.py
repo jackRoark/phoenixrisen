@@ -1,4 +1,4 @@
-''' from vbt_rsi3atr3.py
+''' from 
 
 '''
 import vectorbt as vbt
@@ -66,13 +66,13 @@ df_ohlcv_close5m = df_ohlcv.copy()\
 df_ohlcv_high5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_high']\
                 .resample('5min')\
-                .last()\
+                .last()\ #should fix this everywhere
                 .unstack()\
                 .T 
 df_ohlcv_low5m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_low']\
                 .resample('5min')\
-                .last()\
+                .last()\ #should fix this everywhere
                 .unstack()\
                 .T 
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
