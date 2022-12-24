@@ -46,7 +46,7 @@ df_ohlcv_low10m = df_ohlcv.copy()\
                 .unstack()\
                 .T 
 # the function 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-def fn_sushiTrio(close, xxxxx, yyyy, atrMultiplierTP, atrMultiplierSL):    
+def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):    
     # atr ======================================================================
     ATR_indic = vbt.IndicatorFactory.from_talib('ATR')
     atr_indicResults = ATR_indic.run(
@@ -82,8 +82,8 @@ def fn_sushiTrio(close, xxxxx, yyyy, atrMultiplierTP, atrMultiplierSL):
     maFanBull_spread = (np.roll(ema005_np, 1, axis=0) < ema005_np) & (np.roll(ema009_np, 1, axis=0) < ema009_np) & (np.roll(ema013_np, 1, axis=0) < ema013_np)
     maFanBear_spread = (np.roll(ema005_np, 1, axis=0) > ema005_np) & (np.roll(ema009_np, 1, axis=0) > ema009_np) & (np.roll(ema013_np, 1, axis=0) > ema013_np)
     # tics (21, 55, 100) --------------------------------------------------- 2/4
-    bigFan_L = ema021_np > ema055_np & ema055_np > ema100_np
-    bigFan_S = ema021_np < ema055_np & ema055_np < ema100_np
+    bigFan_L = (ema021_np > ema055_np) & (ema055_np > ema100_np)
+    bigFan_S = (ema021_np < ema055_np) & (ema055_np < ema100_np)
     # dots (55 GT/LT hist plus/minus) -------------------------------------- 3/4
     barsBack     = 13
     percent      = 0.001
@@ -95,13 +95,12 @@ def fn_sushiTrio(close, xxxxx, yyyy, atrMultiplierTP, atrMultiplierSL):
     current55_GT_historicalPlus  = ema055_np > historicalPlus
     current55_LT_historicalMinus = ema055_np < historicalMinus
     # triangleO (bottom triangle order) ------------------------------------ 4/4
-    maFanBull_order = (ema005_np > ema009_np) & (ema009_np > ema013_np)
-    maFanBear_order = (ema005_np < ema009_np) & (ema009_np < ema013_np)
-    maFanBoth_order = maFanBull_order == False & maFanBear_order == False #yellow
-
+    maFanBull_order = (ema005_np > ema009_np)    & (ema009_np > ema013_np)
+    maFanBear_order = (ema005_np < ema009_np)    & (ema009_np < ema013_np)
+    maFanBoth_order = (maFanBull_order == False) & (maFanBear_order == False) #yellow
     # the strats ===============================================================
     trio_long_rgg = (
-        np.roll(maFanBear_spread             , 2, axis=0) & # red   triangle       
+        np.roll(maFanBear_spread             , 2, axis=0) & # red   triangle **
         np.roll(maFanBull_spread             , 1, axis=0) & # green triangle         
         np.roll(maFanBull_spread             , 0, axis=0) & # green triangle       
         np.roll(bigFan_S                     , 2, axis=0) & # red tic
@@ -114,68 +113,137 @@ def fn_sushiTrio(close, xxxxx, yyyy, atrMultiplierTP, atrMultiplierSL):
         np.roll(maFanBoth_order              , 1, axis=0) & # yellow triangle
         np.roll(maFanBull_order              , 0, axis=0)   # green  triangle
     )
-
-
-
-
-
-
-
-
-
-
-
-
-
-    # to determine sides =======================================================
-    if stratToUse == 'trio_xyy':
+    trio_long_ggg = (
+        np.roll(maFanBull_spread             , 2, axis=0) & # green triangle
+        np.roll(maFanBear_spread             , 1, axis=0) & # green triangle
+        np.roll(maFanBear_spread             , 0, axis=0) & # green triangle
+        np.roll(bigFan_S                     , 2, axis=0) & # red tic
+        np.roll(bigFan_S                     , 1, axis=0) & # red tic
+        np.roll(bigFan_S                     , 0, axis=0) & # red tic
+        np.roll(current55_LT_historicalMinus , 2, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus , 1, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus , 0, axis=0) & # red dot
+        np.roll(maFanBear_order              , 2, axis=0) & # red    triangle
+        np.roll(maFanBoth_order              , 1, axis=0) & # yellow triangle
+        np.roll(maFanBull_order              , 0, axis=0)   # green  triangle
+    )
+    trio_short_grr = (
+        np.roll(maFanBull_spread           , 2, axis=0) & # green triangle
+        np.roll(maFanBear_spread           , 1, axis=0) & # red   triangle **
+        np.roll(maFanBear_spread           , 0, axis=0) & # red   triangle **
+        np.roll(bigFan_L                   , 2, axis=0) & # green tic
+        np.roll(bigFan_L                   , 1, axis=0) & # green tic
+        np.roll(bigFan_L                   , 0, axis=0) & # green tic
+        np.roll(current55_GT_historicalPlus, 2, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus, 1, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus, 0, axis=0) & # green dot
+        np.roll(maFanBull_order            , 2, axis=0) & # green  triangle **
+        np.roll(maFanBoth_order            , 1, axis=0) & # yellow triangle
+        np.roll(maFanBear_order            , 0, axis=0)   # green  triangle **
+    )
+    trio_short_rrr = (
+        np.roll(maFanBear_spread           , 2, axis=0) & # red triangle
+        np.roll(maFanBear_spread           , 1, axis=0) & # red triangle         
+        np.roll(maFanBear_spread           , 0, axis=0) & # red triangle       
+        np.roll(bigFan_L                   , 2, axis=0) & # green tic
+        np.roll(bigFan_L                   , 1, axis=0) & # green tic
+        np.roll(bigFan_L                   , 0, axis=0) & # green tic
+        np.roll(current55_GT_historicalPlus, 2, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus, 1, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus, 0, axis=0) & # green dot
+        np.roll(maFanBull_order            , 2, axis=0) & # green  triangle **
+        np.roll(maFanBoth_order            , 1, axis=0) & # yellow triangle
+        np.roll(maFanBear_order            , 0, axis=0)   # green  triangle **
+    )
+    quad_long_gggg = (
+        np.roll(maFanBull_spread            , 3, axis=0) & # green triangle
+        np.roll(maFanBull_spread            , 2, axis=0) & # green triangle
+        np.roll(maFanBull_spread            , 1, axis=0) & # green triangle         
+        np.roll(maFanBull_spread            , 0, axis=0) & # green triangle       
+        np.roll(bigFan_S                    , 3, axis=0) & # red tic
+        np.roll(bigFan_S                    , 2, axis=0) & # red tic
+        np.roll(bigFan_S                    , 1, axis=0) & # red tic
+        np.roll(bigFan_S                    , 0, axis=0) & # red tic
+        np.roll(current55_LT_historicalMinus, 3, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 2, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 1, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 0, axis=0) & # red dot
+        np.roll(maFanBear_order             , 3, axis=0) & # red    triangle
+        np.roll(maFanBoth_order             , 2, axis=0) & # yellow triangle
+        np.roll(maFanBoth_order             , 1, axis=0) & # yellow triangle
+        np.roll(maFanBull_order             , 0, axis=0)   # green  triangle
+    )
+    quad_short_rrrr = (
+        np.roll(maFanBear_spread            , 3, axis=0) & # red triangle
+        np.roll(maFanBear_spread            , 2, axis=0) & # red triangle
+        np.roll(maFanBear_spread            , 1, axis=0) & # red triangle         
+        np.roll(maFanBear_spread            , 0, axis=0) & # red triangle       
+        np.roll(bigFan_L                    , 3, axis=0) & # green tic
+        np.roll(bigFan_L                    , 2, axis=0) & # green tic
+        np.roll(bigFan_L                    , 1, axis=0) & # green tic
+        np.roll(bigFan_L                    , 0, axis=0) & # green tic
+        np.roll(current55_GT_historicalPlus , 3, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 2, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 1, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 0, axis=0) & # green dot
+        np.roll(maFanBull_order             , 3, axis=0) & # green  triangle
+        np.roll(maFanBoth_order             , 2, axis=0) & # yellow triangle
+        np.roll(maFanBoth_order             , 1, axis=0) & # yellow triangle
+        np.roll(maFanBear_order             , 0, axis=0)   # red    triangle
+    )
+    # to determine sides (and opposites?)=======================================
+    if stratToUse == 'trio_long_rgg': # trio_long_rgg
        thisStrat_bull = trio_long_rgg
+       thisStrat_bear = False
+    if stratToUse == 'trio_long_ggg':
+       thisStrat_bull = trio_long_ggg
+       thisStrat_bear = False
+    if stratToUse == 'trio_short_grr': # trio_short_grr
+       thisStrat_bull = False
        thisStrat_bear = trio_short_grr
-    elif stratToUse == 'trio_yyy':
-        thisStrat_bull = trio_long_ggg
-        thisStrat_bear = trio_short_rrr
-    elif stratToUse == 'trio_byy':
-        thisStrat_bull =                      (ma21_np > ma55_np) & (ma55_np > ma200_np)
-        thisStrat_bear =                      (ma21_np < ma55_np) & (ma55_np < ma200_np)
-    else:
-        pass    
+    if stratToUse == 'trio_short_rrr':
+       thisStrat_bull = False
+       thisStrat_bear = trio_short_rrr
+    if stratToUse == 'quad_long_gggg': # quad_long_gggg
+       thisStrat_bull = quad_long_gggg
+       thisStrat_bear = False
+    if stratToUse == 'quad_short_rrrr':
+       thisStrat_bull = False
+       thisStrat_bear = quad_short_rrrr
 
-
-    # for entries===============================================================
-    side = np.where(thisStrat_long,  1, 0   )
-    side = np.where(thisStrat_short, -1, side)
+    # for entries=============================================================== $ $ $ $ $ $ $ $ $ $ $ $
+    side = np.where(thisStrat_bull,  1, 0   )
+    side = np.where(thisStrat_bear, -1, side)
     # for exits=================================================================
-    tp   = np.where(rsiBoundaryBull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
-    tp   = np.where(rsiBoundaryBear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
-    sl   = np.where(rsiBoundaryBull, bandLower_ohneNaNsSL, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
-    sl   = np.where(rsiBoundaryBear, bandUpper_ohneNaNsSL, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+    tp   = np.where(thisStrat_bull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(thisStrat_bear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(thisStrat_bull, bandLower_ohneNaNsSL, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(thisStrat_bear, bandUpper_ohneNaNsSL, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
     # they get spit out as dfs again
     return side, tp, sl
-# IndicatorFactory (what to pass into the fn)222222222222222222222222222222222222222222222222222222222222222222222222222
-ind_rsi3atr3 = vbt.IndicatorFactory(
-        class_name="cn_rsi3atr3",
+# IndicatorFactory (what to pass into the fn; and what to get back)22222222222222222222222222222222222222222222222222222
+ind_sushiTrio = vbt.IndicatorFactory(
+        class_name="cn_sushiTrio",
         short_name="sn",
         input_names=["close"],#I'm not passing in the other 3 price arrays-->you should
-        param_names=['rsiWindow', 'rsiBoundary', 'atrMultiplierTP', 'atrMultiplierSL'],
+        param_names=['stratToUse', 'atrMultiplierTP', 'atrMultiplierSL'],
         output_names=["side", "tp", "sl"]
 ).from_apply_func(
         fn_sushiTrio, 
         # defaults-----:
-        rsiWindow     = 2, 
-        rsiBoundary   = 20,
+        stratToUse       = 'trio_long_rgg', 
         atrMultiplierTP = 3,
         atrMultiplierSL = 3)
-# run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
-results = ind_rsi3atr3.run(
+# run indicator passing params, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333
+results = ind_sushiTrio.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        rsiWindow     = ['trio_rrr', 'trio_grr', 'quad'], #[2, 3, 4, 5, 7]
-        rsiBoundary   = [20], #[3, 5, 10, 15, 20]
+        stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr'],
         # atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
         # atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)
 
-# create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
+# create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
 df_entries       = results.side ==  1
 df_short_entries = results.side == -1
 df_tp            = results.tp
@@ -265,7 +333,7 @@ def adjust_tp_func_nb(c, *adjust_tp_args):
 
 # portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
 pf = vbt.Portfolio.from_signals(
-        close         = df_ohlcv_close5m, 
+        close         = df_ohlcv_close10m, 
         entries       = df_entries, 
         exits         = False,
         short_entries = df_short_entries, 
@@ -277,8 +345,8 @@ pf = vbt.Portfolio.from_signals(
         adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
         )         
 # quit()
-# pf parameters and metrics666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
-# ====(parameters on ALL metrics in under "lists" below)========================
+# pf parameters and metrics 66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
+# ====(parameters on ALL metrics is under "lists" below)========================
 # all parameters on a specific metric, sorted/grouped by params, 
 totalReturns = pf.total_return()
 # then sorted by metric DESC
@@ -418,7 +486,7 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
 df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 # dfs of trades/orders/allParamsStats
-df_tradesList = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date formaat
+df_tradesList = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date format
 df_ordersList = pf[indexOfMax].orders.records_readable
 df_allParamsStats = pf.stats(agg_func=None)
 # csvs of trades/orders/allParamsStats
@@ -429,11 +497,11 @@ df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.c
 #  charts========================================================================
 names = {'variable':f'{str(indexOfMax)}'}
 # 3 charts (ord,pnl,cum)
-# pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
+pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
 # cum returns
 pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
 # boxes
-# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
 
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -444,7 +512,7 @@ print("time__End", datetime.datetime.utcnow())
 
 
 # csv to sql table (from csvToPostgres.py)======================================
-# current only using for trades-------------------------------------------------
+# current only using for **trades** --------------------------------------------
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine = connection_SQLAlchemy
@@ -455,7 +523,7 @@ df=pd.read_csv(fullPath)
 df.to_sql(tableName, engine, if_exists='replace')
 
 # dataframe to sql table =======================================================
-# currently only using for allParamsStats---------------------------------------
+# currently only using for **allParamsStats** ----------------------------------
 dfToCreateTableWith = df_allParamsStats
 nameForTable       = "allParamsStats"
 tableName = "tb_" + nameForTable

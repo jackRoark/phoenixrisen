@@ -3,9 +3,9 @@ SELECT --"index",
 -- "sn_stochCrossee",-- "sn_rsiCrossee", 
 -- "sn_macdOption",
 -- "sn_fanXfromY", "sn_deltaMa",
-"sn_rsiWindow" wind, 
-"sn_rsiBoundary" bound,
-"sn_atrMultiplier" atr,
+-- "sn_rsiWindow" wind, 
+-- "sn_rsiBoundary" bound,
+-- "sn_atrMultiplier" atr,
 
 "vc_coin" 
 ,ROUND("Total Return [%]"::DECIMAL, 2) as return

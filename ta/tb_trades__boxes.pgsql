@@ -9,4 +9,7 @@ SELECT
     ROUND("Avg Exit Price"::DECIMAL, 4) avg_exit_price, 
     ROUND("PnL"::DECIMAL, 2)            pnl,
     "Direction"                         direction
+--SELECT sum("PnL")
 FROM tb_trades
+WHERE
+    "Direction" = 'Short'

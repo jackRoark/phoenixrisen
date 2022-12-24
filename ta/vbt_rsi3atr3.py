@@ -104,7 +104,7 @@ def fn_rsi3atr3(close, rsiWindow, rsiBoundary, atrMultiplierTP, atrMultiplierSL)
     bandLower_ohneNaNsTP = np.nan_to_num(bandLowerTP)  
     bandUpper_ohneNaNsSL = np.nan_to_num(bandUpperSL)   
     bandLower_ohneNaNsSL = np.nan_to_num(bandLowerSL)   
-    # for entries===============================================================
+    # for entries=============================================================== $ $ $ $ $ $ $ $ $ $ $ $
     side = np.where(rsiBoundaryBull,  1, 0   )
     side = np.where(rsiBoundaryBear, -1, side)
     # for exits=================================================================
@@ -138,7 +138,7 @@ results = ind_rsi3atr3.run(
         atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)
 
-# create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
+# create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
 df_entries       = results.side ==  1
 df_short_entries = results.side == -1
 df_tp            = results.tp

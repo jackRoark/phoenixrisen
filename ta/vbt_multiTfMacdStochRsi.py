@@ -146,7 +146,7 @@ def fn_soheilAdvanced5min(close, stochCrossee, rsiCrossee, macdOption):
     rsiMidlineShort = 50 - stochCrossee # -35 = 15: gotta be below 15
     rsiMidlineBoolBull = (rsi_indicResults.real > rsiMidlineLong ).to_numpy()
     rsiMidlineBoolBear = (rsi_indicResults.real < rsiMidlineShort).to_numpy()
-    # for entries/exits=========================================================
+    # for entries/exits========================================================= $ $ $ $ $ $ $ $ $ $ $ $
     # all must be true for long
     side = np.where((stoch_crossover  & stochMidlineBoolBull &                hist30Option ),  1, 0   ) # & rsiMidlineBoolBull
     # crossUNDER this time and NOT False for the rest-->it's just the hist now                     #     
@@ -179,7 +179,7 @@ results = ind_soheilAdvanced5min.run(
     # rsiCrossee   = np.arange(-35, 36, 10, int),
     # macdOption   = ['increase', 'positive', 'eliminate'], #['increase', 'positive', 'eliminate']
     param_product=True)
-# create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
+# create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries         = results.side ==  1
 short_entries   = results.side == -1
 
