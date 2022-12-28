@@ -3,12 +3,13 @@ implement execute_values in klineInsertLoop
 functionalize
 run like this:
 D:\_\gitRepos\phoenixRisen>py -3.10 D:\_\gitRepos\phoenixRisen\ta\ohlcv\klineLoop__execute_values.py 
+see onenote:
 '''
 from datetime import datetime as dt, timezone
 from time import sleep
 import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-sys.path.append('D:/_/gitRepos/phoenixRisen/ta')
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')#for fns_misc
+sys.path.append('D:/_/gitRepos/phoenixRisen/ta')#for config_ta
 from fns_misc import *
 import config_ta
 
@@ -41,82 +42,52 @@ cursor = connection.cursor()
 
 #endregion
 
-# other constants for the loop--------------------------------------------------
-# str_startDate0 = '21.01.01 00:00:00.000' #this should be the UTC time you want to start...
-# str_startDate0 = '22.10.01 00:00:00.000'#2022-10-08T05:30:00.000Z			129 #this should be the UTC time you want to start...
-# let's do above line dynamically from now on: (but it still needs to be more dynamic, like counting days from whenvever
-# to now, to use in having. see groupDate.pgsql and groupDate_numBars.pgsql)
-sql_getStartDate0 = '''
-    SELECT 
-        to_timestamp(in_spacetime/1000)
-    FROM
-        tb_ohlcv 
-    WHERE
-        in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-09-01 00:00:00.00-00') * 1000
-        AND
-        in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-09 23:55:00.00-00') * 1000
-    GROUP BY
-        in_spacetime
-    HAVING
-        COUNT(in_spacetime) < 20160  -->it won't be this anymore
-    ORDER BY
-        in_spacetime ASC
-    LIMIT 1 ;
-        '''
+# dates to get ohlcv for ========================================================
+# start date -------------------------------------------------------------------
+# dynamic, from sql each time...(comment out second str_startDate0)
+f = open("ta/ohlcv/groupDate.pgsql")
+psSql_selectStartDate = f.read()
+f.close()
+sql_getStartDate0 = psSql_selectStartDate
 cursor.execute(sql_getStartDate0)
-str_startDate0 = cursor.fetchone()[0]
+dt_startDate0  = cursor.fetchone()[0]
+str_startDate0 = str(dt_startDate0)                                                             
+# ...or manually (uncomment second str_startDate0)
+# str_startDate0 = '2022-12-28 10:10:00+00:00'          #||||||                                          
+# then convert to timestamp epoch for phemex
+# first to dt, then to int (epoch micro), then to int (epoch milli)
+epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
+# end date ---------------------------------------------------------------------
+# manually...(comment out second epoch_endDate)
+str_endDate0 = '2022-12-28 10:10:00+00:00'
+# then convert to timestamp epoch for phemex
+# first to dt, then to int (epoch micro), then to int (epoch milli)
+epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000)     
+# ...or now(), converted to utc...(uncomment second epoch_endDate below)
+epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
 
-# ep_startDate0  = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').timestamp() * 1000)  
-# ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
-# object is in local timezone. see SO 8777753
-# ep_startDate0 = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').replace(tzinfo=timezone.utc).timestamp() * 1000)  
-# now it's coming as a datetime from sql query result
-ep_startDate0 = int(str_startDate0.replace(tzinfo=timezone.utc).timestamp() * 1000)  
-# ep_endDate    = int(dt.now().timestamp() * 1000)
-ep_endDate    = int(dt.now().replace(tzinfo=timezone.utc).timestamp() * 1000)
+# coins to get ohlcv for =======================================================
+# all live...(comment out second list_liveSymbols)
+list_liveSymbols = fn_liveSymbols()
+# ...or custom
+list_liveSymbols = []
+f = open("ta/ohlcv/SELECT_coinListForKlineloop.pgsql")
+psSql_selectCoins = f.read()
+f.close()
+sql_coinList = psSql_selectCoins
+#tuples are returned, so turn into list and fix names
+cursor.execute(sql_coinList)
+tuples_coinsList = cursor.fetchall() 
+for tupleCoin in tuples_coinsList:
+    prefixed = tupleCoin[0].replace('10', 'u10')#1inch doesn't have a 'u'
+    suffixed = prefixed + 'USD'
+    list_liveSymbols.append(suffixed)
 
-# print(str_startDate0)
-# print(ep_startDate0)
-# print(ep_endDate   )
-# quit()
-# list_liveSymbols = fn_liveSymbols()
-list_liveSymbols = [
-'u100TRYBUSD',
-'CVCUSD',
-'APTUSD',
-'YFIIUSD',
-'STGUSD',
-'LITUSD',
-'u1000LUNCUSD',
-'u1000LEVERUSD',
-'FLMUSD',
-'u100ACHUSD',
-'BANDUSD',
-'u100SWEATUSD',
-'SFPUSD',
-'HNTUSD',
-'LDOUSD',
-'CTKUSD',
-'u1000SPELLUSD',
-'YGGUSD',
-'FOOTBALLUSD',
-'PROSUSD',
-'u100ROSEUSD',
-'FLUXUSD',
-'OPUSD',
-'API3USD',
-'GTCUSD',
-'ALPHAUSD',
-]
-list_liveSymbols_omit = [
-'u100TRYBUSD',
-'CVCUSD',
-'BANDUSD']
-list_liveSymbols_final = [symbol for symbol in list_liveSymbols if symbol not in list_liveSymbols_omit]
 counter = 1
 # loop through each coin, reseting start date for each new coin=========================================================
-for symbol in list_liveSymbols_final:
-    ep_startDate = ep_startDate0
+for symbol in list_liveSymbols:
+    ep_startDate = epoch_startDate
+    ep_endDate   = epoch_endDate
     coin = symbol.replace('USD', '').replace('u', '')
     print(
         f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv {counter}/{len(list_liveSymbols)}\n"

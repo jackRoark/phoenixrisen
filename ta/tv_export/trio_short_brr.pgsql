@@ -27,10 +27,10 @@ SELECT
 FROM 
     cte_lag21
 WHERE   
-    triangleS_2l = 0 AND
-    triangleS_2s = 0 AND
-    triangleS_1 = 1 AND
-    triangleS_0 = 1 AND
+    -- triangleS_2l = 0 AND
+    -- triangleS_2s = 0 AND
+    -- triangleS_1 = 1 AND
+    -- triangleS_0 = 1 AND
 
     tic_2 = 1 AND
     tic_1 = 1 AND

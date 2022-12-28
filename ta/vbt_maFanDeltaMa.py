@@ -101,7 +101,7 @@ def fn_maFanDeltaMa(close, fanXfromY, deltaMa):
     # deltaMA05_02bars_percent = deltaMA05_02bars * 100 / current05
     deltaMa_bull = (deltaMA21_08bars_percent >  deltaMa/10)
     deltaMa_bear = (deltaMA21_08bars_percent < -deltaMa/10)
-    # for entries/exits=========================================================
+    # for entries/exits========================================================= $ $ $ $ $ $ $ $ $ $ $ $
     # all must be true for long
     side = np.where( (macd_crossover  & fanXfromY_long  & deltaMa_bull),  1, 0   )
     # crossUNDER this time and true for the rest
@@ -121,14 +121,14 @@ ind_maFanDeltaMa = vbt.IndicatorFactory(
         # defaults-----:
         fanXfromY = 'fan3from5', 
         deltaMa =  2)
-# run indicator, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333333333333333333
+# run indicator passing params, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333
 results = ind_maFanDeltaMa.run(
         df_ohlcv_close5m, 
         # force defaults by commenting below-------
         fanXfromY = ['fan3from5', 'fan4from5', 'fan3from21'], 
         deltaMa =  np.arange(1,5,1,int), #[1 2 3 4])
         param_product=True)
-# create entries/exits 4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444
+# create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
 entries       = results.side ==  1
 short_entries = results.side == -1
 

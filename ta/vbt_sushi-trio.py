@@ -18,8 +18,8 @@ timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
 # f = open("SELECT.pgsql")            #dev ------------
-f = open("SELECT_singleCoin.pgsql")   #dev ------------
-# f = open("ta/SELECT_4months.pgsql") #prod -----------
+# f = open("SELECT_singleCoin.pgsql")   #dev ------------
+f = open("SELECT_secondaryCoins.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 sql                   = psSql_select
@@ -115,8 +115,8 @@ def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     )
     trio_long_ggg = (
         np.roll(maFanBull_spread             , 2, axis=0) & # green triangle
-        np.roll(maFanBear_spread             , 1, axis=0) & # green triangle
-        np.roll(maFanBear_spread             , 0, axis=0) & # green triangle
+        np.roll(maFanBull_spread             , 1, axis=0) & # green triangle
+        np.roll(maFanBull_spread             , 0, axis=0) & # green triangle
         np.roll(bigFan_S                     , 2, axis=0) & # red tic
         np.roll(bigFan_S                     , 1, axis=0) & # red tic
         np.roll(bigFan_S                     , 0, axis=0) & # red tic
@@ -486,24 +486,25 @@ str_metricsStatsPortfolio = pf.stats(metrics=[
 df_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/entries.csv')
 df_short_entries.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/short_entries.csv')
 # dfs of trades/orders/allParamsStats
-df_tradesList = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date format
+df_tradesList    = pf[indexOfMax].entry_trades.records_readable # gotta go to csv first because directly to db fucks the date format
+df_tradesListALL =             pf.entry_trades.records_readable
 df_ordersList = pf[indexOfMax].orders.records_readable
 df_allParamsStats = pf.stats(agg_func=None)
 # csvs of trades/orders/allParamsStats
 df_tradesList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades.csv')
+df_tradesListALL.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/tradesALL.csv')
 df_ordersList.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orders.csv') 
 df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')
 
-#  charts========================================================================
+# #  charts========================================================================
 names = {'variable':f'{str(indexOfMax)}'}
-# 3 charts (ord,pnl,cum)
-pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
-# cum returns
+# # 3 charts (ord,pnl,cum)
+# pf[indexOfMax].plot().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() #-->WAS CRASHING
+# # cum returns
 pf[indexOfMax].plot_cum_returns(width=1820, height=800, xaxis_title=names['variable']).show() 
-# boxes
-pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
-
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # boxes
+# pf[indexOfMax].plot_trades().update_layout(width=1820, height=851, xaxis_title=names['variable']).show() 
+# # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
@@ -516,7 +517,14 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine = connection_SQLAlchemy
-filenameOhneExt = "trades"
+# winner------------
+# filenameOhneExt = "trades"
+# fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
+# tableName = "tb_" + filenameOhneExt
+# df=pd.read_csv(fullPath)
+# df.to_sql(tableName, engine, if_exists='replace')
+# all---------------
+filenameOhneExt = "tradesALL"
 fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
 tableName = "tb_" + filenameOhneExt
 df=pd.read_csv(fullPath)

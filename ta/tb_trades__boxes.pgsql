@@ -11,5 +11,5 @@ SELECT
     "Direction"                         direction
 --SELECT sum("PnL")
 FROM tb_trades
-WHERE
-    "Direction" = 'Short'
+-- WHERE
+--     "Direction" = 'Short'

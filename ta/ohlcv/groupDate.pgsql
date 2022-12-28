@@ -21,9 +21,10 @@ HAVING
     COUNT(in_spacetime) < 129 -->it won't be this anymore
 ORDER BY
     in_spacetime DESC
-LIMIT 500 ; */
+LIMIT 500 ; 
+*/
 -- first one is most recent date common to all coins----------------------------
-
+/*
 SELECT 
     to_timestamp(in_spacetime/1000)
 FROM
@@ -39,8 +40,9 @@ HAVING
 ORDER BY
     in_spacetime ASC
 LIMIT 1 ;
-/*
+*/
 -- check if any missing---------------------------------------------------------
+/*
 SELECT 
     to_timestamp(in_spacetime/1000),
     COUNT(in_spacetime)
@@ -88,7 +90,7 @@ GROUP BY
 ORDER BY
     -- howManyThisDateRange DESC
     vc_coin DESC
-*/
+
 
 SELECT 
     -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
@@ -141,11 +143,12 @@ HAVING
     60/5*21*2 <> COUNT(*)
 ORDER BY
     maxTS ASC
+*/
     ---------
-    SELECT 
-EXTRACT(EPOCH FROM TIMESTAMP 
-           -- '2022-11-01 00:00:00.00-00') * 1000
-            '2022-11-01 00:00:00.00-00') * 1000 as in_spacetime
+-- SELECT 
+--     EXTRACT(EPOCH FROM TIMESTAMP 
+--             -- '2022-11-01 00:00:00.00-00') * 1000
+--                 '2022-11-01 00:00:00.00-00') * 1000 as in_spacetime
 
             
     SELECT 
@@ -155,11 +158,15 @@ EXTRACT(EPOCH FROM TIMESTAMP
     WHERE
         in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
            -- '2022-11-01 00:00:00.00-00') * 1000
-            '2022-11-01 00:00:00.00-00') * 1000
+            '2022-12-01 00:00:00.00-00') * 1000
+    AND 
+	vc_coin NOT IN ('100TRYB',
+        'CVC',
+        'BAND')
     GROUP BY
         in_spacetime
     HAVING
-        COUNT(in_spacetime) < 129  -->it won't be this anymore
+        COUNT(in_spacetime) < 143  -->it won't be this anymore
     ORDER BY
         in_spacetime ASC
     LIMIT 1 ;

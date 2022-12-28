@@ -47,6 +47,8 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f'{symbolRoot} not found!'
 
     return foundSymbol
+# print(fn_phemexSymbolFromTVsymbol('1inch'))
+# print(fn_phemexSymbolFromTVsymbol('people'))
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py

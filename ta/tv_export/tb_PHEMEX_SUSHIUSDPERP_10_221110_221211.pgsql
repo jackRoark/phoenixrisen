@@ -20,5 +20,5 @@ select  index          ,"5"             ,"upper 10"     ,"EMA-pick source" ,"ma 
                                                                            ,"bigFan_S"            
                                                                            ,"all3L"                                                                                                                             
                                                                            ,"all3S"                                                                                                                                                            
-from public."tb_PHEMEX_SUSHIUSDPERP_10_221110_221211"
+from public."tb_PHEMEX_DOGEUSDPERP_10_220725_221212"
 LIMIT 1000
