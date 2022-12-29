@@ -1,6 +1,10 @@
+-----------------------------------------------
+-- don't forget the sub-acct suffix!
+-----------------------------------------------
+
 DROP TABLE tb_txsClosedPNL_TEMP;
 
-CREATE TABLE tb_txsClosedPNL_TEMP(
+CREATE TABLE tb_txsClosedPNL_TEMP_eins(
     ts_opened      TIMESTAMPTZ      , -- Opened Time (UTC)
     ts_closed      TIMESTAMPTZ      , -- Close Time (UTC)
     vc_symbol      varchar(50)      , -- Symbol

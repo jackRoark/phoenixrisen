@@ -1,4 +1,7 @@
-SELECT 
+
+-----------------------------------------------
+-- don't forget the sub-acct suffix!
+-----------------------------------------------SELECT 
     vc_symbol,
     ts_opened, ts_closed,
     TRUNC(dp_roi::numeric * 100, 2) as "% PNL", 
@@ -9,19 +12,19 @@ SELECT
                             SELECT 
                                 SUM(dp_roi)
                             FROM
-                                tb_txsClosedPNL
+                                tb_txsClosedPNL_eins
                             WHERE
-                                vc_symbol = 'SUSHIUSD'
+                                vc_coin = '100PEOPLEUSD'
                             AND
-                                ts_opened > '2022-07-01'
+                                ts_opened > '2022-12-17 21:21:00'
                 ) * 100)::numeric
    , 2 ) as "total % ROI"
 FROM
-    tb_txsClosedPNL
+    tb_txsClosedPNL_eins
 WHERE
-    vc_symbol = 'SUSHIUSD'
+    vc_coin = '100PEOPLEUSD'
 AND
-    ts_opened > '2022-10-27'
+    ts_opened > '2022-12-17 21:21:00'
 ORDER BY
     dp_roi
 

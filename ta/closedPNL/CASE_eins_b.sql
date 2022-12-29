@@ -18,14 +18,18 @@ SELECT
     to_char(min(case when dp_roi < 0 then dp_roi else 0 end)                , '0D99') as roi_min,
     to_char(avg(dp_roi)                                                     , '0D99') as roi_avg
 FROM
-    tb_txsClosedPNL_eins_b
+    tb_txsClosedPNL_eins
 WHERE
-     ts_opened > '2022-10-27'
+    ts_opened > '2022-12-17 21:21:00'
 GROUP BY    
     vc_symbol
 -- HAVING --for aggregates, remember?
 --     COUNT(dp_roi) > 10
 ORDER by
 	sum(dp_pnlrealised) DESC ;
-SELECT min(ts_opened),max(ts_opened) from tb_txsclosedpnl_eins_b;
+
+-- what's the date range of above
+SELECT min(ts_opened),max(ts_opened) from tb_txsclosedpnl_eins
+WHERE
+    ts_opened > '2022-12-17 21:21:00';
    

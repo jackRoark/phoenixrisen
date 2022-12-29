@@ -1,6 +1,10 @@
 -- CREATE TABLE tb_txsClosedPNL_TEMP_[sub-acct].pgsql
 -- put new sub-acct name here........^^^^^^^^^^
 
+wait!
+
+see CREATE TABLE tb_txsClosedPNL_TEMP.pgsql and INSERT INTO tb_ SELECT.pgsql  for adjusting tables for sub-accts other than eins
+
 -- step1 =======================================================================
 CREATE TABLE tb_txsClosedPNL_TEMP_eins(
 -- ...............................^^^^

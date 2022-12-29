@@ -1,4 +1,7 @@
 -- for analysing tb_txsClosedPNL
+-----------------------------------------------
+-- don't forget the sub-acct suffix!
+-----------------------------------------------
 SELECT
     vc_symbol                                                              as coin,
 
@@ -21,7 +24,7 @@ SELECT
 FROM
     tb_txsClosedPNL_eins
 WHERE
-     ts_opened > '2022-10-27'
+     ts_opened > '2022-12-01'
 GROUP BY    
     vc_symbol
 -- HAVING --for aggregates, remember?
