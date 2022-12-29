@@ -191,6 +191,42 @@ def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
         np.roll(maFanBoth_order             , 1, axis=0) & # yellow triangle
         np.roll(maFanBear_order             , 0, axis=0)   # red    triangle
     )
+    quad_long_rggg = (
+        np.roll(maFanBear_spread            , 3, axis=0) & # red   triangle
+        np.roll(maFanBull_spread            , 2, axis=0) & # green triangle
+        np.roll(maFanBull_spread            , 1, axis=0) & # green triangle         
+        np.roll(maFanBull_spread            , 0, axis=0) & # green triangle       
+        np.roll(bigFan_S                    , 3, axis=0) & # red tic
+        np.roll(bigFan_S                    , 2, axis=0) & # red tic
+        np.roll(bigFan_S                    , 1, axis=0) & # red tic
+        np.roll(bigFan_S                    , 0, axis=0) & # red tic
+        np.roll(current55_LT_historicalMinus, 3, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 2, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 1, axis=0) & # red dot
+        np.roll(current55_LT_historicalMinus, 0, axis=0) & # red dot
+        np.roll(maFanBear_order             , 3, axis=0) & # red    triangle
+        np.roll(maFanBoth_order             , 2, axis=0) & # yellow triangle
+        np.roll(maFanBoth_order             , 1, axis=0) & # yellow triangle
+        np.roll(maFanBull_order             , 0, axis=0)   # green  triangle
+    )
+    quad_short_grrr = (
+        np.roll(maFanBull_spread            , 3, axis=0) & # green triangle
+        np.roll(maFanBear_spread            , 2, axis=0) & # red   triangle
+        np.roll(maFanBear_spread            , 1, axis=0) & # red   triangle         
+        np.roll(maFanBear_spread            , 0, axis=0) & # red   triangle       
+        np.roll(bigFan_L                    , 3, axis=0) & # green tic
+        np.roll(bigFan_L                    , 2, axis=0) & # green tic
+        np.roll(bigFan_L                    , 1, axis=0) & # green tic
+        np.roll(bigFan_L                    , 0, axis=0) & # green tic
+        np.roll(current55_GT_historicalPlus , 3, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 2, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 1, axis=0) & # green dot
+        np.roll(current55_GT_historicalPlus , 0, axis=0) & # green dot
+        np.roll(maFanBull_order             , 3, axis=0) & # green  triangle
+        np.roll(maFanBoth_order             , 2, axis=0) & # yellow triangle
+        np.roll(maFanBoth_order             , 1, axis=0) & # yellow triangle
+        np.roll(maFanBear_order             , 0, axis=0)   # red    triangle
+    )
     # to determine sides (and opposites?)=======================================
     if stratToUse == 'trio_long_rgg': # trio_long_rgg
        thisStrat_bull = trio_long_rgg
@@ -210,6 +246,12 @@ def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     if stratToUse == 'quad_short_rrrr':
        thisStrat_bull = False
        thisStrat_bear = quad_short_rrrr
+    if stratToUse == 'quad_long_rggg':
+       thisStrat_bull = False
+       thisStrat_bear = quad_long_rggg
+    if stratToUse == 'quad_short_grrr':
+       thisStrat_bull = False
+       thisStrat_bear = quad_short_grrr
 
     # for entries=============================================================== $ $ $ $ $ $ $ $ $ $ $ $
     side = np.where(thisStrat_bull,  1, 0   )
@@ -238,7 +280,9 @@ ind_sushiTrio = vbt.IndicatorFactory(
 results = ind_sushiTrio.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr'],
+        # stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr'],
+        # stratToUse = ['quad_long_rggg', 'quad_short_grrr'],
+        stratToUse = ['trio_long_ggg', 'trio_short_grr'],
         # atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
         # atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)

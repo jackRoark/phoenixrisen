@@ -14,7 +14,7 @@ WHERE
    )
 AND 
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-11-09 00:00:00.00-00') * 1000
+        '2022-09-09 00:00:00.00-00') * 1000
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
         '2022-12-21 00:00:00.00-00') * 1000

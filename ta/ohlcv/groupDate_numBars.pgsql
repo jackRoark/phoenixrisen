@@ -12,7 +12,7 @@ WHERE
         '2022-11-09 00:00:00.00-00') * 1000
     AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-12-28 09:55:00.00-00') * 1000
+        '2022-12-28 10:55:00.00-00') * 1000
     AND 
 	vc_coin NOT IN ('100TRYB',
         'CVC',
@@ -22,9 +22,9 @@ GROUP BY
 HAVING
     60/5*24*50 <> COUNT(*)
 ORDER BY
-    maxTS DESC
+    maxTS ASC
 
 -- start date for klineloop ----------------------------------------------------
 
 -- coin list for klineloop -----------------------------------------------------
-see coinListForKlineloop.pgsql
+see SELECT_coinListForKlineloop.pgsql

@@ -1,3 +1,7 @@
+-- this is step 8 of onenote:upsert closedPNL
+-----------------------------------------------
+-- don't forget the sub-acct suffix!
+-----------------------------------------------
 INSERT INTO tb_txsClosedPNL_eins (
 -- insert here..............^^^^^^^^^^
     ts_opened ,    
@@ -17,7 +21,7 @@ INSERT INTO tb_txsClosedPNL_eins (
         REPLACE(vc_symbol, ' USD-Margin', ''),
         dp_priceOpen  ,
         dp_priceClose ,
-        in_totalSize  ,
+        CAST(REPLACE(in_totalSize, ' Cont', '') as int),-- <--- this now includes text. ie: '29 Cont'
         CAST(REPLACE(dp_pnlClosed,   'USD', '') as double precision),
         CAST(REPLACE(dp_feeTrading,  'USD', '') as double precision),
         CAST(REPLACE(dp_feeFunding,  'USD', '') as double precision),
@@ -30,4 +34,4 @@ INSERT INTO tb_txsClosedPNL_eins (
 ON CONFLICT DO NOTHING
 ;
 
-select * from tb_txsClosedPNL_eins
+select * from tb_txsClosedPNL_eins order by ts_closed DESC
