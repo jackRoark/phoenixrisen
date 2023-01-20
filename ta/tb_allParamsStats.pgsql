@@ -14,17 +14,24 @@ SELECT
 --TRUNC("Max Drawdown [%]"::DECIMAL, 2) as drawdown, 
 --"Max Drawdown Duration" drawdown, 
 ,"Total Trades" totalTrades
+
+,ROUND(GREATEST("Win Rate [%]", abs("Win Rate [%]"-100))::DECIMAL/"Total Trades", 1) as wDt
 -- , TRUNC("Profit Factor"::DECIMAL, 2)"Profit Factor"
 -- ,"Best Trade [%]", "Worst Trade [%]", "Avg Winning Trade [%]", "Avg Losing Trade [%]" 
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
+, "Start"
 ,"End"
 FROM "tb_allParamsStats"
--- WHERE 
---     "Total Trades" >= 7
+WHERE 
+    "Total Trades" >= 7
+    AND
+    GREATEST("Win Rate [%]", abs("Win Rate [%]"-100)) >= 66
 ORDER by
     -- "sn_stratToUse" DESC ,
-    absWinrate DESC
     -- "Profit Factor" DESC
+    absWinrate asc
+    ,
+    totalTrades DESC
 -- LIMIT 140
 /*
 SELECT column_name, data_type 
