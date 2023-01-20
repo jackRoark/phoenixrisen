@@ -19,8 +19,8 @@ SELECT
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 ,"End"
 FROM "tb_allParamsStats"
-WHERE 
-    "Total Trades" >= 7
+-- WHERE 
+--     "Total Trades" >= 7
 ORDER by
     -- "sn_stratToUse" DESC ,
     absWinrate DESC

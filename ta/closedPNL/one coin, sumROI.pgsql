@@ -1,7 +1,8 @@
 
 -----------------------------------------------
 -- don't forget the sub-acct suffix!
------------------------------------------------SELECT 
+-----------------------------------------------
+SELECT 
     vc_symbol,
     ts_opened, ts_closed,
     TRUNC(dp_roi::numeric * 100, 2) as "% PNL", 
@@ -14,7 +15,7 @@
                             FROM
                                 tb_txsClosedPNL_eins
                             WHERE
-                                vc_coin = '100PEOPLEUSD'
+                                vc_symbol = 'SUSHIUSD'
                             AND
                                 ts_opened > '2022-12-17 21:21:00'
                 ) * 100)::numeric
@@ -22,7 +23,7 @@
 FROM
     tb_txsClosedPNL_eins
 WHERE
-    vc_coin = '100PEOPLEUSD'
+    vc_symbol = 'SUSHIUSD'
 AND
     ts_opened > '2022-12-17 21:21:00'
 ORDER BY

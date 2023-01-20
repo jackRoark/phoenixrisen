@@ -18,3 +18,5 @@ WHERE
 --     vc_coin    
 -- HAVING
 --     60/5*24*50 <> COUNT(*) 
+-- ORDER BY
+--     vc_coin DESC

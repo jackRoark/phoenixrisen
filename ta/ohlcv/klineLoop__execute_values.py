@@ -25,7 +25,6 @@ exchange = ccxt.phemex({
         # 'verbose': True
     }
 })
-
 #endregion
 # psycopg2 constants------------------------------------------------------------
 #region: foo
@@ -39,10 +38,9 @@ connection = psycopg2.connect(
     database = config_ta.DB_NAME
 )
 cursor = connection.cursor()
-
 #endregion
 
-# dates to get ohlcv for ========================================================
+# dates to get ohlcv for =======================================================
 # start date -------------------------------------------------------------------
 # dynamic, from sql each time...(comment out second str_startDate0)
 f = open("ta/ohlcv/groupDate.pgsql")
@@ -53,13 +51,13 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0)
-# str_startDate0 = '2022-12-28 10:10:00+00:00'          #||||||                                          
+str_startDate0 = '2023-01-19 00:00:00+00:00'          #||||||                                          
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epoch_endDate)
-str_endDate0 = '2022-12-28 10:10:00+00:00'
+str_endDate0 = '2022-12-29 23:55:00+00:00'
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000)     
@@ -82,6 +80,13 @@ for tupleCoin in tuples_coinsList:
     prefixed = tupleCoin[0].replace('10', 'u10')#1inch doesn't have a 'u'
     suffixed = prefixed + 'USD'
     list_liveSymbols.append(suffixed)
+
+# job desciption ===============================================================
+print("job desciption =================================================")
+print("dateStart::", dt.fromtimestamp(epoch_startDate/1e3).strftime('%Y.%m.%d %H:%M:%S.%f'), flush=True)
+print("dateEnd  ::", dt.fromtimestamp(epoch_endDate  /1e3).strftime('%Y.%m.%d %H:%M:%S.%f'), flush=True)
+print("coinList", list_liveSymbols, flush=True)
+print("job desciption end =============================================")
 
 counter = 1
 # loop through each coin, reseting start date for each new coin=========================================================
@@ -107,6 +112,7 @@ for symbol in list_liveSymbols:
               f"    fetch start:{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
               f"    fetch end  :{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
+        print(f"    len_list_5minKlines:{len(list_5minKlines)}")
         # above line is printing this:
         # {'resolution': '300', 'from': 1671400500, 'to': 1671668960, 'symbol': 'OPUSD'}  
         # and I can't find where the fuck it's coming from!!!-->it was in phemex.py)

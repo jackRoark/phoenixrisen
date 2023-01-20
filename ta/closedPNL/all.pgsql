@@ -1,4 +1,4 @@
-
+-- cummulative winrate after each trade
 -----------------------------------------------
 -- don't forget the sub-acct suffix!
 -----------------------------------------------
@@ -14,21 +14,46 @@ SELECT
     , 
     
     -- COUNT(dp_roi)                                                                     as total,
-            case when dp_roi > 0 then 1 else 0 end                              as won,
-            case when dp_roi < 0 then 1 else 0 end                              as lost,
+            case when dp_roi > 0 then 1 else 0 end                              as won_bool,
+            case when dp_roi < 0 then 1 else 0 end                              as lost_bool,
 
 
         -- the positives
-        SUM(case when dp_roi > 0 then 1 else 0 end)         OVER (ORDER BY ts_opened ASC) as wins_cum,
+        SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC) as wins_cum,
     
         -- the negatives
-        SUM(case when dp_roi < 0 then 1 else 0 end)         OVER (ORDER BY ts_opened ASC) as losses_cum,
+        SUM(case when dp_roi < 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC) as losses_cum,
     
-        -- both
-        SUM(case when dp_roi < 0 then 1 else 0 end)         OVER (ORDER BY ts_opened ASC)
+        -- both_sum
+        SUM(case when dp_roi < 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
         +
-        SUM(case when dp_roi > 0 then 1 else 0 end)         OVER (ORDER BY ts_opened ASC)  as both
+        SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)  as both_cum, 
 
+        -- --both_count
+        -- COUNT(dp_roi) as both_count,
+        --winrate
+        -- SUM(case when dp_roi > 0 then 1 else 0 end)/COUNT(dp_roi) as winrate
+        -- WE DON'T wanna use COUNT(dp_roi) here because we need cum
+
+
+        -- winrate CUMULATIVE (wins_cum/both_sum)  -------------------------------------------
+        ROUND(
+
+            -- the positives
+            SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+        
+            / --divided by
+
+            -- both_sum
+            (
+            SUM(case when dp_roi < 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+            +
+            SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+            )
+        
+        ::float 
+        * 100 
+        ) as winrate_cum
 
     -- COUNT(dp_roi)                                                                     as total,
     --         SUM(case when dp_roi > 0 then 1 else 0 end)                               as wins,
@@ -47,3 +72,36 @@ ORDER by
     -- dp_pnlrealised DESC
     ts_opened DESC
    
+   
+-- SELECT
+--     ts_opened,
+--         -- winrate CUMULATIVE (wins_cum/both_sum)  -------------------------------------------
+--         ROUND(
+
+--             -- the positives
+--             SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+        
+--             / --divided by
+
+--             -- both_sum
+--             (
+--             SUM(case when dp_roi < 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+--             +
+--             SUM(case when dp_roi > 0 then 1 else 0 end) OVER (ORDER BY ts_opened ASC)
+--             )
+        
+--         ::float 
+--         * 100 
+--         ) as winrate_cum
+
+-- FROM
+--     tb_txsClosedPNL_eins
+-- WHERE
+--      ts_opened > '2022-12-17 21:50:00'
+-- AND
+--     vc_symbol = '100PEOPLEUSD'
+--     -- vc_symbol = 'SUSHIUSD'
+-- ORDER by
+-- 	-- vc_symbol,
+--     -- dp_pnlrealised DESC
+--     ts_opened DESC

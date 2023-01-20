@@ -17,16 +17,17 @@ print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-# f = open("SELECT.pgsql")            #dev ------------
-# f = open("SELECT_singleCoin.pgsql")   #dev ------------
-f = open("SELECT_secondaryCoins.pgsql") #prod -----------
+# f = open("SELECT.pgsql")                
+# f = open("SELECT_singleCoin.pgsql")     
+# f = open("SELECT_secondaryCoins.pgsql") 
+f = open("SELECT_topCoins.pgsql")         
 psSql_select = f.read()
 f.close()
 sql                   = psSql_select
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
-# ohlcv 10m 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+# ohlcv 10m 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 df_ohlcv_close10m = df_ohlcv.copy()\
                 .groupby('vc_coin')['dp_close']\
                 .resample('10min')\
@@ -247,8 +248,8 @@ def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
        thisStrat_bull = False
        thisStrat_bear = quad_short_rrrr
     if stratToUse == 'quad_long_rggg':
-       thisStrat_bull = False
-       thisStrat_bear = quad_long_rggg
+       thisStrat_bull = quad_long_rggg
+       thisStrat_bear = False
     if stratToUse == 'quad_short_grrr':
        thisStrat_bull = False
        thisStrat_bear = quad_short_grrr
@@ -280,9 +281,8 @@ ind_sushiTrio = vbt.IndicatorFactory(
 results = ind_sushiTrio.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        # stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr'],
-        # stratToUse = ['quad_long_rggg', 'quad_short_grrr'],
-        stratToUse = ['trio_long_ggg', 'trio_short_grr'],
+        stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
+        # stratToUse = ['trio_long_ggg', 'trio_short_grr'],
         # atrMultiplierTP = [2, 3, 4], #[2, 3, 4]
         # atrMultiplierSL = [1, 2, 3], #[1, 2, 3]
         param_product=True)

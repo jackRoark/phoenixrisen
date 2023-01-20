@@ -7,25 +7,25 @@ I first began populating this db.(-->why does that matter?) refer to coinsStartD
 */
 -- just to see the incomplete ones----------------------------------------------
 
-SELECT 
-    to_timestamp(in_spacetime/1000),
-    COUNT(in_spacetime)
-FROM
-    tb_ohlcv 
-WHERE
-	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-09-01 00:00:00.00-00') * 1000
-    AND 
-	vc_coin NOT IN ('100TRYB',
-        'CVC',
-        'BAND')
-GROUP BY
-    in_spacetime
-HAVING
-    COUNT(in_spacetime) < 143 -->it won't be this anymore
-ORDER BY
-    in_spacetime DESC
-LIMIT 500 ; 
+-- SELECT 
+--     to_timestamp(in_spacetime/1000),
+--     COUNT(in_spacetime)
+-- FROM
+--     tb_ohlcv 
+-- WHERE
+-- 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
+--         '2022-11-09 00:00:00.00-00') * 1000
+--     AND 
+-- 	vc_coin NOT IN ('100TRYB',
+--         'CVC',
+--         'BAND')
+-- GROUP BY
+--     in_spacetime
+-- HAVING
+--     COUNT(in_spacetime) < 143 -->it won't be this anymore
+-- ORDER BY
+--     in_spacetime DESC
+-- LIMIT 500 ; 
 
 -- first one is most recent date common to all coins----------------------------
 /*
@@ -162,7 +162,7 @@ ORDER BY
     WHERE
         in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
            -- '2022-11-01 00:00:00.00-00') * 1000
-            '2022-12-01 00:00:00.00-00') * 1000
+            '2022-11-09 00:00:00.00-00') * 1000
     AND 
 	vc_coin NOT IN ('100TRYB',
         'CVC',
