@@ -1,65 +1,65 @@
-Start Value         100.00000
-End Value           130.98275
-Total Return [%]     30.98275
-Win Rate [%]         80.00000
+Start Value         100.000000
+End Value           361.757275
+Total Return [%]    261.757275
+Win Rate [%]         54.166667
 
-[WINNER: ('trio_long_rgg', 'BAL')]
+[WINNER: ('trio_long_ggg', 8, 7, 'AR')]
 
-Start                         2022-11-14 00:00:00
-End                           2023-01-18 23:50:00
-Period                           66 days 00:00:00
-Start Value                                 100.0
-End Value                               130.98275
-Total Return [%]                         30.98275
-Benchmark Return [%]                    19.321395
-Max Gross Exposure [%]                      100.0
-Total Fees Paid                               0.0
-Max Drawdown [%]                         3.500003
-Max Drawdown Duration            23 days 16:00:00
-Total Trades                                   10
-Total Closed Trades                            10
-Total Open Trades                               0
-Open Trade PnL                                0.0
-Win Rate [%]                                 80.0
-Best Trade [%]                          19.322556
-Worst Trade [%]                         -1.634877
-Avg Winning Trade [%]                    3.989571
-Avg Losing Trade [%]                    -1.562472
-Avg Winning Trade Duration        0 days 08:32:30
-Avg Losing Trade Duration         0 days 23:55:00
-Profit Factor                            8.713486
-Expectancy                               3.098275
-Sharpe Ratio                             3.257154
-Calmar Ratio                            98.533137
-Omega Ratio                              1.383975
-Sortino Ratio                           12.516362
+Start                               2022-09-13 00:00:00
+End                                 2023-01-23 23:50:00
+Period                                133 days 00:00:00
+Start Value                                       100.0
+End Value                                    361.757275
+Total Return [%]                             261.757275
+Benchmark Return [%]                          94.071146
+Max Gross Exposure [%]                            100.0
+Total Fees Paid                                     0.0
+Max Drawdown [%]                              16.682479
+Max Drawdown Duration                  38 days 16:00:00
+Total Trades                                         24
+Total Closed Trades                                  24
+Total Open Trades                                     0
+Open Trade PnL                                      0.0
+Win Rate [%]                                  54.166667
+Best Trade [%]                               240.333333
+Worst Trade [%]                               -7.029478
+Avg Winning Trade [%]                         22.666848
+Avg Losing Trade [%]                          -4.164476
+Avg Winning Trade Duration    1 days 07:14:36.923076923
+Avg Losing Trade Duration     0 days 22:27:16.363636363
+Profit Factor                                   3.14443
+Expectancy                                    10.906553
+Sharpe Ratio                                   1.725838
+Calmar Ratio                                 198.291375
+Omega Ratio                                    1.483468
+Sortino Ratio                                  25.27249
 
 
 [WINNER] from TRADES.stats, not found above:
 
-First Trade Start     2022-11-17 07:40:00
-Last Trade End        2023-01-08 15:40:00
-Coverage                  4 days 20:10:00
+First Trade Start     2022-09-15 07:00:00
+Last Trade End        2023-01-20 21:00:00
+Coverage                 27 days 05:10:00
 Overlap Coverage          0 days 00:00:00
-Total Records                          10
-Total Long Trades                      10
+Total Records                          24
+Total Long Trades                      24
 Total Short Trades                      0
-Max Win Streak                          5
-Max Loss Streak                         2
-SQN                              1.526601
+Max Win Streak                          4
+Max Loss Streak                         4
+SQN                              1.128171
 
 
 [WINNER] from ORDERS.stats, not found above:
 
-Total Buy Orders     10.000000
-Total Sell Orders    10.000000
-Min Size             16.493366
-Max Size             24.055910
-Avg Size             20.993163
-Avg Buy Size         20.993163
-Avg Sell Size        20.993163
-Avg Buy Price         5.653500
-Avg Sell Price        5.830000
+Total Buy Orders     24.000000
+Total Sell Orders    24.000000
+Min Size             22.675737
+Max Size             52.750110
+Avg Size             35.668502
+Avg Buy Size         35.668502
+Avg Sell Size        35.668502
+Avg Buy Price         7.555208
+Avg Sell Price        7.907292
 Total Fees            0.000000
 Min Fees              0.000000
 Max Fees              0.000000
@@ -67,5 +67,5 @@ Avg Fees              0.000000
 Avg Buy Fees          0.000000
 Avg Sell Fees         0.000000
 
-start time:::2023-01-19 23:25:35.917028
-  end time:::2023-01-19 23:26:44.714521
+start time:::2023-01-25 09:19:21.065857
+  end time:::2023-01-25 09:21:51.838299

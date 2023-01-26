@@ -9,9 +9,9 @@ FROM
     tb_ohlcv 
 GROUP BY
     vc_coin
-HAVING
-	min(in_spacetime) < EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-06-16 14:00:00.00-00') * 1000 -- #established coins that have been here since at least 2022-05-30T09:10:00+00:00
+-- HAVING
+-- 	min(in_spacetime) < EXTRACT(EPOCH FROM TIMESTAMP 
+--         '2022-06-16 14:00:00.00-00') * 1000 -- #established coins that have been here since at least 2022-05-30T09:10:00+00:00
 ORDER BY
     dateFirstBar DESC,
     vc_coin 

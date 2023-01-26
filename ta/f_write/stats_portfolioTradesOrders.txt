@@ -1,60 +1,60 @@
 
 
-Start                               2022-11-14 00:00:00
-End                                 2023-01-18 23:50:00
-Period                                 66 days 00:00:00
-Start Value                                     43200.0
-End Value                                  43134.194221
-Total Return [%]                              -0.152328
-Benchmark Return [%]                          16.425089
-Max Gross Exposure [%]                        10.050817
+Start                               2022-09-13 00:00:00
+End                                 2023-01-23 23:50:00
+Period                                133 days 00:00:00
+Start Value                                    378000.0
+End Value                                  359830.86009
+Total Return [%]                              -4.806651
+Benchmark Return [%]                          -8.709857
+Max Gross Exposure [%]                        41.688461
 Total Fees Paid                                     0.0
-Max Drawdown [%]                               0.994902
-Max Drawdown Duration                  36 days 06:00:00
-Total Trades                                       5422
-Total Closed Trades                                5417
-Total Open Trades                                     5
-Open Trade PnL                                -0.888992
-Win Rate [%]                                  51.744508
-Best Trade [%]                                19.322556
-Worst Trade [%]                               -18.90971
-Avg Winning Trade [%]                          1.438284
-Avg Losing Trade [%]                          -1.566809
-Avg Winning Trade Duration    0 days 05:32:33.050303246
-Avg Losing Trade Duration     0 days 05:30:49.808722264
-Profit Factor                                  0.984154
-Expectancy                                    -0.011984
-Sharpe Ratio                                  -0.439495
-Calmar Ratio                                  -0.843821
-Omega Ratio                                    0.992896
-Sortino Ratio                                 -0.661282
+Max Drawdown [%]                               8.818772
+Max Drawdown Duration                 115 days 08:50:00
+Total Trades                                      98575
+Total Closed Trades                               98121
+Total Open Trades                                   454
+Open Trade PnL                              -141.173263
+Win Rate [%]                                  49.222898
+Best Trade [%]                               240.333333
+Worst Trade [%]                              -31.607335
+Avg Winning Trade [%]                          2.510771
+Avg Losing Trade [%]                          -2.803508
+Avg Winning Trade Duration    0 days 12:41:19.655472276
+Avg Losing Trade Duration     0 days 14:17:28.624129418
+Profit Factor                                  0.867331
+Expectancy                                    -0.183732
+Sharpe Ratio                                  -1.533461
+Calmar Ratio                                  -1.433849
+Omega Ratio                                    0.973861
+Sortino Ratio                                 -2.047455
 
 
 from TRADES.stats, not found above:
 
-First Trade Start     2022-11-18 00:10:00
-Last Trade End        2023-01-14 01:50:00
-Coverage                 64 days 09:30:00
-Overlap Coverage         63 days 00:10:00
-Total Records                        5422
-Total Long Trades                    2548
-Total Short Trades                   2874
-Max Win Streak                         11
-Max Loss Streak                        10
-SQN                             -0.481135
+First Trade Start     2022-09-14 21:40:00
+Last Trade End        2023-01-04 03:00:00
+Coverage                130 days 17:20:00
+Overlap Coverage        130 days 17:10:00
+Total Records                       98575
+Total Long Trades                   98575
+Total Short Trades                      0
+Max Win Streak                         19
+Max Loss Streak                        15
+SQN                            -16.557388
 
 
 from ORDERS.stats, not found above:
 
-Total Buy Orders      5421.000000
-Total Sell Orders     5418.000000
-Min Size                 0.004621
-Max Size             11958.227059
-Avg Size               497.784453
-Avg Buy Size           497.656469
-Avg Sell Size          497.912507
-Avg Buy Price          348.406674
-Avg Sell Price         348.405196
+Total Buy Orders     98575.000000
+Total Sell Orders    98121.000000
+Min Size                 0.003887
+Max Size             10863.329588
+Avg Size               344.968596
+Avg Buy Size           344.688277
+Avg Sell Size          345.250212
+Avg Buy Price          318.067030
+Avg Sell Price         319.491481
 Total Fees               0.000000
 Min Fees                 0.000000
 Max Fees                 0.000000
@@ -62,5 +62,5 @@ Avg Fees                 0.000000
 Avg Buy Fees             0.000000
 Avg Sell Fees            0.000000
 
-start time:::2023-01-19 23:25:35.917028
-  end time:::2023-01-19 23:26:43.452818
+start time:::2023-01-25 09:19:21.065857
+  end time:::2023-01-25 09:21:50.529249

@@ -6,27 +6,23 @@ for that date, so that we can begin getting starting with the following date
 I first began populating this db.(-->why does that matter?) refer to coinsStartDates.pgsql)
 */
 -- just to see the incomplete ones----------------------------------------------
-
--- SELECT 
---     to_timestamp(in_spacetime/1000),
---     COUNT(in_spacetime)
--- FROM
---     tb_ohlcv 
--- WHERE
--- 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
---         '2022-11-09 00:00:00.00-00') * 1000
---     AND 
--- 	vc_coin NOT IN ('100TRYB',
---         'CVC',
---         'BAND')
--- GROUP BY
---     in_spacetime
--- HAVING
---     COUNT(in_spacetime) < 143 -->it won't be this anymore
--- ORDER BY
---     in_spacetime DESC
--- LIMIT 500 ; 
-
+/*
+SELECT 
+    to_timestamp(in_spacetime/1000),
+    COUNT(in_spacetime)
+FROM
+    tb_ohlcv 
+WHERE
+	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
+        '2022-11-09 00:00:00.00-00') * 1000
+GROUP BY
+    in_spacetime
+HAVING
+    COUNT(in_spacetime) < 101 -->it won't be this anymore
+ORDER BY
+    in_spacetime DESC
+-- LIMIT 200 ; 
+*/
 -- first one is most recent date common to all coins----------------------------
 /*
 SELECT 
@@ -36,11 +32,11 @@ FROM
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-09 00:00:00.00-00') * 1000
     AND
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-12-20 23:55:00.00-00') * 1000
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-01-25 23:55:00.00-00') * 1000
 GROUP BY
     in_spacetime
 HAVING
-    COUNT(in_spacetime) < 143  -->it won't be this anymore
+    COUNT(in_spacetime) < 101  -->it won't be this anymore
 ORDER BY
     in_spacetime ASC
 LIMIT 1 ;
@@ -54,13 +50,13 @@ FROM
     tb_ohlcv 
 WHERE
 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-11-01 00:00:00.00-00') * 1000
+            '2022-09-13 00:00:00.00-00') * 1000
 GROUP BY
     in_spacetime
 HAVING
-    COUNT(in_spacetime) < 146  -->it won't be this anymore
+    COUNT(in_spacetime) < 101  -->it won't be this anymore
 ORDER BY
-    in_spacetime ASC
+    in_spacetime asc
 LIMIT 14 ;
 -- for klineLoog__execute_values.py --------------------------------------------
 SELECT 
@@ -70,7 +66,7 @@ FROM
 GROUP BY
     in_spacetime
 HAVING
-    COUNT(in_spacetime) < 129  -->it won't be this anymore
+    COUNT(in_spacetime) < 101  -->it won't be this anymore
 ORDER BY
     in_spacetime DESC
 LIMIT 1 ;
@@ -126,7 +122,7 @@ FROM
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-09 00:00:00.00-00') * 1000
     AND
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2022-11-30 23:55:00.00-00') * 1000
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-01-24 23:55:00.00-00') * 1000
 GROUP BY
     vc_coin    
 HAVING
@@ -154,23 +150,36 @@ ORDER BY
 --             -- '2022-11-01 00:00:00.00-00') * 1000
 --                 '2022-11-01 00:00:00.00-00') * 1000 as in_spacetime
 
-            
-    SELECT 
-        to_timestamp(in_spacetime/1000)
-    FROM
-        tb_ohlcv 
-    WHERE
-        in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
-           -- '2022-11-01 00:00:00.00-00') * 1000
-            '2022-11-09 00:00:00.00-00') * 1000
-    AND 
-	vc_coin NOT IN ('100TRYB',
-        'CVC',
-        'BAND')
-    GROUP BY
-        in_spacetime
-    HAVING
-        COUNT(in_spacetime) < 143  -->it won't be this anymore
-    ORDER BY
-        in_spacetime ASC
-    LIMIT 1 ;
+--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+--    which date doesn't have all 54 coins      
+SELECT 
+    to_timestamp(in_spacetime/1000) ts--,
+    -- COUNT(in_spacetime) ct
+FROM
+    tb_ohlcv 
+WHERE
+    in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
+        -- '2022-11-01 00:00:00.00-00') * 1000
+        '2022-09-13 00:00:00.00-00') * 1000
+AND 
+    vc_coin IN ('BTC','ETH','XRP','LINK','MANA','DOGE','LTC','SOL','BNB','CRV','ADA','100000SHIB','TRX','AUDIO','ZIL','AVAX','XTZ','LRC','NEO','MTL','ALPHA','SUSHI','100VET','DYDX','DOT','CHZ','WAVES','FIL','SAND','EOS','QNT','RUNE','AXS','KAVA','APT','ETC','THETA','IMX','OP','MATIC','CVX','LDO','APE','FLOW','FTM','COMP','CHR','100JASMY','UNI','100XEM','OCEAN','1000DENT','QTUM','ENS','AR','BAL','ALGO', 'ONE','NEAR','EGLD','GRT','ZEC','BCH','XMR','AAVE')
+AND --list_volatility_GT3p6  3333333333
+    vc_coin IN ('KSM','AAVE','ALPHA','IMX','MANA','SAND','CRV','AR','AVAX','FTM','KAVA','FIL','THETA','YGG','COMP','MTL','ZIL','LDO','XTZ','CVX','DYDX','GRT','WAVES','CHR','AXS','LTC','SOL','100JASMY','SUSHI','LRC','100000SHIB','MATIC','EGLD','NEAR','ZEC','APE','ONE','BAL','1000DENT','LINK','ETH','DOGE','ADA','ALGO','CHZ','100VET','ETC','BTC','AUDIO','XRP','NEO','RUNE','BNB','BCH','EOS','TRX')
+
+GROUP BY
+    in_spacetime
+HAVING
+    COUNT(in_spacetime) < 54  -->it won't be this anymore
+ORDER BY
+    -- ct ASC
+    ts
+LIMIT 1 ;
+
+SELECT 
+    to_timestamp((in_spacetime)/1000) ts, *
+FROM
+    tb_ohlcv 
+WHERE  
+    vc_coin LIKE '%SHIB'
+ORDER BY 
+    ts desc

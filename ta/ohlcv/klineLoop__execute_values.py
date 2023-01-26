@@ -51,13 +51,13 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0)
-str_startDate0 = '2023-01-19 00:00:00+00:00'          #||||||                                          
+str_startDate0 = '2023-01-26 00:00:00+00:00'          #||||||                                          
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epoch_endDate)
-str_endDate0 = '2022-12-29 23:55:00+00:00'
+str_endDate0 = '2022-09-13 23:55:00+00:00'
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000)     

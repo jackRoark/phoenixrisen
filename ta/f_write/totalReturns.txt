@@ -3,7 +3,7 @@
 
 see db tb_allParamsStats
 
-Start Value         43200.000000
-End Value           43134.194221
-Total Return [%]       -0.152328
-Win Rate [%]           51.744508
+Start Value         378000.000000
+End Value           359830.860090
+Total Return [%]        -4.806651
+Win Rate [%]            49.222898
