@@ -51,7 +51,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0)
-str_startDate0 = '2023-01-26 00:00:00+00:00'          #||||||                                          
+# str_startDate0 = '2023-01-03 00:00:00+00:00'          #||||||                                          
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
@@ -65,21 +65,62 @@ epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestam
 epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
 
 # coins to get ohlcv for =======================================================
-# all live...(comment out second list_liveSymbols)
-list_liveSymbols = fn_liveSymbols()
-# ...or custom
-list_liveSymbols = []
-f = open("ta/ohlcv/SELECT_coinListForKlineloop.pgsql")
-psSql_selectCoins = f.read()
-f.close()
-sql_coinList = psSql_selectCoins
-#tuples are returned, so turn into list and fix names
-cursor.execute(sql_coinList)
-tuples_coinsList = cursor.fetchall() 
-for tupleCoin in tuples_coinsList:
-    prefixed = tupleCoin[0].replace('10', 'u10')#1inch doesn't have a 'u'
-    suffixed = prefixed + 'USD'
-    list_liveSymbols.append(suffixed)
+# uncomment one:
+# coinsToGet = 'fromPhemexLive'
+coinsToGet = 'fromTb_ohlcvSelect'
+if coinsToGet == 'fromPhemexLive':
+    list_liveSymbols_0 = fn_liveSymbols()
+    # prolly add this to the function if it becomes frequent
+    # I had to add the u and the USD:
+    list_skipThese = [
+        'u1000LEVERUSD',
+        'u1000SPELLUSD',
+        'u100ROSEUSD',
+        'ALPHAUSD',
+        'FLMUSD',
+        'HNTUSD',
+        'LDOUSD',
+        'OPUSD',
+        'STGUSD',
+        'YFIIUSD',
+        'FOOTBALLUSD'
+        ]
+    list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin not in list_skipThese]
+    # list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin in list_onlyThese]
+    print(len(list_liveSymbols_0))
+    print(len(list_skipThese))
+    print(len(list_liveSymbols))
+    # quit()
+elif coinsToGet == 'fromTb_ohlcvSelect':
+    # must be in live and in select date range
+    list_liveSymbols_0 = fn_liveSymbols()
+    list_selectSymbols = []
+    f = open("ta/ohlcv/SELECT_coinListForKlineloop.pgsql")
+    psSql_selectCoins = f.read()
+    f.close()
+    sql_coinList = psSql_selectCoins
+    #tuples are returned, so turn into list and fix names
+    cursor.execute(sql_coinList)
+    tuples_coinsList = cursor.fetchall() 
+    for tupleCoin in tuples_coinsList:
+        prefixed = tupleCoin[0].replace('10', 'u10')#1inch doesn't have a 'u'
+        suffixed = prefixed + 'USD'
+        list_selectSymbols.append(suffixed)
+    list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin in list_selectSymbols]
+    print(len(list_liveSymbols_0))
+    print(len(list_selectSymbols))
+    print(len(list_liveSymbols))
+    list_discrep = [coin for coin in list_selectSymbols if coin not in list_liveSymbols]
+    print(list_discrep)
+    print('btc is being excluded because of the "u" but that''s ok ')
+    print('updating ALL coins in date range (not just most volatile and volume) and in live')
+    print('dates: auto start and auto end')
+    # quit()
+
+
+else:
+    print('error')
+    quit()
 
 # job desciption ===============================================================
 print("job desciption =================================================")

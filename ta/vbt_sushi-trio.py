@@ -281,10 +281,10 @@ ind_sushiTrio = vbt.IndicatorFactory(
 results = ind_sushiTrio.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        # stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
-        stratToUse = ['trio_long_ggg', 'quad_long_gggg'],
+        stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
+        # stratToUse = ['trio_long_ggg', 'quad_long_gggg'],
         atrMultiplierTP = [2, 3, 4, 5 ,6, 7, 8], #[2, 3, 4]
-        atrMultiplierSL = [7, 6, 5, 4, 3], #3, 3/1.26, 2]
+        atrMultiplierSL = [8, 7, 6, 5, 4, 3, 2], #3, 3/1.26, 2]
         param_product=True)
 
 # create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444

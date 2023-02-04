@@ -21,7 +21,7 @@ SELECT
     ROUND(SUM(case when dp_roi > 0 then 1 else 0 end) / COUNT(dp_roi)::numeric * 100, 2)-100 as negrate,
     min(ts_opened) min__ts_opened , max(ts_closed) min__ts_closed
 FROM
-    tb_txsClosedPNL
+    tb_txsClosedPNL_eins
 WHERE
     ts_opened > '2022-07-28'
     -- AND 

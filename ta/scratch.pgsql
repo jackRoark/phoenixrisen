@@ -10,7 +10,6 @@ SELECT
 FROM 
     tb_ta_220913_230123
 WHERE 
-    "Column" = '(''trio_long_ggg'', ''COMP'')'
-    -- "Column" LIKE '(''quad_long_gggg''%'
+    "Column" = '(''trio_long_ggg'', 3, 3.1, ''SUSHI'')'
 ORDER BY 
     inDate

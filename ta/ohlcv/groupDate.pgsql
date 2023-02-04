@@ -152,6 +152,7 @@ ORDER BY
 
 --vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 --    which date doesn't have all 54 coins      
+/*
 SELECT 
     to_timestamp(in_spacetime/1000) ts--,
     -- COUNT(in_spacetime) ct
@@ -160,7 +161,7 @@ FROM
 WHERE
     in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
         -- '2022-11-01 00:00:00.00-00') * 1000
-        '2022-09-13 00:00:00.00-00') * 1000
+        '2023-01-26 00:00:00.00-00') * 1000
 AND 
     vc_coin IN ('BTC','ETH','XRP','LINK','MANA','DOGE','LTC','SOL','BNB','CRV','ADA','100000SHIB','TRX','AUDIO','ZIL','AVAX','XTZ','LRC','NEO','MTL','ALPHA','SUSHI','100VET','DYDX','DOT','CHZ','WAVES','FIL','SAND','EOS','QNT','RUNE','AXS','KAVA','APT','ETC','THETA','IMX','OP','MATIC','CVX','LDO','APE','FLOW','FTM','COMP','CHR','100JASMY','UNI','100XEM','OCEAN','1000DENT','QTUM','ENS','AR','BAL','ALGO', 'ONE','NEAR','EGLD','GRT','ZEC','BCH','XMR','AAVE')
 AND --list_volatility_GT3p6  3333333333
@@ -174,12 +175,27 @@ ORDER BY
     -- ct ASC
     ts
 LIMIT 1 ;
-
+*/
+/*
+-- 2 days before most recent date
 SELECT 
-    to_timestamp((in_spacetime)/1000) ts, *
+    to_timestamp((in_spacetime)/1000) ts, vc_coin, 
+    -- epoch_seconds - 2 days
+    to_timestamp((in_spacetime)/1000-2*24*60*60) ts2
 FROM
-    tb_ohlcv 
-WHERE  
-    vc_coin LIKE '%SHIB'
+    tb_ohlcv e
+-- WHERE  
+--     vc_coin LIKE '%SHIB'
 ORDER BY 
     ts desc
+LIMIT 20
+*/
+-- 2 days before most recent date (just the one)
+
+SELECT 
+    to_timestamp((in_spacetime)/1000-2*24*60*60) ts
+FROM
+    tb_ohlcv 
+ORDER BY 
+    ts desc
+LIMIT 1

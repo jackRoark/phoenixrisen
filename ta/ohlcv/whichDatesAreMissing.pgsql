@@ -2,8 +2,8 @@
 
 SELECT * 
 FROM 
-    generate_series('2022-09-13 00:00'::timestamp,
-                    '2023-01-25 23:55', '5 minutes'
+    generate_series('2022-01-11 00:00'::timestamp,
+                    '2023-02-03 23:55', '5 minutes'
     ) as dates 
 WHERE
     dates NOT IN (
@@ -13,12 +13,12 @@ WHERE
                         tb_ohlcv 
                     WHERE
                         in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2022-09-13 00:00:00.00-00') * 1000
+                            '2022-01-11 00:00:00.00-00') * 1000
                         AND 
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-01-25 23:55:00.00-00') * 1000
+                            '2023-02-03 23:55:00.00-00') * 1000
                         AND 
-                        vc_coin = 'ETH'
+                        vc_coin = 'LTC'
                 )   
 ORDER BY 
     dates asc

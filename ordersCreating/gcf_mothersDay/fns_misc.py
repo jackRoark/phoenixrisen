@@ -187,6 +187,7 @@ def fn_liveSymbols(convertToCoinName=False):
             list_liveCoins.append(thisCoin)
     return list_liveCoins
 # print(fn_liveSymbols())
+# print(len(fn_liveSymbols()))
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505
 def fn_nameFromDate(dateString):

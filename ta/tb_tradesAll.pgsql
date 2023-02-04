@@ -1,4 +1,4 @@
-SELECT 
+sSELECT 
     "Column"                             strat
     -- ,"Direction"                         side
     ,ROUND("Size"::DECIMAL, 2)           size
@@ -8,7 +8,8 @@ SELECT
     -- ,LEFT("Exit Timestamp", 16)          exit
     ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
-    "tb_tradesALL"
+    -- "tb_tradesALL"
+    tb_ta_220913_230123
 WHERE 
 --     "Column" = '(''trio_long_ggg'', ''COMP'')'
     -- "Column" LIKE '(''quad_long_gggg''%'
@@ -31,7 +32,10 @@ WHERE
     -- "Column" = '(''trio_long_ggg'', 5, 5, ''COMP'')'--77.49
     -- "Column" = '(''trio_short_rrr'', 2, 7, ''COMP'')'--22.49
 
-    "Column" = '(''trio_long_ggg'', 4, 7, ''CVX'')'--77.49
+    -- "Column" = '(''quad_long_gggg'', 8, 7.1, ''AXS'')'
+    -- AND "PnL" < 200
+    -- quad_long_rggg	3.00	8.10	BAL	100.0	12	30.94
+    "Column" = '(''trio_long_ggg'', 3, 3.1, ''SUSHI'')'
     
 ORDER BY 
     inDate
