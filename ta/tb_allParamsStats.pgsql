@@ -27,8 +27,8 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- ,"Best Trade [%]", "Worst Trade [%]", "Avg Winning Trade [%]", "Avg Losing Trade [%]" 
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 
-,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
-, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
+-- ,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
+-- , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
 
  ,"Start" start
 ,substring("End" from 0 for position(' ' in "End")) end
@@ -38,12 +38,13 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- , EXTRACT(epoch FROM ("End" - "Start")/86400/30) numMonths_int
 -- , EXTRACT(epoch FROM ("End" - "Start"))/86400 / 4.5 "tradeEveryNdays"
 -- , "Period"
-, substring("Period" from 0 for position(' ' in "Period")) days
-, substring("Period" from 0 for position(' ' in "Period"))::int / "Total Trades" "tradeEveryNdays"
+-- , substring("Period" from 0 for position(' ' in "Period")) days
+-- , substring("Period" from 0 for position(' ' in "Period"))::int / "Total Trades" "tradeEveryNdays"
 --select distinct vc_coin 
--- FROM "tb_allParamsStats"
-FROM tb_aps_220913_230123
-WHERE 
+FROM "tb_allParamsStats"
+-- FROM tb_aps_220913_230123
+-- FROM tb_aps_220913_221109
+-- WHERE 
 --     "sn_atrMultiplierTP" = 8 AND  
 --     -- "sn_atrMultiplierSL" = 3.1 AND
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
@@ -51,8 +52,8 @@ WHERE
     -- "Total Trades"     > 30    AND 
     -- "Total Return [%]" > 30.00 AND
 -- -- WHERE
---     Left("sn_stratToUse", 10) = 'quad_short'
-  vc_coin = 'ALPHA'
+    -- Left("sn_stratToUse", 5) = 'quad_'
+--   vc_coin = 'ALPHA'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
@@ -75,14 +76,18 @@ AND table_name   = 'tb_allParamsStats'
 ; 
 */
 
-/* comment this one line to work
+/*
+-- copied to "test_created_tables.pgsql"
 --create *NEW* table tb_...       as *A COPY OF* table "tb_allParamsStats"
-CREATE TABLE tb_aps_220913_230123 AS TABLE "tb_allParamsStats";
-CREATE TABLE  tb_ta_220913_230123 AS TABLE "tb_tradesALL" 
-SELECT * FROM "tb_allParamsStats" LIMIT 5;
+CREATE TABLE tb_aps_220913_221109 AS TABLE "tb_allParamsStats";
+CREATE TABLE  tb_ta_220913_221109 AS TABLE "tb_tradesALL" ;
+SELECT "index",
+"sn_stratToUse",
+"sn_atrMultiplierTP",
+"sn_atrMultiplierSL" FROM "tb_allParamsStats" LIMIT 5;
 SELECT * FROM "tb_tradesALL"      LIMIT 5;
-SELECT * FROM  tb_aps_220913_230123 LIMIT 5;
-SELECT * FROM   tb_ta_220913_230123 LIMIT 5;
+SELECT * FROM  tb_aps_220913_221109 LIMIT 5;
+SELECT * FROM   tb_ta_220913_221109 LIMIT 5;
 DROP TABLE tb_aps_220913_230119;
 DROP TABLE tb_ta_220913_230123
 */

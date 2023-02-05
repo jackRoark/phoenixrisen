@@ -1,8 +1,5 @@
 SELECT 
     vc_coin 
-    -- ,
-    -- COUNT(*) as numBars 
-    -- 60/5*24*389 as supposedToBe, 
 FROM
     tb_ohlcv 
 GROUP BY

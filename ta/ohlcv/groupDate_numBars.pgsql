@@ -2,7 +2,7 @@ SELECT
     -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
     vc_coin ,
     COUNT(*) as numBars, 
-    60/5*24*249 as supposedToBe, 
+    60/5*24*144 as supposedToBe, 
     -- to_timestamp(max(in_spacetime)/1000) as maxTS,
     to_timestamp(min(in_spacetime)/1000) as minTS,
     to_timestamp(max(in_spacetime)/1000) as maxTS--,
@@ -11,7 +11,7 @@ FROM
     tb_ohlcv 
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-05-31 00:00:00.00-00') * 1000
+        '2022-09-13 00:00:00.00-00') * 1000
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
         '2023-02-03 23:55:00.00-00') * 1000
@@ -34,10 +34,10 @@ AND
 GROUP BY
     vc_coin    
 -- HAVING
---     60/5*24*249 <> COUNT(*)
+--     60/5*24*144 <> COUNT(*)
 ORDER BY
     mints asc,
-    maxts asc,
+    maxts DESC,
     numbars DESC,
     vc_coin asc
 
