@@ -27,8 +27,8 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- ,"Best Trade [%]", "Worst Trade [%]", "Avg Winning Trade [%]", "Avg Losing Trade [%]" 
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 
--- ,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
--- , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
+,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
+, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
 
  ,"Start" start
 ,substring("End" from 0 for position(' ' in "End")) end
@@ -41,9 +41,10 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- , substring("Period" from 0 for position(' ' in "Period")) days
 -- , substring("Period" from 0 for position(' ' in "Period"))::int / "Total Trades" "tradeEveryNdays"
 --select distinct vc_coin 
-FROM "tb_allParamsStats"
+-- FROM "tb_allParamsStats"
 -- FROM tb_aps_220913_230123
--- FROM tb_aps_220913_221109
+FROM tb_aps_220913_230203
+
 -- WHERE 
 --     "sn_atrMultiplierTP" = 8 AND  
 --     -- "sn_atrMultiplierSL" = 3.1 AND
@@ -53,7 +54,7 @@ FROM "tb_allParamsStats"
     -- "Total Return [%]" > 30.00 AND
 -- -- WHERE
     -- Left("sn_stratToUse", 5) = 'quad_'
---   vc_coin = 'ALPHA'
+--   vc_coin = 'KAVA'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
@@ -63,7 +64,7 @@ ORDER BY
     -- vc_coin,
     -- tp desc, sl desc 
     -- -- ,
-    -- winrate DESC,
+    winrate DESC,
     return DESC
     -- -- "tradeEveryNdays"
     -- tt DESC

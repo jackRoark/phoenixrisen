@@ -35,7 +35,7 @@ WHERE
     -- "Column" = '(''quad_long_gggg'', 8, 7.1, ''AXS'')'
     -- AND "PnL" < 200
     -- quad_long_gggg	6.00	6.10	CVX	70.8	25	74.49
-    "Column" = '(''quad_long_gggg'', 6, 6, ''CVX'')'
+    "Column" = '(''quad_long_rggg'', 2, 8, ''DYDX'')'
     -- SO 1490942
     -- SO 71437245 
 ORDER BY 
@@ -49,3 +49,6 @@ AND table_name   = 'tb_tradesALL'
 ; 
 */
 -- ;SELECT 'spacer'
+-- chart type: line
+-- data direction: vertical
+-- data type: point 

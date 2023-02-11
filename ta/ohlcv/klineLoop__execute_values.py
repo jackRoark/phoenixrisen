@@ -51,7 +51,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0)
-# str_startDate0 = '2023-01-03 00:00:00+00:00'          #||||||                                          
+str_startDate0 = '2022-05-31 00:00:00+00:00'          #||||||                                          
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
@@ -66,8 +66,8 @@ epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||
 
 # coins to get ohlcv for =======================================================
 # uncomment one:
-# coinsToGet = 'fromPhemexLive'
-coinsToGet = 'fromTb_ohlcvSelect'
+coinsToGet = 'fromPhemexLive'
+# coinsToGet = 'fromTb_ohlcvSelect'
 if coinsToGet == 'fromPhemexLive':
     list_liveSymbols_0 = fn_liveSymbols()
     # prolly add this to the function if it becomes frequent

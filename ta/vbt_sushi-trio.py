@@ -13,7 +13,6 @@ import datetime, time
 import talib 
 import config_ta
 from numba import njit, jit
-print("waiting...")
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1 coins *and* kline -1-1-1-1-1-1-1-1-1-1-1-1 -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
@@ -283,8 +282,7 @@ results = ind_sushiTrio.run(
         # force defaults by commenting below-------
         stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
         # stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr'],
-        # stratToUse = ['quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr']
-        # stratToUse = ['trio_long_ggg', 'quad_long_gggg'],
+        # stratToUse = ['quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
         atrMultiplierTP = [2, 3, 4, 5 ,6, 7, 8], #[2, 3, 4]
         atrMultiplierSL = [8, 7, 6, 5, 4, 3, 2], #3, 3/1.26, 2]
         param_product=True)
@@ -554,42 +552,24 @@ df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.c
 
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
-print('tb_ta_220913_230123')
 
+# csv to sql table (from csvToPostgres.py)======================================
+from sqlalchemy import create_engine
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine                = connection_SQLAlchemy
+tableNameOhnePrefix   = "220531_221022" # ||||||||||||||||||||||||||||||||
 
+filenameOhneExt_ta  = "tradesALL"
+fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
+tableName_ta        = "tb_ta_" + tableNameOhnePrefix
+df=pd.read_csv(fullPath_ta)
+df.to_sql(tableName_ta, engine, if_exists='replace')
 
+filenameOhneExt_aps = "allParamsStats"
+fullPath_aps        = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_aps + ".csv"
+tableName_aps       = "tb_aps_" + tableNameOhnePrefix
+df=pd.read_csv(fullPath_aps)
+df.to_sql(tableName_aps, engine, if_exists='replace')
 
-#### csv to sql table (from csvToPostgres.py)======================================
-#### currently only using for **trades** --------------------------------------------
-###from sqlalchemy import create_engine
-###connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-###engine = connection_SQLAlchemy
-#### winner------------
-#### filenameOhneExt = "trades"
-#### fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
-#### tableName = "tb_" + filenameOhneExt
-#### df=pd.read_csv(fullPath)
-#### df.to_sql(tableName, engine, if_exists='replace')
-#### all---------------
-###filenameOhneExt = "tradesALL"
-###fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
-###tableName = "tb_" + filenameOhneExt
-###df=pd.read_csv(fullPath)
-###df.to_sql(tableName, engine, if_exists='replace')
-###
-#### dataframe to sql table =======================================================
-#### currently only using for **allParamsStats** ----------------------------------
-###### dfToCreateTableWith = df_allParamsStats
-###### nameForTable       = "allParamsStats"
-###### tableName = "tb_" + nameForTable
-###### from sqlalchemy import create_engine
-###### connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-###### engine = connection_SQLAlchemy
-###### dfToCreateTableWith.to_sql(tableName, engine, if_exists='replace')
-###
-#### some columns are getting fucked--gotta do it like above
-###filenameOhneExt = "allParamsStats"
-###fullPath = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
-###tableName = "tb_" + filenameOhneExt
-###df=pd.read_csv(fullPath)
-###df.to_sql(tableName, engine, if_exists='replace')
+print(f'created tables {tableName_ta} and {tableName_aps} at {datetime.datetime.utcnow()}')
+

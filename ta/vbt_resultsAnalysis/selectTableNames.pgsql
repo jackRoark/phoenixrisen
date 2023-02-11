@@ -10,5 +10,5 @@ SELECT table_name
 
  ORDER BY 
     table_name
- LIMIT 100;
+
 
