@@ -3,12 +3,12 @@ SELECT
     ,ROUND("PnL"::DECIMAL, 2)            pnl
     ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
-    tb_ta_220913_230123
+    "tb_ta_220531_221022_inSample"
 WHERE   
     --trio_short_rrr	2.00	8.10	LTC	88.6	35	34.77	6.37
     -- quad_short_grrr	7.00	7.10	CHZ	85.7	14	57.15
     --trio_short_grr	6.00	5.00	AXS	70.8	70.4	24	27	50.45	59.25	3.02	2.83
-    "Column" = '(''trio_short_rrr'', 4, 7, ''CRV'')'
+    "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
 
 ORDER BY 
     inDate 
