@@ -8,8 +8,8 @@ SELECT
     ,LEFT("Exit Timestamp", 16)          exit
     ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
-    "tb_tradesALL"
-    -- tb_ta_220913_230123
+    -- "tb_tradesALL"
+    tb_ta_220531_221022
 WHERE 
 --     "Column" = '(''trio_long_ggg'', ''COMP'')'
     -- "Column" LIKE '(''quad_long_gggg''%'

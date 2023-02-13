@@ -15,9 +15,9 @@ SELECT
     ,TRUNC(t203."Profit Factor"::DECIMAL, 2) as pf_203
 
 FROM 
-    tb_aps_220913_230123 t123
+    "tb_aps_220531_221022_inSample" t123
 INNER JOIN
-    tb_aps_220913_230203 t203
+    tb_aps_221022_221127_oos t203
 ON
     t123."sn_stratToUse"      = t203."sn_stratToUse"
     AND
@@ -29,7 +29,7 @@ ON
 WHERE
     t123."Total Return [%]" < t203."Total Return [%]" 
 ORDER BY
-    vc_coin,  
+    -- vc_coin,  
     -- "sn_stratToUse" DESC ,
     -- "sn_atrMultiplierTP" ASC, 
     -- "sn_atrMultiplierSL" ASC,

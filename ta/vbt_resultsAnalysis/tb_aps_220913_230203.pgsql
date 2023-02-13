@@ -43,7 +43,7 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 --select distinct vc_coin 
 -- FROM "tb_allParamsStats"
 -- FROM tb_aps_220913_230123
-FROM tb_aps_220913_230203
+FROM tb_aps_220531_230203
 -- WHERE 
 --     "sn_atrMultiplierTP" = 8 AND  
 --     -- "sn_atrMultiplierSL" = 3.1 AND

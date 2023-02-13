@@ -42,16 +42,18 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- , substring("Period" from 0 for position(' ' in "Period"))::int / "Total Trades" "tradeEveryNdays"
 --select distinct vc_coin 
 -- FROM "tb_allParamsStats"
-FROM tb_aps_220531_230203
+FROM "tb_aps_220531_221022_inSample"
 WHERE 
---     "sn_atrMultiplierTP" = 8 AND  
---     -- "sn_atrMultiplierSL" = 3.1 AND
--- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
+-- --     "sn_atrMultiplierTP" = 8 AND  
+-- --     -- "sn_atrMultiplierSL" = 3.1 AND
+    "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  AND
     "Win Rate [%]"     >= 80.0 AND
-    "Total Trades"     >= 50   AND
-    "Total Return [%]" >= 40.00 
+    "Total Trades"     >= 30 AND
+    "Total Return [%]" >= 43.00
+    -- substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int < 20
+    
 -- -- WHERE
-    -- Left("sn_stratToUse", 5) = 'quad_'
+--     Left("sn_stratToUse", 5) = 'quad_'
 --     AND
 --   vc_coin = 'KAVA'
 ORDER BY
@@ -63,8 +65,8 @@ ORDER BY
     -- -- vc_coin,
     -- -- tp desc, sl desc 
     -- -- -- ,
-    -- winrate DESC,
-    return DESC
+    winrate DESC
+    -- return DESC
     -- -- "tradeEveryNdays"
     -- tt DESC
 -- LIMIT 140
@@ -91,3 +93,17 @@ SELECT * FROM   tb_ta_220913_221109 LIMIT 5;
 DROP TABLE tb_aps_220913_230119;
 DROP TABLE tb_ta_220913_230123
 */
+
+
+;
+SELECT "sn_stratToUse", COUNT("sn_stratToUse") as numOcc
+FROM "tb_aps_220531_221022_inSample"
+WHERE
+    "Win Rate [%]"     >= 70.0 AND
+    "Total Trades"     >= 30   AND
+    "Total Return [%]" >= 30.00 
+GROUP BY "sn_stratToUse"
+ORDER BY numOcc DESC
+;
+SELECT COUNT(*) FROM "tb_aps_220531_221022_inSample"
+ 

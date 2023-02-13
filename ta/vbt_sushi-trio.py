@@ -557,7 +557,7 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-tableNameOhnePrefix   = "220531_221022" # ||||||||||||||||||||||||||||||||
+tableNameOhnePrefix   = "230102_230207_oos" # ||||||||||||||||||||||||||||||||
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
@@ -572,4 +572,3 @@ df=pd.read_csv(fullPath_aps)
 df.to_sql(tableName_aps, engine, if_exists='replace')
 
 print(f'created tables {tableName_ta} and {tableName_aps} at {datetime.datetime.utcnow()}')
-

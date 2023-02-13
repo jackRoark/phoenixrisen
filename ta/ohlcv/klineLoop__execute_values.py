@@ -50,8 +50,8 @@ sql_getStartDate0 = psSql_selectStartDate
 cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
-# ...or manually (uncomment second str_startDate0)
-str_startDate0 = '2022-05-31 00:00:00+00:00'          #||||||                                          
+# ...or manually (uncomment second str_startDate0 below)
+# str_startDate0 = '2022-05-31 00:00:00+00:00'          #||||||                                     
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
@@ -71,8 +71,9 @@ coinsToGet = 'fromPhemexLive'
 if coinsToGet == 'fromPhemexLive':
     list_liveSymbols_0 = fn_liveSymbols()
     # prolly add this to the function if it becomes frequent
-    # I had to add the u and the USD:
-    list_skipThese = [
+    # I had to add the u and the USD to coins in these lists:
+    list_skipThese = []
+    list_onlyThese = [
         'u1000LEVERUSD',
         'u1000SPELLUSD',
         'u100ROSEUSD',
@@ -85,14 +86,16 @@ if coinsToGet == 'fromPhemexLive':
         'YFIIUSD',
         'FOOTBALLUSD'
         ]
+    # turn one off:
     list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin not in list_skipThese]
-    # list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin in list_onlyThese]
+    # list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin     in list_onlyThese]
     print(len(list_liveSymbols_0))
     print(len(list_skipThese))
+    print(len(list_onlyThese))
     print(len(list_liveSymbols))
     # quit()
 elif coinsToGet == 'fromTb_ohlcvSelect':
-    # must be in live and in select date range
+    # must be in live *and* in select date range
     list_liveSymbols_0 = fn_liveSymbols()
     list_selectSymbols = []
     f = open("ta/ohlcv/SELECT_coinListForKlineloop.pgsql")
@@ -137,9 +140,10 @@ for symbol in list_liveSymbols:
     coin = symbol.replace('USD', '').replace('u', '')
     print(
         f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv {counter}/{len(list_liveSymbols)}\n"
-        f"next coin/symbol {symbol}/{coin}, now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
+        f"next coin/symbol {coin}/{symbol}, now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
         )
     # fetch, then insert, a batch for every 2000-line batch (10k-mins-worth)============================================
+    counterB = 1
     while ep_startDate < ep_endDate:# and counter < 5
         # (fetch) kline variables```````````````````````````````````````````````
         # symbol    = thisSymbol
@@ -149,7 +153,7 @@ for symbol in list_liveSymbols:
                               # which is 10k min * 60 sec * 1000 milli = 
         params = {}
         print(f"\n"  
-              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
               f"    fetch start:{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
               f"    fetch end  :{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
@@ -185,10 +189,11 @@ for symbol in list_liveSymbols:
         # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms); that's what we're adding
         linesToAdd = numberOfKlines * 5 * 60 * 1000
         ep_startDate = ep_startDate + linesToAdd
-        print(f"    waiting 7s, then next try will be (if ep_startDate < ep_endDate):\n"
+        print(f"    waiting 6s, then next try will be (if ep_startDate < ep_endDate):\n"
               f"    ep_startDate::{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
               f"    ep_endDate::::{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        sleep(7)
+        sleep(6)
+        counterB += 1
     counter += 1
 
 

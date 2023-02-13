@@ -5,10 +5,14 @@ SELECT table_name
 --    AND table_type='BASE TABLE'
  AND 
  table_name LIKE '%tb_aps%'
+--  table_name LIKE '%_inSample'
  OR
  table_name LIKE '%tb_ta%'
+--  table_name LIKE '%_oos'
 
  ORDER BY 
     table_name
 
 
+-- ALTER TABLE  tb_ta_220531_221022 
+-- RENAME TO   "tb_ta_220531_221022_inSample"
