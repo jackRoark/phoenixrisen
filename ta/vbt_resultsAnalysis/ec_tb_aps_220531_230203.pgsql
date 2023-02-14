@@ -1,3 +1,4 @@
+-- renaming from ec_tb_aps_220531_230203.pgsql to tb_ta_220531_221022_inSample
 SELECT 
     "Entry Timestamp"        inDate
     ,ROUND("PnL"::DECIMAL, 2)            pnl
@@ -16,4 +17,4 @@ ORDER BY
 
 -- chart type: line
 -- data direction: vertical
--- data type: point 
+-- data type: point
