@@ -1,4 +1,4 @@
--- DROP TABLE "tb_allParamsStats"
+-- renaming from tb_aps_220531_230203.pgsql to tb_aps_220531_221022_inSample.pgsql
 SELECT 
 "sn_stratToUse",
 ROUND("sn_atrMultiplierTP"::DECIMAL, 2) TP,
