@@ -28,7 +28,7 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 
 ,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
-, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
+, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int "ddDays"
 
  ,"Start" start
 ,substring("End" from 0 for position(' ' in "End")) end
@@ -44,12 +44,13 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- FROM "tb_allParamsStats"
 FROM "tb_aps_220531_221022_inSample"
 WHERE 
--- --     "sn_atrMultiplierTP" = 8 AND  
--- --     -- "sn_atrMultiplierSL" = 3.1 AND
-    "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  AND
+--     "sn_atrMultiplierTP" = 2 AND  
+--     "sn_atrMultiplierSL" = 8 AND
+    -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
+
     "Win Rate [%]"     >= 80.0 AND
     "Total Trades"     >= 30 AND
-    "Total Return [%]" >= 43.00
+    "Total Return [%]" >= 33.00
     -- substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int < 20
     
 -- -- WHERE
@@ -66,6 +67,8 @@ ORDER BY
     -- -- tp desc, sl desc 
     -- -- -- ,
     winrate DESC
+    -- "ddDays" ,
+    -- "ddMax" 
     -- return DESC
     -- -- "tradeEveryNdays"
     -- tt DESC
@@ -99,9 +102,9 @@ DROP TABLE tb_ta_220913_230123
 SELECT "sn_stratToUse", COUNT("sn_stratToUse") as numOcc
 FROM "tb_aps_220531_221022_inSample"
 WHERE
-    "Win Rate [%]"     >= 70.0 AND
-    "Total Trades"     >= 30   AND
-    "Total Return [%]" >= 30.00 
+    "Win Rate [%]"     >= 80.0 AND
+    "Total Trades"     >= 30 AND
+    "Total Return [%]" >= 43.00
 GROUP BY "sn_stratToUse"
 ORDER BY numOcc DESC
 ;

@@ -28,7 +28,7 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- ,"Avg Winning Trade Duration", "Avg Losing Trade Duration"
 
 ,TRUNC("Max Drawdown [%]"::DECIMAL, 2) as "ddMax"
-, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
+, substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int "ddDays"
 
  ,"Start" start
 ,substring("End" from 0 for position(' ' in "End")) end
@@ -44,27 +44,32 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- FROM "tb_allParamsStats"
 FROM "tb_aps_221022_221127_oos"
 WHERE 
--- --     "sn_atrMultiplierTP" = 8 AND  
--- --     -- "sn_atrMultiplierSL" = 3.1 AND
--- -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
---     "Win Rate [%]"     >= 70.0 AND
---     "Total Trades"     >= 30   AND
---     "Total Return [%]" >= 30.00 
-    -- Left("sn_stratToUse", 5) = 'quad_'
+    "sn_atrMultiplierTP" = 2 AND
+-- -- --     -- "sn_atrMultiplierSL" = 3.1 AND
+-- -- -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
+    "Win Rate [%]"     >= 70.0 
+-- --     "Total Trades"     >= 30   AND
+-- --     "Total Return [%]" >= 30.00 
+--     -- Left("sn_stratToUse", 5) = 'quad_'
+--     "sn_stratToUse" = 'trio_short_grr'
 --     AND
-  vc_coin = 'MTL'
+--   vc_coin = 'MTL'
 ORDER BY
-    winrate DESC,
-    -- vc_coin, 
-    -- "sn_stratToUse" DESC ,
-    -- "sn_atrMultiplierTP" DESC, 
-    -- "sn_atrMultiplierSL" DESC,
-    -- -- "Profit Factor" DESC,
-    -- -- vc_coin,
-    -- -- tp desc, sl desc 
-    -- -- -- ,
-    tt DESC,
-    return DESC
+    "ddDays" ,
+    "tt" dESC, 
+    return
+    -- winrate DESC,
+    -- -- vc_coin, 
+    -- -- "sn_stratToUse" DESC ,
+    -- -- "sn_atrMultiplierTP" DESC, 
+    -- -- "sn_atrMultiplierSL" DESC,
+    -- -- -- "Profit Factor" DESC,
+    -- -- -- vc_coin,
+    -- -- -- tp desc, sl desc 
+    -- -- -- -- ,
+    -- "ddDays"
+    -- tt DESC,
+    -- return DESC
     -- -- "tradeEveryNdays"
 -- LIMIT 140
 /*

@@ -6,14 +6,16 @@ SELECT
     ROUND("Total Return [%]"::DECIMAL, 2) tt 
     -- COUNT("Total Return [%]") as "numOcc"
 FROM 
-    "tb_aps_220531_221022_inSample"
+    "tb_aps_220811_230102_inSample"
 WHERE
-    Left("sn_stratToUse", 5) = 'trio_'
+    -- Left("sn_stratToUse", 5) = 'quad_'
+    -- AND
+  vc_coin <> 'AR'
 GROUP BY 
     "Total Return [%]"
 ORDER BY
     -- "numOcc" DESC
-    "Total Return [%]" asc
+    "Total Return [%]" desc
 
 -- chart type: bar
 -- data direction: vertical

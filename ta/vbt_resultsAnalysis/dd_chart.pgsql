@@ -7,7 +7,7 @@ FROM
 WHERE   
     --trio_short_rrr	2.00	8.10	LTC	88.6	35	34.77	6.37
     -- quad_short_grrr	7.00	7.10	CHZ	85.7	14	57.15
-    "Column" = '(''trio_long_ggg'', 2, 7, ''KAVA'')'
+    "Column" = '(''trio_short_grr'', 8, 4, ''AXS'')'
 
 ORDER BY 
     inDate 

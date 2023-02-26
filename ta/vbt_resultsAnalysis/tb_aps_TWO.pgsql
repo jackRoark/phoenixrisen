@@ -1,33 +1,37 @@
 -- DROP TABLE "tb_allParamsStats"
 SELECT 
-    t123."sn_stratToUse",
-    ROUND(t123."sn_atrMultiplierTP"::DECIMAL, 2) TP,
-    ROUND(t123."sn_atrMultiplierSL"::DECIMAL, 2) SL,
-     t123."vc_coin" 
+    t_is."sn_stratToUse",
+    ROUND(t_is."sn_atrMultiplierTP"::DECIMAL, 2) TP,
+    ROUND(t_is."sn_atrMultiplierSL"::DECIMAL, 2) SL,
+     t_is."vc_coin" 
 
-    ,ROUND(t123."Win Rate [%]"::DECIMAL, 1) as winrate_129
-    ,ROUND(t203."Win Rate [%]"::DECIMAL, 1) as winrate_203
-    ,t123."Total Trades" tt1-- totalTrades
-    ,t203."Total Trades" tt2-- totalTrades
-    ,ROUND(t123."Total Return [%]"::DECIMAL, 2) as return_129
-    ,ROUND(t203."Total Return [%]"::DECIMAL, 2) as return_203
-    ,TRUNC(t123."Profit Factor"::DECIMAL, 2) as pf_129
-    ,TRUNC(t203."Profit Factor"::DECIMAL, 2) as pf_203
+    ,ROUND(t_is."Win Rate [%]"::DECIMAL, 1) as winrate_129
+    ,ROUND(t_oos."Win Rate [%]"::DECIMAL, 1) as winrate_203
+    ,t_is."Total Trades" tt1-- totalTrades
+    ,t_oos."Total Trades" tt2-- totalTrades
+    ,ROUND(t_is."Total Return [%]"::DECIMAL, 2) as return_129
+    ,ROUND(t_oos."Total Return [%]"::DECIMAL, 2) as return_203
+    ,TRUNC(t_is."Profit Factor"::DECIMAL, 2) as pf_129
+    ,TRUNC(t_oos."Profit Factor"::DECIMAL, 2) as pf_203
 
 FROM 
-    "tb_aps_220531_221022_inSample" t123
+    "tb_aps_220531_221022_inSample" t_is
 INNER JOIN
-    tb_aps_221022_221127_oos t203
+    tb_aps_221022_221127_oos t_oos
 ON
-    t123."sn_stratToUse"      = t203."sn_stratToUse"
+    t_is."sn_stratToUse"      = t_oos."sn_stratToUse"
     AND
-    t123."sn_atrMultiplierTP" = t203."sn_atrMultiplierTP"
+    t_is."sn_atrMultiplierTP" = t_oos."sn_atrMultiplierTP"
     AND
-    t123."sn_atrMultiplierSL" = t203."sn_atrMultiplierSL"
+    t_is."sn_atrMultiplierSL" = t_oos."sn_atrMultiplierSL"
     AND
-    t123."vc_coin"            = t203."vc_coin"
+    t_is."vc_coin"            = t_oos."vc_coin"
 WHERE
-    t123."Total Return [%]" < t203."Total Return [%]" 
+    -- t_is."Total Return [%]" < t_oos."Total Return [%]" 
+    
+    t_is."Win Rate [%]"     >= 80.0 AND
+    t_is."Total Trades"     >= 30 AND
+    t_is."Total Return [%]" >= 33.00
 ORDER BY
     -- vc_coin,  
     -- "sn_stratToUse" DESC ,
@@ -37,5 +41,5 @@ ORDER BY
     -- vc_coin,
     -- tp desc, sl desc 
     -- -- ,
-    -- winrate DESC,
-    return_129 DESC
+    t_oos."Win Rate [%]" DESC
+    -- return_129 DESC

@@ -9,7 +9,7 @@ SELECT
     ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
     -- "tb_tradesALL"
-    tb_ta_220531_221022
+    tb_ta_220531_230203
 WHERE 
 --     "Column" = '(''trio_long_ggg'', ''COMP'')'
     -- "Column" LIKE '(''quad_long_gggg''%'
@@ -35,7 +35,7 @@ WHERE
     -- "Column" = '(''quad_long_gggg'', 8, 7.1, ''AXS'')'
     -- AND "PnL" < 200
     -- quad_long_gggg	6.00	6.10	CVX	70.8	25	74.49
-    "Column" = '(''quad_long_rggg'', 2, 8, ''DYDX'')'
+    "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
     -- SO 1490942
     -- SO 71437245 
 ORDER BY 
