@@ -280,10 +280,10 @@ ind_sushiTrio = vbt.IndicatorFactory(
 results = ind_sushiTrio.run(
         close = df_ohlcv_close10m, 
         # force defaults by commenting below-------
-        # stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
-        stratToUse = [ 'quad_long_gggg', 'quad_short_grrr', 'quad_short_rrrr', 'trio_short_rrr'],
-        atrMultiplierTP = [2, 3, 4, 8], #[2, 3, 4, 5 ,6, 7, 8]
-        atrMultiplierSL = [4, 5, 6, 7, 8], #[8, 7, 6, 5, 4, 3, 2]
+        stratToUse = ['trio_long_rgg', 'trio_long_ggg', 'trio_short_grr', 'trio_short_rrr', 'quad_long_gggg', 'quad_short_rrrr', 'quad_long_rggg', 'quad_short_grrr'],
+        # stratToUse = [ 'quad_long_gggg', 'quad_short_grrr', 'quad_short_rrrr', 'trio_short_rrr'],
+        atrMultiplierTP = [2, 3, 4, 5 ,6, 7, 8], #[2, 3, 4, 5 ,6, 7, 8]
+        atrMultiplierSL = [8, 7, 6, 5, 4, 3, 2], #[8, 7, 6, 5, 4, 3, 2]
         param_product=True)
 
 # create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
@@ -387,87 +387,87 @@ pf = vbt.Portfolio.from_signals(
         adjust_tp_func_nb=adjust_tp_func_nb,
         adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
         )         
-# quit()
-# pf parameters and metrics 66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
-# ====(parameters on ALL metrics is under "lists" below)========================
-# all parameters on a specific metric, sorted/grouped by params, 
-totalReturns = pf.total_return()
-# then sorted by metric DESC
-# totalReturns_sorted = totalReturns.sort_values(ascending=False)
-# write both to "totalReturns.txt" total first, then append...
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "w")
-f.write("**total_return** on all parameters combinations for all coins\n"
-        "(then sorted DESC afterwards)\n\n" +
-        # str(totalReturns) + "\n\n" + 
-        # str(totalReturns_sorted) +  "\n\n" + 
-        "see db tb_allParamsStats" 
-        )
-f.close()
-#see bottom, "# lists:..."
-
-# ...metrics (just 4) on ALL coins together for a summary
-str_metricsStatsPortfolio = pf.stats(metrics=[
-                        'start_value', 
-                        'end_value' ,
-                        'total_return' ,
-                        'win_rate'
-                        ], group_by=True).to_string()
-# append to above file
-f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "a")  # append mode
-f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
-f_metrics1.close()
-
-# pf stats (portfolio/trades/orders)============================================
-#region: foo
-stats_portfolio = pf.stats(group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "w")
-f.write("\n\n" + stats_portfolio)
-f.close()
-# intead of stats again for trades, just get metrics for
-# the ones not found in stats for portfolio above             
-stats_trades = pf.trades.stats(group_by=True)  
-# print(stats_trades)
-str_metricsStatsTrades = pf.trades.stats(metrics=[
-                    'first_trade_start',
-                    'last_trade_end',
-                    'coverage',
-                    'overlap_coverage',
-                    'total_records',
-                    'total_long_trades',
-                    'total_short_trades',
-                    'winning_streak',
-                    'losing_streak',
-                    'sqn'
-                    ], group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
-f.write("\n\n\nfrom TRADES.stats, not found above:\n\n" + str_metricsStatsTrades)
-f.close()
-# and the same goes for orders
-str_metricsStatsOrders = pf.orders.stats(metrics=[
-                    'total_buy_orders',
-                    'total_sell_orders',
-                    'min_size',
-                    'max_size',
-                    'avg_size',
-                    'avg_buy_size',
-                    'avg_sell_size',
-                    'avg_buy_price',
-                    'avg_sell_price',
-                    'total_fees',
-                    'min_fees',
-                    'max_fees',
-                    'avg_fees',
-                    'avg_buy_fees',
-                    'avg_sell_fees'
-                    ], group_by=True).to_string()
-f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
-f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" + 
-        str_metricsStatsOrders +  "\n\n" + 
-        "start time:::" + str(timeStart) + "\n" +
-        "  end time:::" + str(datetime.datetime.utcnow()))
-f.close()
-#endregion
-#### 
+##### # quit()
+##### # pf parameters and metrics 66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
+##### # ====(parameters on ALL metrics is under "lists" below)========================
+##### # all parameters on a specific metric, sorted/grouped by params, 
+##### totalReturns = pf.total_return()
+##### # then sorted by metric DESC
+##### # totalReturns_sorted = totalReturns.sort_values(ascending=False)
+##### # write both to "totalReturns.txt" total first, then append...
+##### f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "w")
+##### f.write("**total_return** on all parameters combinations for all coins\n"
+#####         "(then sorted DESC afterwards)\n\n" +
+#####         # str(totalReturns) + "\n\n" + 
+#####         # str(totalReturns_sorted) +  "\n\n" + 
+#####         "see db tb_allParamsStats" 
+#####         )
+##### f.close()
+##### #see bottom, "# lists:..."
+##### 
+##### # ...metrics (just 4) on ALL coins together for a summary
+##### str_metricsStatsPortfolio = pf.stats(metrics=[
+#####                         'start_value', 
+#####                         'end_value' ,
+#####                         'total_return' ,
+#####                         'win_rate'
+#####                         ], group_by=True).to_string()
+##### # append to above file
+##### f_metrics1 = open("D:/_/gitRepos/phoenixRisen/ta/f_write/totalReturns.txt", "a")  # append mode
+##### f_metrics1.write("\n\n" + str_metricsStatsPortfolio)
+##### f_metrics1.close()
+##### 
+##### # pf stats (portfolio/trades/orders)============================================
+##### #region: foo
+##### stats_portfolio = pf.stats(group_by=True).to_string()
+##### f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "w")
+##### f.write("\n\n" + stats_portfolio)
+##### f.close()
+##### # intead of stats again for trades, just get metrics for
+##### # the ones not found in stats for portfolio above             
+##### stats_trades = pf.trades.stats(group_by=True)  
+##### # print(stats_trades)
+##### str_metricsStatsTrades = pf.trades.stats(metrics=[
+#####                     'first_trade_start',
+#####                     'last_trade_end',
+#####                     'coverage',
+#####                     'overlap_coverage',
+#####                     'total_records',
+#####                     'total_long_trades',
+#####                     'total_short_trades',
+#####                     'winning_streak',
+#####                     'losing_streak',
+#####                     'sqn'
+#####                     ], group_by=True).to_string()
+##### f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
+##### f.write("\n\n\nfrom TRADES.stats, not found above:\n\n" + str_metricsStatsTrades)
+##### f.close()
+##### # and the same goes for orders
+##### str_metricsStatsOrders = pf.orders.stats(metrics=[
+#####                     'total_buy_orders',
+#####                     'total_sell_orders',
+#####                     'min_size',
+#####                     'max_size',
+#####                     'avg_size',
+#####                     'avg_buy_size',
+#####                     'avg_sell_size',
+#####                     'avg_buy_price',
+#####                     'avg_sell_price',
+#####                     'total_fees',
+#####                     'min_fees',
+#####                     'max_fees',
+#####                     'avg_fees',
+#####                     'avg_buy_fees',
+#####                     'avg_sell_fees'
+#####                     ], group_by=True).to_string()
+##### f = open("D:/_/gitRepos/phoenixRisen/ta/f_write/stats_portfolioTradesOrders.txt", "a")  # append mode
+##### f.write("\n\n\nfrom ORDERS.stats, not found above:\n\n" + 
+#####         str_metricsStatsOrders +  "\n\n" + 
+#####         "start time:::" + str(timeStart) + "\n" +
+#####         "  end time:::" + str(datetime.datetime.utcnow()))
+##### f.close()
+##### #endregion
+##### #### 
 #### # pf stats (portfolio/trades/orders)=====**** WINNER only ****==================
 #### # and the winner is:
 #### indexOfMax = totalReturns.idxmax()
@@ -556,7 +556,7 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-tableNameOhnePrefix   = "221109_230301_preLive_onlyRelevantParams" # ||||||||||||||||||||||||||||||||
+tableNameOhnePrefix   = "221109_230301_preLive_allParams" # ||||||||||||||||||||||||||||||||
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"

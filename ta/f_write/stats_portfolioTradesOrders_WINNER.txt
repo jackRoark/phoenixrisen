@@ -1,8 +1,13 @@
+
+NOT USED
+
+
+
 Start Value         100.000000
 End Value           427.430317
 Total Return [%]    327.430317
 Win Rate [%]         47.727273
-
+n
 [WINNER: ('trio_long_rgg', 8, 5, 'AR')]
 
 Start                               2022-05-31 00:00:00

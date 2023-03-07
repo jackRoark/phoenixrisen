@@ -42,17 +42,17 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 -- , substring("Period" from 0 for position(' ' in "Period"))::int / "Total Trades" "tradeEveryNdays"
 --select distinct vc_coin 
 -- FROM "tb_allParamsStats"
-FROM "tb_aps_220706_221127_inSample"
+FROM "tb_aps_220916_230207_inSample"
 WHERE 1=1
 -- --     "sn_atrMultiplierTP" = 8 AND  
 -- --     -- "sn_atrMultiplierSL" = 3.1 AND
     -- "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  AND
     -- AND "Win Rate [%]" >= 80.0 
-    -- AND "Total Trades" >= 19
+    AND "Total Trades" >= 19
     -- AND "Total Return [%]" >= 70.00
     -- substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int < 20
     AND Left("sn_stratToUse", 5) = 'quad_'
-    -- AND vc_coin = 'COMP'
+    -- AND vc_coin = 'ETC'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,

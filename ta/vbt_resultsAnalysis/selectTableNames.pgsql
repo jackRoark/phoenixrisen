@@ -7,6 +7,8 @@ SELECT table_name
  (
  table_name LIKE '%tb_aps%'
 --  table_name LIKE '%_inSample'
+--  table_name LIKE '%_preLive%'
+
  OR
  table_name LIKE '%tb_ta%'
 --  table_name LIKE '%_oos'

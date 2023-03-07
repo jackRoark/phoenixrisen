@@ -49,22 +49,22 @@ WHERE
     -- "sn_atrMultiplierSL" = 3 AND
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
     "Win Rate [%]"     >= 67.0 AND
-    "Total Trades"     > 53 AND     
+    "Total Trades"     > 53      
     -- "Total Return [%]" > 60.00 
 -- -- WHERE
-    Left("sn_stratToUse", 5) = 'quad_'
+    -- Left("sn_stratToUse", 5) = 'quad_'
 --   vc_coin = 'THETA'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
     -- "sn_atrMultiplierTP" ASC, 
     -- "sn_atrMultiplierSL" ASC,
-    "Profit Factor" DESC
+    -- "Profit Factor" DESC
     -- vc_coin,
     -- tp desc, sl desc 
     -- -- ,
-    -- winrate DESC
-    -- return DESC
+    winrate DESC,
+    return DESC
     -- -- "tradeEveryNdays"
     -- tt DESC
 -- LIMIT 140

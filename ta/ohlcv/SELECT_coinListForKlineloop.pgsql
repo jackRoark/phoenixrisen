@@ -1,3 +1,4 @@
+see list_coins_liveDataAvailTurnovVolat.py
 -- coin list for klineloop in klineLoop__execute_values.py 
 
 -- from:

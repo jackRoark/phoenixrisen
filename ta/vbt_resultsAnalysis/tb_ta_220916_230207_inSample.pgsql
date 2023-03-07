@@ -9,7 +9,18 @@ WHERE
     --trio_short_rrr	2.00	8.10	LTC	88.6	35	34.77	6.37
     -- quad_short_grrr	7.00	7.10	CHZ	85.7	14	57.15
     --trio_short_grr	6.00	5.00	AXS	70.8	70.4	24	27	50.45	59.25	3.02	2.83
-    "Column" = '(''trio_short_grr'', 2, 8, ''THETA'')'
+    -- "Column" = '(''trio_short_grr'', 2, 8, ''THETA'')'
+
+    -- "Column" = '(''quad_long_gggg'', 2, 8, ''AXS'')'
+    -- "Column" = '(''quad_short_grrr'', 3, 7, ''ETC'')'
+    -- "Column" = '(''quad_short_rrrr'', 2, 5, ''KAVA'')'
+    -- "Column" = '(''quad_short_rrrr'', 2, 7, ''FIL'')'
+    -- "Column" = '(''quad_short_rrrr'', 2, 7, ''KAVA'')'
+    -- "Column" = '(''quad_short_rrrr'', 3, 4, ''KAVA'')'
+    "Column" = '(''quad_short_rrrr'', 8, 8, ''COMP'')'
+    -- "Column" = '(''quad_short_rrrr'', 4, 6, ''COMP'')'
+    -- "Column" = '(''trio_short_rrr'', 2, 7, ''ZEC'')'
+    -- "Column" = '(''trio_short_rrr'', 2, 6, ''CRV'')'
 
 ORDER BY 
     inDate 
