@@ -4,8 +4,6 @@ import config_ta
 import pandas as pd
 import psycopg2
 import psycopg2.extras #for dict cursor
-from psycopg2 import sql
-import plotly.graph_objects as go
 
 connection = psycopg2.connect(
     user     = config_ta.DB_USER,
@@ -14,8 +12,7 @@ connection = psycopg2.connect(
     port     = config_ta.DB_PORT,
     database = config_ta.DB_NAME
 )
-cursor = connection.cursor()
-# cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
+cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
 
 # cursor.execute("""
 #     INSERT INTO tb_kleintest(
@@ -25,10 +22,9 @@ cursor = connection.cursor()
 #     )
 #     """, (kline[0]/1000, symbol, kline[1], kline[2]) )
 
-winrate = 50
-tt = 50
-
-query = sql.SQL("""
+winrate = "50"
+tt = "50"
+cursor.execute("""
     SELECT 
         "sn_stratToUse",
         ROUND("sn_atrMultiplierTP"::DECIMAL, 2) TP,
@@ -44,22 +40,18 @@ query = sql.SQL("""
         ,substring("End" from 0 for position(' ' in "End")) end
     FROM "tb_aps_220811_230102_inSample"
     WHERE 1=1
-        AND "Win Rate [%]" >=  %s
+        AND "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  
+        AND "Win Rate [%]" >= """ + 
+        winrate 
+        +  """
+        AND "Total Trades" >= """ + 
+        tt 
+        +  """
     ORDER BY
         return DESC
-    """)
-
-cursor.execute(query, (50,))
-num_days = 50
-# cursor.execute("""
-#         SELECT COUNT(*) AS num_mentions, symbol
-#         FROM mention JOIN stock ON stock.id = mention.stock_id
-#         WHERE date(dt) > current_date - interval '%s day'
-#         GROUP BY stock_id, symbol   
-#         HAVING COUNT(symbol) > 10
-#         ORDER BY num_mentions DESC
-#     """, (num_days,))
-
+    """
+)
+# print(cursor.fetchall())
 dict_results = cursor.fetchall()
 for results in dict_results:
     print('sn_stratToUse')
@@ -68,9 +60,3 @@ for results in dict_results:
     print('----')
 
 # connection.commit()
-
-    #     AND "Win Rate [%]" >=  %s
-    #     AND "Total Trades" >=  %s
-    # ORDER BY
-    #     return DESC
-    # """, (67.0, 35)
