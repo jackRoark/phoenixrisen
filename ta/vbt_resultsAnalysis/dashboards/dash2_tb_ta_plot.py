@@ -42,22 +42,25 @@ sql = """
         inDate 
     """
 
-# # first psycopg2/fetchall-------------------------------------------------------
+#region: psycopg
+# first psycopg2/fetchall-------------------------------------------------------
 # cursor1.execute(sql)
 # cursor1_results = cursor1.fetchall()
-# print(cursor1_results)
-# print('^^^ psycopg2/cursor1_results ^^^^^^^^^^^^ ')
-# cursor2.execute(sql)
-# cursor2_results = cursor2.fetchall()
-# print(cursor2_results)
-# print('^^^ psycopg2/cursor2_results ^^^^^^^^^^^^ ')
-# quit()
-# for results in dict_results:
-#     # print(results.get('sn_stratToUse'))
-#     print(results[0], results[1], results[2]) 
-# print('^^^ psycopg2/fetchall ^^^^^^^^^^^^ ')
+# # print(cursor1_results)
+# # print('^^^ psycopg2/cursor1_results ^^^^^^^^^^^^ ')
+# # cursor2.execute(sql)
+# # cursor2_results = cursor2.fetchall()
+# # print(cursor2_results)
+# # print('^^^ psycopg2/cursor2_results ^^^^^^^^^^^^ ')
+# # # quit()
+# # for results in cursor1_results:
+# #     # print(results.get('sn_stratToUse'))
+# #     print(results[0], results[1], results[2]) 
+# # print('^^^ psycopg2/fetchall ^^^^^^^^^^^^ ')
+# print(list(cursor1_results))
 # quit()
 
+#endregion
 
 # then sqlalchemy/dataframe-----------------------------------------------------
 df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
@@ -78,5 +81,9 @@ df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
 
 print(df_queryResults.pnl)
 print(type(df_queryResults.pnl))
-list_fromSeries = df_queryResults.pnl.tolist() 
-print(list_fromSeries)
+list_fromSeries_inDate  = df_queryResults.indate.tolist() 
+list_fromSeries_pnl     = df_queryResults.pnl.tolist() 
+list_fromSeries_pnl_Cum = df_queryResults.pnl_cum.tolist() 
+print(list_fromSeries_inDate)
+print(list_fromSeries_pnl)
+print(list_fromSeries_pnl_Cum)
