@@ -5,7 +5,7 @@ pd.set_option('display.max_columns', 500)
 pd.set_option('display.width', 1000)
 pd.set_option('display.max_colwidth', 150)
 
-f = open("ta/tb_trades.pgsql") 
+f = open("d:/_/gitRepos/phoenixRisen/ta/tb_trades.pgsql") 
 psSql_queryFile = f.read()
 f.close()
 sql                   = psSql_queryFile

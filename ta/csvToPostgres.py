@@ -6,16 +6,16 @@ import pandas as pd
 import config_ta
 # from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-engine = connection_SQLAlchemy
+# engine = connection_SQLAlchemy
 
 
 # allParamsStats ===============================================================
 filenameOhneExt     = "allParamsStats"         # 1 ||||
 fullPath            = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt + ".csv"
-tableNameOhnePrefix = "220913_230123" # 2 |||| use again below
+tableNameOhnePrefix = "test" # 2 |||| use again below
 tableName           = "tb_aps_" + tableNameOhnePrefix
 df=pd.read_csv(fullPath)
-df.to_sql(tableName, engine, if_exists='replace')           
+df.to_sql(tableName, connection_SQLAlchemy, if_exists='replace')           
 
 
 # tradesALL ====================================================================

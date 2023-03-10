@@ -4,6 +4,7 @@ import config_ta
 import pandas as pd
 import psycopg2
 import psycopg2.extras #for dict cursor
+# from sqlalchemy import create_engine, text
 
 connection = psycopg2.connect(
     user     = config_ta.DB_USER,
@@ -12,19 +13,17 @@ connection = psycopg2.connect(
     port     = config_ta.DB_PORT,
     database = config_ta.DB_NAME
 )
-cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
+cursor = connection.cursor()
+# cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
 
-# cursor.execute("""
-#     INSERT INTO tb_kleintest(
-#         ut_spacetime, tx_symbol, dp_open, dp_high
-#     )VALUES(
-#         %s, %s, %s, %s
-#     )
-#     """, (kline[0]/1000, symbol, kline[1], kline[2]) )
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+# engine = create_engine(connection_SQLAlchemy)
+
 
 winrate = "50"
 tt = "50"
-cursor.execute("""
+
+sql = """
     SELECT 
         "sn_stratToUse",
         ROUND("sn_atrMultiplierTP"::DECIMAL, 2) TP,
@@ -41,22 +40,30 @@ cursor.execute("""
     FROM "tb_aps_220811_230102_inSample"
     WHERE 1=1
         AND "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  
-        AND "Win Rate [%]" >= """ + 
-        winrate 
-        +  """
-        AND "Total Trades" >= """ + 
-        tt 
-        +  """
-    ORDER BY
-        return DESC
+        AND "Win Rate [%]" >= """ + winrate +  """
+        AND "Total Trades" >= """ + tt +  """ 
     """
-)
-# print(cursor.fetchall())
+        
+
+df_queryResults = pd.read_sql_query(sql=sql, con=connection)
+# print(df_queryResults[''"sn_stratToUse"''])
+# print(df_queryResults[''"sn_stratToUse"''])
+# quit
+cursor.execute(sql)
+
 dict_results = cursor.fetchall()
 for results in dict_results:
-    print('sn_stratToUse')
+    # print(results.get('sn_stratToUse'))
     print(results[1])
-    print(results[2])
+    print(results[2]) 
     print('----')
 
-# connection.commit()
+# results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(5).stream()
+for result in df_queryResults:
+    # price_tp_L = result.get("bandUpper")
+    # print(result.get('sn_stratToUse'))
+    print(result)
+
+
+for i in range(0, len(df_queryResults)):
+    print(df_queryResults.iloc[i]['sn_stratToUse'], df_queryResults.iloc[i]['tp'], int(df_queryResults.iloc[i]['sl']))

@@ -14,9 +14,6 @@ WHERE
     -- "Column" = '(''quad_short_rrrr'', 4, 4, ''MATIC'')'
     -- "Column" = '(''quad_short_grrr'', 3, 7, ''ETC'')'
     "Column" = '(''trio_short_rrr'', 2, 7, ''EOS'')'
-
-
-
 ORDER BY 
     inDate 
 
