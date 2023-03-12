@@ -1,8 +1,8 @@
 -- copied from tb_aps_220531_230203.pgsql 
 SELECT 
 "sn_stratToUse",
-ROUND("sn_atrMultiplierTP"::DECIMAL, 2) TP,
-ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
+to_char("sn_atrMultiplierTP", '9') TP,
+to_char("sn_atrMultiplierSL", '9') SL,
 "vc_coin" 
 -- ,TRUNC(("Total Return [%]"/"Total Trades")::DECIMAL, 2) as avgReturn
 ,ROUND("Win Rate [%]"::DECIMAL, 1) as winrate

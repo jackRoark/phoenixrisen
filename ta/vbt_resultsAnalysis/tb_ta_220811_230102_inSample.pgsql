@@ -12,8 +12,8 @@ WHERE
     -- "Column" = '(''trio_short_rrr'', 5, 5, ''AUDIO'')'
     -- "Column" = '(''quad_short_rrrr'', 8, 6, ''KAVA'')'
     -- "Column" = '(''quad_short_rrrr'', 4, 4, ''MATIC'')'
-    -- "Column" = '(''quad_short_grrr'', 3, 7, ''ETC'')'
-    "Column" = '(''trio_short_rrr'', 2, 7, ''EOS'')'
+    "Column" = '(''quad_short_grrr'', 3, 7, ''ETC'')'
+    -- "Column" = '(''trio_short_rrr'', 2, 7, ''EOS'')'
 ORDER BY 
     inDate 
 

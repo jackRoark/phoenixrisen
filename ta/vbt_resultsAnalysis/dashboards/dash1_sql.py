@@ -16,7 +16,7 @@ connection = psycopg2.connect(
 cursor = connection.cursor()
 # cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
 
-connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+# connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 # engine = create_engine(connection_SQLAlchemy)
 
 
@@ -45,13 +45,14 @@ sql = """
     """
         
 
+cursor.execute(sql)
+dict_results = cursor.fetchall()
+
 df_queryResults = pd.read_sql_query(sql=sql, con=connection)
 # print(df_queryResults[''"sn_stratToUse"''])
 # print(df_queryResults[''"sn_stratToUse"''])
 # quit
-cursor.execute(sql)
 
-dict_results = cursor.fetchall()
 for results in dict_results:
     # print(results.get('sn_stratToUse'))
     print(results[1])

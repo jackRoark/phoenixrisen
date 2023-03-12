@@ -1,3 +1,4 @@
+# show graph in python, not streamlit
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')
 import config_ta
@@ -54,5 +55,5 @@ fig.add_trace(
     )
 )
 title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + " ," + this_vc_coin 
-fig.update_layout(title=title, height=425)
+fig.update_layout(title=title, height=350)
 fig.show()

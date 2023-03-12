@@ -74,5 +74,12 @@ sql = """
     """       
 
 df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
-st.dataframe(df_queryResults, use_container_width=True,)
+st.sidebar.dataframe(df_queryResults, use_container_width=True,height=500)
 # sql dataframe end---------------------------------------------------------------
+thisSesion = st.session_state
+# st.write(thisSesion)
+if 'session_stat' not in thisSesion:
+    thisSesion['session_stat'] = 'trio_short_rrr'
+    
+# st.session_state
+thisSesion
