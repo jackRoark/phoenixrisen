@@ -70,7 +70,6 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 engine = create_engine(connection_SQLAlchemy)
 
 col1, col2 = st.columns(2)
-
 # common to BOTH columns =======================================================
 #region: vars
 # build this: '(''trio_short_rrr'', 2, 7, ''EOS'')'   
@@ -108,6 +107,7 @@ def fn_updateVars(strat, tp, sl, coin):
         # sqlalchemy/dataframe-----------------------------------------------------
         df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
         list_fromSeries_inDate  = df_queryResults.indate #I guess you don't need list, then
+        indate_max_col1         = df_queryResults.indate.max() 
         list_fromSeries_pnl     = df_queryResults.pnl.tolist() 
         list_fromSeries_pnl_Cum = df_queryResults.pnl_cum.tolist() 
         #endregion
@@ -118,7 +118,7 @@ def fn_updateVars(strat, tp, sl, coin):
                 x=list_fromSeries_inDate,
                 y=list_fromSeries_pnl,
                 showlegend=False,
-                marker=dict(color = ['green' if x>0 else 'rgba(219, 10, 91, 1)' for x in list_fromSeries_pnl])
+                marker=dict(color = ['green' if p>0 else 'rgba(219, 10, 91, 1)' for p in list_fromSeries_pnl])
             )
         )
         fig1.add_trace(
@@ -127,6 +127,15 @@ def fn_updateVars(strat, tp, sl, coin):
                 y=list_fromSeries_pnl_Cum,
                 showlegend=False,
                 marker=dict(color='MediumPurple')
+            )
+        )
+        fig1.add_trace(
+            go.Scatter(
+                x=list_fromSeries_inDate,
+                y=list_fromSeries_pnl_Cum,
+                showlegend=False,
+                marker=dict(color='cornflowerblue'),
+                mode='markers'
             )
         )
         title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + " ," + this_vc_coin 
@@ -166,15 +175,26 @@ def fn_updateVars(strat, tp, sl, coin):
                 x=list_fromSeries_inDate,
                 y=list_fromSeries_pnl,
                 showlegend=False,
-                marker=dict(color = ['green' if x>0 else 'red' for x in list_fromSeries_pnl])
+                marker=dict(color = ['green'        if p > 0            else 'rgba(219, 10, 91, 1)' for p in list_fromSeries_pnl])
             )
         )
         fig2.add_trace(
-            go.Scatter(
+            go.Line(
                 x=list_fromSeries_inDate,
                 y=list_fromSeries_pnl_Cum,
                 showlegend=False,
-                marker=dict(color='cornflowerblue')
+                # marker=dict(color=['cornflowerblue' if d > '2023-01-01' else 'MediumPurple'         for d in list_fromSeries_inDate]), doesn't work
+                # mode='markers'
+            )
+        )
+        # can't change color of line so I'm overlaying a scatteer
+        fig2.add_trace(
+            go.Line(
+                x=list_fromSeries_inDate,
+                y=list_fromSeries_pnl_Cum,
+                showlegend=False,
+                marker=dict(color=['yellow' if d > indate_max_col1 else 'MediumPurple'         for d in list_fromSeries_inDate]),
+                mode='markers'
             )
         )
         title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + " ," + this_vc_coin 
@@ -182,7 +202,6 @@ def fn_updateVars(strat, tp, sl, coin):
         fig2.update_xaxes(tickangle=thisTickangle)
         st.plotly_chart(fig2, use_container_width=True)
         #endregion
-
 
 # LEFTNAV ======================================================================
 button1Response = st.sidebar.button('quad_long_gggg, 2, 8, AXS', on_click=fn_updateVars, args=('quad_long_gggg', 2, 8, 'AXS'), type="secondary", use_container_width=False)
