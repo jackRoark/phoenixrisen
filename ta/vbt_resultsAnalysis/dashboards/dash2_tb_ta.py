@@ -42,16 +42,16 @@ sql = """
         inDate 
     """
 
-# first psycopg2/fetchall-------------------------------------------------------
-cursor.execute(sql)
-dict_results = cursor.fetchall()
-print(dict_results)
-print('^^^ psycopg2/fetchall dict_results ^^^^^^^^^^^^ ')
-
-for results in dict_results:
-    # print(results.get('sn_stratToUse'))
-    print(results[0], results[1], results[2]) 
-print('^^^ psycopg2/fetchall loop ^^^^^^^^^^^^^^^^^^^^ ')
+### # first psycopg2/fetchall-------------------------------------------------------
+### cursor.execute(sql)
+### dict_results = cursor.fetchall()
+### print(dict_results)
+### print('^^^ psycopg2/fetchall dict_results ^^^^^^^^^^^^ ')
+### 
+### for results in dict_results:
+###     # print(results.get('sn_stratToUse'))
+###     print(results[0], results[1], results[2]) 
+### print('^^^ psycopg2/fetchall loop ^^^^^^^^^^^^^^^^^^^^ ')
 
 # then sqlalchemy/dataframe-----------------------------------------------------
 df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
@@ -59,5 +59,5 @@ print(df_queryResults)
 print('^^^ sqlalchemy/dataframe df_queryResults ^^^^^^^')
 
 for i in range(0, len(df_queryResults)):
-    print(df_queryResults.iloc[i][0], df_queryResults.iloc[i]['pnl'], df_queryResults.iloc[i][2])
-print('^^^ sqlalchemy/dataframe loop ^^^^^^^^^^^^^^^^^ ')
+    print(df_queryResults.iloc[i]['indate'], df_queryResults.iloc[i]['pnl'], df_queryResults.iloc[i].pnl_cum)
+print('^^^ sqlalchemy/dataframe loop ^^^^^^^^^^^^^^^^^^ ')
