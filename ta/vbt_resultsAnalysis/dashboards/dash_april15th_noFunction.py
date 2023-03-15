@@ -26,17 +26,37 @@ if 'ss_selected_tb_aps' not in st.session_state:
     st.session_state.ss_selected_tb_aps = 'see below'
     st.session_state.ss_buttoned_tb_ta  = 'none'
     st.session_state.ss_column          = 'none'
+    st.session_state.ss_columnStripped          = 'none'
 st.write("sessionState after initialize::", st.session_state)
 # db calls =====================================================================
-
+def dbQueryGetDF(thisTable, thisCustom):
+    sql = """
+        SELECT 
+            LEFT("Entry Timestamp", 10)         inDate
+            ,ROUND("PnL"::DECIMAL, 2)            pnl
+            ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
+            ,"Column"
+            , translate("Column", '() ,''',  '')
+        FROM 
+            """ + thisTable + """
+        WHERE   
+            1=1
+            AND translate("Column", '() ,''',  '') = """ + thisCustom + """
+        ORDER BY 
+            inDate 
+        LIMIT 20
+        """
+    df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
+    return df_queryResults
 
 
 #region: COLUMNS ===============================================================
 # COLUMNS ======================================================================
-col1, col2 = st.columns(2)
-col1.write('col1----------------------------------------------------------')
-col2.write('col2----------------------------------------------------------')
 def showCharts(strat, tp, sl, coin):
+    st.write("start showCharts()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    col1, col2 = st.columns(2)
+    col1.write('col1----------------------------------------------------------')
+    col2.write('col2----------------------------------------------------------')
     # common to BOTH columns =======================================================
     this_sn_stratToUse = strat
     this_tp            = tp
@@ -44,52 +64,30 @@ def showCharts(strat, tp, sl, coin):
     this_vc_coin       = coin
     thisTickangle      = -40
 
-    # build this: '(''trio_short_rrr'', 2, 7, ''EOS'')'   
-    # no, build THIS: ('trio_short_rrr', 7, 5, 'AUDIO')
-    thisColumn = "'(''" + this_sn_stratToUse + "'', " + str(this_tp)  + ", " + str(this_sl) + ", ''" + this_vc_coin + "'')'" 
+
     title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + " , *" + this_vc_coin 
-    st.write('built thisColumn:::', thisColumn)
-    st.session_state['ss_column'] = thisColumn
-    st.write("sessionState after built colunm::", st.session_state)
-    thisColumn
-    # thisColumn = "'(''trio_short_rrr'', 5, 5, ''CRV'')'"
-    thisColumn
-    like2 = str(this_tp).strip()  + ", " + str(this_sl)
-    like2 = '7,' + " " + '6'
-    thisColumnFinally = "'(''trio_short_rrr'', 2, 7, ''EOS'')'"
-    thisColumnFinally = "'(''quad_short_rrrr'', 8, 6, ''KAVA'')'"
-    thisColumnFinally = "'(''quad_short_rrrr'', 3, 3, ''100JASMY'')'"
-    st.write('thisColumnFinally thisColumnFinally:::', thisColumnFinally)
-    st.write('thisColumn thisColumn:::', thisColumn)
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
     st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    st.session_state['ss_columnStripped'] = thisColumnStripped
 
-
-    # thisColumnFinally = ""
+    df_left = dbQueryGetDF('"tb_ta_220811_230102_inSample"'         , st.session_state.ss_columnStripped)
+    df_rght = dbQueryGetDF('"tb_ta_221109_230301_preLive_allParams"', st.session_state.ss_columnStripped)
     # COLUMN 1 =================================================================
-    with col1:
-        sql = """
-            SELECT 
-                LEFT("Entry Timestamp", 10)         inDate
-                ,ROUND("PnL"::DECIMAL, 2)            pnl
-                ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
-                ,"Column"
-                , translate("Column", '() ,''',  '')
-            FROM 
-                "tb_ta_220811_230102_inSample"
-            WHERE   
-                1=1
-               AND translate("Column", '() ,''',  '') = """ + thisColumnStripped + """
-            ORDER BY 
-                inDate 
-            LIMIT 20
-            """
-        sql
-        df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
-        df_queryResults
+    # with col1:
+    col1.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    col1.write(df_left)
+    col1.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    # COLUMN 2 =================================================================
+    col2.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    col2.write(df_rght)
+    col2.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+
+    st.write("end showCharts()^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+
 #endregion
 #region: LEFTNAV ===============================================================
 # LEFTNAV ======================================================================
+st.write("start LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
 # SELECT BOX table used to get list of strats
 SELECT_tb_aps = st.sidebar.selectbox(label='Select table used to get list of strats:', options= ('see below', 'tb_aps_220811_230102_inSample', 'tb_aps_220916_230207_inSample', 'tb_aps_221109_230111'))
 st.sidebar.write('You selected:', SELECT_tb_aps)
@@ -165,26 +163,10 @@ if SELECT_tb_aps != 'see below':
 #endregion
 
         if button_stratClicked:
+            st.write('bottoms of buttons')
             buttonName
             button_stratClicked
+
+st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
 #endregion
 
-
-
-
-
-
-
-
-
-
-
-
-# # tb_ta tables to compare in columns
-# st.sidebar.write("select 2 tb_ta tables to compare:")
-# st.sidebar.subheader('later: -----------------------')
-# st.sidebar.write("select 2 tb_ta tables to compare:")
-# check__tb_ta_left = st.sidebar.checkbox(label="Leftt col chart", key='tb_ta_left')
-# check__tb_ta_rght = st.sidebar.checkbox(label="Right col chart", key='tb_ta_rght')
-# st.sidebar.write(check__tb_ta_left, check__tb_ta_rght)
-       
