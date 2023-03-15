@@ -27,16 +27,16 @@ if 'ss_selected_tb_aps' not in st.session_state:
     st.session_state.ss_buttoned_tb_ta  = 'none'
     st.session_state.ss_column          = 'none'
     st.session_state.ss_columnStripped          = 'none'
-st.write("sessionState after initialize::", st.session_state)
+# st.write("sessionState after initialize::", st.session_state)
 # db calls =====================================================================
 def dbQueryGetDF(thisTable, thisCustom):
     sql = """
         SELECT 
-            LEFT("Entry Timestamp", 10)         inDate
-            ,ROUND("PnL"::DECIMAL, 2)            pnl
-            ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
-            ,"Column"
-            , translate("Column", '() ,''',  '')
+            LEFT("Entry Timestamp", 10)                                     as inDate
+            ,"PnL"::decimal(16,2)                                           as pnl
+            ,to_char(SUM("PnL") OVER (ORDER BY "Exit Timestamp"), '999D99') as pnl_Cum
+            --,"Column"
+            --, translate("Column", '() ,''',  '')
         FROM 
             """ + thisTable + """
         WHERE   
@@ -44,7 +44,7 @@ def dbQueryGetDF(thisTable, thisCustom):
             AND translate("Column", '() ,''',  '') = """ + thisCustom + """
         ORDER BY 
             inDate 
-        LIMIT 20
+        --LIMIT 20
         """
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     return df_queryResults
@@ -52,11 +52,11 @@ def dbQueryGetDF(thisTable, thisCustom):
 
 #region: COLUMNS ===============================================================
 # COLUMNS ======================================================================
-def showCharts(strat, tp, sl, coin):
-    st.write("start showCharts()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+def showCharts(strat, tp, sl, coin, dbLeft='"tb_ta_220811_230102_inSample"', dbRght='"tb_ta_221109_230301_preLive_allParams"'):
+    # st.write("start showCharts()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
     col1, col2 = st.columns(2)
-    col1.write('col1----------------------------------------------------------')
-    col2.write('col2----------------------------------------------------------')
+    # col1.write('col1----------------------------------------------------------')
+    # col2.write('col2----------------------------------------------------------')
     # common to BOTH columns =======================================================
     this_sn_stratToUse = strat
     this_tp            = tp
@@ -64,38 +64,121 @@ def showCharts(strat, tp, sl, coin):
     this_vc_coin       = coin
     thisTickangle      = -40
 
-
-    title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + " , *" + this_vc_coin 
+    title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
+    left_title = title + ' -- ' + dbLeft[7:20]
+    rght_title = title + ' -- ' + dbRght[7:20]
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
-    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    # st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
     st.session_state['ss_columnStripped'] = thisColumnStripped
 
-    df_left = dbQueryGetDF('"tb_ta_220811_230102_inSample"'         , st.session_state.ss_columnStripped)
-    df_rght = dbQueryGetDF('"tb_ta_221109_230301_preLive_allParams"', st.session_state.ss_columnStripped)
-    # COLUMN 1 =================================================================
-    # with col1:
-    col1.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    col1.write(df_left)
-    col1.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    # COLUMN 2 =================================================================
-    col2.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-    col2.write(df_rght)
-    col2.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    df_left = dbQueryGetDF(dbLeft, st.session_state.ss_columnStripped)
+    df_rght = dbQueryGetDF(dbRght, st.session_state.ss_columnStripped)
 
-    st.write("end showCharts()^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+    left_list_fromSeries_inDate  = df_left.indate #I guess you don't need list, then (.tolist(), df will do)
+    indate_max_col1              = df_left.indate.max() #used only for 2nd chart
+    left_list_fromSeries_pnl     = df_left.pnl.tolist() #you don't need .tolist(), df will do
+    left_list_fromSeries_pnl_Cum = df_left.pnl_cum.tolist() 
+
+    rght_list_fromSeries_inDate  = df_rght.indate 
+    rght_list_fromSeries_pnl     = df_rght.pnl
+    rght_list_fromSeries_pnl_Cum = df_rght.pnl_cum
+
+    height = 425
+    margins = dict(l=0, r=0, b=0, t=0)
+
+#region: charts
+    fig1 = go.Figure()
+    fig1.add_trace(
+        go.Bar(
+            x=left_list_fromSeries_inDate,
+            y=left_list_fromSeries_pnl,
+            showlegend=False,
+            marker=dict(color = ['green' if p>0 else 'rgba(219, 10, 91, 1)' for p in left_list_fromSeries_pnl])
+        )
+    )
+    fig1.add_trace(
+        go.Scatter(
+            x=left_list_fromSeries_inDate,
+            y=left_list_fromSeries_pnl_Cum,
+            showlegend=False,
+            marker=dict(color='MediumPurple')
+        )
+    )
+    fig1.add_trace(
+        go.Scatter(
+            x=left_list_fromSeries_inDate,
+            y=left_list_fromSeries_pnl_Cum,
+            showlegend=False,
+            marker=dict(color='cornflowerblue'),
+            mode='markers'
+        )
+    )
+    fig1.update_layout(margin=margins, height=height) #title=rght_title, 
+    fig1.update_xaxes(tickangle=thisTickangle)
+    
+    fig2 = go.Figure()
+    fig2.add_trace(
+        go.Bar(
+            x=rght_list_fromSeries_inDate,
+            y=rght_list_fromSeries_pnl,
+            showlegend=False,
+            marker=dict(color = ['green' if p>0 else 'rgba(219, 10, 91, 1)' for p in rght_list_fromSeries_pnl])
+        )
+    )
+    fig2.add_trace(
+        go.Line(
+            x=rght_list_fromSeries_inDate,
+            y=rght_list_fromSeries_pnl_Cum,
+            showlegend=False,
+            # marker=dict(color=['cornflowerblue' if d > '2023-01-01' else 'MediumPurple'         for d in rght_list_fromSeries_inDate]), doesn't work
+            # mode='markers'
+        )
+    )
+    # can't change color of line so I'm overlaying a scatteer
+    fig2.add_trace(
+        go.Line(
+            x=rght_list_fromSeries_inDate,
+            y=rght_list_fromSeries_pnl_Cum,
+            showlegend=False,
+            marker=dict(color=['yellow' if d > indate_max_col1 else 'MediumPurple'         for d in rght_list_fromSeries_inDate]),
+            mode='markers'
+        )
+    )
+    fig2.update_layout(margin=margins, height=height)
+    fig2.update_xaxes(tickangle=thisTickangle)
+#endregion
+
+    # COLUMN 1 =================================================================
+    with col1:
+        # st.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+        with st.expander(label=left_title, expanded=False):
+            st.write(df_left)
+        # st.write(dbLeft)
+        st.plotly_chart(fig1, use_container_width=True)
+        # st.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+    # COLUMN 2 =================================================================
+    with col2:
+        # st.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+        with st.expander(label=rght_title, expanded=False):
+            st.write(df_rght)
+        # st.write(dbRght)
+        st.plotly_chart(fig2, use_container_width=True)
+        # st.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+
+    # st.write("end showCharts() ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
 
 #endregion
 #region: LEFTNAV ===============================================================
 # LEFTNAV ======================================================================
-st.write("start LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+# st.write("start LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
 # SELECT BOX table used to get list of strats
 SELECT_tb_aps = st.sidebar.selectbox(label='Select table used to get list of strats:', options= ('see below', 'tb_aps_220811_230102_inSample', 'tb_aps_220916_230207_inSample', 'tb_aps_221109_230111'))
-st.sidebar.write('You selected:', SELECT_tb_aps)
+# st.sidebar.write('You selected:', SELECT_tb_aps)
 # AFTER tb_aps DB for list of strats has been SELECTED, show list
 if SELECT_tb_aps != 'see below':
 #region: BUTTONS
     st.session_state.ss_SELECT_tb_aps = SELECT_tb_aps
-    st.sidebar.write("sessionState AFTER SELECTION::", st.session_state)
+    # st.sidebar.write("sessionState AFTER SELECTION::", st.session_state)
 
     bool_tp_GTE_sl=True 
     this_winrate=67.0 
@@ -162,11 +245,21 @@ if SELECT_tb_aps != 'see below':
         button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin))
 #endregion
 
-        if button_stratClicked:
-            st.write('bottoms of buttons')
-            buttonName
-            button_stratClicked
+        # if button_stratClicked:
+        #     st.write('bottoms of buttons')
+        #     buttonName
+        #     button_stratClicked
 
-st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+# st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
 #endregion
 
+# --- HIDE STREAMLIT STYLE ---
+# hide_st_style = """
+#             <style>
+#             #MainMenu {display: none;}
+#             footer {visibility: collapse;}
+#             header {display: none;}
+#             </style>
+#             """
+# st.markdown(hide_st_style, unsafe_allow_html=True)
+# still takes up space SO:42252682
