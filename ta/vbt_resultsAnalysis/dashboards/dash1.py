@@ -9,6 +9,9 @@ import config_ta
 import psycopg2
 import psycopg2.extras #for dict cursor
 from sqlalchemy import create_engine, text
+# sql dataframe ------------------------------------------------------------------
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine = create_engine(connection_SQLAlchemy)
 
 # st.title("title from aug 2022")
 # st.subheader("subheader:: from aug 2022")
@@ -44,9 +47,6 @@ st.write(f'button 1 Response: {button1Response}')
 st.write(f'button 2 Response: {button2Response}')
 st.write(f'button 3 Response: {button3Response}')
 
-# sql dataframe ------------------------------------------------------------------
-connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-engine = create_engine(connection_SQLAlchemy)
 
 winrate = "50"
 tt = "50"

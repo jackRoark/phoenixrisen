@@ -85,6 +85,7 @@ def fn_updateVars(strat, tp, sl, coin):
     this_vc_coin       = coin
 
     thisColumn = "'(''" + this_sn_stratToUse + "'', " + str(this_tp)  + ", " + str(this_sl) + ", ''" + this_vc_coin + "'')'" 
+    thisColumn
     #endregion
 
     # COLUMN 1 =====================================================================

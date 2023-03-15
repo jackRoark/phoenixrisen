@@ -83,7 +83,7 @@ def fn_whichStrat(
         buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + 
                     ' (' + str(this_winrate) + '% $' + str(this_return) + ')')
         # print(buttonName)
-        button1Response = st.sidebar.button(buttonName, on_click=fn_whichStrat, args=(this_strat, this_tp, this_sl, this_coin), type="secondary", use_container_width=False)
+        button1Response = st.sidebar.button(buttonName, on_click=fn_updateVars, args=(this_strat, this_tp, this_sl, this_coin), type="secondary", use_container_width=False)
         # button1Response = st.sidebar.button('quad_short_rrrr, 2, 7, KAVA', on_click=fn_updateVars, args=('quad_short_rrrr', 2, 7, 'KAVA'))
 
 fn_whichStrat()

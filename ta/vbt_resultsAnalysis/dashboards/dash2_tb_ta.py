@@ -59,5 +59,5 @@ print(df_queryResults)
 print('^^^ sqlalchemy/dataframe df_queryResults ^^^^^^^')
 
 for i in range(0, len(df_queryResults)):
-    print(df_queryResults.iloc[i]['indate'], df_queryResults.iloc[i]['pnl'], df_queryResults.iloc[i].pnl_cum)
+    print(df_queryResults.iloc[i]['indate'], df_queryResults.iloc[i][0], df_queryResults.iloc[i].pnl_cum)
 print('^^^ sqlalchemy/dataframe loop ^^^^^^^^^^^^^^^^^^ ')
