@@ -19,6 +19,13 @@ st.markdown(f'<style>' +
 , unsafe_allow_html=True) 
 # endregion
 
+# """
+# Order of execution: When updating Session state in response to events, 
+# a callback function gets executed first, and then the app is executed from top to bottom.
+# ...so don't display things INSIDE OF FUNCTIONS!
+# """
+# st.write("sessionState top of page::", st.session_state)
+
 #region: initialize session defaults for strat list query (tb_aps) =============
 if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
 if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
@@ -26,10 +33,15 @@ if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt     
 if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
 if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
 if 'ss_this_orderBy  ' not in st.session_state: st.session_state.ss_this_orderBy   = 'tt'
+if 'ss_showGraph'      not in st.session_state: st.session_state.ss_showGraph      = False
+if 'ss_left_title'     not in st.session_state: st.session_state.ss_left_title     = 'nothingYet'
+if 'ss_rght_title'     not in st.session_state: st.session_state.ss_rght_title     = 'nothingYet'
+if 'ss_df_left   '     not in st.session_state: st.session_state.ss_df_left        = 'nothingYet'
+if 'ss_df_rght   '     not in st.session_state: st.session_state.ss_df_rght        = 'nothingYet'
 #endregion
 
 
-# DB CALLS =====================================================================
+# DB CALLS and other functions =================================================
 # list of tables to select strats from (on page load)
 def db_tb_aps_ALL():
     sql = """
@@ -126,31 +138,8 @@ def db_tb_ta(leftOrRght):
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     return df_queryResults
 
-# handle strat string building for tb_ta query for charts
+# coming from clicked button
 def showCharts(strat, tp, sl, coin):
-    col1, col2 = st.columns(2)
-    # common to BOTH columns ------------------------------
-    this_sn_stratToUse = strat
-    this_tp            = tp
-    this_sl            = sl
-    this_vc_coin       = coin
-    thisTickangle      = -40
-
-    title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
-    left_title = title + ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
-    rght_title = title + ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
-
-    thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
-    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
-    st.session_state['ss_columnStripped'] = thisColumnStripped
-
-    df_left = db_tb_ta('left')
-    df_rght = db_tb_ta('rght')
-    return df_left, df_rght
-
-#region: COLUMNS ===============================================================
-def showCharts(strat, tp, sl, coin):
-    col1, col2 = st.columns(2)
     # common to BOTH columns ------------------------------
     this_sn_stratToUse = strat
     this_tp            = tp
@@ -181,7 +170,6 @@ def showCharts(strat, tp, sl, coin):
     height = 425
     margins = dict(l=0, r=0, b=0, t=0)
 
-#region: charts
     fig1 = go.Figure()
     fig1.add_trace(
         go.Bar(
@@ -242,21 +230,40 @@ def showCharts(strat, tp, sl, coin):
     fig2.update_layout(margin=margins, height=height)
     fig2.update_xaxes(tickangle=thisTickangle)
 
+    # to open the floodgates
+    st.session_state.ss_fig1 = fig1
+    st.session_state.ss_fig2 = fig2
+    st.session_state.ss_left_title = left_title
+    st.session_state.ss_rght_title = rght_title
+    st.session_state.ss_showGraph = True
+
+
+
+col1, col2 = st.columns(2)
+
+
+
+#region: LEFTNAV ===============================================================
+with col1:
+    SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
+with col2:
+    SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
+# COLUMNS coming from showCharts(strat, tp, sl, coin)
+
+
+if st.session_state.ss_showGraph:
     # COLUMN 1 =================================================================
     with col1:
-        with st.expander(label=left_title, expanded=False):
-            st.write(df_left)
-        st.plotly_chart(fig1, use_container_width=True)
+        with st.expander(label=st.session_state.ss_left_title, expanded=False):
+            st.write(db_tb_ta('left'))
+        st.plotly_chart(st.session_state.ss_fig1, use_container_width=True)
     # COLUMN 2 =================================================================
     with col2:
-        with st.expander(label=rght_title, expanded=False):
-            st.write(df_rght)
-        st.plotly_chart(fig2, use_container_width=True)
-#endregion charts
-#endregion COLUMNS
-#region: LEFTNAV ===============================================================
-SELECT_tb_aps_left = st.sidebar.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
-SELECT_tb_aps_rght = st.sidebar.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
+        with st.expander(label=st.session_state.ss_rght_title, expanded=False):
+            st.write(db_tb_ta('rght'))
+        st.plotly_chart(st.session_state.ss_fig2, use_container_width=True)
+
+
 #region: BUTTONS----------------------------------------------------------------
 if SELECT_tb_aps_left != 'tb_aps_test':
     # set left session var for later *additional* use in charts
@@ -297,22 +304,3 @@ if SELECT_tb_aps_rght != 'tb_aps_test':
 #endregion LEFTNAV 
 
 st.write("sessionState bottom of page::", st.session_state)
-
-# --- HIDE STREAMLIT STYLE ---
-# hide_st_style = """
-#             <style>
-#             #MainMenu {display: none;}
-#             footer {visibility: collapse;}
-#             header {display: none;}
-#             </style>
-#             """
-# st.markdown(hide_st_style, unsafe_allow_html=True)
-# still takes up space SO:42252682
-
-
-
-
-# if 'SELECT_tb_aps_left' not in st.session_state:
-#     st.session_state.ss_tb_aps_left = 'no tb_aps_left selected'
-#     st.session_state.ss_tb_aps_rght = 'no tb_aps_rght selected'
-#     st.session_state.ss_strat       = 'none'
