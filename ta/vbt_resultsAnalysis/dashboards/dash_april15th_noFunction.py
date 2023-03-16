@@ -20,8 +20,14 @@ st.markdown(f'<style>' +
 # endregion
 
 
-# initialize all session states=================================================
-# st.write("sessionState before::", st.session_state)
+# initialize session defaults for strat list query (tb_aps) ====================
+if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
+if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
+if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt        = 19
+if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
+if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
+if 'ss_this_orderBy  ' not in st.session_state: st.session_state.ss_this_orderBy   = 'tt'
+
 
 # DB CALLS =====================================================================
 # list of tables to select strats from (on page load)
@@ -36,20 +42,20 @@ def db_tb_aps_ALL():
     return df_queryResults
 
 # list of strats to make buttons (coming from select left)
-def db_tb_aps(thisTable='"tb_aps_220811_230102_inSample"',
-              bool_tp_GTE_sl=True,
-              this_winrate=67.0,
-              this_tt=19,
-              this_return=20.00,
-              str_stratType='both',
-              this_orderBy='tt'
-    ):
+def db_tb_aps():
+    bool_tp_GTE_sl = st.session_state.ss_bool_tp_GTE_sl
+    this_winrate   = st.session_state.ss_this_winrate  
+    this_tt        = st.session_state.ss_this_tt       
+    this_return    = st.session_state.ss_this_return   
+    str_stratType  = st.session_state.ss_str_stratType 
+    this_orderBy   = st.session_state.ss_this_orderBy  
+
     # wrap table name
-    thisTable_quotes = '"' + thisTable + '"'
+    thisTable_quotes = '"' + st.session_state.ss_tb_aps_left + '"'
     if bool_tp_GTE_sl:
         this_tp_GTE_sl = '"sn_atrMultiplierTP" >= "sn_atrMultiplierSL"'
     else:
-        this_tp_GTE_sl = '2 = 2'
+        this_tp_GTE_sl = '2 = 2' #dummy
 
     if str_stratType == 'both':
         this_stratType = '3 = 3'
@@ -238,8 +244,9 @@ if SELECT_tb_aps_left != 'tb_aps_test':
     # set left session var for later *additional* use in charts
     st.session_state.ss_tb_aps_left = SELECT_tb_aps_left
 
-    # call function to get list of strats for this time window
-    df_strats = db_tb_aps(thisTable=st.session_state.ss_tb_aps_left)
+    # call function to get list of strats for this time window, which is in 
+    # session
+    df_strats = db_tb_aps()
     if len(df_strats) == 0:
         st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_ta_left}* was empty]')
 
