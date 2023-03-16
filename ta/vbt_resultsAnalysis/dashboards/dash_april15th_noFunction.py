@@ -22,14 +22,85 @@ st.markdown(f'<style>' +
 
 # initialize all session states=================================================
 # st.write("sessionState before::", st.session_state)
-if 'ss_selected_tb_aps' not in st.session_state:
-    st.session_state.ss_selected_tb_aps = 'see below'
-    st.session_state.ss_buttoned_tb_ta  = 'none'
-    st.session_state.ss_column          = 'none'
-    st.session_state.ss_columnStripped          = 'none'
-# st.write("sessionState after initialize::", st.session_state)
-# db calls =====================================================================
-def dbQueryGetDF(thisTable, thisCustom):
+
+# DB CALLS =====================================================================
+# list of tables to select strats from (on page load)
+def db_tb_aps_ALL():
+    sql = """
+        SELECT table_name
+        FROM information_schema.tables
+        WHERE table_schema='public'
+        AND table_name LIKE '%tb_aps%'
+        ORDER BY table_name"""
+    df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
+    return df_queryResults
+
+# list of strats to make buttons (coming from select left)
+def db_tb_aps(thisTable='"tb_aps_220811_230102_inSample"',
+              bool_tp_GTE_sl=True,
+              this_winrate=67.0,
+              this_tt=19,
+              this_return=20.00,
+              str_stratType='both',
+              this_orderBy='tt'
+    ):
+    # wrap table name
+    thisTable_quotes = '"' + thisTable + '"'
+    if bool_tp_GTE_sl:
+        this_tp_GTE_sl = '"sn_atrMultiplierTP" >= "sn_atrMultiplierSL"'
+    else:
+        this_tp_GTE_sl = '2 = 2'
+
+    if str_stratType == 'both':
+        this_stratType = '3 = 3'
+    else:
+        this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
+
+    sql = """
+        SELECT 
+            "sn_stratToUse"                               as strat,
+            to_char("sn_atrMultiplierTP", '9')            as tp,
+            to_char("sn_atrMultiplierSL", '9')            as sl,
+            "vc_coin"                                     as coin
+            ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
+            ,"Total Trades"                               as tt
+            ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
+            , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
+            ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
+            , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
+            ,"Start"                                                                                      as start
+            ,substring("End" from 0 for position(' ' in "End"))      
+        FROM 
+            """ + thisTable_quotes + """
+        WHERE 1=1
+            AND                       """ +     this_tp_GTE_sl +  """
+            AND "Win Rate [%]"     >= """ + str(this_winrate)  +  """
+            AND "Total Trades"     >= """ + str(this_tt     )  +  """ 
+            AND "Total Return [%]" >= """ + str(this_return )  +  """
+            AND                       """ +     this_stratType +  """ 
+        ORDER BY
+            """ + this_orderBy +  """
+            DESC 
+        LIMIT 20
+        """
+    
+    df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
+    return df_queryResults
+
+# list of trades for charts (coming from clicked button)
+def db_tb_ta(leftOrRght):
+    # wrap TABLE name and convert from aps to ta--------------------------------
+    thisTable_aps_to_ta = 'noneYet'
+    if leftOrRght == 'left':
+        thisTable_aps_to_ta = st.session_state.ss_tb_aps_left.replace('aps', 'ta')
+    elif leftOrRght == 'rght':
+        thisTable_aps_to_ta = st.session_state.ss_tb_aps_rght.replace('aps', 'ta')
+    else:
+        thisTable_aps_to_ta = 'error1'
+    thisTable_quotes_ta = '"' + thisTable_aps_to_ta + '"'
+    # the COLUMN was previously put in session----------------------------------
+    thisCustom = st.session_state.ss_columnStripped
+
     sql = """
         SELECT 
             LEFT("Entry Timestamp", 10)                                     as inDate
@@ -38,7 +109,7 @@ def dbQueryGetDF(thisTable, thisCustom):
             --,"Column"
             --, translate("Column", '() ,''',  '')
         FROM 
-            """ + thisTable + """
+            """ + thisTable_quotes_ta + """
         WHERE   
             1=1
             AND translate("Column", '() ,''',  '') = """ + thisCustom + """
@@ -52,12 +123,9 @@ def dbQueryGetDF(thisTable, thisCustom):
 
 #region: COLUMNS ===============================================================
 # COLUMNS ======================================================================
-def showCharts(strat, tp, sl, coin, dbLeft='"tb_ta_220811_230102_inSample"', dbRght='"tb_ta_221109_230301_preLive_allParams"'):
-    # st.write("start showCharts()vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+def showCharts(strat, tp, sl, coin):
     col1, col2 = st.columns(2)
-    # col1.write('col1----------------------------------------------------------')
-    # col2.write('col2----------------------------------------------------------')
-    # common to BOTH columns =======================================================
+    # common to BOTH columns ------------------------------
     this_sn_stratToUse = strat
     this_tp            = tp
     this_sl            = sl
@@ -65,14 +133,15 @@ def showCharts(strat, tp, sl, coin, dbLeft='"tb_ta_220811_230102_inSample"', dbR
     thisTickangle      = -40
 
     title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
-    left_title = title + ' -- ' + dbLeft[7:20]
-    rght_title = title + ' -- ' + dbRght[7:20]
+    left_title = title + ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
+    rght_title = title + ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
+
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
-    # st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
     st.session_state['ss_columnStripped'] = thisColumnStripped
 
-    df_left = dbQueryGetDF(dbLeft, st.session_state.ss_columnStripped)
-    df_rght = dbQueryGetDF(dbRght, st.session_state.ss_columnStripped)
+    df_left = db_tb_ta('left')
+    df_rght = db_tb_ta('rght')
 
     left_list_fromSeries_inDate  = df_left.indate #I guess you don't need list, then (.tolist(), df will do)
     indate_max_col1              = df_left.indate.max() #used only for 2nd chart
@@ -146,112 +215,61 @@ def showCharts(strat, tp, sl, coin, dbLeft='"tb_ta_220811_230102_inSample"', dbR
     )
     fig2.update_layout(margin=margins, height=height)
     fig2.update_xaxes(tickangle=thisTickangle)
-#endregion
 
     # COLUMN 1 =================================================================
     with col1:
-        # st.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
         with st.expander(label=left_title, expanded=False):
             st.write(df_left)
-        # st.write(dbLeft)
         st.plotly_chart(fig1, use_container_width=True)
-        # st.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
     # COLUMN 2 =================================================================
     with col2:
-        # st.write("start col1 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
         with st.expander(label=rght_title, expanded=False):
             st.write(df_rght)
-        # st.write(dbRght)
         st.plotly_chart(fig2, use_container_width=True)
-        # st.write("end col1   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-
-    # st.write("end showCharts() ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
-
-#endregion
+#endregion charts
+#endregion COLUMNS
 #region: LEFTNAV ===============================================================
 # LEFTNAV ======================================================================
-# st.write("start LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-# SELECT BOX table used to get list of strats
-SELECT_tb_aps = st.sidebar.selectbox(label='Select table used to get list of strats:', options= ('see below', 'tb_aps_220811_230102_inSample', 'tb_aps_220916_230207_inSample', 'tb_aps_221109_230111'))
-# st.sidebar.write('You selected:', SELECT_tb_aps)
-# AFTER tb_aps DB for list of strats has been SELECTED, show list
-if SELECT_tb_aps != 'see below':
-#region: BUTTONS
-    st.session_state.ss_SELECT_tb_aps = SELECT_tb_aps
-    # st.sidebar.write("sessionState AFTER SELECTION::", st.session_state)
+SELECT_tb_aps_left = st.sidebar.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
+SELECT_tb_aps_rght = st.sidebar.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
+#region: BUTTONS----------------------------------------------------------------
+# show list AFTER tb_aps DB for list of strats has been SELECTED
+if SELECT_tb_aps_left != 'tb_aps_test':
+    # set left session var for later *additional* use in charts
+    st.session_state.ss_tb_aps_left = SELECT_tb_aps_left
 
-    bool_tp_GTE_sl=True 
-    this_winrate=67.0 
-    this_tt=19 
-    this_return=20.00 
-    str_stratType='both' 
-    this_orderBy='tt'
+    # call function to get list of strats for this time window
+    df_strats = db_tb_aps(thisTable=st.session_state.ss_tb_aps_left)
+    if len(df_strats) == 0:
+        st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_ta_left}* was empty]')
 
-    if bool_tp_GTE_sl:
-        this_tp_GTE_sl = '"sn_atrMultiplierTP" >= "sn_atrMultiplierSL"'
-    else:
-        this_tp_GTE_sl = '2 = 2'
-
-    if str_stratType == 'both':
-        this_stratType = '3 = 3'
-    else:
-        this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
-
-    sql = """
-        SELECT 
-            "sn_stratToUse"                               as strat,
-            to_char("sn_atrMultiplierTP", '9')            as tp,
-            to_char("sn_atrMultiplierSL", '9')            as sl,
-            "vc_coin"                                     as coin
-            ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
-            ,"Total Trades"                               as tt
-            ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
-            , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
-            ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
-            , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
-            ,"Start"                                                                                      as start
-            ,substring("End" from 0 for position(' ' in "End"))                                           as end
-        FROM "tb_aps_220811_230102_inSample"
-        WHERE 1=1
-            AND                       """ +     this_tp_GTE_sl +  """
-            AND "Win Rate [%]"     >= """ + str(this_winrate)  +  """
-            AND "Total Trades"     >= """ + str(this_tt     )  +  """ 
-            AND "Total Return [%]" >= """ + str(this_return )  +  """
-            AND                       """ +     this_stratType +  """ 
-        ORDER BY
-            """ + this_orderBy +  """
-            DESC 
-        LIMIT 20
-        """
-    df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
-    # list_fromSeries_inDate  = df_queryResults.indate #I guess you don't need list, then
-    # print(df_queryResults)
-    # print(sql)
-
-    for i in range(0, len(df_queryResults)):
-        # print(df_queryResults.iloc[i]['indate'], df_queryResults.iloc[i][], df_queryResults.iloc[i].pnl_cum)
-        this_strat   = df_queryResults.iloc[i][0]
-        this_tp      = df_queryResults.iloc[i][1]
-        this_sl      = df_queryResults.iloc[i][2]
-        this_coin    = df_queryResults.iloc[i][3]
-        this_winrate = df_queryResults.iloc[i][4]
-        this_tt      = df_queryResults.iloc[i][5]
-        this_return  = df_queryResults.iloc[i][6]
-        this_pf      = df_queryResults.iloc[i][7]
-        this_ddmax   = df_queryResults.iloc[i][8]
-        this_dddays  = df_queryResults.iloc[i][9]
+    for i in range(0, len(df_strats)):
+        this_strat   = df_strats.iloc[i][0]
+        this_tp      = df_strats.iloc[i][1]
+        this_sl      = df_strats.iloc[i][2]
+        this_coin    = df_strats.iloc[i][3]
+        this_winrate = df_strats.iloc[i][4]
+        this_tt      = df_strats.iloc[i][5]
+        this_return  = df_strats.iloc[i][6]
+        this_pf      = df_strats.iloc[i][7]
+        this_ddmax   = df_strats.iloc[i][8]
+        this_dddays  = df_strats.iloc[i][9]
 
         buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ')')
         button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin))
-#endregion
 
         # if button_stratClicked:
         #     st.write('bottoms of buttons')
         #     buttonName
         #     button_stratClicked
+#endregion BUTTONS--------------------------------------------------------------
+
+if SELECT_tb_aps_rght != 'tb_aps_test':
+    # set RIGHT session var for later use in charts
+    st.session_state.ss_tb_aps_rght = SELECT_tb_aps_rght
 
 # st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-#endregion
+#endregion LEFTNAV 
 
 # --- HIDE STREAMLIT STYLE ---
 # hide_st_style = """
@@ -263,3 +281,13 @@ if SELECT_tb_aps != 'see below':
 #             """
 # st.markdown(hide_st_style, unsafe_allow_html=True)
 # still takes up space SO:42252682
+
+
+
+
+# if 'SELECT_tb_aps_left' not in st.session_state:
+#     st.session_state.ss_tb_aps_left = 'no tb_aps_left selected'
+#     st.session_state.ss_tb_aps_rght = 'no tb_aps_rght selected'
+#     st.session_state.ss_strat       = 'none'
+
+st.write("sessionState bottom of page::", st.session_state)

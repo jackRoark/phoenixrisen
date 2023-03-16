@@ -13,8 +13,8 @@ SELECT table_name
  table_name LIKE '%tb_ta%'
 --  table_name LIKE '%_oos'
 )
- ORDER BY 
-    table_name
+--  ORDER BY 
+--     table_name
 
 
 -- ALTER TABLE  tb_ta_220531_221022 
