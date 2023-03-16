@@ -19,14 +19,14 @@ st.markdown(f'<style>' +
 , unsafe_allow_html=True) 
 # endregion
 
-
-# initialize session defaults for strat list query (tb_aps) ====================
+#region: initialize session defaults for strat list query (tb_aps) =============
 if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
 if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
 if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt        = 19
 if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
 if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
 if 'ss_this_orderBy  ' not in st.session_state: st.session_state.ss_this_orderBy   = 'tt'
+#endregion
 
 
 # DB CALLS =====================================================================
@@ -87,7 +87,7 @@ def db_tb_aps():
         ORDER BY
             """ + this_orderBy +  """
             DESC 
-        LIMIT 20
+        LIMIT 100
         """
     
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
@@ -126,9 +126,29 @@ def db_tb_ta(leftOrRght):
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     return df_queryResults
 
+# handle strat string building for tb_ta query for charts
+def showCharts(strat, tp, sl, coin):
+    col1, col2 = st.columns(2)
+    # common to BOTH columns ------------------------------
+    this_sn_stratToUse = strat
+    this_tp            = tp
+    this_sl            = sl
+    this_vc_coin       = coin
+    thisTickangle      = -40
+
+    title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
+    left_title = title + ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
+    rght_title = title + ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
+
+    thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
+    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    st.session_state['ss_columnStripped'] = thisColumnStripped
+
+    df_left = db_tb_ta('left')
+    df_rght = db_tb_ta('rght')
+    return df_left, df_rght
 
 #region: COLUMNS ===============================================================
-# COLUMNS ======================================================================
 def showCharts(strat, tp, sl, coin):
     col1, col2 = st.columns(2)
     # common to BOTH columns ------------------------------
@@ -235,11 +255,9 @@ def showCharts(strat, tp, sl, coin):
 #endregion charts
 #endregion COLUMNS
 #region: LEFTNAV ===============================================================
-# LEFTNAV ======================================================================
 SELECT_tb_aps_left = st.sidebar.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
 SELECT_tb_aps_rght = st.sidebar.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
 #region: BUTTONS----------------------------------------------------------------
-# show list AFTER tb_aps DB for list of strats has been SELECTED
 if SELECT_tb_aps_left != 'tb_aps_test':
     # set left session var for later *additional* use in charts
     st.session_state.ss_tb_aps_left = SELECT_tb_aps_left
@@ -278,6 +296,8 @@ if SELECT_tb_aps_rght != 'tb_aps_test':
 # st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
 #endregion LEFTNAV 
 
+st.write("sessionState bottom of page::", st.session_state)
+
 # --- HIDE STREAMLIT STYLE ---
 # hide_st_style = """
 #             <style>
@@ -296,5 +316,3 @@ if SELECT_tb_aps_rght != 'tb_aps_test':
 #     st.session_state.ss_tb_aps_left = 'no tb_aps_left selected'
 #     st.session_state.ss_tb_aps_rght = 'no tb_aps_rght selected'
 #     st.session_state.ss_strat       = 'none'
-
-st.write("sessionState bottom of page::", st.session_state)
