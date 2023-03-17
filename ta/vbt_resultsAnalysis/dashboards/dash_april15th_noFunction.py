@@ -27,11 +27,15 @@ st.markdown(f'<style>' +
 # st.write("sessionState top of page::", st.session_state)
 
 #region: initialize session defaults for strat list query (tb_aps) =============
-if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
-if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
-if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt        = 19
-if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
-if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
+# don't do this for widgets, as it's done automatically
+# if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
+# if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
+# if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
+# if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt        = 19
+# if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
+if 'disabled'          not in st.session_state: st.session_state.disabled          = True
+if 'ss_tb_aps_rght'    not in st.session_state: st.session_state.ss_tb_aps_rght    = 'tb_aps_test'
+
 if 'ss_this_orderBy  ' not in st.session_state: st.session_state.ss_this_orderBy   = 'tt'
 if 'ss_showGraph'      not in st.session_state: st.session_state.ss_showGraph      = False
 if 'ss_left_title'     not in st.session_state: st.session_state.ss_left_title     = 'nothingYet'
@@ -39,7 +43,6 @@ if 'ss_rght_title'     not in st.session_state: st.session_state.ss_rght_title  
 if 'ss_df_left   '     not in st.session_state: st.session_state.ss_df_left        = 'nothingYet'
 if 'ss_df_rght   '     not in st.session_state: st.session_state.ss_df_rght        = 'nothingYet'
 #endregion
-
 
 # DB CALLS and other functions =================================================
 # list of tables to select strats from (on page load)
@@ -148,11 +151,11 @@ def showCharts(strat, tp, sl, coin):
     thisTickangle      = -40
 
     title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
-    left_title = title + ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
-    rght_title = title + ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
+    left_title = title #+ ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
+    rght_title = title #+ ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
 
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
-    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    # st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
     st.session_state['ss_columnStripped'] = thisColumnStripped
 
     df_left = db_tb_ta('left')
@@ -237,11 +240,19 @@ def showCharts(strat, tp, sl, coin):
     st.session_state.ss_rght_title = rght_title
     st.session_state.ss_showGraph = True
 
+# after a param is changed, gotta reload charts with new strat from new strat 
+# list, so the current displayed ones become stale
+def hideCharts():
+    st.session_state.ss_showGraph = False
+
+def enableTTslider():
+    # st.session_state.ss_this_tt.disabled = False
+    st.session_state.disabled = False
 
 #region: COLUMNS ===============================================================
 col1, col2 = st.columns(2)
 with col1:
-    SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
+    SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15, on_change=enableTTslider)
 with col2:
     SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
     if SELECT_tb_aps_rght != 'tb_aps_test':
@@ -261,36 +272,39 @@ if st.session_state.ss_showGraph:
         st.plotly_chart(st.session_state.ss_fig2, use_container_width=True)
 #endregion
 
-#  on_change=, 
-bool_tp_GTE_sl = st.sidebar.radio("tp >= sl", ('tp >= sl', 'both'), horizontal=True, label_visibility="collapsed", index=1)
-sCol1, sCol2 = st.sidebar.columns(2) #, sCol3 
+#region: PARAMS=================================================================
+st.sidebar.radio("label_tpGTEsl", ('tpGTEsl', 'both'), key='ss_bool_tp_GTE_sl', horizontal=True, label_visibility="collapsed", index=1, on_change=hideCharts)
+sCol1, sCol2 = st.sidebar.columns(2) 
 with sCol1: 
     # start_date = st.sidebar.date_input('Desde:', NOW_DATE)
-    this_winrate   = st.number_input("winerate", min_value=67, max_value=100, step=5, label_visibility="collapsed")
+    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=67, max_value=100, step=5, label_visibility="collapsed", on_change=hideCharts)
     'winrate'
 with sCol2: 
-    this_return    = st.number_input("return", min_value=20.00, max_value=1000.0, step=5.00, label_visibility="collapsed")
+    this_return    = st.number_input("label_return", key="ss_this_return", min_value=20.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
 tt_options = [24, 28, 43, 45, 62]
 tt_names = ['mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max']
-this_tt = st.sidebar.select_slider("tt", options=(tt_options), value=None,  key=None, help=None, on_change=None, args=None, kwargs=None,  disabled=False, label_visibility="collapsed")
+this_tt = st.sidebar.select_slider("tt", options=(tt_options), value=tt_options[2],  key='ss_this_tt', disabled=st.session_state.disabled, label_visibility="collapsed", on_change=hideCharts)
 s2Col1, s2Col2 = st.sidebar.columns([2,1])
 with s2Col1: 
     st.write('mode, avg, avgModeMax, avgAvgMax, max')
 with s2Col2: 
     st.markdown(f':violet[{tt_names[tt_options.index(this_tt)]}]')
+st.sidebar.radio("label_stratType", ('trio', 'quad', 'both'), key='ss_str_stratType', horizontal=True, label_visibility="collapsed", index=2, on_change=hideCharts)
+#endregion PARAMS
 
 
 #region: BUTTONS----------------------------------------------------------------
 if SELECT_tb_aps_left != 'tb_aps_test':
-    # set left session var for later *additional* use in charts
+    # set LEFT session var for later *additional* use in charts
     st.session_state.ss_tb_aps_left = SELECT_tb_aps_left
+    # (ss_tb_aps_rght is set under its own )SELECT
 
     # call function to get list of strats for this time window, which is in 
     # session
     df_strats = db_tb_aps()
     if len(df_strats) == 0:
-        st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_ta_left}* was empty]')
+        st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_aps_left}* was empty]')
 
     for i in range(0, len(df_strats)):
         this_strat   = df_strats.iloc[i][0]
