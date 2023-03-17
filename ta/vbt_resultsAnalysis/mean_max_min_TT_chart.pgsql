@@ -7,7 +7,7 @@ SELECT
     "Total Trades" tt, 
     COUNT("Total Trades") as "numOcc"
 FROM 
-    "tb_aps_220531_221022_inSample"
+    "tb_aps_220811_230102_inSample"
 WHERE
     Left("sn_stratToUse", 5) = 'trio_'
 GROUP BY 
@@ -25,7 +25,7 @@ SELECT
     "Total Trades" tt, 
     COUNT("Total Trades") as "nunOcc"
 FROM 
-    "tb_aps_221022_221127_oos"
+    "tb_aps_220811_230102_inSample"
 WHERE
     Left("sn_stratToUse", 5) = 'quad_'
 GROUP BY 

@@ -238,30 +238,47 @@ def showCharts(strat, tp, sl, coin):
     st.session_state.ss_showGraph = True
 
 
-
+#region: COLUMNS ===============================================================
 col1, col2 = st.columns(2)
-
-
-
-#region: LEFTNAV ===============================================================
 with col1:
     SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15)
 with col2:
     SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
-# COLUMNS coming from showCharts(strat, tp, sl, coin)
-
+    if SELECT_tb_aps_rght != 'tb_aps_test':
+        # set RIGHT session var for later use in charts
+        st.session_state.ss_tb_aps_rght = SELECT_tb_aps_rght
 
 if st.session_state.ss_showGraph:
-    # COLUMN 1 =================================================================
+    # COLUMN 1 -----------------------------------------
     with col1:
         with st.expander(label=st.session_state.ss_left_title, expanded=False):
             st.write(db_tb_ta('left'))
         st.plotly_chart(st.session_state.ss_fig1, use_container_width=True)
-    # COLUMN 2 =================================================================
+    # COLUMN 2 -----------------------------------------
     with col2:
         with st.expander(label=st.session_state.ss_rght_title, expanded=False):
             st.write(db_tb_ta('rght'))
         st.plotly_chart(st.session_state.ss_fig2, use_container_width=True)
+#endregion
+
+#  on_change=, 
+bool_tp_GTE_sl = st.sidebar.radio("tp >= sl", ('tp >= sl', 'both'), horizontal=True, label_visibility="collapsed", index=1)
+sCol1, sCol2 = st.sidebar.columns(2) #, sCol3 
+with sCol1: 
+    # start_date = st.sidebar.date_input('Desde:', NOW_DATE)
+    this_winrate   = st.number_input("winerate", min_value=67, max_value=100, step=5, label_visibility="collapsed")
+    'winrate'
+with sCol2: 
+    this_return    = st.number_input("return", min_value=20.00, max_value=1000.0, step=5.00, label_visibility="collapsed")
+    'return'
+tt_options = [24, 28, 43, 45, 62]
+tt_names = ['mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max']
+this_tt = st.sidebar.select_slider("tt", options=(tt_options), value=None,  key=None, help=None, on_change=None, args=None, kwargs=None,  disabled=False, label_visibility="collapsed")
+s2Col1, s2Col2 = st.sidebar.columns([2,1])
+with s2Col1: 
+    st.write('mode, avg, avgModeMax, avgAvgMax, max')
+with s2Col2: 
+    st.markdown(f':violet[{tt_names[tt_options.index(this_tt)]}]')
 
 
 #region: BUTTONS----------------------------------------------------------------
@@ -296,11 +313,6 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         #     button_stratClicked
 #endregion BUTTONS--------------------------------------------------------------
 
-if SELECT_tb_aps_rght != 'tb_aps_test':
-    # set RIGHT session var for later use in charts
-    st.session_state.ss_tb_aps_rght = SELECT_tb_aps_rght
 
-# st.write("end LEFTNAV vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
-#endregion LEFTNAV 
 
-st.write("sessionState bottom of page::", st.session_state)
+# st.write("sessionState bottom of page::", st.session_state)
