@@ -24,24 +24,25 @@ st.markdown(f'<style>' +
 # a callback function gets executed first, and then the app is executed from top to bottom.
 # ...so don't display things INSIDE OF FUNCTIONS!
 # """
-# st.write("sessionState top of page::", st.session_state)
+st.write("sessionState top of page::", st.session_state)
 
 #region: initialize session defaults for strat list query (tb_aps) =============
 # don't do this for widgets, as it's done automatically
 # if 'ss_bool_tp_GTE_sl' not in st.session_state: st.session_state.ss_bool_tp_GTE_sl = True
 # if 'ss_this_winrate  ' not in st.session_state: st.session_state.ss_this_winrate   = 67.0
 # if 'ss_this_return   ' not in st.session_state: st.session_state.ss_this_return    = 20.00
-# if 'ss_this_tt       ' not in st.session_state: st.session_state.ss_this_tt        = 19
 # if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
-if 'disabled'          not in st.session_state: st.session_state.disabled          = True
-if 'ss_tb_aps_rght'    not in st.session_state: st.session_state.ss_tb_aps_rght    = 'tb_aps_test'
+if 'disabled'           not in st.session_state: st.session_state.disabled           = True
+if 'ss_tb_aps_rght'     not in st.session_state: st.session_state.ss_tb_aps_rght     = 'tb_aps_test'
+if 'ss_list_tt_options' not in st.session_state: st.session_state.ss_list_tt_options = [1, 2, 3, 4, 5]
+# if 'ss_this_tt       '  not in st.session_state: st.session_state.ss_this_tt          = 77
 
-if 'ss_this_orderBy  ' not in st.session_state: st.session_state.ss_this_orderBy   = 'tt'
-if 'ss_showGraph'      not in st.session_state: st.session_state.ss_showGraph      = False
-if 'ss_left_title'     not in st.session_state: st.session_state.ss_left_title     = 'nothingYet'
-if 'ss_rght_title'     not in st.session_state: st.session_state.ss_rght_title     = 'nothingYet'
-if 'ss_df_left   '     not in st.session_state: st.session_state.ss_df_left        = 'nothingYet'
-if 'ss_df_rght   '     not in st.session_state: st.session_state.ss_df_rght        = 'nothingYet'
+if 'ss_this_orderBy  '  not in st.session_state: st.session_state.ss_this_orderBy    = 'tt'
+if 'ss_showGraph'       not in st.session_state: st.session_state.ss_showGraph       = False
+if 'ss_left_title'      not in st.session_state: st.session_state.ss_left_title      = 'nothingYet'
+if 'ss_rght_title'      not in st.session_state: st.session_state.ss_rght_title      = 'nothingYet'
+if 'ss_df_left   '      not in st.session_state: st.session_state.ss_df_left         = 'nothingYet'
+if 'ss_df_rght   '      not in st.session_state: st.session_state.ss_df_rght         = 'nothingYet'
 #endregion
 
 # DB CALLS and other functions =================================================
@@ -102,10 +103,27 @@ def db_tb_aps():
         ORDER BY
             """ + this_orderBy +  """
             DESC 
-        LIMIT 100
-        """
-    
+        LIMIT 1000
+        """    
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
+    
+    # avg/max/etc for tt sliders later
+    sql_tt = """
+        SELECT 
+            mode()      WITHIN GROUP (ORDER BY "Total Trades")                  as mode,
+            ROUND(      AVG("Total Trades"                      )::DECIMAL, 0)  as avg,
+            ROUND(     (( mode()      WITHIN GROUP (ORDER BY "Total Trades")+MAX("Total Trades"))/2)::DECIMAL, 0) as "avgmodmax",
+            ROUND(     (AVG("Total Trades")+MAX("Total Trades"))/2::DECIMAL, 0) as "avgavgmax",
+            ROUND(      MAX("Total Trades"                       )::DECIMAL, 0) as max
+        FROM 
+            """ + thisTable_quotes + """
+        WHERE
+            """ + this_stratType 
+    df_queryResults_tt = pd.read_sql_query(sql=text(sql_tt), con=engine.connect())
+    st.session_state.ss_list_tt_options = df_queryResults_tt.loc[0, :].values.tolist()
+    
+    engine.dispose()
+
     return df_queryResults
 
 # list of trades for charts (coming from clicked button)
@@ -245,16 +263,19 @@ def showCharts(strat, tp, sl, coin):
 def hideCharts():
     st.session_state.ss_showGraph = False
 
+# enable tt slider only after table is SELECTed, and avg/max gotten (at the 
+# second part of db_tb_aps() above)
 def enableTTslider():
-    # st.session_state.ss_this_tt.disabled = False
-    st.session_state.disabled = False
+    st.session_state.disabled = False #SO 73882954
+    # and incidentally, hide charts since table changed
+    hideCharts()
 
 #region: COLUMNS ===============================================================
 col1, col2 = st.columns(2)
 with col1:
     SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=15, on_change=enableTTslider)
 with col2:
-    SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15)
+    SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=15, on_change=hideCharts)
     if SELECT_tb_aps_rght != 'tb_aps_test':
         # set RIGHT session var for later use in charts
         st.session_state.ss_tb_aps_rght = SELECT_tb_aps_rght
@@ -282,14 +303,26 @@ with sCol1:
 with sCol2: 
     this_return    = st.number_input("label_return", key="ss_this_return", min_value=20.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
-tt_options = [24, 28, 43, 45, 62]
+# tt_options = st.session_state.ss_list_tt_options
+tt_options0 = [11, 22, 33, 44, 55]
+'tt_options0', tt_options0 
+
+
+'st.session_state.ss_list_tt_options', st.session_state.ss_list_tt_options
+df = st.session_state.ss_list_tt_options
+"|"
+
+
 tt_names = ['mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max']
-this_tt = st.sidebar.select_slider("tt", options=(tt_options), value=tt_options[2],  key='ss_this_tt', disabled=st.session_state.disabled, label_visibility="collapsed", on_change=hideCharts)
+this_tt = st.sidebar.select_slider(label="label_tt", options=df, value=None,  key='ss_this_tt', label_visibility="collapsed", on_change=hideCharts)
+'st.session_state.ss_this_tt', st.session_state.ss_this_tt
+# this_tt = st.sidebar.select_slider("tt", options=(tt_options),  key='ss_this_tt', disabled=st.session_state.disabled, label_visibility="collapsed", on_change=hideCharts)
+'this_tt', this_tt
 s2Col1, s2Col2 = st.sidebar.columns([2,1])
 with s2Col1: 
     st.write('mode, avg, avgModeMax, avgAvgMax, max')
-with s2Col2: 
-    st.markdown(f':violet[{tt_names[tt_options.index(this_tt)]}]')
+# with s2Col2: 
+    # st.markdown(f':violet[{tt_names[ss_list_tt_options.index(this_tt)]}]')
 st.sidebar.radio("label_stratType", ('trio', 'quad', 'both'), key='ss_str_stratType', horizontal=True, label_visibility="collapsed", index=2, on_change=hideCharts)
 #endregion PARAMS
 
@@ -329,4 +362,4 @@ if SELECT_tb_aps_left != 'tb_aps_test':
 
 
 
-# st.write("sessionState bottom of page::", st.session_state)
+st.write("sessionState bottom of page::", st.session_state)
