@@ -34,7 +34,7 @@ st.markdown(f'<style>' +
 # if 'ss_str_stratType ' not in st.session_state: st.session_state.ss_str_stratType  = 'both'
 if 'disabled'           not in st.session_state: st.session_state.disabled           = True
 if 'ss_tb_aps_rght'     not in st.session_state: st.session_state.ss_tb_aps_rght     = 'tb_aps_test'
-if 'ss_list_tt_options' not in st.session_state: st.session_state.ss_list_tt_options = [1, 2, 3, 4, 500]
+if 'ss_list_tt_options' not in st.session_state: st.session_state.ss_list_tt_options = [1, 2, 3, 4, 5, 600]
 # if 'ss_this_tt       '  not in st.session_state: st.session_state.ss_this_tt          = 77
 
 # if 'ss_this_orderBy  '  not in st.session_state: st.session_state.ss_this_orderBy    = 'tt'
@@ -58,7 +58,7 @@ def db_tb_aps_ALL():
     return df_queryResults
 
 # list of strats to make buttons (coming from select left)
-def db_tb_aps():
+def db_tb_aps(all=False):
     bool_tp_GTE_sl = st.session_state.ss_bool_tp_GTE_sl
     this_winrate   = st.session_state.ss_this_winrate  
     this_tt        = st.session_state.ss_this_tt       
@@ -80,6 +80,7 @@ def db_tb_aps():
     else:
         this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
 
+    if not all:
     sql = """
         SELECT 
             "sn_stratToUse"                               as strat,
@@ -105,13 +106,14 @@ def db_tb_aps():
         ORDER BY
             """ + this_orderBy +  """
             DESC --\n
-        LIMIT 1000
+        LIMIT 2000
         """    
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     
     # avg/max/etc for tt sliders later
     sql_tt = """
         SELECT 
+            ROUND(      MIN("Total Trades"                       )::DECIMAL, 1) as min,
             mode()      WITHIN GROUP (ORDER BY "Total Trades")                  as mode,
             ROUND(      AVG("Total Trades"                      )::DECIMAL, 0)  as avg,
             ROUND(     (( mode()      WITHIN GROUP (ORDER BY "Total Trades")+MAX("Total Trades"))/2)::DECIMAL, 0) as "avgmodmax",
@@ -122,11 +124,11 @@ def db_tb_aps():
         WHERE
             """ + this_stratType 
     df_queryResults_tt = pd.read_sql_query(sql=text(sql_tt), con=engine.connect())
-    # "just before", st.session_state.ss_list_tt_options
+    "just before", st.session_state.ss_list_tt_options
     # "just before ss_bool_tp_GTE_sl:::", st.session_state.ss_bool_tp_GTE_sl
     # "just before ss_str_stratType:::", st.session_state.ss_str_stratType
     st.session_state.ss_list_tt_options = df_queryResults_tt.loc[0, :].values.tolist()
-    # "just AFTER", st.session_state.ss_list_tt_options
+    "just AFTER", st.session_state.ss_list_tt_options
     # "just AFTER ss_bool_tp_GTE_sl:::", st.session_state.ss_bool_tp_GTE_sl
     # "just AFTER ss_str_stratType:::", st.session_state.ss_str_stratType
     sql
@@ -314,16 +316,16 @@ with sCol1:
     this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=67, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
     'winrate'
 with sCol2: 
-    this_return    = st.number_input("label_return", key="ss_this_return", min_value=20.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
+    this_return    = st.number_input("label_return", key="ss_this_return", min_value=18.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
 
 ss_list_tt_options = st.session_state.ss_list_tt_options
 
-tt_names = ['mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max']
+tt_names = ['min', 'mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max']
 this_tt = st.sidebar.select_slider(label="label_tt", options=st.session_state.ss_list_tt_options, value=st.session_state.ss_list_tt_options[4],  key='ss_this_tt', disabled=st.session_state.disabled, label_visibility="collapsed", on_change=hideCharts)
 s2Col1, s2Col2 = st.sidebar.columns([2,1])
 with s2Col1: 
-    st.write('mode, avg, avgModeMax, avgAvgMax, max')
+    st.write('min', 'mode', 'avg', 'avgModeMax', 'avgAvgMax', 'max')
 with s2Col2: 
     st.markdown(f':violet[{tt_names[ss_list_tt_options.index(this_tt)]}]')
 st.sidebar.radio("label_stratType", ('trio', 'quad', 'both'), key='ss_str_stratType', horizontal=True, label_visibility="collapsed", index=2, on_change=hideCharts)
@@ -339,7 +341,6 @@ if SELECT_tb_aps_left != 'tb_aps_test':
     # call function to get list of strats for this time window, which is in 
     # session
     df_strats = db_tb_aps()
-    df_strats
     if len(df_strats) == 0:
         st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_aps_left}* was empty]')
 

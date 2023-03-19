@@ -1,4 +1,5 @@
 SELECT 
+    ROUND(      MIN("Total Trades"                       )::DECIMAL, 1) as tt_min,
     mode()      WITHIN GROUP (ORDER BY "Total Trades")                  as mode,
     ROUND(      AVG("Total Trades"                      )::DECIMAL, 0)  as avg,
     ROUND(     (( mode()      WITHIN GROUP (ORDER BY "Total Trades")+MAX("Total Trades"))/2)::DECIMAL, 0) as "avgmodmax",

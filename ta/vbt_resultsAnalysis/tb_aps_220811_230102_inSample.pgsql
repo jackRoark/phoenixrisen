@@ -46,13 +46,13 @@ FROM "tb_aps_220811_230102_inSample"
 WHERE 1=1
 -- --     "sn_atrMultiplierTP" = 8 AND  
 -- --     -- "sn_atrMultiplierSL" = 3.1 AND
-    AND "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  
-    AND "Win Rate [%]" >= 67.0 
-    AND "Total Trades" >= 19
+    -- AND "sn_atrMultiplierTP" >= "sn_atrMultiplierSL"  
+    -- AND "Win Rate [%]" >= 67.0 
+    -- AND "Total Trades" >= 19
     -- AND "Total Return [%]" >= 70.00
     -- substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int < 20
     AND Left("sn_stratToUse", 5) = 'trio_'
-    -- AND vc_coin = 'LTC'
+    AND vc_coin = 'LTC'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
@@ -94,14 +94,14 @@ DROP TABLE tb_ta_220913_230123
 
 
 ;
-SELECT "sn_stratToUse", COUNT("sn_stratToUse") as numOcc
-FROM "tb_aps_220531_221022_inSample"
-WHERE 1=1
-    -- AND "Win Rate [%]"     >= 70.0
-    AND "Total Trades"     >= 19   
-    AND "Total Return [%]" >= 22.00 
-GROUP BY "sn_stratToUse"
-ORDER BY numOcc DESC
-;
-SELECT COUNT(*) FROM "tb_aps_220531_221022_inSample"
+-- SELECT "sn_stratToUse", COUNT("sn_stratToUse") as numOcc
+-- FROM "tb_aps_220531_221022_inSample"
+-- WHERE 1=1
+--     -- AND "Win Rate [%]"     >= 70.0
+--     AND "Total Trades"     >= 19   
+--     AND "Total Return [%]" >= 22.00 
+-- GROUP BY "sn_stratToUse"
+-- ORDER BY numOcc DESC
+-- ;
+-- SELECT COUNT(*) FROM "tb_aps_220531_221022_inSample"
  

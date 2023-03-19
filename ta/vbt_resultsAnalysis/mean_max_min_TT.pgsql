@@ -3,7 +3,7 @@
 -- then again for oos
 -- vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv trio only inSample vvvvvvvvvvvv    
 SELECT 'trio inSample' as "trio inSample",
-    -- ROUND(      MIN("Total Trades"                       )::DECIMAL, 1) as tt_min,
+    ROUND(      MIN("Total Trades"                       )::DECIMAL, 1) as tt_min,
     -- ROUND(      MAX("Total Trades")/2::DECIMAL, 1)                      as "tt_maxDividedByTwo",
     mode()      WITHIN GROUP (ORDER BY "Total Trades")                  as tt_mode,
     ROUND(      AVG("Total Trades"                      )::DECIMAL, 0)  as tt_avg,
