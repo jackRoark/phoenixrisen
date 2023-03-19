@@ -58,7 +58,7 @@ def db_tb_aps_ALL():
     return df_queryResults
 
 # list of strats to make buttons (coming from select left)
-def db_tb_aps(all=False):
+def db_tb_aps(dfBelow='dontShow'):
     bool_tp_GTE_sl = st.session_state.ss_bool_tp_GTE_sl
     this_winrate   = st.session_state.ss_this_winrate  
     this_tt        = st.session_state.ss_this_tt       
@@ -80,34 +80,61 @@ def db_tb_aps(all=False):
     else:
         this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
 
-    if not all:
-    sql = """
-        SELECT 
-            "sn_stratToUse"                               as strat,
-            to_char("sn_atrMultiplierTP", '9')            as tp,
-            to_char("sn_atrMultiplierSL", '9')            as sl,
-            "vc_coin"                                     as coin
-            ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
-            ,"Total Trades"                               as tt
-            ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
-            , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
-            ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
-            , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
-            ,"Start"                                                                                      as start
-            ,substring("End" from 0 for position(' ' in "End"))      
-        FROM 
-            """ + thisTable_quotes + """
-        WHERE 1=1                                                      --\n
-            AND                       """ +     this_tp_GTE_sl +  """  --\n
-            AND "Win Rate [%]"     >= """ + str(this_winrate)  +  """  --\n
-            AND "Total Trades"     >= """ + str(this_tt     )  +  """  --\n
-            AND "Total Return [%]" >= """ + str(this_return )  +  """  --\n
-            AND                       """ +     this_stratType +  """  --\n
-        ORDER BY
-            """ + this_orderBy +  """
-            DESC --\n
-        LIMIT 2000
-        """    
+    if dfBelow == 'dontShow':
+        sql = """
+            SELECT 
+                "sn_stratToUse"                               as strat,
+                to_char("sn_atrMultiplierTP", '9')            as tp,
+                to_char("sn_atrMultiplierSL", '9')            as sl,
+                "vc_coin"                                     as coin
+                ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
+                ,"Total Trades"                               as tt
+                ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
+                , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
+                ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
+                , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
+                ,"Start"                                                                                      as start
+                ,substring("End" from 0 for position(' ' in "End"))      
+            FROM 
+                """ + thisTable_quotes + """
+            WHERE 1=1                                                      --\n
+                AND                       """ +     this_tp_GTE_sl +  """  --\n
+                AND "Win Rate [%]"     >= """ + str(this_winrate)  +  """  --\n
+                AND "Total Trades"     >= """ + str(this_tt     )  +  """  --\n
+                AND "Total Return [%]" >= """ + str(this_return )  +  """  --\n
+                AND                       """ +     this_stratType +  """  --\n
+            ORDER BY
+                """ + this_orderBy +  """
+                DESC --\n
+            """    
+    else:
+        if dfBelow == 'all':
+            this_coin = '4 = 4' #dummy
+        else:
+            this_coin = "vc_coin = '" + dfBelow.upper() + "'" 
+        sql = """
+            SELECT 
+                "sn_stratToUse"                               as strat,
+                to_char("sn_atrMultiplierTP", '9')            as tp,
+                to_char("sn_atrMultiplierSL", '9')            as sl,
+                "vc_coin"                                     as coin
+                ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
+                ,"Total Trades"                               as tt
+                ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
+                , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
+                ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
+                , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
+                ,"Start"                                                                                      as start
+                ,substring("End" from 0 for position(' ' in "End"))      
+            FROM 
+                """ + thisTable_quotes + """
+            WHERE 1=1                                                      
+                AND  """ +  this_coin + """
+            ORDER BY
+                """ + this_orderBy +  """
+                DESC
+            """  
+        # st.session_state.ss_makeDF = ''
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     
     # avg/max/etc for tt sliders later
@@ -124,14 +151,14 @@ def db_tb_aps(all=False):
         WHERE
             """ + this_stratType 
     df_queryResults_tt = pd.read_sql_query(sql=text(sql_tt), con=engine.connect())
-    "just before", st.session_state.ss_list_tt_options
+    # "just before", st.session_state.ss_list_tt_options
     # "just before ss_bool_tp_GTE_sl:::", st.session_state.ss_bool_tp_GTE_sl
     # "just before ss_str_stratType:::", st.session_state.ss_str_stratType
     st.session_state.ss_list_tt_options = df_queryResults_tt.loc[0, :].values.tolist()
-    "just AFTER", st.session_state.ss_list_tt_options
+    # "just AFTER", st.session_state.ss_list_tt_options
     # "just AFTER ss_bool_tp_GTE_sl:::", st.session_state.ss_bool_tp_GTE_sl
     # "just AFTER ss_str_stratType:::", st.session_state.ss_str_stratType
-    sql
+    # sql
     # sql_tt
 
     engine.dispose()
@@ -268,6 +295,8 @@ def showCharts(strat, tp, sl, coin):
     st.session_state.ss_left_title = left_title
     st.session_state.ss_rght_title = rght_title
     st.session_state.ss_showGraph = True
+    st.session_state.ss_makeDF = ''
+
 
 # after a param is changed, gotta reload charts with new strat from new strat 
 # list, so the current displayed ones become stale
@@ -365,6 +394,13 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         #     button_stratClicked
 #endregion BUTTONS--------------------------------------------------------------
 
-
-
+text_makeDF = st.text_input("label_df_all", key='ss_makeDF')
+st.write('text_makeDF:::', text_makeDF)
+if text_makeDF != '':
+    df_thisCoinsStrats = db_tb_aps(text_makeDF)
+    st.write('len of df_thisCoinsStrats =', len(df_thisCoinsStrats))
+    text_makeDF
+    df_thisCoinsStrats
+    text_makeDF = ''
+st.write('text_makeDF::::::::::', text_makeDF)
 # st.write("sessionState bottom of page::", st.session_state)

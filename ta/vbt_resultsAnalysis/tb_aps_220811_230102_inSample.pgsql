@@ -51,8 +51,8 @@ WHERE 1=1
     -- AND "Total Trades" >= 19
     -- AND "Total Return [%]" >= 70.00
     -- substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int < 20
-    AND Left("sn_stratToUse", 5) = 'trio_'
-    AND vc_coin = 'LTC'
+    -- AND Left("sn_stratToUse", 5) = 'trio_'
+    -- AND vc_coin = 'LTC'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
