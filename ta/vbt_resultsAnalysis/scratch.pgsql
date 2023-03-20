@@ -1,4 +1,1 @@
-SELECT 
-DISTINCT vc_coin
-FROM 
-    "tb_aps_220811_230102_inSample"ORDER BY vc_coin
+SELECT  '1999-12-30'::date -  '2001-12-11'::date

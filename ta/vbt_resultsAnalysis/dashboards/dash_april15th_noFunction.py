@@ -95,7 +95,8 @@ def db_tb_aps(dfBelow='dontShow'):
                 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
                 ,"Start"                                                                                      as start
                 ,substring("End" from 0 for position(' ' in "End"))      
-            FROM 
+                ,(substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date)/"Total Trades"  as ttday
+FROM 
                 """ + thisTable_quotes + """
             WHERE 1=1                                                      --\n
                 AND                       """ +     this_tp_GTE_sl +  """  --\n
@@ -126,6 +127,7 @@ def db_tb_aps(dfBelow='dontShow'):
                 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
                 ,"Start"                                                                                      as start
                 ,substring("End" from 0 for position(' ' in "End"))      
+                ,(substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date)/"Total Trades"  as ttday
             FROM 
                 """ + thisTable_quotes + """
             WHERE 1=1                                                      
@@ -341,7 +343,6 @@ if st.session_state.ss_showGraph:
 st.sidebar.radio("label_tpGTEsl", ('tpGTEsl', 'tp_LT_sl'), key='ss_bool_tp_GTE_sl', horizontal=True, label_visibility="collapsed", index=1, on_change=hideCharts)
 sCol1, sCol2 = st.sidebar.columns(2) 
 with sCol1: 
-    # start_date = st.sidebar.date_input('Desde:', NOW_DATE)
     this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=67, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
     'winrate'
 with sCol2: 
@@ -384,8 +385,9 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         this_pf      = df_strats.iloc[i][7]
         this_ddmax   = df_strats.iloc[i][8]
         this_dddays  = df_strats.iloc[i][9]
+        this_ttday   = df_strats.iloc[i][12]
 
-        buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ')')
+        buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttday))
         button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin))
 
         # if button_stratClicked:
