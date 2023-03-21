@@ -90,13 +90,8 @@ def db_tb_aps(dfBelow='dontShow'):
                 ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
                 ,"Total Trades"                               as tt
                 ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
-                , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
-                ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
-                , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
-                ,"Start"                                                                                      as start
-                ,substring("End" from 0 for position(' ' in "End"))      
-                ,(substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date)/"Total Trades"  as ttday
-FROM 
+                ,to_char("Total Trades" / ((substring("End" from 0 for position(' ' in "End"))::date - "Start"::date)::numeric /7), '0d9') as ttweek
+            FROM 
                 """ + thisTable_quotes + """
             WHERE 1=1                                                      --\n
                 AND                       """ +     this_tp_GTE_sl +  """  --\n
@@ -119,15 +114,17 @@ FROM
                 to_char("sn_atrMultiplierTP", '9')            as tp,
                 to_char("sn_atrMultiplierSL", '9')            as sl,
                 "vc_coin"                                     as coin
-                ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
+                ,to_char("Win Rate [%]"::DECIMAL,  '99d9')            as winrate
                 ,"Total Trades"                               as tt
                 ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
                 , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
-                ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
+                ,to_char("Max Drawdown [%]"::DECIMAL, '99d99')        as ddmax
                 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
                 ,"Start"                                                                                      as start
-                ,substring("End" from 0 for position(' ' in "End"))      
-                ,(substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date)/"Total Trades"  as ttday
+                ,substring("End" from 0 for position(' ' in "End"))                                           as end
+                ,substring("End" from 0 for position(' ' in "End"))::date - "Start"::date                                  as days
+                ,to_char((substring("End" from 0 for position(' ' in "End"))::date - "Start"::date)::numeric /7, '99D9')   as weeks --::numeric needed for decimals
+                ,to_char("Total Trades" / ((substring("End" from 0 for position(' ' in "End"))::date - "Start"::date)::numeric /7), '0d9') as ttweek
             FROM 
                 """ + thisTable_quotes + """
             WHERE 1=1                                                      
@@ -382,12 +379,9 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         this_winrate = df_strats.iloc[i][4]
         this_tt      = df_strats.iloc[i][5]
         this_return  = df_strats.iloc[i][6]
-        this_pf      = df_strats.iloc[i][7]
-        this_ddmax   = df_strats.iloc[i][8]
-        this_dddays  = df_strats.iloc[i][9]
-        this_ttday   = df_strats.iloc[i][12]
+        this_ttweek  = df_strats.loc[i]['ttweek']
 
-        buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttday))
+        buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
         button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin))
 
         # if button_stratClicked:

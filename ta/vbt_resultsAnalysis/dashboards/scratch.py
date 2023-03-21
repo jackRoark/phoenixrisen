@@ -44,15 +44,17 @@ def db_tb_aps(dfBelow='dontShow'):
             "vc_coin"                                     as coin
             ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
             ,"Total Trades"                               as tt
-            ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
-            , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
-            ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
-            , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
-            ,"Start"                                                                                      as start
-            ,substring("End" from 0 for position(' ' in "End"))                                           as end
-            ,substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date                   as days
-            ,(substring("End" from 0 for position(' ' in "End"))::date -   "Start"::date)/"Total Trades"  as tradesPerDay
-        FROM 
+           -- ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
+           -- , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
+           -- ,TRUNC("Max Drawdown [%]"::DECIMAL, 2)        as ddmax
+           -- , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
+            ,"Start"                                                                                                       as start
+            ,substring("End" from 0 for position(' ' in "End"))                                                            as end
+            ,substring("End" from 0 for position(' ' in "End"))::date - "Start"::date                                      as days
+            ,to_char((substring("End" from 0 for position(' ' in "End"))::date - "Start"::date)::numeric /7, '99D9')       as weeks --::numeric needed for decimals
+            ,"Total Trades" / (144::numeric/7)                                                                             as ttweekHard
+            ,"Total Trades" / ((substring("End" from 0 for position(' ' in "End"))::date - "Start"::date)::numeric /7)       as ttweek
+            FROM 
             """ + thisTable_quotes + """
         WHERE 1=1                                                      --\n
             AND "Win Rate [%]"     >= """ + str(this_winrate)  +  """  --\n
@@ -70,3 +72,4 @@ def db_tb_aps(dfBelow='dontShow'):
     return df_queryResults
 
 print(db_tb_aps())
+# print('ttday\n', db_tb_aps().ttday, "\n-----------------------", '\nttweek', db_tb_aps().ttweek)

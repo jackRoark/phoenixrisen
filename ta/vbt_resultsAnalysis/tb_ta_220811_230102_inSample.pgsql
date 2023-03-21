@@ -13,7 +13,8 @@ WHERE
     -- "Column" = '(''quad_short_rrrr'', 8, 6, ''KAVA'')'
     -- "Column" = '(''quad_short_rrrr'', 4, 4, ''MATIC'')'
     -- "Column" = '(''quad_short_grrr'', 3, 7, ''ETC'')'
-    "Column" = '(''trio_short_rrr'', 2, 8, ''LTC'')'
+    -- "Column" = '(''trio_short_rrr'', 2, 8, ''LTC'')'
+    "Column" = '(''quad_short_grrr'', 2, 8, ''EGLD'')'
 ORDER BY 
     inDate 
 
