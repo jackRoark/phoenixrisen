@@ -3,7 +3,7 @@ SELECT
     -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
     vc_coin ,
     COUNT(*) as numBars, 
-    60/5*24*113 as supposedToBe, 
+    60/5*24*18 as supposedToBe, 
     -- to_timestamp(max(in_spacetime)/1000) as maxTS,
     to_timestamp(min(in_spacetime)/1000) as minTS,
     to_timestamp(max(in_spacetime)/1000) as maxTS--,
@@ -12,10 +12,10 @@ FROM
     tb_ohlcv 
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-11-09 00:00:00.00-00') * 1000
+        '2023-03-06 00:00:00.00-00') * 1000
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2023-03-01 23:55:00.00-00') * 1000
+        '2023-03-23 23:55:00.00-00') * 1000
 
 AND --list_24hTurnover_GT1M 22222222
     vc_coin IN ('BTC','ETH','XRP','LINK','MANA','DOGE','LTC','SOL','BNB','CRV','ADA','100000SHIB','TRX','AUDIO','ZIL','AVAX','XTZ','LRC','NEO','MTL','ALPHA','SUSHI','100VET','DYDX','DOT','CHZ','WAVES','FIL','SAND','EOS','QNT','RUNE','AXS','KAVA','APT','ETC','THETA','IMX','OP','MATIC','CVX','LDO','APE','FLOW','FTM','COMP','CHR','100JASMY','UNI','100XEM','OCEAN','1000DENT','QTUM','ENS','AR','BAL','ALGO', 'ONE','NEAR','EGLD','GRT','ZEC','BCH','XMR','AAVE')
@@ -24,12 +24,12 @@ AND --list_volatility_GT3p6  3333333333
 GROUP BY
     vc_coin    
 -- HAVING
---     60/5*24*113 = COUNT(*)
+--     60/5*24*18 = COUNT(*)
 ORDER BY
-    mints asc,
+    -- mints asc,
     maxts DESC,
-    numbars DESC,
-    vc_coin asc
+    numbars DESC
+      -- vc_coin asc
 
 -- start date for klineloop ----------------------------------------------------
 

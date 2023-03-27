@@ -6,6 +6,7 @@ FROM
     "tb_ta_221109_230301_preLive_allParams"
 WHERE   
     -- "Column" = '(''quad_short_rrrr'', 8, 6, ''KAVA'')'--76.40
-    "Column" = '(''trio_short_rrr'', 2, 7, ''EOS'')'
+    "Column" = '(''quad_short_rrrr'', 5, 5, ''SAND'')'
+    
 ORDER BY 
     inDate 

@@ -114,9 +114,9 @@ def db_tb_aps(dfBelow='dontShow'):
                 to_char("sn_atrMultiplierTP", '9')            as tp,
                 to_char("sn_atrMultiplierSL", '9')            as sl,
                 "vc_coin"                                     as coin
-                ,to_char("Win Rate [%]"::DECIMAL,  '99d9')            as winrate
+                ,to_char("Win Rate [%]"::DECIMAL, '990.9')    as winrate --working good in df
                 ,"Total Trades"                               as tt
-                ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
+                ,to_char("Total Return [%]"::DECIMAL, '90d99')        as return
                 , TRUNC("Profit Factor"::DECIMAL, 2)          as pf
                 ,to_char("Max Drawdown [%]"::DECIMAL, '99d99')        as ddmax
                 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration"))::int as dddays
@@ -197,7 +197,7 @@ def db_tb_ta(leftOrRght):
     return df_queryResults
 
 # coming from clicked button
-def showCharts(strat, tp, sl, coin):
+def showCharts(strat, tp, sl, coin, buttonName):
     # common to BOTH columns ------------------------------
     this_sn_stratToUse = strat
     this_tp            = tp
@@ -206,8 +206,8 @@ def showCharts(strat, tp, sl, coin):
     thisTickangle      = -40
 
     title = this_sn_stratToUse + ", " + str(this_tp) + ", " + str(this_sl) + ", "  + this_vc_coin
-    left_title = title #+ ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
-    rght_title = title #+ ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
+    left_title = buttonName #+ ' -- ' + st.session_state.ss_tb_aps_left#[7:20]
+    rght_title = buttonName #+ ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
 
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
     # st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
@@ -382,7 +382,7 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         this_ttweek  = df_strats.loc[i]['ttweek']
 
         buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
-        button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin))
+        button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin, buttonName))
 
         # if button_stratClicked:
         #     st.write('bottoms of buttons')

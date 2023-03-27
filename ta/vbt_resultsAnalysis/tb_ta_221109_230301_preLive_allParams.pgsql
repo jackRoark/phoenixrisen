@@ -31,13 +31,17 @@ WHERE
     -- "Column" = '(''trio_short_rrr'', 5, 5, ''AUDIO'')'
     -- "Column" = '(''quad_short_rrrr'', 8, 7, ''KAVA'')'
 
-    "Column" = '(''trio_short_rrr'', 4, 4, ''AXS'')'
+    -- "Column" = '(''trio_short_rrr'', 4, 4, ''AXS'')'
+    -- "Column" = '(''quad_short_rrrr'', 8, 8, ''EOS'')'
+    "Column" = '(''quad_long_gggg'', 4, 4, ''BAL'')'
+
 
 
  
 ORDER BY 
     inDate 
-
+;
 -- chart type: line
 -- data direction: vertical
 -- data type: point 
+

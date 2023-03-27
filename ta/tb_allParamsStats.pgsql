@@ -43,18 +43,19 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2) SL,
 --select distinct vc_coin 
 -- FROM "tb_allParamsStats"
 -- FROM tb_aps_220913_230123
-FROM tb_aps_220913_230203
+FROM tb_aps_221109_230111
 
--- WHERE 
---     "sn_atrMultiplierTP" = 8 AND  
---     -- "sn_atrMultiplierSL" = 3.1 AND
+
+WHERE 
+    "sn_atrMultiplierTP" = 8 AND  
+    "sn_atrMultiplierSL" = 2 AND
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
     -- "Win Rate [%]"     >= 67.0 AND
     -- "Total Trades"     > 30    AND 
     -- "Total Return [%]" > 30.00 AND
 -- -- WHERE
-    -- Left("sn_stratToUse", 5) = 'quad_'
---   vc_coin = 'KAVA'
+    Left("sn_stratToUse", 5) = 'trio_' AND
+  vc_coin = 'EOS'
 ORDER BY
     -- vc_coin, 
     -- "sn_stratToUse" DESC ,
