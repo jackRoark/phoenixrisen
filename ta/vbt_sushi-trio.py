@@ -1,6 +1,9 @@
 ''' vbt_sushi-trio.py (from vbt_rsi3atr3.py)
 this is the vbt version of ma-220-309
 
+run like this: 
+    (venv_vectorbt) D:\_\gitRepos\phoenixRisen\ta>d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe d:/_/gitRepos/phoenixRisen/ta/vbt_sushi-trio.py
+    and with the interpreter set as the one in venv_vectorbt\Scripts as well (d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe)
 '''
 import vectorbt as vbt
 import pandas as pd

@@ -43,6 +43,10 @@ if 'ss_left_title'      not in st.session_state: st.session_state.ss_left_title 
 if 'ss_rght_title'      not in st.session_state: st.session_state.ss_rght_title      = 'nothingYet'
 if 'ss_df_left   '      not in st.session_state: st.session_state.ss_df_left         = 'nothingYet'
 if 'ss_df_rght   '      not in st.session_state: st.session_state.ss_df_rght         = 'nothingYet'
+
+# it's in a widget but it gets called before the widget
+if 'ss_makeDF'     not in st.session_state: st.session_state.ss_makeDF     = ''
+
 #endregion
 
 # DB CALLS and other functions =================================================
@@ -80,6 +84,11 @@ def db_tb_aps(dfBelow='dontShow'):
     else:
         this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
 
+    if st.session_state.ss_makeDF != '':
+        this_coin = "vc_coin = '" + st.session_state.ss_makeDF.upper() + "'" 
+    else:
+        this_coin = '5 = 5'
+
     if dfBelow == 'dontShow':
         sql = """
             SELECT 
@@ -99,6 +108,7 @@ def db_tb_aps(dfBelow='dontShow'):
                 AND "Total Trades"     >= """ + str(this_tt     )  +  """  --\n
                 AND "Total Return [%]" >= """ + str(this_return )  +  """  --\n
                 AND                       """ +     this_stratType +  """  --\n
+                AND                       """ +     this_coin      +  """  --\n
             ORDER BY
                 """ + this_orderBy +  """
                 DESC --\n
@@ -226,7 +236,7 @@ def showCharts(strat, tp, sl, coin, buttonName):
     rght_list_fromSeries_pnl_Cum = df_rght.pnl_cum
 
     height = 425
-    margins = dict(l=0, r=0, b=0, t=0)
+    margins = dict(l=0, r=0, b=0, t=14)
 
     fig1 = go.Figure()
     fig1.add_trace(
@@ -294,7 +304,7 @@ def showCharts(strat, tp, sl, coin, buttonName):
     st.session_state.ss_left_title = left_title
     st.session_state.ss_rght_title = rght_title
     st.session_state.ss_showGraph = True
-    st.session_state.ss_makeDF = ''
+    # st.session_state.ss_makeDF = ''
 
 
 # after a param is changed, gotta reload charts with new strat from new strat 
@@ -340,10 +350,10 @@ if st.session_state.ss_showGraph:
 st.sidebar.radio("label_tpGTEsl", ('tpGTEsl', 'tp_LT_sl'), key='ss_bool_tp_GTE_sl', horizontal=True, label_visibility="collapsed", index=1, on_change=hideCharts)
 sCol1, sCol2 = st.sidebar.columns(2) 
 with sCol1: 
-    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=67, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
+    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=-1000, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
     'winrate'
 with sCol2: 
-    this_return    = st.number_input("label_return", key="ss_this_return", min_value=18.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
+    this_return    = st.number_input("label_return", key="ss_this_return", min_value=-1000.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
 
 ss_list_tt_options = st.session_state.ss_list_tt_options
@@ -368,6 +378,7 @@ if SELECT_tb_aps_left != 'tb_aps_test':
     # call function to get list of strats for this time window, which is in 
     # session
     df_strats = db_tb_aps()
+    st.sidebar.write(len(df_strats))
     if len(df_strats) == 0:
         st.sidebar.markdown(f':violet[df returned from *{st.session_state.ss_tb_aps_left}* was empty]')
 
@@ -393,10 +404,26 @@ if SELECT_tb_aps_left != 'tb_aps_test':
 text_makeDF = st.text_input("label_df_all", key='ss_makeDF')
 st.write('text_makeDF:::', text_makeDF)
 if text_makeDF != '':
+    # st.session_state.ss_makeDF = text_makeDF
     df_thisCoinsStrats = db_tb_aps(text_makeDF)
     st.write('len of df_thisCoinsStrats =', len(df_thisCoinsStrats))
     text_makeDF
     df_thisCoinsStrats
-    text_makeDF = ''
-st.write('text_makeDF::::::::::', text_makeDF)
+    # text_makeDF = ''
+# else:
+#     st.session_state.ss_text_makeDF = ''
+    # for i in range(0, len(df_thisCoinsStrats)):
+    #     this_strat   = df_thisCoinsStrats.iloc[i][0]
+    #     this_tp      = df_thisCoinsStrats.iloc[i][1]
+    #     this_sl      = df_thisCoinsStrats.iloc[i][2]
+    #     this_coin    = df_thisCoinsStrats.iloc[i][3]
+    #     this_winrate = df_thisCoinsStrats.iloc[i][4]
+    #     this_tt      = df_thisCoinsStrats.iloc[i][5]
+    #     this_return  = df_thisCoinsStrats.iloc[i][6]
+    #     this_ttweek  = df_thisCoinsStrats.loc[i]['ttweek']
+
+    #     st.write(this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
+
+
+
 # st.write("sessionState bottom of page::", st.session_state)

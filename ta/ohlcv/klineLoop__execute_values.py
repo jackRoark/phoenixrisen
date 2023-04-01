@@ -51,7 +51,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2023-03-06 00:00:00+00:00'          #||||||                                     
+# str_startDate0 = '2023-03-06 00:00:00+00:00'          #||||||                                     
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
@@ -149,20 +149,21 @@ for symbol in list_liveSymbols:
         # symbol    = thisSymbol
         timeframe = '5m'
         since     = ep_startDate 
-        numberOfKlines = 2000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
+        numberOfKlines = 3 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
                               # which is 10k min * 60 sec * 1000 milli = 
-        params = {}
+        params = {'price': 'mark'}
         print(f"\n"  
               f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
               f"    fetch start:{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
               f"    fetch end  :{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
         list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
         print(f"    len_list_5minKlines:{len(list_5minKlines)}")
+        print(f"    len_list_5minKlines:{list_5minKlines}")
         # above line is printing this:
         # {'resolution': '300', 'from': 1671400500, 'to': 1671668960, 'symbol': 'OPUSD'}  
         # and I can't find where the fuck it's coming from!!!-->it was in phemex.py)
         # print(list_5minKlines)
-        # quit()
+        quit()
 
         # (insert) execute_values postgres variables ```````````````````````````
         sql_insertListOfLists = '''

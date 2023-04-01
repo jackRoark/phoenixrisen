@@ -23,19 +23,25 @@ phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
     symbolRoot = tvSymbol.replace("PERP", "").upper()
+    # get from 'usd' till end for usd or usdt  (see jupyter Untitled3)
+    this_symbolCurrency = symbolRoot[symbolRoot.index('USD'):]
+    # print('this_symbolCurrency', this_symbolCurrency)
+    
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
         symbolPhemex   = product.get("symbol")
         settleCurrency = product.get("settleCurrency")
+        # print('settleCurrency', settleCurrency)
         status         = product.get("status")
         # initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
         # maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
 
         if (
-            settleCurrency == "USD"    and
+            # settleCurrency == "USD"    and
             status         == "Listed" and
-            symbolRoot in symbolPhemex
+            symbolRoot in symbolPhemex and
+            this_symbolCurrency == settleCurrency
             ):
             foundSymbol = symbolPhemex 
             
@@ -47,8 +53,8 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f'{symbolRoot} not found!'
 
     return foundSymbol
-# print(fn_phemexSymbolFromTVsymbol('1inch'))
-# print(fn_phemexSymbolFromTVsymbol('people'))
+# print(fn_phemexSymbolFromTVsymbol('DOGEUSD'))
+# print(fn_phemexSymbolFromTVsymbol('DOGEUSDT'))
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
@@ -186,8 +192,8 @@ def fn_liveSymbols(convertToCoinName=False):
                 thisCoin = symbolPhemex
             list_liveCoins.append(thisCoin)
     return list_liveCoins
-print(fn_liveSymbols())
-print(len(fn_liveSymbols()))
+# print(fn_liveSymbols())
+# print(len(fn_liveSymbols()))
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505
 def fn_nameFromDate(dateString):
