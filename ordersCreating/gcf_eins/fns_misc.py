@@ -11,24 +11,10 @@
 import requests
 import math
 phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
-# from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
-# get phemex symbol, which is sometimes prefixed with a "u":  
-# 100JASMYUSDPERP --> u100JASMYUSD
-# note that this also works with just "coin" and lowercase-->-->-->-->-->-->--> 
-# -->-->-->-->-->-->-->-->********* NOT ANYMORE ************
-# 100JASMY --> u100JASMYUSD
-# dot --> DOTUSD
-# eth --> ETHUSD
-# btc --> uBTCUSD
-# nft --> u1000000NFTUSD
+# see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
-    symbolRoot = tvSymbol.replace(".P", "").upper()
-    # get from 'usd' till end for usd or usdt  (see jupyter Untitled3)
-    # this was to be able to get both usd and usdt but it's all usdt now
-    this_symbolCurrency = symbolRoot[symbolRoot.index('USD'):]
-    print('this_symbolCurrency', this_symbolCurrency)
-    
+    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper()
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -37,21 +23,33 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         # print('settleCurrency', settleCurrency)
         status         = product.get("status")
         if (
-            # settleCurrency == "USD"    and
+            settleCurrency == "USDT"   and
             status         == "Listed" and
-            symbolRoot in symbolPhemex and
-            this_symbolCurrency == settleCurrency
+            symbolRoot in symbolPhemex 
+            # this_symbolCurrency == settleCurrency
             ):
-            foundSymbol = symbolPhemex 
-            
+            foundSymbol = symbolPhemex             
             # once you find it, stop looking, otherwise the var will be over-
             # written-->why? ...fix that? now that there's also USDT?
             break
         else:
             foundSymbol = f'{symbolRoot} not found!'
     return foundSymbol
-print(fn_phemexSymbolFromTVsymbol('linkusd'))
+#region: tests
+print(fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
+print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
+print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
+print(fn_phemexSymbolFromTVsymbol('100JASMY'))
+print(fn_phemexSymbolFromTVsymbol('JASMY'))
+print(fn_phemexSymbolFromTVsymbol('shib'))
+print(fn_phemexSymbolFromTVsymbol('vet'))
+print(fn_phemexSymbolFromTVsymbol('ankr'))
+print(fn_phemexSymbolFromTVsymbol('lever'))
+print(fn_phemexSymbolFromTVsymbol('btc'))
+print(fn_phemexSymbolFromTVsymbol('eth'))
+print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+#endregion
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
