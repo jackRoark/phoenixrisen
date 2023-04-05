@@ -36,19 +36,19 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f'{symbolRoot} not found!'
     return foundSymbol
 #region: tests
-print(fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
-print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
-print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
-print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
-print(fn_phemexSymbolFromTVsymbol('100JASMY'))
-print(fn_phemexSymbolFromTVsymbol('JASMY'))
-print(fn_phemexSymbolFromTVsymbol('shib'))
-print(fn_phemexSymbolFromTVsymbol('vet'))
-print(fn_phemexSymbolFromTVsymbol('ankr'))
-print(fn_phemexSymbolFromTVsymbol('lever'))
-print(fn_phemexSymbolFromTVsymbol('btc'))
-print(fn_phemexSymbolFromTVsymbol('eth'))
-print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+# print(fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
+# print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
+# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
+# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
+# print(fn_phemexSymbolFromTVsymbol('100JASMY'))
+# print(fn_phemexSymbolFromTVsymbol('JASMY'))
+# print(fn_phemexSymbolFromTVsymbol('shib'))
+# print(fn_phemexSymbolFromTVsymbol('vet'))
+# print(fn_phemexSymbolFromTVsymbol('ankr'))
+# print(fn_phemexSymbolFromTVsymbol('lever'))
+# print(fn_phemexSymbolFromTVsymbol('btc'))
+# print(fn_phemexSymbolFromTVsymbol('eth'))
+# print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
 #endregion
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
@@ -79,18 +79,17 @@ def fn_intialAndMaintMargin(symbol):
 # from scratch_getContractSize.py (originally in myFunctions.py)
 # print(fn_intialAndMaintMargin('DOTUSDT'))
 
-
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
 
     contractSize = 'error 42'
     for product in json_phemex["data"]["products"]:
         if (
-            # coin.upper() in product.get("symbol")  and
-            phemexSymbol == product.get("symbol")  and
-            product.get("settleCurrency") == "USDT"
+            product.get("symbol")         == phemexSymbol  and
+            product.get("settleCurrency") == "USDT"        and
+            product.get("type")           == "PerpetualV2"
            ):
-            contractSize = product.get("contractSize")
+            contractSize = product.get("minOrderValueRv")
     return contractSize 
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)

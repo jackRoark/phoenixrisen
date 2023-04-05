@@ -14,7 +14,8 @@ phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 # from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
 # get phemex symbol, which is sometimes prefixed with a "u":  
 # 100JASMYUSDPERP --> u100JASMYUSD
-# note that this also works with just "coin" and lowercase
+# note that this also works with just "coin" and lowercase-->-->-->-->-->-->--> 
+# -->-->-->-->-->-->-->-->********* NOT ANYMORE ************
 # 100JASMY --> u100JASMYUSD
 # dot --> DOTUSD
 # eth --> ETHUSD
@@ -45,7 +46,8 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             ):
             foundSymbol = symbolPhemex 
             
-            # once you find it, stop looking, otherwise the var will be overwritten
+            # once you find it, stop looking, otherwise the var will be over-
+            # written-->why? ...fix that? now that there's also USDT
             break
             
         else:
@@ -53,21 +55,21 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f'{symbolRoot} not found!'
 
     return foundSymbol
-# print(fn_phemexSymbolFromTVsymbol('DOGEUSD'))
+# print(fn_phemexSymbolFromTVsymbol('linkusd'))
 # print(fn_phemexSymbolFromTVsymbol('DOGEUSDT'))
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
 def fn_intialAndMaintMargin(symbol):
     json_phemex = requests.get(phemexEndpoint).json()
-    risklimitS = json_phemex["data"]['riskLimits']
+    risklimitS = json_phemex["data"]['riskLimitsV2']
     counter = 0
 
     for risklimit in risklimitS:
         if risklimit.get('symbol') == symbol:
             symbol            = risklimit.get('symbol')
-            initialMargin     = float(risklimit['riskLimits'][0].get('initialMargin').replace("%",""))/100
-            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMargin').replace("%",""))/100
+            initialMargin     = float(risklimit['riskLimits'][0].get('initialMarginRr'))
+            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMarginRr'))
             maxLeverage       = 1/initialMargin# added to dict to use in scratch_getContractSize.py
             dict_intialAndMaintMargin = {
                                         "symbol": symbol,
@@ -77,12 +79,14 @@ def fn_intialAndMaintMargin(symbol):
                                         }
             break
         else:
-            dict_intialAndMaintMargin = f"{counter}.) {symbol} returned jack shit"
+            dict_intialAndMaintMargin = f"{counter}. (last one: {risklimit.get('symbol')}))  {symbol} returned jack shit"
         counter += 1
     return dict_intialAndMaintMargin
-
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
+print(fn_intialAndMaintMargin('DOTUS55DT'))
+
+
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
 

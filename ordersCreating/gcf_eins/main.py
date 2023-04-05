@@ -30,7 +30,7 @@ def fn_orderCreate_response(request):
     tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
 
-    coin = tv_ticker.replace("USDPERP", "")
+    coin = tv_ticker.replace("USDP.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close, 0.45)
 

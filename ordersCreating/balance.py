@@ -23,7 +23,7 @@ exchange = ccxt.phemex({
 
 markets = exchange.load_markets()
 
-coin = 'link'
+coin = 'linkusdt'
 
 symbol_ccxt   = coin.upper() + "/USD:USD"
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
@@ -34,7 +34,7 @@ side   =  "buy"
 amount = 1
 price  = None
 # params = {"type":"swap","code":"USD"}
-params = {"code":"USD"}
+params = {"code":"USDT"}
 leverage = 18 #round(leverageMax)
 # print(symbol_ccxt, type, side, amount, price, params, leverage )
 
@@ -58,14 +58,17 @@ from myFunctions import *
 # printed1 = fn_jsonResultsToFile("balance", balance, True, False, False)
 # print("printed:: balance: ", printed1)
 
-balanceFree  = balance['USD'].get('free')
-balanceUsed  = balance['USD'].get('used')
-balanceTotal = balance['USD'].get('total')
+balanceFree  = balance['USDT'].get('free')
+balanceUsed  = balance['USDT'].get('used')
+balanceTotal = balance['USDT'].get('total')
 print(
     f'free : {balanceFree }\n'
     f'used : {balanceUsed }\n'
     f'total: {balanceTotal}\n'
     )
+quit()
+
+
 
 thisTicker = exchange.fetchTicker(symbol_phemex)    
 print(thisTicker.get('ask'))

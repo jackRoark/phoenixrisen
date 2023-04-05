@@ -41,9 +41,9 @@ for product in json_phemex["data"]["products"]:
 #~# 
 #~#  so if you want to buy 3% of your account's worth, and account is at $1,000
 #~#  3% of $1,000 = $30
-$30 * 20x = $600
-$600*1.000750 / $3.62 per contract = 165.745856 
-floor(165.745856) = 165 contracts
+#    $30 * 20x = $600
+#    $600*1.000750 / $3.62 per contract = 165.745856 
+#    floor(165.745856) = 165 contracts
 
 
 
