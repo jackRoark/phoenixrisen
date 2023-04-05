@@ -14,7 +14,8 @@ phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 # from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
 # get phemex symbol, which is sometimes prefixed with a "u":  
 # 100JASMYUSDPERP --> u100JASMYUSD
-# note that this also works with just "coin" and lowercase
+# note that this also works with just "coin" and lowercase-->-->-->-->-->-->--> 
+# -->-->-->-->-->-->-->-->********* NOT ANYMORE ************
 # 100JASMY --> u100JASMYUSD
 # dot --> DOTUSD
 # eth --> ETHUSD
@@ -22,44 +23,48 @@ phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
 # nft --> u1000000NFTUSD
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
-    symbolRoot = tvSymbol.replace("PERP", "").replace("u", "").upper()
+    symbolRoot = tvSymbol.replace(".P", "").upper()
+    # get from 'usd' till end for usd or usdt  (see jupyter Untitled3)
+    # this was to be able to get both usd and usdt but it's all usdt now
+    this_symbolCurrency = symbolRoot[symbolRoot.index('USD'):]
+    print('this_symbolCurrency', this_symbolCurrency)
+    
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
         symbolPhemex   = product.get("symbol")
         settleCurrency = product.get("settleCurrency")
+        # print('settleCurrency', settleCurrency)
         status         = product.get("status")
-        # initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
-        # maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
-
         if (
-            settleCurrency == "USD"    and
+            # settleCurrency == "USD"    and
             status         == "Listed" and
-            symbolRoot in symbolPhemex
+            symbolRoot in symbolPhemex and
+            this_symbolCurrency == settleCurrency
             ):
             foundSymbol = symbolPhemex 
             
-            # once you find it, stop looking, otherwise the var will be overwritten
+            # once you find it, stop looking, otherwise the var will be over-
+            # written-->why? ...fix that? now that there's also USDT?
             break
-            
         else:
-
             foundSymbol = f'{symbolRoot} not found!'
-
     return foundSymbol
+print(fn_phemexSymbolFromTVsymbol('linkusd'))
+print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
 def fn_intialAndMaintMargin(symbol):
     json_phemex = requests.get(phemexEndpoint).json()
-    risklimitS = json_phemex["data"]['riskLimits']
+    risklimitS = json_phemex["data"]['riskLimitsV2']
     counter = 0
 
     for risklimit in risklimitS:
         if risklimit.get('symbol') == symbol:
             symbol            = risklimit.get('symbol')
-            initialMargin     = float(risklimit['riskLimits'][0].get('initialMargin').replace("%",""))/100
-            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMargin').replace("%",""))/100
+            initialMargin     = float(risklimit['riskLimits'][0].get('initialMarginRr'))
+            maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMarginRr'))
             maxLeverage       = 1/initialMargin# added to dict to use in scratch_getContractSize.py
             dict_intialAndMaintMargin = {
                                         "symbol": symbol,
@@ -69,20 +74,23 @@ def fn_intialAndMaintMargin(symbol):
                                         }
             break
         else:
-            dict_intialAndMaintMargin = f"{counter}.) {symbol} returned jack shit"
+            dict_intialAndMaintMargin = f"{counter}. (last one: {risklimit.get('symbol')}))  {symbol} returned jack shit"
         counter += 1
     return dict_intialAndMaintMargin
-
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
+# print(fn_intialAndMaintMargin('DOTUSDT'))
+
+
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
 
+    contractSize = 'error 42'
     for product in json_phemex["data"]["products"]:
         if (
             # coin.upper() in product.get("symbol")  and
             phemexSymbol == product.get("symbol")  and
-            product.get("settleCurrency") == "USD"
+            product.get("settleCurrency") == "USDT"
            ):
             contractSize = product.get("contractSize")
     return contractSize 
@@ -164,7 +172,7 @@ def send_simple_message(subject, body):
             }
         )
 
-def fn_liveCoins():
+def fn_liveSymbols(convertToCoinName=False):
     json_phemex = requests.get(phemexEndpoint).json()
     list_liveCoins = []
     counter = 1
@@ -178,10 +186,14 @@ def fn_liveCoins():
             status         == "Listed"
             ):
             counter += 1
-            thisCoin = symbolPhemex.replace('USD', '')
-            # print(counter, thisCoin)
+            if convertToCoinName:
+                thisCoin = symbolPhemex.replace('USD', '').replace('u', '')
+            else:
+                thisCoin = symbolPhemex
             list_liveCoins.append(thisCoin)
     return list_liveCoins
+# print(fn_liveSymbols())
+# print(len(fn_liveSymbols()))
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505
 def fn_nameFromDate(dateString):
