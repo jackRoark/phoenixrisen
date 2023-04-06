@@ -11,23 +11,10 @@
 import requests
 import math
 phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
-# from phemex_constants_products_ccxt_markets.py; pass in tradingview symbol to
-# get phemex symbol, which is sometimes prefixed with a "u":  
-# 100JASMYUSDPERP --> u100JASMYUSD
-# note that this also works with just "coin" and lowercase-->-->-->-->-->-->--> 
-# -->-->-->-->-->-->-->-->********* NOT ANYMORE ************
-# 100JASMY --> u100JASMYUSD
-# dot --> DOTUSD
-# eth --> ETHUSD
-# btc --> uBTCUSD
-# nft --> u1000000NFTUSD
+# see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
-    symbolRoot = tvSymbol.replace("PERP", "").upper()
-    # get from 'usd' till end for usd or usdt  (see jupyter Untitled3)
-    this_symbolCurrency = symbolRoot[symbolRoot.index('USD'):]
-    # print('this_symbolCurrency', this_symbolCurrency)
-    
+    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper()
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -35,28 +22,34 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         settleCurrency = product.get("settleCurrency")
         # print('settleCurrency', settleCurrency)
         status         = product.get("status")
-        # initialMargin     = risklimit['riskLimits'][0].get('initialMargin')
-        # maintenanceMargin = risklimit['riskLimits'][0].get('maintenanceMargin')
-
         if (
-            # settleCurrency == "USD"    and
+            settleCurrency == "USDT"   and
             status         == "Listed" and
-            symbolRoot in symbolPhemex and
-            this_symbolCurrency == settleCurrency
+            symbolRoot in symbolPhemex 
+            # this_symbolCurrency == settleCurrency
             ):
-            foundSymbol = symbolPhemex 
-            
+            foundSymbol = symbolPhemex             
             # once you find it, stop looking, otherwise the var will be over-
-            # written-->why? ...fix that? now that there's also USDT
+            # written-->why? ...fix that? now that there's also USDT?
             break
-            
         else:
-
             foundSymbol = f'{symbolRoot} not found!'
-
     return foundSymbol
-# print(fn_phemexSymbolFromTVsymbol('linkusd'))
-# print(fn_phemexSymbolFromTVsymbol('DOGEUSDT'))
+#region: tests
+# print(fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
+# print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
+# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
+# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
+# print(fn_phemexSymbolFromTVsymbol('100JASMY'))
+# print(fn_phemexSymbolFromTVsymbol('JASMY'))
+# print(fn_phemexSymbolFromTVsymbol('shib'))
+# print(fn_phemexSymbolFromTVsymbol('vet'))
+# print(fn_phemexSymbolFromTVsymbol('ankr'))
+# print(fn_phemexSymbolFromTVsymbol('lever'))
+# print(fn_phemexSymbolFromTVsymbol('btc'))
+# print(fn_phemexSymbolFromTVsymbol('eth'))
+# print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+#endregion
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
@@ -84,24 +77,26 @@ def fn_intialAndMaintMargin(symbol):
     return dict_intialAndMaintMargin
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
-print(fn_intialAndMaintMargin('DOTUS55DT'))
-
+# print(fn_intialAndMaintMargin('DOTUSDT'))
 
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
 
+    contractSize = 'error 42'
     for product in json_phemex["data"]["products"]:
         if (
-            # coin.upper() in product.get("symbol")  and
-            phemexSymbol == product.get("symbol")  and
-            product.get("settleCurrency") == "USD"
+            product.get("symbol")         == phemexSymbol  and
+            product.get("settleCurrency") == "USDT"        and
+            product.get("type")           == "PerpetualV2"
            ):
-            contractSize = product.get("contractSize")
+            contractSize = product.get("minOrderValueRv")
     return contractSize 
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
+# I believe I stopped using this because I switched from isolated to cross. You 
+# can find it in main_original.py and certainly older versions of main.py
 def fn_optimalLeverage(symbolPhemex, entry, sl):    
     # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
     entry = float(entry)

@@ -7597,10 +7597,14 @@
                 "tickSize": 0.001,
                 "pricePrecision": 3,
                 "qtyPrecision": 2,
+                
                 "qtyStepSize": 0.01,
+
                 "minPriceRp": 10.0,
                 "maxPriceRp": 20000000.0,
+
                 "minOrderValueRv": 1.0,
+
                 "maxOrderQtyRq": 500000.0,
                 "tipOrderQtyRq": 100000.0,
                 "type": "PerpetualV2",
@@ -7649,10 +7653,18 @@
                 "tickSize": 1e-05,
                 "pricePrecision": 5,
                 "qtyPrecision": 0,
+
+
                 "qtyStepSize": 1.0,
+
                 "minPriceRp": 1.0,
+
                 "maxPriceRp": 200000.0,
+
                 "minOrderValueRv": 1.0,
+
+                
+
                 "maxOrderQtyRq": 7000000.0,
                 "tipOrderQtyRq": 1400000.0,
                 "type": "PerpetualV2",
@@ -10564,7 +10576,9 @@
                 "qtyStepSize": 1.0,
                 "minPriceRp": 1.0,
                 "maxPriceRp": 2000000.0,
+                
                 "minOrderValueRv": 1.0,
+
                 "maxOrderQtyRq": 2500000.0,
                 "tipOrderQtyRq": 500000.0,
                 "type": "PerpetualV2",

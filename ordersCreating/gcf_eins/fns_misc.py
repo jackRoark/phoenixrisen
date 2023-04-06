@@ -77,7 +77,7 @@ def fn_intialAndMaintMargin(symbol):
     return dict_intialAndMaintMargin
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
-# print(fn_intialAndMaintMargin('DOTUSDT'))
+# print(fn_intialAndMaintMargin('ATOMUSDT'))
 
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
@@ -91,10 +91,13 @@ def fn_contractSize(phemexSymbol):
            ):
             contractSize = product.get("minOrderValueRv")
     return contractSize 
+# print(fn_contractSize('ATOMUSDT'))
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
+# I believe I stopped using this because I switched from isolated to cross. You 
+# can find it in main_original.py and certainly older versions of main.py
 def fn_optimalLeverage(symbolPhemex, entry, sl):    
     # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
     entry = float(entry)

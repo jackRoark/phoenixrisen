@@ -45,6 +45,7 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
     params  = {"code":"USDT"}
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
+    # print('balanceFree', balanceFree)
     maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
     contractSize_ = fn_contractSize(symbol_phemex)
     
@@ -56,4 +57,4 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
 
     return maxQtyBuyContracts
 
-# print(fn_contractQty('ATOMUSDT', 11.468))
+# print(fn_contractQty('DOTUSDT', 6.045))

@@ -6,7 +6,7 @@ import ccxt
 import config
 import datetime
 from time import sleep
-from fns_tradingview import *
+# from fns_tradingview import *
 from fns_misc import *
 exchange = ccxt.phemex({
     'apiKey': config.API_KEY__PHEMEX,
@@ -20,6 +20,7 @@ from fns_ccxt import *
 
 def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "7432"
+    messages = 'none yet<B>\n'
 
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
@@ -30,24 +31,22 @@ def fn_orderCreate_response(request):
     tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
 
-    coin = tv_ticker.replace("USDP.P", "")
+    coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    amountContracts = fn_contractQty(symbol, tv_close, 0.45)
+    amountContracts = fn_contractQty(symbol, tv_close, 0.03)
+    messages = messages + f'amountContracts::{amountContracts}<B><B>\n'
 
     subAcctName = config.SUB_ACCOUNT 
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
 
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
     # now insert signal in firestore whether passed/failed; mit/ohne ta-recomm 
-    fn_firestoreInsert_tv(signalID, jsonFromTV) 
+    # fn_firestoreInsert_tv(signalID, jsonFromTV) 
 
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     if not fn_positionAlreadyOpen(symbol):
-        # print("fn_positionAlreadyOpen::", fn_positionAlreadyOpen)
-        # quit() 
-
-
+        
         # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````````
         long_EntrySLm_TPl  = (True if tv_side == 'long'
                                     and not fn_positionAlreadyOpen(symbol) 
@@ -56,19 +55,24 @@ def fn_orderCreate_response(request):
         short_EntrySLm_TPl = (True if tv_side == 'short'
                                     and not fn_positionAlreadyOpen(symbol)
                                     and amountContracts > 0
-                                    else False)
+                                    else False)            
+        messages = messages + f'long_EntrySLm_TPl::{long_EntrySLm_TPl}<B>\n'
+        messages = messages + f'short_EntrySLm_TPl::{short_EntrySLm_TPl}<B>\n'
+
         lastOrMark = "ByLastPrice"
         price_tp_L = tv_bandUpper
         price_sl_L = tv_bandLower
         price_sl_S = tv_bandUpper
         price_tp_S = tv_bandLower
-            
-        # leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
-        setThisLev = 100 # whatever. it will be overwritten with the next line
-        params = {"leverage": 0} # 0 = cross @ max\=
-        thisLeverageResponse = exchange.setLeverage(setThisLev, symbol, params)
-        print("thisLeverageResponse: ", thisLeverageResponse)
 
+        # leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
+        # setThisLev = 100 # whatever. it will be overwritten with the next line
+        # # params = {"leverage": 0} # 0 = cross @ max\=
+        # params = {"marginMode": 'cross'} # 0 = cross @ max\=
+        # thisLeverageResponse = exchange.setLeverage(setThisLev, 'EGLDUSDT', params)
+        # print(thisLeverageResponse)
+        # quit()
+        
         # 1st insert (from order response)==================================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
             
@@ -86,10 +90,13 @@ def fn_orderCreate_response(request):
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 debug_thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
                 print("debug_thisMarketID_for_scnd_orderDetails_e: ", debug_thisMarketID_for_scnd_orderDetails_e)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_long")
+                # fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_long")
+                messages = messages + f'first_oc_EntrySLm_long::{thisOrderResponse}<B>\n'
+
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
+                # fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
+                messages = messages + f'first_oc_EntrySLm_long_ERROR::{thisErrorMessage}<B>\n'
         
             # ``````````````````````````````````````````````tp``````````````long
             type   = "Limit"
@@ -103,10 +110,12 @@ def fn_orderCreate_response(request):
             }
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
+                # fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
+                messages = messages + f'first_oc_TPl_long::{thisOrderResponse}<B>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
+                # fn_firestoreInsert_error("first_oc_TPl_long_ERROR", signalID, thisErrorMessage)
+                messages = messages + f'first_oc_TPl_long_ERROR::{thisErrorMessage}<B>\n'
 
         elif short_EntrySLm_TPl:#||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||SHORT||||
             
@@ -123,10 +132,12 @@ def fn_orderCreate_response(request):
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 debug_thisMarketID_for_scnd_orderDetails_e = thisOrderResponse.get("id")
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_short")
+                # fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_short")
+                messages = messages + f'first_oc_EntrySLm_short::{thisOrderResponse}<B>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
+                # fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
+                messages = messages + f'first_oc_EntrySLm_short_ERROR::{thisErrorMessage}<B>\n'
         
             # ``````````````````````````````````````````````tp`````````````short 
             type   = "Limit"
@@ -140,26 +151,29 @@ def fn_orderCreate_response(request):
             }
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
+                # fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
+                messages = messages + f'first_oc_TPl_short::{thisOrderResponse}<B>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
-                fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
+                # fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
+                messages = messages + f'first_oc_TPl_short_ERROR::{thisErrorMessage}<B>\n'
 
         else:#|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR
             # neither short nor long. wtf? record error
-            debug_thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:\n' \
-                                                    f'long_EntrySLm_TPl     ::{long_EntrySLm_TPl}\n' \
-                                                    f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}\n' \
-                                                    f'tv_side               ::{tv_side}\n' \
-                                                    f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}\n' \
-                                                    f'amountContracts       ::{amountContracts}\n' 
-            thisErrorMessage = (f'tv_side::{tv_side} \n'
-                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} \n'
-                                f'amountContracts::{amountContracts} \n'
+            debug_thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:<B>\n' \
+                                                    f'long_EntrySLm_TPl     ::{long_EntrySLm_TPl}<B>\n' \
+                                                    f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}<B>\n' \
+                                                    f'tv_side               ::{tv_side}<B>\n' \
+                                                    f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}<B>\n' \
+                                                    f'amountContracts       ::{amountContracts}<B>\n' 
+            thisErrorMessage = (f'tv_side::{tv_side} <B>\n'
+                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} <B>\n'
+                                f'amountContracts::{amountContracts} <B>\n'
                                 )
-            fn_firestoreInsert_error("neitherShortNorLong", signalID, thisErrorMessage) 
+            # fn_firestoreInsert_error("neitherShortNorLong", signalID, thisErrorMessage) 
+            messages = messages + f'neitherShortNorLong::{thisErrorMessage}<B>\n'
     # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-    return debug_thisMarketID_for_scnd_orderDetails_e
+    bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<B>\n' + messages
+    return bothMessages
  

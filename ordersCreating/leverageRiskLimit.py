@@ -18,7 +18,33 @@ exchange = ccxt.phemex({
         'verbose': True
     }
 })
+markets = exchange.load_markets()
+# leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
+symbol = 'EGLDUSDT'
+tv_ticker = 'DOGEUSDT.P'
+symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
 
+setThisLev = 7 # whatever. it will be overwritten with the next line
+# params = {"leverage": 0} # 0 = cross @ max\=
+# params = {"marginMode": 'cross'} # 0 = cross @ max\=
+# thisLeverageResponse = exchange.setLeverage(setThisLev, symbol, params)
+# print(thisLeverageResponse)
+# quit()
+
+# marginMode = 'cross'
+# symbol = 'SUSHI/USDT:USDT'
+# params = {"marginMode": 'isolated'} # 0 = cross @ max\=
+# this_setMarginModeResponse = exchange.setMarginMode(marginMode=marginMode, symbol=symbol, params=params)
+# print(this_setMarginModeResponse)
+
+print(f'symbol:::{symbol} ')
+this_setPositionModeResponse = exchange.set_position_mode(False, symbol)
+print('this_setPositionModeResponse:::', this_setPositionModeResponse)
+
+this_set_leverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol)
+print('this_set_leverageResponse:::', this_set_leverageResponse)
+
+quit()
 json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 counter = 1
 justOne    = True

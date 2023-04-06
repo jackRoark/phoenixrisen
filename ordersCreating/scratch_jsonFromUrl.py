@@ -26,7 +26,7 @@ strLoaded = json.loads(jsonText)
 strDumped = json.dumps(strLoaded, indent=4)
 # print(strDumped)
 
-printed1 = fn_jsonResultsToFile("phemex--exchange-public-cfg-v2-products)", strLoaded, sort_keys=False)
+printed1 = fn_jsonResultsToFile("phemex--exchange-public-cfg-v2-products", strLoaded, sort_keys=False)
 print("phemex--exchange-public-cfg-v2-products: ", printed1)
 
 print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
