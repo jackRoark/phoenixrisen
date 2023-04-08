@@ -1,39 +1,22 @@
 
+import datetime, time
+timeStart = datetime.datetime.utcnow()
+print("start", timeStart, flush=True)
 
 
-
-# ~~~~~~~~
-# https://firebase.google.com/docs/firestore/quickstart?authuser=3#python_3
-# ~~~~~~~~
-# # Initialize on Google Cloud Platform
-# import firebase_admin
-# from firebase_admin import credentials
-# from firebase_admin import firestore
-# ~~~~~~~~
-# # Use the application default credentials
-# cred = credentials.ApplicationDefault()
-# firebase_admin.initialize_app(cred, {
-#   'projectId': project_id,
-# })
-# db = firestore.client()
-# ~~~~~~~~
-# Initialize on your own server
 import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import firestore
-# Use a service account
-cred = credentials.Certificate('D:/_/gitRepos/phoenixRisen/ordersCreating/keysFirestore/pid--mothers-day-firebase-adminsdk-kzuf4-26b1009db0.json')
-firebase_admin.initialize_app(cred)
+# Use the application default credentials
+cred = credentials.ApplicationDefault()
+firebase_admin.initialize_app(cred, {
+  'projectId': "pid--firestore-v2",
+})
 db = firestore.client()
-# ~~~~~~~~
-def coinFromTicker(ticker):
-    coin = ticker.replace("USDPERP", "")
-    return coin
-
 
 insert = False # you don't need to use this from here anymore. it's already inserting live
-select = False
-test   = True
+select = True
+test   = False
 # incoming json doesn't have these wrapped in quotes
 false = "false"
 true = "true"
@@ -125,23 +108,26 @@ if insert:
     doc_refoc = db.collection('ordersCreated').document(orderCreateID)
     doc_refoc.set(orderResponse)
 elif select:
-    results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(5).stream()
-    for result in results:
-        price_tp_L = result.get("bandUpper")
-        price_sl_L = result.get("bandLower")
+    # results = db.collection("signals").order_by("thisTimeBarClose", direction=firestore.Query.DESCENDING).limit(5).stream()
+    results = db.collection("cid_test").limit(5)
+    print(results.get())
+    # for result in results:
+    #     # price_tp_L = result.get("bandUpper")
+    #     # price_sl_L = result.get("bandLower")
 
-        trendSignal = result.get("m_sr")
-        direction = "long" if "long" in trendSignal.casefold() else "short"
+    #     # trendSignal = result.get("m_sr")
+    #     # direction = "long" if "long" in trendSignal.casefold() else "short"
 
-        coin = coinFromTicker(result.get("ticker"))
-        spacetime = result.get("thisTimeBarClose")
+    #     # coin = coinFromTicker(result.get("ticker"))
+    #     # spacetime = result.get("thisTimeBarClose")
         
-        passed = True if "passed" in trendSignal else False
-        if passed:
-            print(f'{spacetime} TP:{price_tp_L}/SL:{price_sl_L}/coin:{coin}/side:{direction}({trendSignal})')
-        # the whole thing:
-        print(result.to_dict())
-        # print("<BR>")
+    #     # passed = True if "passed" in trendSignal else False
+    #     # if passed:
+    #     #     print(f'{spacetime} TP:{price_tp_L}/SL:{price_sl_L}/coin:{coin}/side:{direction}({trendSignal})')
+    #     # # the whole thing:
+    #     # print(result.to_dict())
+    #     # # print("<BR>")
+    #     print(result[0])
 elif test:
     doc_ref = db.collection('errors').add(
                 {
@@ -155,4 +141,7 @@ else:
     print("nothing happened")
 
 
-in asdf_dict
+# in asdf_dict
+
+print("timeStart", timeStart)
+print("time__End", datetime.datetime.utcnow())

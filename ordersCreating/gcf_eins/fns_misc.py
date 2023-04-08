@@ -158,7 +158,8 @@ def send_simple_message(subject, body):
     domain       = 'sandbox79d01c2d2ad141c884df89fceaae65df.mailgun.org'
     API_base_URL = f'https://api.mailgun.net/v3/{domain}/messages'
 
-    Authorized_Recipient_1 = "trader@oonzi.com"
+    # Authorized_Recipient_1 = "trader@oonzi.com"
+    Authorized_Recipient_1 = "tbilbao@gmail.com"
     Authorized_Recipient_2 = "6179708111@tmomail.net"
 
     return requests.post(
@@ -171,6 +172,7 @@ def send_simple_message(subject, body):
             "text"   : body,
             }
         )
+# print(send_simple_message('this subject to tb@g and gv', 'this body2'))
 
 def fn_liveSymbols(convertToCoinName=False):
     json_phemex = requests.get(phemexEndpoint).json()

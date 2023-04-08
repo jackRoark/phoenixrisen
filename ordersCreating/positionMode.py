@@ -20,8 +20,8 @@ exchange = ccxt.phemex({
 })
 markets = exchange.load_markets()
 # leverage, always set to cross max first```````````````````````````````````````````````````````````````````````````
-symbol = 'EGLDUSDT'
-tv_ticker = 'EGLDUSDT.P'
+symbol = 'AXSUSDT'
+tv_ticker = 'AXSUSDT.P'
 symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
 
 setThisLev = 7 # whatever. it will be overwritten with the next line
@@ -38,11 +38,15 @@ setThisLev = 7 # whatever. it will be overwritten with the next line
 # print(this_setMarginModeResponse)
 
 print(f'symbol:::{symbol} ')
-# this_setPositionModeResponse = exchange.set_position_mode(False, symbol)
-# print('this_setPositionModeResponse:::', this_setPositionModeResponse)
+this_setPositionModeResponse = exchange.set_position_mode(hedged=False, symbol=symbol)
+print('this_setPositionModeResponse:::', this_setPositionModeResponse)
 
 # params = {leverageRr=7, longLeverageRr=4, shortLeverageRr=2}
 params = {}
 this_set_leverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol, params=params)
 print('this_set_leverageResponse:::', this_set_leverageResponse)
 
+
+# no such thing:
+# this_fetch_position_mode = exchange.fetch_position_mode()
+# print('this_fetch_position_mode:::', this_fetch_position_mode)
