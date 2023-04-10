@@ -1,4 +1,4 @@
-# replacing the 4 currently used firestore fns with deta
+# replacing the 3 currently used firestore fns with deta
 # only replacing the guts of each function
 from deta import Deta
 import config

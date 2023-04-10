@@ -75,16 +75,15 @@ def fn_orderCreate_response(request):
         # way for leverage. However, *** FIRST ***, you must make sure the new "Position Mode" is set to 'OneWay' and not
         # 'Hedged' See set_position_mode(...) at phemex.py as well and also: 
         # https://github.com/phemex/phemex-api-docs/blob/master/Public-Hedged-Perpetual-API.md#switch-position-mode-synchronously
+        # 4/10/23 1:11P Monday another change. now I have to use params
         #endregion
         # position mode.........................................................
         this_setPositionModeResponse = exchange.set_position_mode(hedged=False, symbol=symbol)
         messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR><BR>\n'
         # leverage..............................................................
-        # params = {leverageRr=7, longLeverageRr=4, shortLeverageRr=2}
-        params = {}
-        this_set_leverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol, params=params)
-        thisLeverageResponse = exchange.setLeverage(setThisLev, symbol)
-        messages = messages + f'thisLeverageResponse::{thisLeverageResponse}<BR><BR>\n'
+        params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2
+        this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol, params=params)
+        messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR><BR>\n'
 
         # 1st insert (from order response)==================================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
@@ -188,5 +187,11 @@ def fn_orderCreate_response(request):
     # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
-    return bothMessages
+
+    import sys
+    dict_3things = {'PYTHON Version': sys.version, 
+                    'CCXT Version:': ccxt.__version__, 
+                    'sys.path': sys.path,
+                    'bothMessages': bothMessages}
+    return dict_3things
  
