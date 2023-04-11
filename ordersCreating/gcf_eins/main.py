@@ -1,5 +1,5 @@
 # from main_original.py formerly main.py
-# now it's being used for deta
+# now it's being used for deta:
 from fn_firestoreInsert import * 
     # firebase_admin #now it's being used for deta
         # fns_misc

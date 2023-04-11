@@ -1,4 +1,5 @@
-
+# see also: 
+# ordersCreating\queriesOrdersPhemex\openOrdersPositions.py
 import ccxt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
@@ -19,7 +20,9 @@ exchange.load_markets()
 # fetchAcc = exchange.fetchAccounts()
 # print(fetchAcc)
 # print(exchange.fetch_used_balance())
-# print(exchange.has['fetchMyTrades'])
+print("exchange.has['fetchMyTrades']", exchange.has['fetchMyTrades'])
+print("exchange.has['fetchPositions']", exchange.has['fetchPositions'])
+print("exchange.has['fetchPosition']", exchange.has['fetchPosition'])
 
 # print(fn_phemexSymbolFromTVsymbol('aave'))
 thisSymbol = fn_phemexSymbolFromTVsymbol('sushi')
@@ -28,9 +31,14 @@ thisSymbol = fn_phemexSymbolFromTVsymbol('sushi')
 
 
 
-jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
-printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
-print("open this file for json returned: ", printed2)
-# phemSymbol = fn_phemexSymbolFromTVsymbol('ren')
+# jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
+# printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
+# print("open this file for json returned: ", printed2)
+
+# phemSymbol = fn_phemexSymbolFromTVsymbol('EGLDUSDT.P')
 # print(phemSymbol)
-# print(fn_positionAlreadyOpen(phemSymbol))
+
+# params = {'settle': 'USDT'}
+# jsonText = exchange.fetch_positions(params=params)
+# printed3 = fn_jsonResultsToFile("positions", jsonText, sort_keys=False)
+# print("open this file for json returned: ", printed3)

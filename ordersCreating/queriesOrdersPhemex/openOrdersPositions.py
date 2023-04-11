@@ -1,3 +1,5 @@
+# see also: ta\closedPNL\getOrderHistoryQ.py
+
 #region: import, exchange
 import ccxt
 import sys
@@ -14,17 +16,15 @@ exchange = ccxt.phemex({
     }
 })
 # ~~~~~~~~
-print(f'vvvvvv{__file__}vvvvvvvvvvvvvvvvvvvvvvvvvvv')
-
+print(f'vvvvvv {__file__} vvvvvvvvvv')
 
 print('CCXT Version:', ccxt.__version__)
 
 
 #endregion
 
-# positions_list = exchange.fetch_positions("SNX/USD:USD")
-positions = exchange.fetch_positions()
-# print(type(positions))
+params = {'settle': 'USDT'}
+positions = exchange.fetch_positions(params=params)
 
 counter = 1
 openPositions_list = []

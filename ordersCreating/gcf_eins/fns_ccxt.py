@@ -22,23 +22,26 @@ exchange = ccxt.phemex({
 })
 markets = exchange.load_markets()
 
-from fns_misc import fn_intialAndMaintMargin, fn_contractSize
+from fns_misc import fn_intialAndMaintMargin, fn_contractSize, fn_phemexSymbolFromTVsymbol
 import math
 
+# apparently phemex doesn't have accountPosition (no 's') for ccxt to make a
+# fetch_position with, so do list way
 def fn_positionAlreadyOpen(phemexSymbol):
-
-    positions = exchange.fetch_positions()
-
+    params = {'settle': 'USDT'}
+    positions = exchange.fetch_positions(params=params)
     openPositions_list = []
-
     for position in positions:
         if position.get("contracts") > 0:
-            openPositions_list.append(position['info'].get("symbol"))        
-
+            openPositions_list.append(position['info'].get("symbol"))    
+    # print(openPositions_list)
     if phemexSymbol in openPositions_list:
         return True
     else:
         return False
+# phemSymbol = fn_phemexSymbolFromTVsymbol('EGLDUSDT.P')
+# print(phemSymbol)
+# print(fn_positionAlreadyOpen(phemSymbol))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
