@@ -4,8 +4,8 @@ SELECT
 FROM
     tb_ohlcv 
 
-WHERE 
-    vc_coin LIKE '%SUSHI%'
+-- WHERE 
+--     vc_coin LIKE '%SUSHI%'
 ORDER BY 
     in_spacetime DESC
 LIMIT 10

@@ -19,7 +19,8 @@ LIMIT 2
 ;
 
 
--- DELETE FROM --safetyIsOn
---     tb_ohlcv WHERE
--- 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
---         '2022-08-08 19:00:00.00-00') * 1000
+DELETE FROM --safetyIsOn
+    tb_ohlcv WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
+        '2023-04-01 00:00:00.00-00') * 1000
+    AND vc_coin = 'ETH'

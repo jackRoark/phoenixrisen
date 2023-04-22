@@ -1,14 +1,14 @@
 '''from  execute_values.py and klineInsertLoop.py
 implement execute_values in klineInsertLoop
 functionalize
-run like this:
+run like this (first make sure docker's running):
 D:\_\gitRepos\phoenixRisen>py -3.10 D:\_\gitRepos\phoenixRisen\ta\ohlcv\klineLoop__execute_values.py 
 see onenote:
 '''
 from datetime import datetime as dt, timezone
 from time import sleep
 import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')#for fns_misc
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_eins')#for fns_misc
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')#for config_ta
 from fns_misc import *
 import config_ta
@@ -51,18 +51,18 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-# str_startDate0 = '2023-03-06 00:00:00+00:00'          #||||||                                     
+str_startDate0 = '2023-04-20 00:00:00+00:00'          #||||||                                     
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epoch_endDate)
-str_endDate0 = '2022-09-13 23:55:00+00:00'
+str_endDate0 = '2023-04-21 23:55:00+00:00'
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000)     
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
-epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
+# epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
 
 # coins to get ohlcv for =======================================================
 # uncomment one:
@@ -123,7 +123,7 @@ elif coinsToGet == 'fromTb_ohlcvSelect':
 
 else:
     print('error')
-    quit()
+    # quit()
 
 # job desciption ===============================================================
 print("job desciption =================================================")
@@ -149,21 +149,29 @@ for symbol in list_liveSymbols:
         # symbol    = thisSymbol
         timeframe = '5m'
         since     = ep_startDate 
-        numberOfKlines = 3 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
+        numberOfKlines = 2000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
+        numberOfKlines = 1000 # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
                               # which is 10k min * 60 sec * 1000 milli = 
-        params = {'price': 'mark'}
+        ep_startDate = int(ep_startDate/1000)
+        ep_endDate   = int(ep_endDate/1000)          
+        params = {'limit': 10, 'from': ep_startDate, 'to':ep_endDate}
+        # params = {'price': 'mark'}
         print(f"\n"  
-              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
-              f"    fetch start:{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    fetch end  :{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since, numberOfKlines, params)
-        print(f"    len_list_5minKlines:{len(list_5minKlines)}")
-        print(f"    len_list_5minKlines:{list_5minKlines}")
+              f"    now          :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
+              f"    fetch start  :{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+              f"    fetch end    :{dt.fromtimestamp(ep_endDate  / 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}")
+        list_5minKlines = exchange.fetchOHLCV(symbol, timeframe, since=since, limit=numberOfKlines, params=params)
+        print(f"    howManyKlines:{len(list_5minKlines)}")
+        # print(f"list_5minKlines:{list_5minKlines}")
+
         # above line is printing this:
         # {'resolution': '300', 'from': 1671400500, 'to': 1671668960, 'symbol': 'OPUSD'}  
         # and I can't find where the fuck it's coming from!!!-->it was in phemex.py)
-        # print(list_5minKlines)
-        quit()
+        
+        # request includes the coin, hence it's not returned, however it's needed for each record in the db, so it's 
+        # inserted in the second position below
+        for list in list_5minKlines:
+            list.insert(1, coin)
 
         # (insert) execute_values postgres variables ```````````````````````````
         sql_insertListOfLists = '''
@@ -176,19 +184,23 @@ for symbol in list_liveSymbols:
         cur       = cursor
         sql       = sql_insertListOfLists # the injection-proof sql statement
         argslist  = list_5minKlines       # the values
-        page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement
+        page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement-->all of 
+                                          # it, no?
         template  = "(%s, %s, %s, %s, %s, %s, %s)"
-        # template = "( %(in_spacetime)s,  AsIs('asfd'),  %(dp_open)s,  %(dp_high)s,  %(dp_low)s,  %(dp_close)s,  %(in_volume)s)"
-                #   "(     %(id)s, %(f1)s, 42)"
-        # psycopg2.extras.execute_values(cur, sql, argslist, template=None, page_size=100, fetch=False)        
-        # execute_values(cur, sql, argslist) #least required (I added addtionalColumnValue)
-        execute_values(cur, sql, argslist, template, 5, False, coin)
+        # print(f'cur       {cur      }')
+        # print(f'sql       {sql      }')
+        # print(f'argslist  {argslist }')
+        # print(f'page_size {page_size}')
+        # print(f'template  {template }')
+
+        execute_values(cur=cur, sql=sql, argslist=argslist, template=template, page_size=page_size, fetch=False)
         connection.commit()
+
         # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
         # which is 10k min * 60 sec * 1000 milli = 
         # dateadd (+10,000 min (2,000 lines @ 5 min))```````````````````````````
         # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms); that's what we're adding
-        linesToAdd = numberOfKlines * 5 * 60 * 1000
+        linesToAdd = numberOfKlines * 5 * 60 * 1000 # numberOfKlines * 5 m * 60 s * 1000 ms (how many ms to add to the unix date)
         ep_startDate = ep_startDate + linesToAdd
         print(f"    waiting 6s, then next try will be (if ep_startDate < ep_endDate):\n"
               f"    ep_startDate::{dt.fromtimestamp(ep_startDate/ 1e3).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
@@ -196,6 +208,7 @@ for symbol in list_liveSymbols:
         sleep(6)
         counterB += 1
     counter += 1
+    # quit()
 
 
 print(

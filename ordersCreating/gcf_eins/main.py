@@ -19,8 +19,8 @@ exchange.load_markets()
 from fns_ccxt import *
 
 def fn_orderCreate_response(request):
-    debug_thisMarketID_for_scnd_orderDetails_e = "7432"
-    messages = 'none yet<BR><BR>\n'
+    debug_thisMarketID_for_scnd_orderDetails_e = "debug_thisMarketID_none yet"
+    messages = 'messages_none yet<BR><BR>\n'
 
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
@@ -184,6 +184,8 @@ def fn_orderCreate_response(request):
                                 )
             fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
             messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'
+    else:
+        mmessages = messages + 'was NOT fn_positionAlreadyOpen<BR><BR>\n'
     # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages

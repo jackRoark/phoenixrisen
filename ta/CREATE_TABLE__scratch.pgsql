@@ -5,22 +5,27 @@ CONSTRAINT
 */
 
 --1-----------------------------------------------------------------------------
-CREATE TABLE tb_ohlcv(
+CREATE TABLE tb_ohlcv_kucoinfutures(
     in_spacetime BIGINT           NOT NULL,
     vc_coin      varchar(20)              ,
     dp_open      DOUBLE PRECISION         ,
     dp_high      DOUBLE PRECISION         ,
     dp_low       DOUBLE PRECISION         ,
     dp_close     DOUBLE PRECISION         ,
-    in_volume    INT                      
-);
+    in_volume    INT                      ,
+    CONSTRAINT 
+        cs_ohlcv_kucoinfutures
+    UNIQUE 
+        (in_spacetime, vc_coin) 
+);                  
 --2-----------------------------------------------------------------------------
 -------create_hypertable(relation  , time_column_name, chunk_time_interval => asfd    , if_not_exists => TRUE);
-SELECT create_hypertable('tb_ohlcv', 'in_spacetime'  , chunk_time_interval => 86400000, if_not_exists => TRUE);
+SELECT create_hypertable('tb_ohlcv_kucoinfutures', 'in_spacetime', chunk_time_interval => 86400000, if_not_exists => TRUE);
+-- result was this one row: (5,public,tb_ohlcv_kucoinfutures,t)
 --3-----------------------------------------------------------------------------
-CREATE INDEX ix_coin_spacetime  ON tb_ohlcv (vc_coin , in_spacetime DESC); 
+CREATE INDEX ix_coin_spacetime__ohlcv_kucoinfutures  ON tb_ohlcv_kucoinfutures (vc_coin , in_spacetime DESC); 
 --4-----------------------------------------------------------------------------
-CREATE INDEX ix_close_spacetime ON tb_ohlcv (dp_close, in_spacetime DESC); 
+CREATE INDEX ix_close_spacetime__ohlcv_kucoinfutures ON tb_ohlcv_kucoinfutures (dp_close, in_spacetime DESC); 
 --------------------------------------------------------------------------------
 /
 ALTER TABLE tb_link RENAME COLUMN in_volum TO in_volume;
@@ -46,7 +51,7 @@ docker exec -it cn-timescaleDB psql -U postgres
 
 
 to_char(count(*), 'FM9,999,999')
-select min(in_spacetime) minST, vc_coin, min(to_timestamp(in_spacetime/1000))  from tb_ohlcv group by vc_coin order by minST limit 150;
+select min(in_spacetime) minST, vc_coin, min(to_timestamp(in_spacetime/1000))  from tb_ohlcv_kucoinfutures group by vc_coin order by minST limit 150;
 
 
 
