@@ -2,7 +2,7 @@ SELECT
 to_timestamp(in_spacetime/1000),
     *
 FROM
-    tb_ohlcv 
+    tb_ohlcv_kucoinfutures 
 WHERE
     (
     -- vc_coin = 'XRP' 

@@ -13,17 +13,21 @@ jsonText = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products"
 # print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 
 # nope:
-# textDumped = json.dumps(jsonText, indent=4)
-# print(textDumped)
+textDumped = json.dumps(jsonText, indent=4)
+print(type(textDumped))
+
 # print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 
 # load string first:
 strLoaded = json.loads(jsonText)
+print(type(strLoaded))
 # print(strLoaded)
 # print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 
 # ok
 strDumped = json.dumps(strLoaded, indent=4)
+print(type(strDumped))
+quit()
 # print(strDumped)
 
 printed1 = fn_jsonResultsToFile("phemex--exchange-public-cfg-v2-products", strLoaded, sort_keys=False)
