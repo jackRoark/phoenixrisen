@@ -47,6 +47,9 @@ str_startDate0 = '22.09.09 15:05:00.000' #this should be the UTC time you want t
 # ...so you gotta do this instead cuz the .timestamp() assume that your naive datetime 
 # object is in local timezone. see SO 8777753
 ep_startDate0 = int(dt.strptime(str_startDate0,'%y.%m.%d %H:%M:%S.%f').replace(tzinfo=timezone.utc).timestamp() * 1000)  
+print(str_startDate0)
+print(ep_startDate0)
+quit()
 # ep_endDate    = int(dt.now().timestamp() * 1000)
 ep_endDate    = int(dt.now().replace(tzinfo=timezone.utc).timestamp() * 1000)
 

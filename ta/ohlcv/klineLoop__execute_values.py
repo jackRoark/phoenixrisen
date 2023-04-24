@@ -55,6 +55,8 @@ str_startDate0 = '2023-04-20 00:00:00+00:00'          #||||||
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
+print(epoch_startDate)
+quit()
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epoch_endDate)
 str_endDate0 = '2023-04-21 23:55:00+00:00'

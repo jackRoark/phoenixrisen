@@ -23,6 +23,7 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from myFunctions import *
 
+#region: kucoin products directly
 #### # PHEMEX ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #### json_phemex = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").json()
 #### counter1 = 1
@@ -45,60 +46,38 @@ from myFunctions import *
 #### 
 #### 
 #### quit()
+#endregion
 # CCXT ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 json_ccxt = exchange.load_markets()
+
 counter_ccxt = 1
+# this lists the ccxt symbols, xxx/yyy:zzz
+##   for product in json_ccxt:
+##       print(product)
+##       counter_ccxt += 1
+##   quit()
 
-# this lists the  symbols, xxx/yyy:zzz
-# for product in json_ccxt:
-#     print(product)
-#     counter_ccxt += 1
-
-responseAfterPrining = fn_jsonResultsToFile('markets_kucoinfutures', json_ccxt)
-print(responseAfterPrining)
-quit()
+## # write to file
+## responseAfterPrining = fn_jsonResultsToFile('markets_kucoinfutures', json_ccxt)
+## print(responseAfterPrining)
+## quit()
 
 
 
 for product, details in json_ccxt.items():
-    # print(product[0])
-    # print(product, details, "\n\n-------------\n\n")
-    ccxt_type_linear      = details['swap']
-    ccxt_id               = details["id"]
-    ccxt_symbol           = details["symbol"]
+    ccxt_id       = details["id"]
+    ccxt_symbol   = details["symbol"]
+    firstOpenDate = details["info"]["firstOpenDate"]
+    firstOpenDate = firstOpenDate / 1e3
+    firstOpenDate = datetime.datetime.fromtimestamp(firstOpenDate).strftime('%Y.%m.%d %H:%M')
 
-    phemex_symbol         = details["info"]["symbol"]
-    # bools
-    phemex_settleCurrency_USD = details["info"].get('settleCurrency')
-    phemex_type_Perpetual     = details["info"]["type"]
-    phemex_status_Listed      = details["info"]["status"]
+    turnoverOf24h = details["info"].get('turnoverOf24h')
+    volumeOf24h   = details["info"]["volumeOf24h"]
 
-    if (
-        phemex_settleCurrency_USD == 'USD'       and 
-        phemex_type_Perpetual     == 'Perpetual' and #not really needed
-        phemex_status_Listed      == 'Listed'        #not really needed
-
-        # product != ccxt_symbol or
-        # ccxt_id != phemex_symbol
-        ):
-
-        print(
-                f'{counter_ccxt}\n'
-                f'ccxt_product: {product}, ccxt_id: {ccxt_id}, ccxt_symbol: {ccxt_symbol}\n'
-                f'phemex_symbol: {phemex_symbol}'
-                # f'\n'
-                # f'{product}\t{phemex_symbol}'
-                f'\n~~~~~~~\n'
-
-                )
-    # print(product, details["id"])
-
-    # if '100VET' in details['id']:
-	#     print(product)
-
-
-
+    print(
+            f'{counter_ccxt}) ccxt_product: {product}, ccxt_id: {ccxt_id}, ccxt_firstOpenDatesymbol: {firstOpenDate}'
+        )
     counter_ccxt += 1
-
+    # quit()
 
 print(f'^^^^^^{__file__}^^^^^^^^^^^^^^^^^^^^^^^^^^^')
