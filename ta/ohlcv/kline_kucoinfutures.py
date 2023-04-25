@@ -125,8 +125,8 @@ print("job desciption end =============================================")
 counter = 1
 # loop through each coin, reseting start date for each new coin=========================================================
 for symbol in list_liveSymbols:
-    # ep_startDate = epoch_startDate
-    # ep_endDate   = epoch_endDate
+    whileLoop_startDateSeconds = epochSeconds10digit_startDate
+    whileLoop_endDateSeconds   = epochSeconds10digit_endDate
     coin   = symbol.replace('USD', '').replace('u', '')
     symbol = coin + 'USDTM'
     print(
@@ -135,9 +135,9 @@ for symbol in list_liveSymbols:
         )
     # fetch, then insert, a batch for every 2000-line batch (10k-mins-worth)============================================
     counterB = 1
-    while epochSeconds10digit_startDate < epochSeconds10digit_endDate:# and counter < 5
+    while whileLoop_startDateSeconds < whileLoop_endDateSeconds:# and counter < 5
         # prepare kline variables```````````````````````````````````````````````
-        dateStartMilli = epochSeconds10digit_startDate * 1000
+        dateStartMilli = whileLoop_startDateSeconds * 1000
         numberOfKlines = 2 
         dateEndMilli   = dateStartMilli + 5 * 60 * 1000 * (numberOfKlines-1)
         # above is: how many milli to add for this numberOfKlines?:
@@ -153,7 +153,7 @@ for symbol in list_liveSymbols:
             'to'         : dateEndMilli
         }
         # params = {}
-        print('params:::', params)
+        print('    params:::', params)
 
         # for ccxt```````````````````````````````````````````````````````````````
         symbol    = symbol
@@ -163,8 +163,8 @@ for symbol in list_liveSymbols:
 
         print(f"\n"  
               f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
-              f"    fetch start:{dt.fromtimestamp(epochSeconds10digit_startDate, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    fetch end  :{dt.fromtimestamp(epochSeconds10digit_endDate  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}")
+              f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}")
         # fetch_ohlcv(self, symbol: str, timeframe='1m', since: Optional[int] = None, limit: Optional[int] = None, params={})
         # i'm using params so the only required is symbol
         list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
@@ -203,10 +203,10 @@ for symbol in list_liveSymbols:
         # dateadd (+10,000 min (2,000 lines @ 5 min))```````````````````````````
         # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms); that's what we're adding
         linesToAdd = numberOfKlines * 5 * 60 # numberOfKlines * 5 m * 60 s * xxx1000 ms (how many ms to add to the unix date)
-        epochSeconds10digit_startDate = epochSeconds10digit_startDate + linesToAdd
-        print(f"    waiting 6s, then next try will be (if epochSeconds10digit_startDate < epochSeconds10digit_endDate):\n"
-              f"    epochSeconds10digit_startDate::{dt.fromtimestamp(epochSeconds10digit_startDate, tz=timezone.utc)} utc:{epochSeconds10digit_startDate}\n"
-              f"    epochSeconds10digit_endDate::::{dt.fromtimestamp(epochSeconds10digit_endDate  , tz=timezone.utc)} utc:{epochSeconds10digit_endDate  }"
+        whileLoop_startDateSeconds = whileLoop_startDateSeconds + linesToAdd
+        print(f"    waiting 6s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSeconds):\n"
+              f"    whileLoop_startDateSeconds::{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc)} utc:{whileLoop_startDateSeconds}\n"
+              f"    whileLoop_endDateSeconds::::{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc)} utc:{whileLoop_endDateSeconds  }"
               )
         sleep(6)
         counterB += 1
