@@ -101,18 +101,21 @@ elif coinsToGet == 'fromTb_ohlcvSelect':
         suffixed = prefixed + 'USD'
         list_selectSymbols.append(suffixed)
     list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin in list_selectSymbols]
-    print(len(list_liveSymbols_0))
-    print(len(list_selectSymbols))
-    print(len(list_liveSymbols))
+    # print(len(list_liveSymbols_0))
+    # print(len(list_selectSymbols))
+    # print(len(list_liveSymbols))
     list_discrep = [coin for coin in list_selectSymbols if coin not in list_liveSymbols]
-    print(list_discrep)
-    print('btc is being excluded because of the "u" but that''s ok ')
-    print('updating ALL coins in date range (not just most volatile and volume) and in live')
-    print('dates: auto start and auto end')
+    # print(list_discrep)
+    # print('btc is being excluded because of the "u" but that''s ok ')
+    # print('updating ALL coins in date range (not just most volatile and volume) and in live')
+    # print('dates: auto start and auto end')
     # quit()
 else:
     print('error')
     # quit()
+
+exec(open('ta\ohlcv\list_coins_phemexUSDunionKucoinfuturesUSDT.py').read())
+print('list_phemexJOINkucoin:::', list_phemexJOINkucoin)
 
 # job desciption ===============================================================
 print("job desciption =================================================")
@@ -124,7 +127,7 @@ print("job desciption end =============================================")
 
 counter = 1
 # loop through each coin, reseting start date for each new coin=========================================================
-for symbol in list_liveSymbols:
+for symbol in list_phemexJOINkucoin:
     whileLoop_startDateSeconds = epochSeconds10digit_startDate
     whileLoop_endDateSeconds   = epochSeconds10digit_endDate
     coin   = symbol.replace('USD', '').replace('u', '')
@@ -138,7 +141,7 @@ for symbol in list_liveSymbols:
     while whileLoop_startDateSeconds < whileLoop_endDateSeconds:# and counter < 5
         # prepare kline variables```````````````````````````````````````````````
         dateStartMilli = whileLoop_startDateSeconds * 1000
-        numberOfKlines = 2 
+        numberOfKlines = 200 
         dateEndMilli   = dateStartMilli + 5 * 60 * 1000 * (numberOfKlines-1)
         # above is: how many milli to add for this numberOfKlines?:
         # 5 min * 60 sec * 1000 milli * (numberOfKlines - 1 that you start with)
@@ -168,7 +171,8 @@ for symbol in list_liveSymbols:
         # fetch_ohlcv(self, symbol: str, timeframe='1m', since: Optional[int] = None, limit: Optional[int] = None, params={})
         # i'm using params so the only required is symbol
         list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
-        print(f"    howManyKlines:{len(list_5minKlines)}")
+        # print(f"    howManyKlines:{len(list_5minKlines)}")
+        
         # request includes the coin, hence it's not returned, however it's needed for each record in the db, so it's 
         # inserted in the second position below
         for list in list_5minKlines:

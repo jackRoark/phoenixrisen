@@ -5,8 +5,8 @@ from fns_misc import *
 # phemex -----------------------------------------------------------------------
 # get live ones or the ones in tb_ohlcv?-->get live ones for now
 list_coin_phemexUSD = fn_liveSymbols(True)
-print("list_coin_phemexUSD len", len(list_coin_phemexUSD))
-print("list_coin_phemexUSD    ",     list_coin_phemexUSD)
+# print("list_coin_phemexUSD len", len(list_coin_phemexUSD))
+# print("list_coin_phemexUSD    ",     list_coin_phemexUSD)
 
 # now kucoinfutures ------------------------------------------------------------
 kucoinfuturesEndpoint = "https://api-futures.kucoin.com/api/v1/contracts/active"
@@ -19,13 +19,13 @@ for product in json_kucoinfutures["data"]:
         # print(counter, product.get('symbol'), thisCoin_kucoinfuturesUSDT)
         list_coin_kucoinfuturesUSDT.append(thisCoin_kucoinfuturesUSDT)
         counter += 1
-print('list_coin_kucoinfuturesUSDT__LEN:::', len(list_coin_kucoinfuturesUSDT))
-print('list_coin_kucoinfuturesUSDT:::', list_coin_kucoinfuturesUSDT)
+# print('list_coin_kucoinfuturesUSDT__LEN:::', len(list_coin_kucoinfuturesUSDT))
+# print('list_coin_kucoinfuturesUSDT:::', list_coin_kucoinfuturesUSDT)
 
 # inner join of two above ------------------------------------------------------
 list_phemexJOINkucoin = [coin for coin in list_coin_phemexUSD if coin in list_coin_kucoinfuturesUSDT]
-print('list_phemexJOINkucoin__LEN:::', len(list_phemexJOINkucoin))
-print('list_phemexJOINkucoin:::', list_phemexJOINkucoin)
+# print('list_phemexJOINkucoin__LEN:::', len(list_phemexJOINkucoin))
+# print('list_phemexJOINkucoin:::', list_phemexJOINkucoin)
 
 
 

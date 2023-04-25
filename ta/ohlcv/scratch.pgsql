@@ -7,5 +7,5 @@ FROM
 -- WHERE 
 --     vc_coin LIKE '%SUSHI%'
 ORDER BY 
-    in_spacetime DESC
-LIMIT 10
+    in_spacetime ASC
+LIMIT 100000
