@@ -43,7 +43,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2023-04-20 00:00:00+00:00'                             #||||||                                     
+str_startDate0 = '2023-03-14 00:00:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
@@ -52,9 +52,11 @@ epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:0
 str_endDate0 = '2023-04-20 00:15:00+00:00'
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
+print(epochSeconds10digit_endDate)
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
 # epochSeconds10digit_endDate = int(dt.now(timezone.utc).timestamp())   #|||||||
-
+# print(epochSeconds10digit_endDate)
+# quit()
 # coins to get ohlcv for =======================================================
 # uncomment one:
 coinsToGet = 'fromPhemexLive'
@@ -130,7 +132,7 @@ counter = 1
 for symbol in list_phemexJOINkucoin:
     whileLoop_startDateSeconds = epochSeconds10digit_startDate
     whileLoop_endDateSeconds   = epochSeconds10digit_endDate
-    coin   = symbol.replace('USD', '').replace('u', '')
+    coin   = symbol.replace('USD', '').replace('u', '') # it's already coming in clean--no longer needed
     symbol = coin + 'USDTM'
     print(
         f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv {counter}/{len(list_liveSymbols)}\n"
@@ -171,8 +173,8 @@ for symbol in list_phemexJOINkucoin:
         # fetch_ohlcv(self, symbol: str, timeframe='1m', since: Optional[int] = None, limit: Optional[int] = None, params={})
         # i'm using params so the only required is symbol
         list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
-        # print(f"    howManyKlines:{len(list_5minKlines)}")
-        
+        print(f"    howManyKlines:{len(list_5minKlines)}")
+
         # request includes the coin, hence it's not returned, however it's needed for each record in the db, so it's 
         # inserted in the second position below
         for list in list_5minKlines:
