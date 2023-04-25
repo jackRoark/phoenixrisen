@@ -1,7 +1,7 @@
 SELECT 
 to_timestamp(in_spacetime/1000),
     *
-FROM
+FROM --DELETE FROM 
     tb_ohlcv_kucoinfutures 
 WHERE
     (
