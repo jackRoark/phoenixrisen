@@ -6,7 +6,8 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
 from myFunctions import *
 
-jsonText = requests.get("https://api.phemex.com/exchange/public/cfg/v2/products").text
+jsonText = requests.get("https://api-futures.kucoin.com/api/v1/contracts/active").text
+# kucoinfuturesEndpoint = "https://api-futures.kucoin.com/api/v1/contracts/active"
 
 # jsonText = json.dumps(jsonText, indent=4)
 # print(jsonText)
@@ -27,11 +28,11 @@ print(type(strLoaded))
 # ok
 strDumped = json.dumps(strLoaded, indent=4)
 print(type(strDumped))
-quit()
 # print(strDumped)
 
-printed1 = fn_jsonResultsToFile("phemex--exchange-public-cfg-v2-products", strLoaded, sort_keys=False)
-print("phemex--exchange-public-cfg-v2-products: ", printed1)
+printed1 = fn_jsonResultsToFile("kucoinfutures_activeContracts", strLoaded, sort_keys=False)
+print("printed1:::", printed1)
+quit()
 
 print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 

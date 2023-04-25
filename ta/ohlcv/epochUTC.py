@@ -1,3 +1,5 @@
+# this was a scratch I did during kline_kucoinfutures.py
+
 # timezone.utc - **formatted to epoch****------------------------------------
 from datetime import datetime, timezone
 
@@ -23,3 +25,8 @@ print('now_to_formatted:::', now_to_formatted)
 # timezone.utc - **now to epoch**---------------------------------------------
 now_to_epoc = datetime.now(timezone.utc).timestamp()
 print('now_to_epoc:::', now_to_epoc)
+# :2023.04.21 23:55:00.000000
+# :2023.04.20 02:45:00.000000
+#           1 21:10
+# 21/60 
+#           21*12+2+24*12=
