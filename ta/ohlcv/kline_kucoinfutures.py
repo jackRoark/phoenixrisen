@@ -52,10 +52,10 @@ epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:0
 str_endDate0 = '2023-04-20 00:15:00+00:00'
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
-print(epochSeconds10digit_endDate)
+print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
-# epochSeconds10digit_endDate = int(dt.now(timezone.utc).timestamp())   #|||||||
-# print(epochSeconds10digit_endDate)
+# epochSeconds10digit_endDate = int(dt.now(timezone.utc).timestamp())   #||||||| 
+# print("epochSeconds10digit_endDate222:::", epochSeconds10digit_endDate)
 # quit()
 # coins to get ohlcv for =======================================================
 # uncomment one:
@@ -159,6 +159,7 @@ for symbol in list_phemexJOINkucoin:
         }
         # params = {}
         print('    params:::', params)
+        print('dateEndMilli-dateStartMilli:::', dateEndMilli, dateStartMilli, dateEndMilli-dateStartMilli)
 
         # for ccxt```````````````````````````````````````````````````````````````
         symbol    = symbol

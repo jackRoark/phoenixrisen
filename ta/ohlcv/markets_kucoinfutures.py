@@ -5,8 +5,9 @@
 # see also jupyter:requests url json; phemexContstants2.py; scratch_getContractSize.py
 # print phemex products json symbols to file.py
 
-import requests
-import json
+# import datetime already called in myFunctions.py
+# import requests already called in myFunctions.py
+# import json     already called in myFunctions.py
 import ccxt
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
