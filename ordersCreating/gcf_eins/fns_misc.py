@@ -10,7 +10,8 @@
 
 import requests
 import math
-phemexEndpoint = "https://api.phemex.com/exchange/public/cfg/v2/products"
+phemexEndpoint      = "https://api.phemex.com/exchange/public/cfg/v2/products"
+phemexEndpointNewer = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
@@ -197,6 +198,16 @@ def fn_liveSymbols(convertToCoinName=False):
 # print(fn_liveSymbols())
 # print(len(fn_liveSymbols()))
 # print(fn_liveSymbols(True))
+
+def fn_liveSymbolsUSDT():
+    json_phemex = requests.get(phemexEndpointNewer).json()
+    list_liveCoins = []
+    for product in json_phemex['data']['perpProductsV2']:        
+        list_liveCoins.append(product['symbol'])
+    return list_liveCoins
+print(fn_liveSymbolsUSDT())
+print(len(fn_liveSymbolsUSDT()))
+# print(fn_liveSymbolsUSDT(True))
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505
 def fn_nameFromDate(dateString):
