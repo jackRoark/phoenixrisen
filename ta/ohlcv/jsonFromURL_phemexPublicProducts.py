@@ -1,5 +1,6 @@
 # new way
 import requests
+from datetime import datetime as dt, timezone
 
 jsonJson = requests.get("https://api.phemex.com/public/products").json()
 
@@ -7,7 +8,9 @@ jsonDict = jsonJson
 counter = 1
 
 for symbol in jsonDict['data']['perpProductsV2']:
-    print(counter, symbol['symbol'], symbol['status'], symbol.get('listTime'))
+    listTime = symbol.get('listTime')
+    listTime = dt.fromtimestamp(listTime/1000, tz=timezone.utc).strftime('%Y.%m.%d %H:%M')
+    print(counter, symbol['symbol'], listTime)
     counter += 1
 
 

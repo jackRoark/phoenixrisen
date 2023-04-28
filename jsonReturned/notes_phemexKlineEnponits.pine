@@ -1,0 +1,24 @@
+// this is in pine solely for syntax highlighting
+https://phemex-docs.github.io/#query-kline
+Contract REST API
+
+GET /exchange/public/md/v2/kline     ?symbol=<symbol>&resolution=<resolution>&limit=<limit>
+GET /exchange/public/md/kline        ?symbol=<symbol>&resolution=<resolution>&from=<from>&to=<to>
+
+
+
+https://phemex-docs.github.io/#query-kline-2
+Hedged Contract Rest API
+
+GET /exchange/public/md/v2/kline/last?symbol=<symbol>&resolution=<resolution>&limit=<limit>           
+GET /exchange/public/md/v2/kline/list?symbol=<symbol>&resolution=<resolution>&from=<from>&to=<to>
+
+
+
+which endpoint does phemex update first or which one is more current/accurate?: 
+
+api.phemex.com/public/products 
+or 
+api.phemex.com/exchange/public/cfg/v2/products 
+
+what's the purpose of having two?
