@@ -5,6 +5,7 @@ import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_eins')#for fns_misc, fn_liveSymbols(
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')#for config_ta, psycopg2 connection
 from fns_misc import *
+import config_ta
 
 #region: psycopg2 constants-----------------------------------------------------
 import psycopg2
@@ -30,13 +31,13 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2022-11-09 00:00:00+00:00'                             #||||||                                     
+str_startDate0 = '2023-02-13 00:00:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epochSeconds10digit_endDate)
 # end date is only being used for my while statement. the end date to pass to ccxt/kucoin is calculated later, below
-str_endDate0 = '2023-04-20 00:15:00+00:00'
+str_endDate0 = '2023-02-14 00:15:00+00:00'
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
 print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
@@ -52,7 +53,7 @@ print("job desciption =================================================")
 # back to formatted, keeping utc. see bottom of https://blog.ganssle.io/articles/2019/11/utcnow.html
 print("dateStart::", dt.fromtimestamp(epochSeconds10digit_startDate, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_startDate, flush=True)
 print("dateEnd  ::", dt.fromtimestamp(epochSeconds10digit_endDate  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_endDate  , flush=True)
-# print("coinList", list_liveSymbols, flush=True)
+print("coinList", list_phemexUSDT, flush=True)
 print("job desciption end =============================================")
 
 counter = 1
@@ -60,60 +61,44 @@ counter = 1
 for symbol in list_phemexUSDT:
     whileLoop_startDateSeconds = epochSeconds10digit_startDate
     whileLoop_endDateSeconds   = epochSeconds10digit_endDate
-    coin   = symbol.replace('USD', '').replace('u', '') # it's already coming in clean--no longer needed
-    symbol = coin + 'USDTM'
     print(
-        f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv {counter}/{len(list_liveSymbols)}\n"
-        f"next coin/symbol {coin}/{symbol}, now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
+        f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv {counter}/{len(list_phemexUSDT)}\n"
+        f"next coin/symbol {symbol}, now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
         )
     # fetch, then insert, a batch for every 2000-line batch (10k-mins-worth)============================================
     counterB = 1
     while whileLoop_startDateSeconds < whileLoop_endDateSeconds:# and counter < 5
         # prepare kline variables```````````````````````````````````````````````
-        dateStartMilli = whileLoop_startDateSeconds * 1000
-        numberOfKlines = 200 
-        dateEndMilli   = dateStartMilli + 5 * 60 * 1000 * (numberOfKlines-1)
-        # above is: how many milli to add for this numberOfKlines?:
-        # 5 min * 60 sec * 1000 milli * (numberOfKlines - 1 that you start with)
-        # ex. for the -1: if start is 1:35 and numberOfKlines is 2, and you don't subtract the 1, then you end up with 
-        # 1:45 end, thus: 1:35, 1:40, 1:45
-        
-        # for kucoin`````````````````````````````````````````````````````````````
-        params = {
-            'symbol'     : symbol, 
-            'granularity': '5', # (kucoin:5min/kucoinfutures:5/ccxt:5m)
-            'from'       : dateStartMilli, 
-            'to'         : dateEndMilli
-        }
-        # params = {}
-        print('    params:::', params)
-        print('dateEndMilli-dateStartMilli:::', dateEndMilli, dateStartMilli, dateEndMilli-dateStartMilli)
-
-        # for ccxt```````````````````````````````````````````````````````````````
-        symbol    = symbol
-        # timeframe = '3m' # (kucoin:5min/ccxt:5m) was a test # not used anymore
-        # limit     = numberOfKlines                          # not used anymore
-        # since     = dateStartMilli                          # not used anymore
-
+        dateStartSeconds = whileLoop_startDateSeconds # * 1000
+        numberOfKlines   = 1000 
+        dateEndSeconds   = dateStartSeconds + 5 * 60 * numberOfKlines
+        # for url params````````````````````````````````````````````````````````
+        endpoint     = 'https://api.phemex.com/exchange/public/md/v2/kline/list?symbol='
+        symbol       = symbol
+        fromEpochSec = str(dateStartSeconds)
+        toEpochSec   = str(dateEndSeconds)
+        resolution   = str(300)
+        url          = endpoint + symbol + '&from=' + fromEpochSec + '&to=' + toEpochSec + '&resolution=' + resolution
+        print(url)
         print(f"\n"  
-              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {coin}-{counter}/{len(list_liveSymbols)} -- {counterB}\n"
+              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {symbol}/{len(list_phemexUSDT)} -- {counterB}\n"
               f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}")
-        # fetch_ohlcv(self, symbol: str, timeframe='1m', since: Optional[int] = None, limit: Optional[int] = None, params={})
-        # i'm using params so the only required is symbol
-        list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
+              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+              f"    batch start:{dt.fromtimestamp(dateStartSeconds          , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+              f"    batch end  :{dt.fromtimestamp(dateEndSeconds            , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}")
+
+        # list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
+        response = requests.get(url).json()
+        list_5minKlines = response['data']['rows']
         print(f"    howManyKlines:{len(list_5minKlines)}")
-
-        # request includes the coin, hence it's not returned, however it's needed for each record in the db, so it's 
-        # inserted in the second position below
-        for list in list_5minKlines:
-            list.insert(1, coin)
-        # print(f"  list_5minKlines:{list_5minKlines}")
-
+        # print(list_5minKlines)
+        
         # (insert) execute_values postgres variables ```````````````````````````
         sql_insertListOfLists = '''
-                INSERT INTO tb_ohlcv_kucoinfutures(
-                    in_spacetime, vc_coin, dp_open, dp_high, dp_low, dp_close, in_volume
+                INSERT INTO tb_ohlcv_phemex_usdt(
+       -- "rows": [[<timestamp> , <interval> , <last_close>, <open>   , <high>    , <low>    , <close> , <volume>  , <turnover>]  , symbol
+       --            1676545800 , 300        , '24631'     , '24633.2', '24637.9' , '24567.8', '24569' , '28.356'  , '697309.6178', 'BTCUSDT'],
+                    in_spacetime, in_interval, dp_lastclose, dp_open  , dp_high   , dp_low   , dp_close, dp_volume , dp_turnover  , vc_symbol
                 )VALUES
                    %s
                 ON CONFLICT DO NOTHING;
@@ -123,7 +108,7 @@ for symbol in list_phemexUSDT:
         argslist  = list_5minKlines       # the values
         page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement-->all of 
                                           # it, no?
-        template  = "(%s, %s, %s, %s, %s, %s, %s)"
+        template  = "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
         # print(f'cur       {cur      }')
         # print(f'sql       {sql      }')
         # print(f'argslist  {argslist }')

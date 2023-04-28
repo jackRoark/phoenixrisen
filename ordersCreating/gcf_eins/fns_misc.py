@@ -205,8 +205,8 @@ def fn_liveSymbolsUSDT():
     for product in json_phemex['data']['perpProductsV2']:        
         list_liveCoins.append(product['symbol'])
     return list_liveCoins
-print(fn_liveSymbolsUSDT())
-print(len(fn_liveSymbolsUSDT()))
+# print(fn_liveSymbolsUSDT())
+# print(len(fn_liveSymbolsUSDT()))
 # print(fn_liveSymbolsUSDT(True))
 
 # from '2022-10-28T15:05:32+00:00' to 221028_1505

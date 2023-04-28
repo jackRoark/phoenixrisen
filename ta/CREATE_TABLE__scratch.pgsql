@@ -5,18 +5,23 @@ CONSTRAINT
 */
 
 --1-----------------------------------------------------------------------------
-CREATE TABLE tb_ohlcv_kucoinfutures(
+CREATE TABLE tb_ohlcv_phemex_usdt(
     in_spacetime BIGINT           NOT NULL,
-    vc_coin      varchar(20)              ,
+    in_interval  BIGINT                   ,
+    dp_lastopen  DOUBLE PRECISION         ,
+
     dp_open      DOUBLE PRECISION         ,
     dp_high      DOUBLE PRECISION         ,
     dp_low       DOUBLE PRECISION         ,
     dp_close     DOUBLE PRECISION         ,
-    in_volume    INT                      ,
+    dp_volume    DOUBLE PRECISION         ,
+
+    dp_turnover  DOUBLE PRECISION         ,
+    vc_symbol    varchar(20)              ,
     CONSTRAINT 
-        cs_ohlcv_kucoinfutures
+        cs_ohlcv_phemex_usdt
     UNIQUE 
-        (in_spacetime, vc_coin) 
+        (in_spacetime, vc_symbol) 
 );                  
 --2-----------------------------------------------------------------------------
 -------create_hypertable(relation  , time_column_name, chunk_time_interval => asfd    , if_not_exists => TRUE);
@@ -28,7 +33,7 @@ CREATE INDEX ix_coin_spacetime__ohlcv_kucoinfutures  ON tb_ohlcv_kucoinfutures (
 CREATE INDEX ix_close_spacetime__ohlcv_kucoinfutures ON tb_ohlcv_kucoinfutures (dp_close, in_spacetime DESC); 
 --------------------------------------------------------------------------------
 /
-ALTER TABLE tb_link RENAME COLUMN in_volum TO in_volume;
+ALTER TABLE tb_ohlcv_phemex_usdt RENAME COLUMN dp_lastopen TO dp_lastclose;
 ALTER TABLE tb_link ALTER COLUMN in_spacetime TYPE bigint USING col_name::integer;
 -- format output
 to_timestamp(in_spacetime/1000)       ==> 2022-06-16 18:20:00+00
