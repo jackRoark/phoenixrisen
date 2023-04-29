@@ -7,7 +7,7 @@ WHERE
     -- oldest date common to all coins (coinsStartDates.pgsql)
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
         -- '2022-05-30 09:15:00.00-00') * 1000
-        '2023-03-31 09:20:00.00-00') * 1000
+        '2022-11-11 23:55:00.00-00') * 1000
 AND 
     -- most recent date common to all coins (groupDate.pgsql)
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 

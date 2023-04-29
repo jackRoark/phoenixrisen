@@ -70,7 +70,7 @@ for symbol in list_phemexUSDT:
     counterB = 1
     while whileLoop_startDateSeconds < whileLoop_endDateSeconds:# and counter < 5
         # prepare kline variables```````````````````````````````````````````````
-        dateStartSeconds = whileLoop_startDateSeconds # * 1000
+        dateStartSeconds = whileLoop_startDateSeconds 
         numberOfKlines   = 1000 
         dateEndSeconds   = dateStartSeconds + 5 * 60 * numberOfKlines
         # if end date is greater than now, make now the end date, or api will return "{"code":30000,"msg":"Please double 
@@ -84,44 +84,63 @@ for symbol in list_phemexUSDT:
         toEpochSec   = str(dateEndSeconds)
         resolution   = str(300)
         url          = endpoint + symbol + '&from=' + fromEpochSec + '&to=' + toEpochSec + '&resolution=' + resolution
-        print(url)
         print(f"\n"  
-              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {symbol}/{len(list_phemexUSDT)} -- {counterB}\n"
-              f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                     \n"
-              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                     \n"
-              f"    batch start:{dt.fromtimestamp(dateStartSeconds          , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateStartSeconds} -       )\n"
-              f"    batch end  :{dt.fromtimestamp(dateEndSeconds            , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateEndSeconds  } = {dateEndSeconds-dateStartSeconds})")
+              f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {symbol}/{len(list_phemexUSDT)} -- {counterB}                                                             \n"
+              f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                                                         \n"
+              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                                                         \n"
+              f"    batch start:{dt.fromtimestamp(dateStartSeconds          , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateStartSeconds} -       )                           \n"
+              f"    batch end  :{dt.fromtimestamp(dateEndSeconds            , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateEndSeconds  } = {dateEndSeconds-dateStartSeconds})\n"
+              f"    url        :{url}"
+              )
 
-        # list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
-        response = requests.get(url).json()
-        list_5minKlines = response['data']['rows']
-        print(f"    howManyKlines:{len(list_5minKlines)} returned in response")
-        # print(list_5minKlines)
+        ### # list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
+        ### response = requests.get(url).json()
+        ### list_5minKlines = response['data']['rows']
+        ### print(f"    howManyKlines:{len(list_5minKlines)} returned in response")
+        ### # print(list_5minKlines)
         
-        # (insert) execute_values postgres variables ```````````````````````````
-        sql_insertListOfLists = '''
-                INSERT INTO tb_ohlcv_phemex_usdt(
-       -- "rows": [[<timestamp> , <interval> , <last_close>, <open>   , <high>    , <low>    , <close> , <volume>  , <turnover>]  , symbol
-       --            1676545800 , 300        , '24631'     , '24633.2', '24637.9' , '24567.8', '24569' , '28.356'  , '697309.6178', 'BTCUSDT'],
-                    in_spacetime, in_interval, dp_lastclose, dp_open  , dp_high   , dp_low   , dp_close, dp_volume , dp_turnover  , vc_symbol
-                )VALUES
-                   %s
-                ON CONFLICT DO NOTHING;
-                '''
-        cur       = cursor
-        sql       = sql_insertListOfLists # the injection-proof sql statement
-        argslist  = list_5minKlines       # the values
-        page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement-->all of 
-                                          # it, no?
-        template  = "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
-        execute_values(cur=cur, sql=sql, argslist=argslist, template=template, page_size=page_size, fetch=False)
-        connection.commit()
+
+
+        try:
+            response = requests.get(url).json()
+            list_5minKlines = response['data']['rows']
+            print(f"    howManyKlines:{len(list_5minKlines)} returned in response")
+            # print(list_5minKlines)
+
+            # (insert) execute_values postgres variables ```````````````````````````
+            sql_insertListOfLists = '''
+                            INSERT INTO tb_ohlcv_phemex_usdt(
+                -- "rows": [[<timestamp> , <interval> , <last_close>, <open>   , <high>    , <low>    , <close> , <volume>  , <turnover>]  , symbol
+                --            1676545800 , 300        , '24631'     , '24633.2', '24637.9' , '24567.8', '24569' , '28.356'  , '697309.6178', 'BTCUSDT'],
+                                in_spacetime, in_interval, dp_lastclose, dp_open  , dp_high   , dp_low   , dp_close, dp_volume , dp_turnover  , vc_symbol
+                            )VALUES
+                            %s
+                            ON CONFLICT DO NOTHING;
+                            '''
+            cur       = cursor
+            sql       = sql_insertListOfLists # the injection-proof sql statement
+            argslist  = list_5minKlines       # the values
+            page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement-->all of 
+                                            # it, no?
+            template  = "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+            execute_values(cur=cur, sql=sql, argslist=argslist, template=template, page_size=page_size, fetch=False)
+            connection.commit()
+
+        except Exception as e:
+            thisErrorMessage = str(e)
+            print(
+                    f'    **********************************************************************************************************************\n'
+                    f'    *** {thisErrorMessage} ***********************************************************************************************\n'
+                    f'    **********************************************************************************************************************'
+                    )
+
+
 
         # how many seconds to add to the next epochSecondsStartDate:
         #     each kline is 5 min, * 60 sec, = the amount of seconds per kline (300)
         #     we want numberOfKlines, so numberOfKlines * 300 = 300000
         secondsToAdd = numberOfKlines * 5 * 60 # numberOfKlines * 5 m * 60 s (how many seconds to add to the unix date)
-        whileLoop_startDateSeconds = whileLoop_startDateSeconds + secondsToAdd
+        whileLoop_startDateSeconds = whileLoop_startDateSeconds + secondsToAdd + (5 * 60)
         print(f"    waiting 2s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSeconds):\n"
               f"    whileLoop_startDateSeconds::{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc)} utc:{whileLoop_startDateSeconds} - \n"
               f"    whileLoop_endDateSeconds::::{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc)} utc:{whileLoop_endDateSeconds  } = {whileLoop_endDateSeconds-whileLoop_startDateSeconds}"
