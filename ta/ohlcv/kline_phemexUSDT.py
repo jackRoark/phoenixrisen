@@ -31,7 +31,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2023-02-13 00:00:00+00:00'                             #||||||                                     
+str_startDate0 = '2022-11-01 00:00:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
@@ -42,8 +42,9 @@ str_endDate0 = '2023-02-14 00:15:00+00:00'
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
 print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
-# epochSeconds10digit_endDate = int(dt.now(timezone.utc).timestamp())   #||||||| 
-# print("epochSeconds10digit_endDate222:::", epochSeconds10digit_endDate)
+epochSeconds10digit_now     = int(dt.now(timezone.utc).timestamp())
+epochSeconds10digit_endDate = epochSeconds10digit_now                   #||||||| 
+print("epochSeconds10digit_endDate222:::", epochSeconds10digit_endDate)
 # quit()
 # coins to get ohlcv for =======================================================
 list_phemexUSDT = fn_liveSymbolsUSDT()
@@ -72,6 +73,10 @@ for symbol in list_phemexUSDT:
         dateStartSeconds = whileLoop_startDateSeconds # * 1000
         numberOfKlines   = 1000 
         dateEndSeconds   = dateStartSeconds + 5 * 60 * numberOfKlines
+        # if end date is greater than now, make now the end date, or api will return "{"code":30000,"msg":"Please double 
+        # check input arguments","data":null}"
+        if dateEndSeconds > epochSeconds10digit_now:
+            dateEndSeconds = epochSeconds10digit_now
         # for url params````````````````````````````````````````````````````````
         endpoint     = 'https://api.phemex.com/exchange/public/md/v2/kline/list?symbol='
         symbol       = symbol
@@ -82,15 +87,15 @@ for symbol in list_phemexUSDT:
         print(url)
         print(f"\n"  
               f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {symbol}/{len(list_phemexUSDT)} -- {counterB}\n"
-              f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    batch start:{dt.fromtimestamp(dateStartSeconds          , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-              f"    batch end  :{dt.fromtimestamp(dateEndSeconds            , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}")
+              f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                     \n"
+              f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}                     \n"
+              f"    batch start:{dt.fromtimestamp(dateStartSeconds          , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateStartSeconds} -       )\n"
+              f"    batch end  :{dt.fromtimestamp(dateEndSeconds            , tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateEndSeconds  } = {dateEndSeconds-dateStartSeconds})")
 
         # list_5minKlines = exchange.fetchOHLCV(symbol=symbol, params=params)
         response = requests.get(url).json()
         list_5minKlines = response['data']['rows']
-        print(f"    howManyKlines:{len(list_5minKlines)}")
+        print(f"    howManyKlines:{len(list_5minKlines)} returned in response")
         # print(list_5minKlines)
         
         # (insert) execute_values postgres variables ```````````````````````````
@@ -109,29 +114,21 @@ for symbol in list_phemexUSDT:
         page_size = numberOfKlines        # page_size = how many rows to put in VALUES of the INSERT statement-->all of 
                                           # it, no?
         template  = "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
-        # print(f'cur       {cur      }')
-        # print(f'sql       {sql      }')
-        # print(f'argslist  {argslist }')
-        # print(f'page_size {page_size}')
-        # print(f'template  {template }')
-
         execute_values(cur=cur, sql=sql, argslist=argslist, template=template, page_size=page_size, fetch=False)
         connection.commit()
 
-        # 2000 * 5m = 10,000 min; /60 = 166 hrs 40 min (~7 days); so add 10k min to each loop
-        # which is 10k min * 60 sec * 1000 milli = 
-        # dateadd (+10,000 min (2,000 lines @ 5 min))```````````````````````````
-        # 10,000 min = 600 million milliseconds (10,000 min * 60 sec * 1000 ms); that's what we're adding
-        linesToAdd = numberOfKlines * 5 * 60 # numberOfKlines * 5 m * 60 s * xxx1000 ms (how many ms to add to the unix date)
-        whileLoop_startDateSeconds = whileLoop_startDateSeconds + linesToAdd
-        print(f"    waiting 6s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSeconds):\n"
-              f"    whileLoop_startDateSeconds::{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc)} utc:{whileLoop_startDateSeconds}\n"
-              f"    whileLoop_endDateSeconds::::{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc)} utc:{whileLoop_endDateSeconds  }"
+        # how many seconds to add to the next epochSecondsStartDate:
+        #     each kline is 5 min, * 60 sec, = the amount of seconds per kline (300)
+        #     we want numberOfKlines, so numberOfKlines * 300 = 300000
+        secondsToAdd = numberOfKlines * 5 * 60 # numberOfKlines * 5 m * 60 s (how many seconds to add to the unix date)
+        whileLoop_startDateSeconds = whileLoop_startDateSeconds + secondsToAdd
+        print(f"    waiting 2s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSeconds):\n"
+              f"    whileLoop_startDateSeconds::{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc)} utc:{whileLoop_startDateSeconds} - \n"
+              f"    whileLoop_endDateSeconds::::{dt.fromtimestamp(whileLoop_endDateSeconds  , tz=timezone.utc)} utc:{whileLoop_endDateSeconds  } = {whileLoop_endDateSeconds-whileLoop_startDateSeconds}"
               )
-        sleep(6)
+        sleep(2)
         counterB += 1
     counter += 1
-
 
 print(
     f"done: {dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}=========================================="

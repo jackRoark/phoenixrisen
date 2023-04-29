@@ -1,14 +1,13 @@
 /*
 stuff done on cli
 CREATE TABLE, hypertable, INDEX, etc, but see CREATE_TABLE.pgsql for UNIQUE
-CONSTRAINT
+CONSTRAINT-->it's here now
 */
-
 --1-----------------------------------------------------------------------------
 CREATE TABLE tb_ohlcv_phemex_usdt(
     in_spacetime BIGINT           NOT NULL,
     in_interval  BIGINT                   ,
-    dp_lastopen  DOUBLE PRECISION         ,
+    dp_lastclose  DOUBLE PRECISION         ,
 
     dp_open      DOUBLE PRECISION         ,
     dp_high      DOUBLE PRECISION         ,
@@ -25,12 +24,12 @@ CREATE TABLE tb_ohlcv_phemex_usdt(
 );                  
 --2-----------------------------------------------------------------------------
 -------create_hypertable(relation  , time_column_name, chunk_time_interval => asfd    , if_not_exists => TRUE);
-SELECT create_hypertable('tb_ohlcv_kucoinfutures', 'in_spacetime', chunk_time_interval => 86400000, if_not_exists => TRUE);
+SELECT create_hypertable('tb_ohlcv_phemex_usdt', 'in_spacetime', chunk_time_interval => 86400000, if_not_exists => TRUE);
 -- result was this one row: (5,public,tb_ohlcv_kucoinfutures,t)
 --3-----------------------------------------------------------------------------
-CREATE INDEX ix_coin_spacetime__ohlcv_kucoinfutures  ON tb_ohlcv_kucoinfutures (vc_coin , in_spacetime DESC); 
+CREATE INDEX ix_symbol_spacetime__ohlcv_phemex_usdt  ON tb_ohlcv_phemex_usdt (vc_symbol , in_spacetime DESC); 
 --4-----------------------------------------------------------------------------
-CREATE INDEX ix_close_spacetime__ohlcv_kucoinfutures ON tb_ohlcv_kucoinfutures (dp_close, in_spacetime DESC); 
+CREATE INDEX ix_close_spacetime__ohlcv_phemex_usdt ON tb_ohlcv_phemex_usdt (dp_close, in_spacetime DESC); 
 --------------------------------------------------------------------------------
 /
 ALTER TABLE tb_ohlcv_phemex_usdt RENAME COLUMN dp_lastopen TO dp_lastclose;
