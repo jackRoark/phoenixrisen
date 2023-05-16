@@ -1,18 +1,19 @@
 SELECT
     to_timestamp(in_spacetime),
     *
-FROM --DELETE FROM 
+FROM  
     tb_ohlcv_phemex_usdt 
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
         '2022-11-05 00:00:00.00-00') 
-AND
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-11-05 23:55:00.00-00') 
-AND
-    vc_symbol = 'BTCUSDT'
+-- AND
+-- 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
+--         '2022-11-05 23:55:00.00-00') 
+-- AND
+--     vc_symbol = 'BTCUSDT'
 ORDER BY 
     in_spacetime ASC
+LIMIT 10000
 
 -- SELECT COUNT (*) from tb_ohlcv_phemex_usdt
 

@@ -1,25 +1,30 @@
--- 2022-09-13T00:00:00+00:00	2023-01-25T13:55:00+00:00
-
 SELECT * 
 FROM 
-    generate_series('2022-09-13 00:00'::timestamp,
-                    '2023-02-03 23:55', '5 minutes'
+    generate_series('2022-12-29 12:05'::timestamp,
+                    '2023-04-28 23:55', '5 minutes'
     ) as dates 
 WHERE
     dates NOT IN (
                     SELECT 
-                        to_timestamp(in_spacetime/1000)
+                        to_timestamp(in_spacetime)
                     FROM
-                        tb_ohlcv 
+                        tb_ohlcv_phemex_usdt
                     WHERE
                         in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2022-09-13 00:00:00.00-00') * 1000
+                            '2022-12-29 12:05:00.00-00')
                         AND 
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-02-03 23:55:00.00-00') * 1000
+                            '2023-04-28 23:55:00.00-00')
                         AND 
-                        vc_coin = '1000LEVER'
-                )   
+                        vc_symbol = 'SOLUSDT'
+                )
 ORDER BY 
     dates asc
         ;
+        
+-- /230430_143049
+
+
+-- SELECT COUNT (*) from tb_ohlcv_phemex_usdt;
+230516_034615.txt
+230516_034724.txt

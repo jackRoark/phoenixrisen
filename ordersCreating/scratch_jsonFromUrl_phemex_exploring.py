@@ -1,3 +1,4 @@
+# get the whole structure of the two phemex products jsonJson
 import requests
 import json
 

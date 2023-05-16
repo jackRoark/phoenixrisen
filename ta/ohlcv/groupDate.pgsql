@@ -198,4 +198,13 @@ FROM
     tb_ohlcv 
 ORDER BY 
     ts desc
-LIMIT 1
+LIMIT 1;
+
+SELECT 
+    to_timestamp((in_spacetime)-2*24*60*60) ts
+FROM
+    tb_ohlcv_phemex_usdt 
+ORDER BY 
+    ts desc
+LIMIT 1;
+
