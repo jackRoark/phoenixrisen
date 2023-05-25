@@ -51,12 +51,12 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2023-04-20 00:00:00+00:00'          #||||||                                     
+str_startDate0 = '2023-03-23 00:00:00+00:00'          #||||||                                     
 # then convert to timestamp epoch for phemex
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000) 
 print(epoch_startDate)
-quit()
+# quit()
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epoch_endDate)
 str_endDate0 = '2023-04-21 23:55:00+00:00'
@@ -64,7 +64,7 @@ str_endDate0 = '2023-04-21 23:55:00+00:00'
 # first to dt, then to int (epoch micro), then to int (epoch milli)
 epoch_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').timestamp() * 1000)     
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
-# epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
+epoch_endDate = int(dt.utcnow().timestamp() * 1000)      #|||||||                                       
 
 # coins to get ohlcv for =======================================================
 # uncomment one:
@@ -76,25 +76,20 @@ if coinsToGet == 'fromPhemexLive':
     # I had to add the u and the USD to coins in these lists:
     list_skipThese = []
     list_onlyThese = [
-        'u1000LEVERUSD',
-        'u1000SPELLUSD',
-        'u100ROSEUSD',
-        'ALPHAUSD',
-        'FLMUSD',
-        'HNTUSD',
-        'LDOUSD',
-        'OPUSD',
-        'STGUSD',
-        'YFIIUSD',
-        'FOOTBALLUSD'
+        # '1000DENT', 
+        'DOGEUSD',
+        'KAVAUSD',
+        'SANDUSD',
+        'EGLDUSD',
+        'AXSUSD'
         ]
     # turn one off:
-    list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin not in list_skipThese]
-    # list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin     in list_onlyThese]
-    print(len(list_liveSymbols_0))
-    print(len(list_skipThese))
-    print(len(list_onlyThese))
-    print(len(list_liveSymbols))
+    # list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin not in list_skipThese]
+    list_liveSymbols = [coin for coin in list_liveSymbols_0 if coin     in list_onlyThese]
+    print('len(list_liveSymbols_0))',len(list_liveSymbols_0))
+    print('len(list_skipThese))',len(list_skipThese))
+    print('len(list_onlyThese))',len(list_onlyThese))
+    print('len(list_liveSymbols))',len(list_liveSymbols))
     # quit()
 elif coinsToGet == 'fromTb_ohlcvSelect':
     # must be in live *and* in select date range
@@ -136,7 +131,7 @@ print("job desciption end =============================================")
 
 counter = 1
 # loop through each coin, reseting start date for each new coin=========================================================
-for symbol in list_liveSymbols:
+for symbol in list_onlyThese:
     ep_startDate = epoch_startDate
     ep_endDate   = epoch_endDate
     coin = symbol.replace('USD', '').replace('u', '')

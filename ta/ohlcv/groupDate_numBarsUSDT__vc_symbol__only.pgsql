@@ -1,0 +1,43 @@
+-- see list_coins_liveDataAvailTurnovVolat.py
+WITH cte_max_mix_dates as (
+SELECT 
+    -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
+    vc_symbol ,
+    -- COUNT(*) as numBars, 
+    -- 60/5*24*112 as supposedToBe, 
+    -- -- to_timestamp(max(in_spacetime)/1000) as maxTS,
+    to_timestamp(min(in_spacetime)) as ts_min,
+    to_timestamp(max(in_spacetime)) as ts_max--,
+
+FROM
+    tb_ohlcv_phemex_usdt
+
+-- these are the dates we want to count (this is the subset)
+WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
+        '2023-02-01 00:00:00.00-00') 
+AND 
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
+        '2023-05-23 23:55:00.00-00') 
+
+--weed out undesirable coins in backtesting, not in ohlcvt database
+-- AND --list_24hTurnover_GT1M 22222222
+--     vc_symbol IN ('BTCUSDT','ETHUSDT',...
+GROUP BY
+    vc_symbol    
+HAVING
+    -- 60/5*24*112 <> COUNT(*)
+    -- AND
+    -- the upper and lower limits must be reached
+    MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-02-01 00:00:00.00-00')
+    AND
+    MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-23 23:55:00.00-00')
+
+-- ORDER BY
+--     numbars DESC,
+--     ts_min 
+)
+SELECT
+    vc_symbol
+FROM
+    cte_max_mix_dates;

@@ -11,12 +11,13 @@ FROM
 GROUP BY
     vc_symbol    
 HAVING
-    MIN(in_spacetime) <= EXTRACT(EPOCH FROM (NOW() - INTERVAL '7 day')- INTERVAL '15 minutes')
+    MIN(in_spacetime) <= EXTRACT(EPOCH FROM (NOW() - INTERVAL '7 day')- INTERVAL '1 hour')
     AND
-    MAX(in_spacetime) >= EXTRACT(EPOCH FROM  NOW()                    - INTERVAL '15 minutes')
+    MAX(in_spacetime) >= EXTRACT(EPOCH FROM  NOW()                    - INTERVAL '1 hour')
 ORDER BY 
     max_ts DESC;
-    
+
 -- ********************************************
 -- this is already the cte of turnovers.pgsql!
+-- and also ohlcv\groupDate_numBarsUSDT.pgsql
 -- ********************************************

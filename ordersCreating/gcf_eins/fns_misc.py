@@ -195,7 +195,7 @@ def fn_liveSymbols(convertToCoinName=False):
                 thisCoin = symbolPhemex
             list_liveCoins.append(thisCoin)
     return list_liveCoins
-# print(fn_liveSymbols())
+print(fn_liveSymbols())
 # print(len(fn_liveSymbols()))
 # print(fn_liveSymbols(True))
 

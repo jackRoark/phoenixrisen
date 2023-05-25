@@ -350,10 +350,10 @@ if st.session_state.ss_showGraph:
 st.sidebar.radio("label_tpGTEsl", ('tpGTEsl', 'tp_LT_sl'), key='ss_bool_tp_GTE_sl', horizontal=True, label_visibility="collapsed", index=1, on_change=hideCharts)
 sCol1, sCol2 = st.sidebar.columns(2) 
 with sCol1: 
-    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=-1000, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
+    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", min_value=67, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
     'winrate'
 with sCol2: 
-    this_return    = st.number_input("label_return", key="ss_this_return", min_value=-1000.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
+    this_return    = st.number_input("label_return", key="ss_this_return", min_value=13.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
 
 ss_list_tt_options = st.session_state.ss_list_tt_options

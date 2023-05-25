@@ -1,8 +1,8 @@
 # from ta\ohlcv\klineLoop__execute_values.py
 # py -3.9 D:\_\gitRepos\phoenixRisen\ta\ohlcv\kline_phemexUSDT.py
-# above version of python has the version of psycopg2 that doesn't give "not all 
-# arguments converted during string formatting" error (see onenote:python pip 
-# install upgrade version)
+# above version of python has the version of psycopg2 that doesn't give 
+# "not all arguments converted during string formatting" error (see 
+# onenote:python pip install upgrade version)
 from datetime import datetime as dt, timezone
 from time import sleep
 import sys
@@ -35,13 +35,13 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2023-05-14 00:00:00+00:00'                             #||||||                                     
+str_startDate0 = '2023-05-21 00:00:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epochSeconds10digit_endDate)
 # end date is only being used for my while statement. the end date to pass to ccxt/kucoin is calculated later, below
-str_endDate0 = '2023-03-15 00:00:00+00:00'
+str_endDate0 = '2023-05-20 00:00:00+00:00'
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
 # print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
