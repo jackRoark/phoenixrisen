@@ -192,16 +192,19 @@ LIMIT 20
 */
 -- 2 days before most recent date (just the one)
 
-SELECT 
-    to_timestamp((in_spacetime)/1000-2*24*60*60) ts
-FROM
-    tb_ohlcv 
-ORDER BY 
-    ts desc
-LIMIT 1;
+--- SELECT 
+---     to_timestamp((in_spacetime)/1000-2*24*60*60) ts
+--- FROM
+---     tb_ohlcv 
+--- ORDER BY 
+---     ts desc
+--- LIMIT 1;
 
+-- two days before latest date--------------------------------------------------
 SELECT 
-    to_timestamp((in_spacetime)-2*24*60*60) ts
+    -- either one
+    to_timestamp((in_spacetime)-2*24*60*60) ts, 
+    to_timestamp(in_spacetime)  - INTERVAL '2 day' m2days    
 FROM
     tb_ohlcv_phemex_usdt 
 ORDER BY 

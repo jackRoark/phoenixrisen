@@ -5,17 +5,20 @@ SELECT table_name
 --    AND table_type='BASE TABLE'
  AND 
  (
- table_name LIKE '%tb_aps%'
+ table_name LIKE '%tb_aps_%usdt'
 --  table_name LIKE '%_inSample'
 --  table_name LIKE '%_preLive%'
 
  OR
- table_name LIKE '%tb_ta%'
+ table_name LIKE '%tb_ta_%usdt'
 --  table_name LIKE '%_oos'
 )
---  ORDER BY 
---     table_name
+ ORDER BY 
+    table_name
 
-
--- ALTER TABLE  tb_ta_220531_221022 
--- RENAME TO   "tb_ta_220531_221022_inSample"
+;
+ALTER TABLE  tb_ta_230407_230520_usdt 
+RENAME TO   "tb_ta_230301_230524_usdt"
+;
+ALTER TABLE  tb_aps_230407_230520_usdt 
+RENAME TO   "tb_aps_230301_230524_usdt"

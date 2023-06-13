@@ -1,4 +1,4 @@
--- see list_coins_liveDataAvailTurnovVolat.py
+-- for SELECT_topCoinsUSDT.pgsql
 WITH cte_max_mix_dates as (
 SELECT 
     -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
@@ -18,7 +18,7 @@ WHERE
         '2023-02-01 00:00:00.00-00') 
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2023-05-23 23:55:00.00-00') 
+        '2023-05-27 23:55:00.00-00') 
 
 --weed out undesirable coins in backtesting, not in ohlcvt database
 -- AND --list_24hTurnover_GT1M 22222222
@@ -31,7 +31,7 @@ HAVING
     -- the upper and lower limits must be reached
     MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-02-01 00:00:00.00-00')
     AND
-    MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-23 23:55:00.00-00')
+    MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-27 23:55:00.00-00')
 
 -- ORDER BY
 --     numbars DESC,
