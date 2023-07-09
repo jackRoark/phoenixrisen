@@ -224,7 +224,8 @@ def db_tb_ta(leftOrRght):
             AND
             query = 'ROLLBACK';
         SELECT 
-            LEFT("Entry Timestamp", 10)                                     as inDate
+            "Entry Timestamp"                                               as inDate
+            ,"Exit Timestamp"                                               as outDate
             ,"PnL"::decimal(16,2)                                           as pnl
             ,to_char(SUM("PnL") OVER (ORDER BY "Exit Timestamp"), '999D99') as pnl_Cum
             --,"Column"
