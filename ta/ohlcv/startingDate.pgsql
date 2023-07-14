@@ -7,11 +7,12 @@
 SELECT 
     to_timestamp(in_spacetime/1000),
     *
-FROM
-    tb_ohlcv 
+FROM 
+    tb_ohlcv_phemex_usdt
 WHERE
 	in_spacetime > EXTRACT(EPOCH FROM TIMESTAMP 
-        '2022-08-08 18:55:00.00-00') * 1000
+        -- '2022-08-08 18:55:00.00-00') * 1000
+        '2023-08-08 18:55:00.00-00') * 1000
 ORDER BY
     in_spacetime DESC
 LIMIT 2 

@@ -15,9 +15,10 @@ SELECT
     ,TRUNC(t_oos."Profit Factor"::DECIMAL, 2) as pf
 
 FROM 
-    tb_aps_230201_230501_usdt t_is
+    tb_aps_230509_230628_usdt t_is
 INNER JOIN
-    tb_aps_230301_230524_usdt t_oos
+    -- tb_aps_230509_230628_usdt t_oos
+    tb_aps_230519_230708_usdt t_oos
 ON
     t_is."sn_stratToUse"      = t_oos."sn_stratToUse"
     AND
@@ -27,14 +28,17 @@ ON
     AND
     t_is."vc_symbol"            = t_oos."vc_symbol"
 WHERE
-    t_is."Total Return [%]" < t_oos."Total Return [%]" AND    
-    -- t_is."Win Rate [%]"     >= 80.0 AND
-    -- t_is."Total Trades"     >= 30 AND
-    t_is."Total Return [%]" >= 33.00 
+--     t_is."Total Return [%]" < t_oos."Total Return [%]" AND    
+    t_is."Win Rate [%]"     >= 95.0 
+    AND 
+    t_oos."Win Rate [%]"     >= 95.0 
     AND
-    t_is."sn_atrMultiplierTP" >= t_is."sn_atrMultiplierSL"
-    AND
-    t_oos."sn_atrMultiplierTP" >= t_oos."sn_atrMultiplierSL"
+    t_is."Total Trades"     >= 4 AND
+    t_is."Total Return [%]" >= 9.00 
+    -- AND
+    -- t_is."sn_atrMultiplierTP" >= t_is."sn_atrMultiplierSL"
+    -- AND
+    -- t_oos."sn_atrMultiplierTP" >= t_oos."sn_atrMultiplierSL"
     -- AND
     -- t_is."vc_symbol" = 'LUNCUSDT'
 ORDER BY

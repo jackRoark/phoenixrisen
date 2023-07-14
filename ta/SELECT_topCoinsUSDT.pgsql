@@ -1,7 +1,10 @@
 -- from SELECT_topCoinsUSDT.pgsql  
---      turnovers.pssql
+--      turnovers.pssql (coin has to have enough turnover TODAY, otherwise why 
+--          bother (so this would've prevented vectorbt from including in tb_ta_, 
+--          tb_aps_ if run at a time of low turnaround))
 --      scratch_day.pgsql
---      groupDate_numBarsUSDT__vc_symbol__only.pgsql
+--      groupDate_numBarsUSDT__vc_symbol__only.pgsql (data must exist for each
+--          record in the date range)
 
 -- change dates in 3 places
 -- then change in tableNameOhnePrefix in ta\vbt_sushi-trioUSDT.py
@@ -12,11 +15,9 @@ SELECT
 FROM
     tb_ohlcv_phemex_usdt
 WHERE
-	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2023-05-19 00:00:00.00-00')
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00')
 AND 
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2023-07-01 23:55:00.00-00')
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-08 23:55:00.00-00')
 AND
     vc_symbol IN (
                         WITH cte_turnovers as (
@@ -61,17 +62,15 @@ AND
                         FROM
                             tb_ohlcv_phemex_usdt
                         WHERE
-                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-                                '2023-05-19 00:00:00.00-00') 
+                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00') 
                         AND 
-                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                                '2023-07-01 23:55:00.00-00') 
+                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-08 23:55:00.00-00') 
                         GROUP BY
                             vc_symbol    
                         HAVING
                             MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00')
                             AND
-                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-01 23:55:00.00-00')
+                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-08 23:55:00.00-00')
                         )
                         SELECT
                             vc_symbol

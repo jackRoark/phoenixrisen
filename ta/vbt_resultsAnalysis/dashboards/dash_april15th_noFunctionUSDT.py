@@ -3,7 +3,7 @@
 # iow:
 #     PS D:\_\gitRepos\phoenixRisen>cd ta\vbt_resultsAnalysis\dashboards\
 #     PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> venv_dashboards\Scripts\activate
-#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> streamlit run dash_april15th_noFunctionUSDT.py --server.port 8502 --log_level debug
+#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> streamlit run dash_april15th_noFunctionUSDT.py --server.port 8502 --logger.level debug|error
 #     or (without cd-ing first)
 #     PS D:\_\gitRepos\phoenixRisen> ta\vbt_resultsAnalysis\dashboards\venv_dashboards\Scripts\activate
 #     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen> streamlit run ta\vbt_resultsAnalysis\dashboards\dash_april15th_noFunctionUSDT.py --server.port 8502
@@ -401,7 +401,7 @@ with sCol1:
     this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", value=68   , min_value=0, max_value=100, step=5, label_visibility="collapsed", on_change=enableTTslider)
     'winrate'
 with sCol2: 
-    this_return    = st.number_input("label_return"  , key="ss_this_return" , value=10.00, min_value=0.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
+    this_return    = st.number_input("label_return"  , key="ss_this_return" , value=10.00, min_value=-1000.00, max_value=1000.0, step=5.00, label_visibility="collapsed", on_change=hideCharts)
     'return'
 
 ss_list_tt_options = st.session_state.ss_list_tt_options

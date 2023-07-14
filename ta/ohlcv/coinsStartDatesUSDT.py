@@ -28,3 +28,6 @@ for symbol in jsonDict['data']['products']:
         print(counter, symbol['symbol'], symbol['status'], symbol.get('listTime') )
         counter += 1
 #endregion
+
+# see D:\_\gitRepos\phoenixRisen\ta\ohlcv\coinsStartDates.pgsql, which is now for
+# usdt, if you're looking for dates

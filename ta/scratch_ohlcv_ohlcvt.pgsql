@@ -58,16 +58,14 @@ ORDER BY
     vc_symbol;
 
 SELECT 
-    to_timestamp(min(in_spacetime)) as ts_min,
-    to_timestamp(max(in_spacetime)) as ts_max
+    DISTINCT vc_symbol
 FROM
     tb_aps_230407_230520_usdt
 ORDER BY
     vc_symbol;
 
 SELECT 
-    to_timestamp(min(in_spacetime)) as ts_min,
-    to_timestamp(max(in_spacetime)) as ts_max
+    DISTINCT vc_symbol
 FROM
     tb_aps_230201_230501_usdt
 ORDER BY
@@ -79,17 +77,20 @@ FROM
     tb_aps_230201_230309_usdt
 ORDER BY
     vc_symbol;
-
+SELECT 
+    min("Start") as ts_min,
+    max("End") as ts_max
+FROM
+    tb_aps_230201_230501_usdt;
 SELECT 
     min("Start") as ts_min,
     max("End") as ts_max
 FROM
     tb_aps_230407_230520_usdt
 ;
+see also D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\scratch_checkTables_ta_aps_max_min.pgsql
 
-SELECT 
-    min("Start") as ts_min,
-    max("End") as ts_max
-FROM
-    tb_aps_230201_230501_usdt
-    
+SELECT column_name, data_type 
+FROM information_schema.columns
+WHERE table_schema = 'public'
+AND table_name   = 'tb_aps_230301_230524_usdt'    
