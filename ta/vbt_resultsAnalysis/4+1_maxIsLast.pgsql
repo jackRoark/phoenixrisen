@@ -44,19 +44,29 @@ SELECT
     strat, 
     date5, date4, date3, date2, date1, date0, 
     pnl_5, pnl_4, pnl_3, pnl_2, pnl_1, pnl_0,
-    cte4.strat, tbta."Column",
-    cte4.pnl_0, tbta."PnL", 
-    cte4.date0, tbta."Entry Timestamp"
+    cte4.strat, tbta."Column"--,
+    -- cte4.pnl_0, tbta."PnL", 
+    -- cte4.date0, tbta."Entry Timestamp"
 FROM
     cte_lag_4_1 cte4
-INNER JOIN
-    tb_ta_230509_230628_usdt tbta
+INNER JOIN 
+    (
+        SELECT 
+            MAX("Entry Timestamp") as max_date, "Column"
+        FROM 
+            "tb_ta_230509_230628_usdt"
+        GROUP BY
+            "Column" ORDER BY "Column"
+    ) tbta
 ON
     cte4.strat = tbta."Column"
 AND
-    cte4.pnl_0 = tbta."PnL"
-AND
-    cte4.date0 = max(tbta."Entry Timestamp")
+    cte4.date0 = tbta.max_date
+
+-- AND
+--     cte4.pnl_0 = tbta."PnL"
+-- AND
+--     cte4.date0 = max(tbta."Entry Timestamp")
 WHERE
     cte4.pnl_5 < 0 AND --4+1 (5 w in a row)
     cte4.pnl_4 > 0 AND
@@ -70,17 +80,3 @@ WHERE
 ORDER BY
     strat, date0
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
