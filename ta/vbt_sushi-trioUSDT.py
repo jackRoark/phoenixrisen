@@ -559,7 +559,7 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-tableNameOhnePrefix   = "230519_230708_usdt" # ||||||||||||||||||||||||||||||||
+tableNameOhnePrefix   = "230519_230716_usdt" # ||||||||||||||||||||||||||||||||
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"

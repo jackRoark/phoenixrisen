@@ -28,17 +28,17 @@ ON
     AND
     t_is."vc_symbol"            = t_oos."vc_symbol"
 WHERE
---     t_is."Total Return [%]" < t_oos."Total Return [%]" AND    
+    t_is."Total Return [%]" < t_oos."Total Return [%]" AND    
     t_is."Win Rate [%]"     >= 95.0 
     AND 
-    t_oos."Win Rate [%]"     >= 95.0 
+    t_oos."Win Rate [%]"     >= 100.0 
     AND
     t_is."Total Trades"     >= 4 AND
     t_is."Total Return [%]" >= 9.00 
-    -- AND
-    -- t_is."sn_atrMultiplierTP" >= t_is."sn_atrMultiplierSL"
-    -- AND
-    -- t_oos."sn_atrMultiplierTP" >= t_oos."sn_atrMultiplierSL"
+    AND
+    t_is."sn_atrMultiplierTP" >= t_is."sn_atrMultiplierSL"
+    AND
+    t_oos."sn_atrMultiplierTP" >= t_oos."sn_atrMultiplierSL"
     -- AND
     -- t_is."vc_symbol" = 'LUNCUSDT'
 ORDER BY

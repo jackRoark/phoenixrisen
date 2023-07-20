@@ -1,1 +1,1 @@
-SELECT  '1999-12-30'::date -  '2001-12-11'::date
+SELECT * FROM  tb_temp2;
