@@ -1,0 +1,244 @@
+# Query: public
+# Including: ./ta/*.py, ./ta/*.pgsql
+# Excluding: jsonReturned, jupyter-notebooks, , venv_*
+# ContextLines: 1
+
+50 results - 38 files
+
+ta • boxes_closedPNL.py:
+  26  sql                   = psSql_queryFile
+  27: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  28  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
+
+ta • boxes_vbtTrades.py:
+  25  sql                   = psSql_queryFile
+  26: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  27  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
+
+ta • column_name.pgsql:
+  2  FROM information_schema.columns
+  3: WHERE table_schema = 'public'
+  4  AND table_name   = 'tb_ta_230519_230708_usdt'
+
+  7  FROM information_schema.columns
+  8: WHERE table_schema = 'public'
+  9  AND table_name   = 'tb_aps_230519_230708_usdt'
+
+ta • CREATE_TABLE__scratch.pgsql:
+  27  SELECT create_hypertable('tb_ohlcv_phemex_usdt', 'in_spacetime', chunk_time_interval => 86400000, if_not_exists => TRUE);
+  28: -- result was this one row: (5,public,tb_ohlcv_kucoinfutures,t)
+  29  --3-----------------------------------------------------------------------------
+
+ta • csvToPostgres.py:
+  7  # from sqlalchemy import create_engine
+  8: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  9  # engine = connection_SQLAlchemy
+
+ta • extras_myVersion.py:
+    11  # psycopg2 is free software: you can redistribute it and/or modify it
+    12: # under the terms of the GNU Lesser General Public License as published
+    13  # by the Free Software Foundation, either version 3 of the License, or
+
+    20  #
+    21: # You must obey the GNU Lesser General Public License in all respects for
+    22  # all of the code used other than OpenSSL.
+
+    25  # ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    26: # FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public
+    27  # License for more details.
+
+  1082              tname = name
+  1083:             schema = 'public'
+  1084  
+
+ta • rsi_discrepancies_talib.py:
+  34  sql                   = psSql_select
+  35: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  36  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • scratch_crossover.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • scratch_date_dataframe.py:
+  14  sql                   = psSql_select
+  15: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  16  df_btc_close  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • scratch_MAdiscrepancies.py:
+  16  sql                   = psSql_select
+  17: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  18  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • scratch_ohlcv_ohlcvt.pgsql:
+  94  FROM information_schema.columns
+  95: WHERE table_schema = 'public'
+  96  AND table_name   = 'tb_aps_230301_230524_usdt'    
+
+ta • scratch_sqlAlchemy_dataframe.py:
+  11  sql                   = psSql_queryFile
+  12: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  13  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
+
+ta • scratch_vbt.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • SELECT_topCoinsUSDT.pgsql:
+  28                              FROM
+  29:                                 public.tb_ohlcv_phemex_usdt  
+  30                              WHERE
+
+ta • tb_allParamsStats_USDT.pgsql:
+  32  FROM information_schema.columns
+  33: WHERE table_schema = 'public'
+  34  AND table_name   = 'tb_allParamsStats'
+
+ta • tb_allParamsStats.pgsql:
+  75  FROM information_schema.columns
+  76: WHERE table_schema = 'public'
+  77  AND table_name   = 'tb_allParamsStats'
+
+ta • tb_allParamsStatsALL.pgsql:
+  41  FROM information_schema.columns
+  42: WHERE table_schema = 'public'
+  43  AND table_name   = 'tb_allParamsStats'
+
+ta • tb_orders.pgsql:
+   9    FROM information_schema.columns
+  10:  WHERE table_schema = 'public'
+  11     AND table_name   = 'tb_orders'
+
+ta • tb_tradesAll_USDT.pgsql:
+  23  FROM information_schema.columns
+  24: WHERE table_schema = 'public'x
+  25  AND table_name   = 'tb_tradesALL'
+
+ta • tb_tradesAll.pgsql:
+  46  FROM information_schema.columns
+  47: WHERE table_schema = 'public'
+  48  AND table_name   = 'tb_tradesALL'
+
+ta • trades.pgsql:
+  22  FROM information_schema.columns
+  23: WHERE table_schema = 'public'
+  24  AND table_name   = 'tb_trades'
+
+ta • vbt__adjust_sl_func_nb.py:
+  24  sql                   = psSql_select
+  25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_aipricepaterns_87.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_indFac_EnSlTp_TEST_STATS.py:
+  28  sql                   = psSql_select
+  29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_indFac_EnSlTp.py:
+  24  sql                   = psSql_select
+  25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_maFanDeltaMa.py:
+   22  sql                   = psSql_select
+   23: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   24  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+  311  from sqlalchemy import create_engine
+  312: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  313  engine = connection_SQLAlchemy
+
+ta • vbt_multiTfMacdStochRsi.py:
+   21  sql                   = psSql_select
+   22: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   23  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+  363  from sqlalchemy import create_engine
+  364: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  365  engine = connection_SQLAlchemy
+
+ta • vbt_ohlcstx.py:
+  23  ###sql                   = psSql_select
+  24: ###connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  25  ###df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_rsi3atr3.py:
+   24  sql                   = psSql_select
+   25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+   37  ## from sqlalchemy import create_engine
+   38: ## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   39  ## engine = connection_SQLAlchemy
+
+   47  ## from sqlalchemy import create_engine
+   48: ## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   49  ## engine = connection_SQLAlchemy
+
+  425  from sqlalchemy import create_engine
+  426: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  427  engine = connection_SQLAlchemy
+
+  439  from sqlalchemy import create_engine
+  440: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  441  engine = connection_SQLAlchemy
+
+ta • vbt_scratch_4indicatorLibs_atr.py:
+  27  sql                   = psSql_select
+  28: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  29  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_scratch_4indicatorLibs_rsi.py:
+  27  sql                   = psSql_select
+  28: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  29  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_scratch.py:
+  25  sql                   = psSql_select
+  26: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  27  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_sushi-trio_rollingSplit.py:
+  26  sql                   = psSql_select
+  27: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  28  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vbt_sushi-trio.py:
+   28  sql                   = psSql_select
+   29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+  559  from sqlalchemy import create_engine
+  560: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  561  engine                = connection_SQLAlchemy
+
+ta • vbt_sushi-trioUSDT.py:
+   28  sql                   = psSql_select
+   29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+  559  from sqlalchemy import create_engine
+  560: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  561  engine                = connection_SQLAlchemy
+
+ta • vectorbtOne_phoenixRisen.py:
+  18  sql                   = psSql_select
+  19: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  20  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vectorbtOne.py:
+  22  sql                   = psSql_select
+  23: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  24  df_btc_close  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vectorbtThree_thad.py:
+  30  sql                   = psSql_select
+  31: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  32  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'

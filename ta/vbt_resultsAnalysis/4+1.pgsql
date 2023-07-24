@@ -41,8 +41,8 @@ WITH cte_lag_4_1 AS(
         LAG("PnL", 1) OVER (ORDER BY "Column", "Entry Timestamp" ASC) AS pnl1,
             "PnL"                                                     AS pnl0
     FROM
-        -- tb_ta_230509_230628_usdt
-        tb_ta_230519_230716_usdt
+        tb_ta_230509_230628_usdt
+        -- tb_ta_230519_230716_usdt
     -- WHERE
     --     "Column" = '(''quad_long_rggg'', 8, 8, ''ETCUSDT'')'
     ORDER BY
@@ -53,27 +53,35 @@ WITH cte_lag_4_1 AS(
 SELECT 
     strat, 
     -- date11, date10, date9, 
-    date8, date7, date6, date5, date4, date3, date2, date1, date0
+    date8 as basedate, 
+    date7, 
+    date6, 
+    date5, date4, date3, date2, date1, 
+    date0,
     -- pnl11, pnl10, pnl9, 
-    pnl8, pnl7, pnl6, pnl5, pnl4, pnl3, pnl2, pnl1, pnl0
+    pnl8 AS base, 
+    pnl7, 
+    pnl6, 
+    pnl5, pnl4, pnl3, pnl2, pnl1, 
+    pnl0 AS win
 
 -- drop, insert into, select====================================================
-INTO TABLE --SELECT * FROM --DROP TABLE
-    tb_temp_7_1_716
+-- INTO TABLE --SELECT * FROM --DROP TABLE
+--     tb_temp_7_1_716
 -- now goto vbt_resultsAnalysis\oneStratPerCoin.pgsql
 
 FROM
     cte_lag_4_1
 -- WHERE
-    -- pnl4 < 0 AND
-    -- pnl3 > 0 AND 
-    -- pnl2 > 0 AND
-    -- pnl1 > 0 AND
-    -- pnl0 > 0     --9536 had 4 in a row'
-    -- -- to make sure the whole "OVER (ORDER BY..." is for the same coin
-    -- AND strat = strat4
--- WHERE
---     pnl5 < 0 AND --4+1 (5 w in a row)
+--     -- pnl4 < 0 AND
+--     pnl3 > 0 AND 
+--     pnl2 > 0 AND
+--     pnl1 > 0 AND
+--     pnl0 > 0     --9536 had 4 in a row'
+--     -- to make sure the whole "OVER (ORDER BY..." is for the same coin
+--     AND strat = strat4
+-- WHERE -- 1 red, 4+1 wins (5 in a row), plus 1 loss; total: 6
+--     (pnl5 < 0 OR pnl5 > 0) AND --4+1 (5 w in a row)
 --     pnl4 > 0 AND
 --     pnl3 > 0 AND 
 --     pnl2 > 0 AND
@@ -82,7 +90,7 @@ FROM
 --     pnl0 < 0     --4+1 3207 losses    (total 7680 NOT like above) WHYyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyYYYYYYYYYYYYYYYYYYYYYYYYY not?-->because it might now have a before and after? yeah, prolly
 --     AND strat = strat5
 -- WHERE
---     pnl6 < 0 AND --6 w in a row
+--     -- (pnl6 < 0 OR pnl6 > 0) AND --6 w in a row
 --     pnl5 > 0 AND
 --     pnl4 > 0 AND
 --     pnl3 > 0 AND 
@@ -91,20 +99,20 @@ FROM
 --     -- pnl0 > 0     --5+1 2222 wins
 --     pnl0 < 0     --5+1 1332  losses-----------------------------2222/(2222+1332)=3554 == 63%
 --     AND strat = strat6
--- WHERE
---     pnl7 < 0 AND --7 w in a row
+-- WHERE -- 6+1
+--     pnl7 < 0 AND --7 w in a row     6+1
 --     pnl6 > 0 AND 
 --     pnl5 > 0 AND
 --     pnl4 > 0 AND
 --     pnl3 > 0 AND 
 --     pnl2 > 0 AND
 --     pnl1 > 0 AND
---     pnl0 > 0     --6+1 1196   wins
---     -- pnl0 < 0     --6+1 516 losses-----------------------------------1196/(1196+516)=1712 == 70%
+--     -- pnl0 > 0     --6+1 1196   wins
+--     pnl0 < 0     --6+1 516 losses-----------------------------------1196/(1196+516)=1712 == 70%
 --     -- AND date0 > date7
 --     AND strat = strat7
-WHERE
-    pnl8 < 0 AND --8 w in a row
+WHERE -- 7+1
+    -- pnl8 < 0 AND --8 w in a row
     pnl7 > 0 AND 
     pnl6 > 0 AND 
     pnl5 > 0 AND
@@ -192,4 +200,4 @@ WHERE
 --     AND strat = strat13
 
 ORDER BY
-    pnl0--substring(strat from ' ''(.+)USDT')
+    substring(strat from ' ''(.+)USDT')

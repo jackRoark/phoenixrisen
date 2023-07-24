@@ -5,23 +5,38 @@ SELECT table_name
 --    AND table_type='BASE TABLE'
  AND 
  (
- table_name LIKE '%tb_aps_%usdt'
---  table_name LIKE '%_inSample'
---  table_name LIKE '%_preLive%'
+--  table_name LIKE '%tb_aps_%usdt'
+-- --  table_name LIKE '%_inSample'
+-- --  table_name LIKE '%_preLive%'
 
- OR
- table_name LIKE '%tb_ta_%usdt'
+--  OR
+--  table_name LIKE '%tb_ta_%usdt'
 --  table_name LIKE '%_oos'
+--  OR
+ table_name LIKE 'tb_temp%'
 )
  ORDER BY 
     table_name
 
 ;
-ALTER TABLE  tb_ta_230407_230520_usdt 
-RENAME TO   "tb_ta_230301_230524_usdt"
--- {"command":"ALTER","rowCount":null,"oid":null,"rows":[],"fields":[],"_types":{"_types":{"arrayParser":{},"builtins":{"BOOL":16,"BYTEA":17,"CHAR":18,"INT8":20,"INT2":21,"INT4":23,"REGPROC":24,"TEXT":25,"OID":26,"TID":27,"XID":28,"CID":29,"JSON":114,"XML":142,"PG_NODE_TREE":194,"SMGR":210,"PATH":602,"POLYGON":604,"CIDR":650,"FLOAT4":700,"FLOAT8":701,"ABSTIME":702,"RELTIME":703,"TINTERVAL":704,"CIRCLE":718,"MACADDR8":774,"MONEY":790,"MACADDR":829,"INET":869,"ACLITEM":1033,"BPCHAR":1042,"VARCHAR":1043,"DATE":1082,"TIME":1083,"TIMESTAMP":1114,"TIMESTAMPTZ":1184,"INTERVAL":1186,"TIMETZ":1266,"BIT":1560,"VARBIT":1562,"NUMERIC":1700,"REFCURSOR":1790,"REGPROCEDURE":2202,"REGOPER":2203,"REGOPERATOR":2204,"REGCLASS":2205,"REGTYPE":2206,"UUID":2950,"TXID_SNAPSHOT":2970,"PG_LSN":3220,"PG_NDISTINCT":3361,"PG_DEPENDENCIES":3402,"TSVECTOR":3614,"TSQUERY":3615,"GTSVECTOR":3642,"REGCONFIG":3734,"REGDICTIONARY":3769,"JSONB":3802,"REGNAMESPACE":4089,"REGROLE":4096}},"text":{},"binary":{}},"RowCtor":null,"rowAsArray":true}
+-- ALTER TABLE  tb_ta_230407_230520_usdt 
+-- RENAME TO   "tb_ta_230301_230524_usdt"
+-- -- {"command":"ALTER","rowCount":null,"oid":null,"rows":[],"fields":[],"_types":{"_types":{"arrayParser":{},"builtins":{"BOOL":16,"BYTEA":17,"CHAR":18,"INT8":20,"INT2":21,"INT4":23,"REGPROC":24,"TEXT":25,"OID":26,"TID":27,"XID":28,"CID":29,"JSON":114,"XML":142,"PG_NODE_TREE":194,"SMGR":210,"PATH":602,"POLYGON":604,"CIDR":650,"FLOAT4":700,"FLOAT8":701,"ABSTIME":702,"RELTIME":703,"TINTERVAL":704,"CIRCLE":718,"MACADDR8":774,"MONEY":790,"MACADDR":829,"INET":869,"ACLITEM":1033,"BPCHAR":1042,"VARCHAR":1043,"DATE":1082,"TIME":1083,"TIMESTAMP":1114,"TIMESTAMPTZ":1184,"INTERVAL":1186,"TIMETZ":1266,"BIT":1560,"VARBIT":1562,"NUMERIC":1700,"REFCURSOR":1790,"REGPROCEDURE":2202,"REGOPER":2203,"REGOPERATOR":2204,"REGCLASS":2205,"REGTYPE":2206,"UUID":2950,"TXID_SNAPSHOT":2970,"PG_LSN":3220,"PG_NDISTINCT":3361,"PG_DEPENDENCIES":3402,"TSVECTOR":3614,"TSQUERY":3615,"GTSVECTOR":3642,"REGCONFIG":3734,"REGDICTIONARY":3769,"JSONB":3802,"REGNAMESPACE":4089,"REGROLE":4096}},"text":{},"binary":{}},"RowCtor":null,"rowAsArray":true}
 
-;
-ALTER TABLE  tb_aps_230407_230520_usdt 
-RENAME TO   "tb_aps_230301_230524_usdt"
--- {"command":"ALTER","rowCount":null,"oid":null,"rows":[],"fields":[],"RowCtor":null,"rowAsArray":true}
+-- ;
+-- ALTER TABLE  tb_aps_230407_230520_usdt 
+-- RENAME TO   "tb_aps_230301_230524_usdt"
+-- -- {"command":"ALTER","rowCount":null,"oid":null,"rows":[],"fields":[],"RowCtor":null,"rowAsArray":true}
+
+
+
+-- select * 
+-- from information_schema.tables 
+-- ORDER BY table_name DESC
+
+-- where table_schema = 
+--   ( select distinct 'pg_temp_'
+--     from pg_stat_activity 
+--   )
+
+--   select nspname from pg_namespace where oid  =  pg_my_temp_schema();

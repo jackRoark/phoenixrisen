@@ -1,479 +1,244 @@
-# Query: PERP
-# Including: ./phoenixRisen/**/*.*
-# Excluding: jsonReturned, jupyter-notebooks, ta
+# Query: public
+# Including: ./ta/*.py, ./ta/*.pgsql
+# Excluding: jsonReturned, jupyter-notebooks, , venv_*
 # ContextLines: 1
 
-309 results - 33 files
+50 results - 38 files
 
-phoenixRisen • commonToAll\loopThroughFlatFile.py:
-   9  
-  10: with open('C:/temp/phemex perp usd_be30f.txt') as f:
-  11      # jsonFileData = f.read()
+ta • boxes_closedPNL.py:
+  26  sql                   = psSql_queryFile
+  27: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  28  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
 
-  23  
-  24:         coin = re.sub('\n', '', thisLine).replace('PHEMEX:','').replace('USDPERP','')
-  25          
+ta • boxes_vbtTrades.py:
+  25  sql                   = psSql_queryFile
+  26: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  27  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
 
-phoenixRisen • commonToAll\loopThroughListInFlatFile.py:
-   8  
-   9: f = open('C:/temp/phemex perp usd_be30f.txt')
-  10: coinList = f.read().replace('PHEMEX:','').replace('USDPERP','')
-  11  
+ta • column_name.pgsql:
+  2  FROM information_schema.columns
+  3: WHERE table_schema = 'public'
+  4  AND table_name   = 'tb_ta_230519_230708_usdt'
 
-phoenixRisen • commonToAll\phemex perp usd_2eae7.txt:
-   1  from tradingview:
-   2: PHEMEX:100JASMYUSDPERP
-   3: PHEMEX:AAVEUSDPERP
-   4: PHEMEX:ADAUSDPERP
-   5: PHEMEX:ALGOUSDPERP
-   6: PHEMEX:APEUSDPERP
-   7: PHEMEX:ATOMUSDPERP
-   8: PHEMEX:AVAXUSDPERP
-   9: PHEMEX:AXSUSDPERP
-  10: PHEMEX:BATUSDPERP
-  11: PHEMEX:BCHUSDPERP
-  12: PHEMEX:BNBUSDPERP
-  13: PHEMEX:BTCUSDPERP
-  14: PHEMEX:CHZUSDPERP
-  15: PHEMEX:COMPUSDPERP
-  16: PHEMEX:DOTUSDPERP
-  17: PHEMEX:ENJUSDPERP
-  18: PHEMEX:EOSUSDPERP
-  19: PHEMEX:ETHUSDPERP
-  20: PHEMEX:FILUSDPERP
-  21: PHEMEX:FTMUSDPERP
-  22: PHEMEX:GALAUSDPERP
-  23: PHEMEX:GMTUSDPERP
-  24: PHEMEX:GOLDUSDPERP
-  25: PHEMEX:GRTUSDPERP
-  26: PHEMEX:KSMUSDPERP
-  27: PHEMEX:LINKUSDPERP
-  28: PHEMEX:LTCUSDPERP
-  29: PHEMEX:MANAUSDPERP
-  30: PHEMEX:MATICUSDPERP
-  31: PHEMEX:MKRUSDPERP
-  32: PHEMEX:NEARUSDPERP
-  33: PHEMEX:NEOUSDPERP
-  34: PHEMEX:ONTUSDPERP
-  35: PHEMEX:QTUMUSDPERP
-  36: PHEMEX:SNXUSDPERP
-  37: PHEMEX:SOLUSDPERP
-  38: PHEMEX:SUSHIUSDPERP
-  39: PHEMEX:TRXUSDPERP
-  40: PHEMEX:UNIUSDPERP
-  41: PHEMEX:WAVESUSDPERP
-  42: PHEMEX:XLMUSDPERP
-  43: PHEMEX:XMRUSDPERP
-  44: PHEMEX:XRPUSDPERP
-  45: PHEMEX:XTZUSDPERP
-  46: PHEMEX:YFIUSDPERP
-  47: PHEMEX:ZECUSDPERP
-  48  
+  7  FROM information_schema.columns
+  8: WHERE table_schema = 'public'
+  9  AND table_name   = 'tb_aps_230519_230708_usdt'
 
-phoenixRisen • commonToAll\phemexInTV_220628.txt:
-   1: PHEMEX:1000000NFTUSDPERP
-   2: PHEMEX:100000SHIBUSDPERP
-   3: PHEMEX:100IOSTUSDPERP
-   4: PHEMEX:100JASMYUSDPERP
-   5: PHEMEX:100PEOPLEUSDPERP
-   6: PHEMEX:100SLPUSDPERP
-   7: PHEMEX:100VETUSDPERP
-   8: PHEMEX:AAVEUSDPERP
-   9: PHEMEX:ADAUSDPERP
-  10: PHEMEX:ALGOUSDPERP
-  11: PHEMEX:APEUSDPERP
-  12: PHEMEX:ASTRUSDPERP
-  13: PHEMEX:ATOMUSDPERP
-  14: PHEMEX:AVAXUSDPERP
-  15: PHEMEX:AXSUSDPERP
-  16: PHEMEX:BATUSDPERP
-  17: PHEMEX:BCHUSDPERP
-  18: PHEMEX:BNBUSDPERP
-  19: PHEMEX:BTCUSDPERP
-  20: PHEMEX:CHZUSDPERP
-  21: PHEMEX:COMPUSDPERP
-  22: PHEMEX:DOGEUSDPERP
-  23: PHEMEX:DOTUSDPERP
-  24: PHEMEX:EGLDUSDPERP
-  25: PHEMEX:ENJUSDPERP
-  26: PHEMEX:EOSUSDPERP
-  27: PHEMEX:ETHUSDPERP
-  28: PHEMEX:FILUSDPERP
-  29: PHEMEX:FTMUSDPERP
-  30: PHEMEX:FTTUSDPERP
-  31: PHEMEX:GALAUSDPERP
-  32: PHEMEX:GLMRUSDPERP
-  33: PHEMEX:GMTUSDPERP
-  34: PHEMEX:GOLDUSDPERP
-  35: PHEMEX:GRTUSDPERP
-  36: PHEMEX:ICPUSDPERP
-  37: PHEMEX:KNCUSDPERP
-  38: PHEMEX:KSMUSDPERP
-  39: PHEMEX:LINKUSDPERP
-  40: PHEMEX:LRCUSDPERP
-  41: PHEMEX:LTCUSDPERP
-  42: PHEMEX:LUNAUSDPERP
-  43: PHEMEX:MANAUSDPERP
-  44: PHEMEX:MATICUSDPERP
-  45: PHEMEX:MKRUSDPERP
-  46: PHEMEX:NEARUSDPERP
-  47: PHEMEX:NEOUSDPERP
-  48: PHEMEX:ONTUSDPERP
-  49: PHEMEX:QTUMUSDPERP
-  50: PHEMEX:RUNEUSDPERP
-  51: PHEMEX:SANDUSDPERP
-  52: PHEMEX:SNXUSDPERP
-  53: PHEMEX:SOLUSDPERP
-  54: PHEMEX:SRMUSDPERP
-  55: PHEMEX:SUSHIUSDPERP
-  56: PHEMEX:THETAUSDPERP
-  57: PHEMEX:TRXUSDPERP
-  58: PHEMEX:UNIUSDPERP
-  59: PHEMEX:WAVESUSDPERP
-  60: PHEMEX:XLMUSDPERP
-  61: PHEMEX:XMRUSDPERP
-  62: PHEMEX:XRPUSDPERP
-  63: PHEMEX:XTZUSDPERP
-  64: PHEMEX:YFIUSDPERP
-  65: PHEMEX:ZECUSDPERP
-  66: PHEMEX:ZILUSDPERP
+ta • CREATE_TABLE__scratch.pgsql:
+  27  SELECT create_hypertable('tb_ohlcv_phemex_usdt', 'in_spacetime', chunk_time_interval => 86400000, if_not_exists => TRUE);
+  28: -- result was this one row: (5,public,tb_ohlcv_kucoinfutures,t)
+  29  --3-----------------------------------------------------------------------------
 
-phoenixRisen • ordersCreating\a31rsiStochMacd.text:
-    1: BTCUSDPERP
-    2: ETHUSDPERP
-    3: ADAUSDPERP
-    4: SOLUSDPERP
-    5: UNIUSDPERP
-    6: XRPUSDPERP
-    7: DOTUSDPERP
-    8: DOGEUSDPERP
-    9: LINKUSDPERP
-   10: SUSHIUSDPERP
-   11: AVAXUSDPERP
-   12: LTCUSDPERP
-   13: MANAUSDPERP
-   14: KAVAUSDPERP
-   15: CHZUSDPERP
-   16: OPUSDPERP
-   17: DYDXUSDPERP
-   18: ENSUSDPERP
-   19: ALGOUSDPERP
-   20: 100ANKRUSDPERP
-   21: ETCUSDPERP
-   22: XTZUSDPERP
-   23: MATICUSDPERP
-   24: 1INCHUSDPERP
-   25: OGNUSDPERP
-   26: EOSUSDPERP
-   27: 100000SHIBUSDPERP
-   28: TRXUSDPERP
-   29: WOOUSDPERP
-   30: 100RVNUSDPERP
-   31: ATOMUSDPERP
-   32: KLAYUSDPERP
-   33: BCHUSDPERP
-   34: OCEANUSDPERP
-   35: ARUSDPERP
-   36: FILUSDPERP
-   37: AUDIOUSDPERP
-   38: MKRUSDPERP
-   39: APEUSDPERP
-   40: CVXUSDPERP
-   41: 100JASMYUSDPERP
-   42: AAVEUSDPERP
-   43: 1000HOTUSDPERP
-   44: 100LINAUSDPERP
-   45: C98USDPERP
-   46: LRCUSDPERP
-   47: XMRUSDPERP
-   48: 100IOTXUSDPERP
-   49: CELOUSDPERP
-   50: SNXUSDPERP
-   51: YFIUSDPERP
-   52: FTMUSDPERP
-   53: MASKUSDPERP
-   54: BNBUSDPERP
-   55: CHRUSDPERP
-   56: ZECUSDPERP
-   57: ZENUSDPERP
-   58: ALICEUSDPERP
-   59: BATUSDPERP
-   60: RAYUSDPERP
-   61: 1000DENTUSDPERP
-   62: LPTUSDPERP
-   63: API3USDPERP
-   64: SXPUSDPERP
-   65: 100CELRUSDPERP
-   66: SFPUSDPERP
-   67: NEOUSDPERP
-   68: ZRXUSDPERP
-   69: COTIUSDPERP
-   70: 1000REEFUSDPERP
-   71: NEARUSDPERP
-   72: RENUSDPERP
-   73: GMTUSDPERP
-   74: 100VETUSDPERP
-   75: CRVUSDPERP
-   76: GTCUSDPERP
-   77: BALUSDPERP
-   78: MTLUSDPERP
-   79: ENJUSDPERP
-   80: GRTUSDPERP
-   81: CVCUSDPERP
-   82: DODOUSDPERP
-   83: 1000RSRUSDPERP
-   84: 1000LUNCUSDPERP
-   85: SANDUSDPERP
-   86: STORJUSDPERP
-   87: TOMOUSDPERP
-   88: FLOWUSDPERP
-   89: THETAUSDPERP
-   90: GALUSDPERP
-   91: 100ACHUSDPERP
-   92: 100XEMUSDPERP
-   93: BNXUSDPERP
-   94: COMPUSDPERP
-   95: ZILUSDPERP
-   96: AXSUSDPERP
-   97: SRMUSDPERP
-   98: KSMUSDPERP
-   99: QNTUSDPERP
-  100: RUNEUSDPERP
-  101: EGLDUSDPERP
-  102: LUNA2USDPERP
-  103: LDOUSDPERP
-  104: XLMUSDPERP
-  105: GALAUSDPERP
-  106: FLMUSDPERP
-  107: ICPUSDPERP
-  108: ONTUSDPERP
-  109: ONEUSDPERP
-  110: INJUSDPERP
-  111: 100ROSEUSDPERP
-  112: WAVESUSDPERP
-  113: APTUSDPERP
-  114: QTUMUSDPERP
-  115: FTTUSDPERP
-  116: 100ARPAUSDPERP
-  117: IMXUSDPERP
-  118: LITUSDPERP
-  119: DASHUSDPERP
-  120: HNTUSDPERP
-  121: ALPHAUSDPERP
-  122: OMGUSDPERP
-  123: BAKEUSDPERP
-  124: ILVUSDPERP
-  125: YFIIUSDPERP
-  126: CTKUSDPERP
-  127: STGUSDPERP
-  128: KNCUSDPERP
-  129: MINAUSDPERP
-  130: YGGUSDPERP
-  131: SKLUSDPERP
-  132: PAXGUSDPERP
-  133: 1000SPELLUSDPERP
-  134: 1000LEVERUSDPERP
-  135: FOOTBALLUSDPERP
-  136: 1000000NFTUSDPERP
-  137: AGLDUSDPERP
-  138: BITUSDPERP
-  139: 100PEOPLEUSDPERP
-  140: FLUXUSDPERP
-  141: GLMRUSDPERP
-  142: 100SLPUSDPERP
-  143: GOLDUSDPERP
-  144: 100SWEATUSDPERP
-  145: PROSUSDPERP
-  146: 100IOSTUSDPERP
-  147: DAOUSDPERP
-  148: MOVRUSDPERP
-  149: 100TRYBUSDPERP
-  150: ASTRUSDPERP
-  151  
+ta • csvToPostgres.py:
+  7  # from sqlalchemy import create_engine
+  8: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  9  # engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\errorHandling.py:
-  18      tv_ticker    = jsonFromTV.get("ticker")  
-  19:     coin         = jsonFromTV.get("ticker").replace("USDPERP", "")
-  20      tv_side      = jsonFromTV.get("side")
+ta • extras_myVersion.py:
+    11  # psycopg2 is free software: you can redistribute it and/or modify it
+    12: # under the terms of the GNU Lesser General Public License as published
+    13  # by the Free Software Foundation, either version 3 of the License, or
 
-phoenixRisen • ordersCreating\firestoreStart.py:
-  29  def coinFromTicker(ticker):
-  30:     coin = ticker.replace("USDPERP", "")
-  31      return coin
+    20  #
+    21: # You must obey the GNU Lesser General Public License in all respects for
+    22  # all of the code used other than OpenSSL.
 
-  53          "thisTimeBarClose ": "2022.05.04 19:45:00",
-  54:         "ticker": "DOTUSDPERP"
-  55      }
+    25  # ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    26: # FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public
+    27  # License for more details.
 
-phoenixRisen • ordersCreating\main_original.py:
-  48      tv_ticker           = jsonFromTV.get("ticker")  
-  49:     coin                = tv_ticker.replace("USDPERP", "")
-  50      tv_cross21200       = True if jsonFromTV.get("thisCross21200") == 'true' else False
+  1082              tname = name
+  1083:             schema = 'public'
+  1084  
 
-phoenixRisen • ordersCreating\phemex_constants_products_ccxt_markets.py:
-  24  for product in json_phemex["data"]["products"]:
-  25:     # if product.get("type") == "Perpetual": #no-->why not?-->because also 
-  26      # returns "settleCurrency": "ETH" (qty=132)
+ta • rsi_discrepancies_talib.py:
+  34  sql                   = psSql_select
+  35: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  36  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  60      phemex_settleCurrency_USD = details["info"].get('settleCurrency')
-  61:     phemex_type_Perpetual     = details["info"]["type"]
-  62      phemex_status_Listed      = details["info"]["status"]
+ta • scratch_crossover.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  65          phemex_settleCurrency_USD == 'USD'       and 
-  66:         phemex_type_Perpetual     == 'Perpetual' and #not really needed
-  67          phemex_status_Listed      == 'Listed'        #not really needed
+ta • scratch_date_dataframe.py:
+  14  sql                   = psSql_select
+  15: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  16  df_btc_close  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\scratch__fn_contractQty.py:
-  17  # coming from json from webhook
-  18: symbol_tradingView = 'DOTUSDPERP'
-  19: # coin = symbol_tradingView.replace("USDPERP", "")
-  20  # symbol_ccxt   = coin.upper() + "/USD:USD"
+ta • scratch_MAdiscrepancies.py:
+  16  sql                   = psSql_select
+  17: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  18  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\scratch_fns_phemexSymbol_contractSize.py:
-  7  # |||||||||||||||||||||||||||||||||||||||||||||||||||||
-  8: thisCoin = 'BTCUSDPERP'
-  9  thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
+ta • scratch_ohlcv_ohlcvt.pgsql:
+  94  FROM information_schema.columns
+  95: WHERE table_schema = 'public'
+  96  AND table_name   = 'tb_aps_230301_230524_usdt'    
 
-phoenixRisen • ordersCreating\scratch_getContractSize.py:
-  16  for product in json_phemex["data"]["products"]:
-  17:     if product.get("type") == "Perpetual":
-  18      # if product.get("contractUnderlyingAssets") == thisCoin.upper():
+ta • scratch_sqlAlchemy_dataframe.py:
+  11  sql                   = psSql_queryFile
+  12: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  13  df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
 
-phoenixRisen • ordersCreating\scratch_jsonSTringPretty_tvRecomm.py:
-  23  output = TA_Handler(
-  24:                     symbol= thisCoin.upper() + 'USDPERP', 
-  25                      screener = 'crypto', 
+ta • scratch_vbt.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\scratch_toEP.py:
-  18  exchange.load_markets()
-  19: tv_ticker = 'KNCUSDPERP'
-  20  symbol   = fn_phemexSymbolFromTVsymbol(tv_ticker)
+ta • SELECT_topCoinsUSDT.pgsql:
+  28                              FROM
+  29:                                 public.tb_ohlcv_phemex_usdt  
+  30                              WHERE
 
-phoenixRisen • ordersCreating\gcf_eins\fns_misc.py:
-  15  # get phemex symbol, which is sometimes prefixed with a "u":  
-  16: # 100JASMYUSDPERP --> u100JASMYUSD
-  17  # note that this also works with just "coin" and lowercase
+ta • tb_allParamsStats_USDT.pgsql:
+  32  FROM information_schema.columns
+  33: WHERE table_schema = 'public'
+  34  AND table_name   = 'tb_allParamsStats'
 
-  24      json_phemex = requests.get(phemexEndpoint).json()
-  25:     symbolRoot = tvSymbol.replace("PERP", "").replace("u", "").upper()
-  26      foundSymbol = "dunnoYet"
+ta • tb_allParamsStats.pgsql:
+  75  FROM information_schema.columns
+  76: WHERE table_schema = 'public'
+  77  AND table_name   = 'tb_allParamsStats'
 
-phoenixRisen • ordersCreating\gcf_eins\main.py:
-  32  
-  33:     coin = tv_ticker.replace("USDPERP", "")
-  34      symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+ta • tb_allParamsStatsALL.pgsql:
+  41  FROM information_schema.columns
+  42: WHERE table_schema = 'public'
+  43  AND table_name   = 'tb_allParamsStats'
 
-phoenixRisen • ordersCreating\gcf_eins_b\delete.py:
-  32  
-  33:     coin = tv_ticker.replace("USDPERP", "")
-  34      symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+ta • tb_orders.pgsql:
+   9    FROM information_schema.columns
+  10:  WHERE table_schema = 'public'
+  11     AND table_name   = 'tb_orders'
 
-phoenixRisen • ordersCreating\gcf_eins_b\fns_misc.py:
-  15  # get phemex symbol, which is sometimes prefixed with a "u":  
-  16: # 100JASMYUSDPERP --> u100JASMYUSD
-  17  # note that this also works with just "coin" and lowercase
+ta • tb_tradesAll_USDT.pgsql:
+  23  FROM information_schema.columns
+  24: WHERE table_schema = 'public'x
+  25  AND table_name   = 'tb_tradesALL'
 
-  24      json_phemex = requests.get(phemexEndpoint).json()
-  25:     symbolRoot = tvSymbol.replace("PERP", "").upper()
-  26      foundSymbol = "dunnoYet"
+ta • tb_tradesAll.pgsql:
+  46  FROM information_schema.columns
+  47: WHERE table_schema = 'public'
+  48  AND table_name   = 'tb_tradesALL'
 
-phoenixRisen • ordersCreating\gcf_eins_b\main.py:
-  32  
-  33:     coin = tv_ticker.replace("USDPERP", "")
-  34      symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+ta • trades.pgsql:
+  22  FROM information_schema.columns
+  23: WHERE table_schema = 'public'
+  24  AND table_name   = 'tb_trades'
 
-phoenixRisen • ordersCreating\gcf_funf\fns_misc.py:
-  15  # get phemex symbol, which is sometimes prefixed with a "u":  
-  16: # 100JASMYUSDPERP --> u100JASMYUSD
-  17  # note that this also works with just "coin" and lowercase
+ta • vbt__adjust_sl_func_nb.py:
+  24  sql                   = psSql_select
+  25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  24      json_phemex = requests.get(phemexEndpoint).json()
-  25:     symbolRoot = tvSymbol.replace("PERP", "").upper()
-  26      foundSymbol = "dunnoYet"
+ta • vbt_aipricepaterns_87.py:
+  17  sql                   = psSql_select
+  18: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  19  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\gcf_funf\main.py:
-  34  
-  35:     coin = tv_ticker.replace("USDPERP", "")
-  36      symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+ta • vbt_indFac_EnSlTp_TEST_STATS.py:
+  28  sql                   = psSql_select
+  29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\gcf_mothersDay\fns_misc.py:
-  15  # get phemex symbol, which is sometimes prefixed with a "u":  
-  16: # 100JASMYUSDPERP --> u100JASMYUSD
-  17  # note that this also works with just "coin" and lowercase
+ta • vbt_indFac_EnSlTp.py:
+  24  sql                   = psSql_select
+  25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  24      json_phemex = requests.get(phemexEndpoint).json()
-  25:     symbolRoot = tvSymbol.replace("PERP", "").upper()
-  26      foundSymbol = "dunnoYet"
+ta • vbt_maFanDeltaMa.py:
+   22  sql                   = psSql_select
+   23: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   24  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\gcf_mothersDay\main.py:
-  32  
-  33:     coin = tv_ticker.replace("USDPERP", "")
-  34      symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+  311  from sqlalchemy import create_engine
+  312: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  313  engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\gcf_test_cross21200\main.py:
-   9  #     "thisTimeBarClose": "2024.06.22 20:31:00",
-  10: #     "ticker": "100SLPUSDPERP",
-  11  #     "m_sr": "passedShort-sr"
+ta • vbt_multiTfMacdStochRsi.py:
+   21  sql                   = psSql_select
+   22: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   23  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  14      # tv_ticker     = jsonFromTV.get("ticker")  
-  15:     # coin          = tv_ticker.replace("USDPERP", "")
-  16      # tv_bandUpper  = jsonFromTV.get("bandUpper")
+  363  from sqlalchemy import create_engine
+  364: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  365  engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\googleCloudFunctions\main.py:
-  50      tv_ticker    = jsonFromTV.get("ticker")  
-  51:     coin         = jsonFromTV.get("ticker").replace("USDPERP", "")
-  52      tv_side      = jsonFromTV.get("side")
+ta • vbt_ohlcstx.py:
+  23  ###sql                   = psSql_select
+  24: ###connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  25  ###df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  57      #region: insert firestore
-  58:     coin = jsonFromTV.get("ticker").replace("USDPERP", "")
-  59      signalID = coin + "_" + jsonFromTV.get("thisTimeBarClose").replace(".", "").replace(" ", "-").replace(":", "")[2:-2]
+ta • vbt_rsi3atr3.py:
+   24  sql                   = psSql_select
+   25: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   26  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\queriesFirestore\firestoreQuery2.py:
-  13      signals = db.collection("signals") \
-  14:         .where('ticker', '==', 'ADAUSDPERP') \
-  15          .order_by('thisTimeBarClose', direction=firestore.Query.DESCENDING) \
+   37  ## from sqlalchemy import create_engine
+   38: ## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   39  ## engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\queriesFirestore\signalOrderError.py:
-  19  thisCoin = "SNX"
-  20: thisTicker = thisCoin + "USDPERP"
-  21: # thisCoin = thisTicker.replace("USDPERP", "")
-  22  
+   47  ## from sqlalchemy import create_engine
+   48: ## connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   49  ## engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\queriesFirestore\signals_aa_print.py:
-  28  else:
-  29:     thisTicker = thisCoin + "USDPERP"
-  30      signals = db.collection("signals") \
+  425  from sqlalchemy import create_engine
+  426: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  427  engine = connection_SQLAlchemy
 
-  61          # ORDERScREATING DOCS===================================================================
-  62:         thisSymbol = signal.get("ticker").replace("PERP", "") 
-  63          ocResponses_docs = db.collection("ordersCreated") \
+  439  from sqlalchemy import create_engine
+  440: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  441  engine = connection_SQLAlchemy
 
-phoenixRisen • ordersCreating\queriesFirestore\signals_aa.py:
-   44  else:
-   45:     thisTicker = thisCoin.upper() + "USDPERP"
-   46      signals = db.collection("signals") \
+ta • vbt_scratch_4indicatorLibs_atr.py:
+  27  sql                   = psSql_select
+  28: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  29  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-  140          # orderBy/sorting takes place in the concat now
-  141:         # thisSymbol = signal.get("ticker").replace("PERP", "") why the fuck was this here?
-  142          ocResponses_docs = db.collection("ordersCreated") \
+ta • vbt_scratch_4indicatorLibs_rsi.py:
+  27  sql                   = psSql_select
+  28: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  29  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\queriesFirestore\signalsByCoin.py:
-  12  thisCoin = "sushi"
-  13: thisTicker = thisCoin.upper() + "USDPERP"
-  14  
+ta • vbt_scratch.py:
+  25  sql                   = psSql_select
+  26: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  27  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\queriesFirestore\statusUpsertAll.py:
-  10  
-  11: f = open('C:/temp/phemex perp usd_0d19d.txt')
-  12: coinList = f.read().replace('PHEMEX:','').replace('USDPERP','')
-  13  
+ta • vbt_sushi-trio_rollingSplit.py:
+  26  sql                   = psSql_select
+  27: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  28  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • ordersCreating\queriesFirestore\third.py:
-  55  else:
-  56:     thisTicker = thisCoin.upper() + "USDPERP"
-  57      # .where('m_sr', '==', 'passedShort-sr') \ -->requires index
+ta • vbt_sushi-trio.py:
+   28  sql                   = psSql_select
+   29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 
-phoenixRisen • scratch\regex for phemex markets 24h turnover.re:
-  2  \$.+
-  3: \sPerpetual\n.+\n.+\n
-  4  copy-paste:
+  559  from sqlalchemy import create_engine
+  560: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  561  engine                = connection_SQLAlchemy
+
+ta • vbt_sushi-trioUSDT.py:
+   28  sql                   = psSql_select
+   29: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+   30  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+  559  from sqlalchemy import create_engine
+  560: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  561  engine                = connection_SQLAlchemy
+
+ta • vectorbtOne_phoenixRisen.py:
+  18  sql                   = psSql_select
+  19: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  20  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vectorbtOne.py:
+  22  sql                   = psSql_select
+  23: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  24  df_btc_close  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
+
+ta • vectorbtThree_thad.py:
+  30  sql                   = psSql_select
+  31: connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+  32  df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'

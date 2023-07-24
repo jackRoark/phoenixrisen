@@ -1,7 +1,8 @@
 select  
     tb_temp.strat,
     tb_temp.coin,
-    tb_temp.pnl_0 max_pnl
+    tb_temp.pnl_0 max_pnl,
+    tb_max.max_pnl0
 from 
     public.tb_temp2 tb_temp
 INNER JOIN(
