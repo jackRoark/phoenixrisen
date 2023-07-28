@@ -5,7 +5,7 @@ SELECT
     ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
     ,"Column"
 FROM 
-    "tb_ta_230509_230628_usdt"
+    "tb_ta_230519_230716_usdt"
 WHERE   
     "Column" = '(''quad_long_gggg'', 2, 2, ''ALPHAUSDT'')'
 ORDER BY 

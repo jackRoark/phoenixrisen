@@ -10,18 +10,18 @@ tbaps."sn_atrMultiplierSL" AS SL
     
     tb61.strat, 
     tb61.coin, 
-    tb61.date7 AS "6+1 startDate", tb71.date8 AS "7+1 startDate",  
+    tb61.date7 AS "6+1 startDate(date7)", tb71.date8 AS "7+1 startDate(date8)"--,  
 
     -- tb61.pnl_7, tb71.pnl8,  
 
     -- tb61.pnl_0, 
     -- tb71.pnl1, tb71.pnl0
-tb_max.max_return,
-tb_max.vc_symbol
+-- tb_max.max_return,
+-- tb_max.vc_symbol
 FROM
-    tb_temp_6_1_628_maxlast tb61
+    tb_temp_6_1_628_maxlast tb61 --this one has a loser boundary (base is EITHER loss or win)
 LEFT JOIN
-    tb_temp_7_1_716 tb71
+    tb_temp_7_1_716 tb71 --this one has a loser boundary (base is EITHER loss or win)
 ON
     tb61.strat = tb71.strat
 
@@ -66,6 +66,11 @@ AND
 ---------ON
 ---------    substring(tb61.strat from ' ''(.+USDT)') = tb_max.vc_symbol
 --------------------------------------------------------------------------------
+
+-- WHERE
+--     "Win Rate [%]" > 67 AND
+-- "Total Return [%]" > 30 --AND
+--    "Profit Factor" > 2
 ORDER BY
     -- coin, tb61.pnl_0 DESC
     -- tb71.date8
@@ -75,3 +80,6 @@ ORDER BY
     -- "%" DESC
     -- coin, pf DESC
     tt DESC, coin, return
+
+
+-- this one has a loser boundary (base is EITHER loss or win)
