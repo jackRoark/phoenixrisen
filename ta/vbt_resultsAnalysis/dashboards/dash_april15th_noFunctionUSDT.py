@@ -99,6 +99,8 @@ def db_tb_aps(dfBelow='dontShow'):
         this_stratType = 'Left("sn_stratToUse", 5) = \'' + str_stratType + "_'"
 
     if st.session_state.ss_makeDF != '':
+        # if pepe
+        #     this_coin = "vc_symbol = 'u1000" + st.session_state.ss_makeDF.upper() + "USDT'" 
         this_coin = "vc_symbol = '" + st.session_state.ss_makeDF.upper() + "USDT'" 
     else:
         this_coin = '5 = 5'

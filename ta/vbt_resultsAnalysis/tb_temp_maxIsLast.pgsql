@@ -2,7 +2,7 @@ SELECT COUNT(*) FROM tb_temp_9_1_628_maxlast_either_wins;
 SELECT COUNT(*) FROM tb_temp_10_1_716_maxlast_wins;
 
 SELECT  * 
-FROM tb_temp_7_1_716 --wins
+FROM tb_temp_8_1_628_maxlast_either_wins --wins
 ;
 SELECT DISTINCT * 
 FROM tb_temp_8_1_628_maxlast_EITHER_losses

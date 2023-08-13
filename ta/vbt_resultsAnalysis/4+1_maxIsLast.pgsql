@@ -55,8 +55,8 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- date13,
     -- date12, 
     -- date11, 
-    date10, 
-    date9, 
+    -- date10, 
+    -- date9, 
     date8, 
     date7, 
     date6, 
@@ -69,8 +69,8 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- pnl_13, 
     -- pnl_12, 
     -- pnl_11, 
-    pnl_10, 
-    pnl_9, 
+    -- pnl_10, 
+    -- pnl_9, 
     pnl_8, 
     pnl_7, 
     pnl_6, 
@@ -103,6 +103,7 @@ INNER JOIN
 ON
     cte4.strat = tbta."Column"
 AND
+    -- make the max date first date of this series (the most recent date) 
     cte4.date0 = tbta.max_date
 
 -- AND

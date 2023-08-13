@@ -1,0 +1,57 @@
+SELECT 
+    -- 628----------------------------------------------------------------------
+    tb_628.strat AS strat628, 
+
+    -- 716 next date after 628's pnl_0------------------------------------------
+    -- right wins```````````````````````````````````````````````````````````````***
+    (
+        SELECT
+            "PnL"
+        FROM 
+            tb_ta_230519_230716_usdt 
+        WHERE 
+            "Entry Timestamp" > tb_628.date0 --'2023-06-26 14:50:00'
+        AND 
+            "Column" = tb_628.strat --'(''trio_short_rrr'', 2, 8, ''ACHUSDT'')'
+        ORDER BY 
+            "Entry Timestamp" asc
+        LIMIT
+            1
+    ) AS pnl_716, 
+
+    -- 628 params
+    tbaps."sn_stratToUse"                         AS stratToUse,
+    tbaps."sn_atrMultiplierTP"                    AS TP,
+    tbaps."sn_atrMultiplierSL"                    AS SL
+    ,ROUND(tbaps."Win Rate [%]"::DECIMAL , 1)     as "%" 
+    ,ROUND(tbaps."Total Return [%]"::DECIMAL , 2) as return
+    ,TRUNC(tbaps."Profit Factor"::DECIMAL , 2)    as pf,
+    "Total Trades"                                as tt,
+tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
+FROM
+    -- left wins````````````````````````````````````````````````````````````````***
+    tb_temp_8_1_628_maxlast_either_wins tb_628
+LEFT JOIN
+    -- 716 (2of2) --------------------------------------------------------------
+    -- left strats``````````````````````````````````````````````````````````````***
+    tb_aps_230509_230628_usdt tbaps
+ON --match the 4 parts of the strat
+    substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
+AND
+    substring(tb_628.strat from '([0-9]), ''')   = tbaps."sn_atrMultiplierSL"::text
+AND
+    substring(tb_628.strat from '''(.*)'','    ) = tbaps."sn_stratToUse"
+AND
+    substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol"
+
+WHERE
+    "Win Rate [%]" > 67 AND 
+"Total Return [%]" > 30  
+--    "Profit Factor" > 2
+    -- tbaps."sn_atrMultiplierTP" >= 3 AND
+    -- tbaps."sn_atrMultiplierSL" <= 6
+    -- tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
+    -- tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
+ORDER BY
+    -- substring(tb_628.strat from ' ''(.+)USDT') 
+    pnl_716

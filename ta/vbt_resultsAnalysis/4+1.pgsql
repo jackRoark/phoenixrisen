@@ -41,8 +41,8 @@ WITH cte_lag_4_1 AS(
         LAG("PnL", 1) OVER (ORDER BY "Column", "Entry Timestamp" ASC) AS pnl1,
             "PnL"                                                     AS pnl0
     FROM
-        tb_ta_230509_230628_usdt
-        -- tb_ta_230519_230716_usdt
+        -- tb_ta_230509_230628_usdt
+        tb_ta_230519_230716_usdt
     -- WHERE
     --     "Column" = '(''quad_long_rggg'', 8, 8, ''ETCUSDT'')'
     ORDER BY
@@ -50,33 +50,36 @@ WITH cte_lag_4_1 AS(
     -- LIMIT 20
     
 )
-SELECT --8+1
-    strat, 
-    -- date11, date10, date9, 
-    date8 as basedate, 
+SELECT -
+    strat, substring(strat from ' ''(.+)USDT') AS coin,
+    date13,
+    date12, 
+    date11, 
+    date10, 
+    date9, 
+    date8, 
     date7, 
     date6, 
-    date5, date4, date3, date2, date1, 
-    date0,
-    -- pnl11, pnl10, pnl9, 
-    pnl8 AS pnl8_first, 
-    pnl7, 
-    pnl6, 
-    pnl5, pnl4, pnl3, pnl2, pnl1, 
-    pnl0 AS win_loss
--- SELECT --9+1
---     strat, date9 as basedate, date8, date7, date6, date5, date4, date3, date2, date1, date0,     
---            pnl9  as base    ,  pnl8,  pnl7,  pnl6,  pnl5,  pnl4,  pnl3,  pnl2,  pnl1,  pnl0 AS win
--- SELECT --10+1
---     strat, date10 as basedate, date9, date8, date7, date6, date5, date4, date3, date2, date1, date0,     
---            pnl10  as base    ,  pnl9,  pnl8,  pnl7,  pnl6,  pnl5,  pnl4,  pnl3,  pnl2,  pnl1,  pnl0 AS win
-
--- drop, insert into, select====================================================
--- INTO TABLE --SELECT * FROM --DROP TABLE
---     tb_temp_8_1_628_losses
--- now goto vbt_resultsAnalysis\oneStratPerCoin.pgsql
--- =============================================================================
-
+    date5, 
+    date4, 
+    date3, 
+    date2, 
+    date1, 
+    date0, 
+    pnl_13, 
+    pnl_12, 
+    pnl_11, 
+    pnl_10, 
+    pnl_9, 
+    pnl_8, 
+    pnl_7, 
+    pnl_6, 
+    pnl_5, 
+    pnl_4, 
+    pnl_3, 
+    pnl_2, 
+    pnl_1, 
+    pnl_0
 FROM
     cte_lag_4_1
 -- WHERE
