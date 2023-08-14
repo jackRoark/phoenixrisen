@@ -20,6 +20,7 @@ SELECT
     ) AS pnl_716, 
 
     -- 628 params
+    substring(tb_628.strat from ' ''(.+)USDT')    AS coin,
     tbaps."sn_stratToUse"                         AS stratToUse,
     tbaps."sn_atrMultiplierTP"                    AS TP,
     tbaps."sn_atrMultiplierSL"                    AS SL
@@ -30,7 +31,12 @@ SELECT
 tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
 FROM
     -- left wins````````````````````````````````````````````````````````````````***
-    tb_temp_8_1_628_maxlast_either_wins tb_628
+    -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
+    -- tb_temp_8_1_628_maxlast_either_wins tb_628
+    tb_temp_7_1_628_maxlast_wins        tb_628
+    -- tb_temp_6_1_628_maxlast_wins        tb_628
+    -- tb_temp_5_1_628_maxlast_wins        tb_628
+    -- tb_temp_4_1_628_maxlast_wins        tb_628
 LEFT JOIN
     -- 716 (2of2) --------------------------------------------------------------
     -- left strats``````````````````````````````````````````````````````````````***
@@ -45,13 +51,15 @@ AND
     substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol"
 
 WHERE
-    "Win Rate [%]" > 67 AND 
-"Total Return [%]" > 30  
---    "Profit Factor" > 2
-    -- tbaps."sn_atrMultiplierTP" >= 3 AND
-    -- tbaps."sn_atrMultiplierSL" <= 6
-    -- tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
-    -- tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
+    1=1 
+    -- AND "Win Rate [%]" > 99 AND 
+    -- AND "Total Return [%]" > 30 AND
+    -- AND "Profit Factor" > 2 AND
+    AND  tbaps."sn_atrMultiplierTP" >= 3 
+    AND  tbaps."sn_atrMultiplierSL" <= 6
+    -- AND  tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
+    -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
+    AND "Total Trades" >= 15
 ORDER BY
     -- substring(tb_628.strat from ' ''(.+)USDT') 
-    pnl_716
+    pnl_716 DESC
