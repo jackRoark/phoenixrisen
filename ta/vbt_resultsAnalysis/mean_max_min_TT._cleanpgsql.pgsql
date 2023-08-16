@@ -6,6 +6,6 @@ SELECT
     ROUND(     (AVG("Total Trades")+MAX("Total Trades"))/2::DECIMAL, 0) as "avgavgmax",
     ROUND(      MAX("Total Trades"                       )::DECIMAL, 0) as max
 FROM 
-    "tb_aps_220811_230102_inSample"
+    "tb_aps_230509_230628_usdt"
 WHERE
     Left("sn_stratToUse", 5) = 'quad_'

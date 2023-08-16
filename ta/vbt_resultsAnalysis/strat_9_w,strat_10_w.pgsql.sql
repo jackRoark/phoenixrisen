@@ -33,8 +33,8 @@ FROM
     -- left wins````````````````````````````````````````````````````````````````***
     -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
     -- tb_temp_8_1_628_maxlast_either_wins tb_628
-    tb_temp_7_1_628_maxlast_wins        tb_628
-    -- tb_temp_6_1_628_maxlast_wins        tb_628
+    -- tb_temp_7_1_628_maxlast_wins        tb_628
+    tb_temp_6_1_628_maxlast_wins        tb_628
     -- tb_temp_5_1_628_maxlast_wins        tb_628
     -- tb_temp_4_1_628_maxlast_wins        tb_628
 LEFT JOIN
@@ -48,7 +48,7 @@ AND
 AND
     substring(tb_628.strat from '''(.*)'','    ) = tbaps."sn_stratToUse"
 AND
-    substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol"
+    substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" --85-11, 117-11 =74/106
 
 WHERE
     1=1 
@@ -59,7 +59,7 @@ WHERE
     AND  tbaps."sn_atrMultiplierSL" <= 6
     -- AND  tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
     -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-    AND "Total Trades" >= 15
+    AND "Total Trades" >= 14
 ORDER BY
     -- substring(tb_628.strat from ' ''(.+)USDT') 
     pnl_716 DESC

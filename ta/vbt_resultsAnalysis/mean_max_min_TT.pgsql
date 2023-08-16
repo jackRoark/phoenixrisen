@@ -15,7 +15,7 @@ SELECT 'trio inSample' as "trio inSample",
     ROUND(      MAX("Total Trades"                       )::DECIMAL, 0) as tt_max
     -- median = middle value in list-->no function exists
 FROM 
-    "tb_aps_230519_230701_usdt"
+    "tb_aps_230509_230628_usdt"
 WHERE
     Left("sn_stratToUse", 5) = 'trio_'
 -- vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv quad only inSample vvvvvvvvvvvv    
@@ -30,7 +30,7 @@ WHERE
     ROUND(     (AVG("Total Trades")+MAX("Total Trades"))/2::DECIMAL, 0) as "tt_avgAvgMax",
     -- ROUND(      MAX("Total Trades") - mode()   WITHIN GROUP (ORDER BY "Total Trades")::DECIMAL, 0) as "tt_maxMinusMode", 
     ROUND(      MAX("Total Trades"                       )::DECIMAL, 0) as tt_max
-FROM "tb_aps_230519_230701_usdt"
+FROM "tb_aps_230509_230628_usdt"
 WHERE
     Left("sn_stratToUse", 5) = 'quad_'
 -- vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv trio only OOS vvvvvvvvvvvv   
