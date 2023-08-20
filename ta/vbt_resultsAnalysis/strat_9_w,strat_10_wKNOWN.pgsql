@@ -1,0 +1,75 @@
+-- from strat_9_w,strat_10_w.pgsql.sql==========================================
+-- excludes zukunft
+-- just change EINS: tb_temp_
+--             ZWEI: tb_aps_
+-- use for getting MODULE=======================================================
+
+-- left (628) right (716) -->nominal...just keep using this nomenclature
+SELECT 
+    -- 628----------------------------------------------------------------------
+    tb_628.strat AS strat628, 
+
+    -- 628 params
+    substring(tb_628.strat from ' ''(.+)USDT')    AS coin,
+    tbaps."sn_stratToUse"                         AS stratToUse,
+    tbaps."sn_atrMultiplierTP"                    AS TP,
+    tbaps."sn_atrMultiplierSL"                    AS SL
+    ,ROUND(tbaps."Win Rate [%]"::DECIMAL , 1)     as "%" 
+    ,ROUND(tbaps."Total Return [%]"::DECIMAL , 2) as return
+    ,TRUNC(tbaps."Profit Factor"::DECIMAL , 2)    as pf,
+    "Total Trades"                                as tt,
+tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
+FROM
+    -- left wins```````````````````````````````````````````````EINS``````````***
+    -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
+
+    -- tb_temp_8_1_628_maxlast_either_wins tb_628
+    -- tb_temp_8_1_511_maxlast_wins        tb_628
+    -- tb_temp_8_1_501_maxlast_wins        tb_628
+    -- tb_temp_8_1_610_maxlast_wins        tb_628
+
+    -- tb_temp_7_1_628_maxlast_wins        tb_628
+    -- tb_temp_7_1_511_maxlast_wins        tb_628
+    -- tb_temp_7_1_501_maxlast_wins        tb_628
+    -- tb_temp_7_1_610_maxlast_wins        tb_628
+    -- tb_temp_7_1_705_maxlast_wins        tb_628
+
+    -- tb_temp_6_1_628_maxlast_wins        tb_628
+    -- tb_temp_6_1_511_maxlast_wins        tb_628
+    -- tb_temp_6_1_501_maxlast_wins        tb_628
+    -- tb_temp_6_1_610_maxlast_wins        tb_628
+    tb_temp_6_1_705_maxlast_wins        tb_628
+
+    -- tb_temp_5_1_628_maxlast_wins        tb_628
+    -- tb_temp_4_1_628_maxlast_wins        tb_628
+LEFT JOIN
+    -- left strats`````````````````````````````````````````````ZWEI``````````***
+    -- tb_aps_LEFT
+    -- tb_aps_230509_230628_usdt tbaps--original
+    tb_aps_230516_230705_usdt tbaps
+
+ON --match the 4 parts of the strat
+    substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
+AND
+    substring(tb_628.strat from '([0-9]), ''')   = tbaps."sn_atrMultiplierSL"::text
+AND
+    substring(tb_628.strat from '''(.*)'','    ) = tbaps."sn_stratToUse"
+AND
+    substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" --85-11, 117-11 =74/106
+
+WHERE
+    1=1 
+    -- AND "Win Rate [%]" > 99 AND 
+    -- AND "Total Return [%]" > 30 AND
+    -- AND "Profit Factor" > 2 AND
+    AND  tbaps."sn_atrMultiplierTP" >= 3 
+    AND  tbaps."sn_atrMultiplierSL" <= 6
+    -- AND  tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
+    -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
+    -- AND "Total Trades" >= 12 --mode
+    -- AND "Total Trades" >= 10 --median
+    -- AND "Total Trades" >= 13 --mean
+    -- AND "Total Trades" = 9  
+    -- AND substring(tb_628.strat from ' ''(.+)USDT') != 'KAVA'
+ORDER BY
+    tt ASC

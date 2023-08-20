@@ -1,0 +1,13 @@
+{"CCXT Versi3on:":"3.0.55,
+PYTHON Version":"3.9.16 (main, Mar 27 2023, 23:52:54) \n[GCC 7.5.0],
+bothMessages":"7432<BR><BR>\n
+none yet<BR><BR>\n
+amountContracts::1<BR><BR><BR>\n,
+sys.path":["
+/layers/google.python.pip/pip/bin,
+/layers/google.python.runtime/python/lib/python39.zip,
+/layers/google.python.runtime/python/lib/python3.9,
+/layers/google.python.runtime/python/lib/python3.9/lib-dynload,
+/layers/google.python.pip/pip/lib/python3.9/site-packages,
+/layers/google.python.runtime/python/lib/python3.9/site-packages,
+/workspace"]}

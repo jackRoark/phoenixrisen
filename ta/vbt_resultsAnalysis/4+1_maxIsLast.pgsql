@@ -41,13 +41,11 @@ WITH cte_lag_4_1 AS(
         LAG("PnL", 1)  OVER (ORDER BY "Column", "Entry Timestamp" ASC) AS pnl_1,
             "PnL"                                                      AS pnl_0
     FROM
-        tb_ta_230519_230716_usdt --change also in INNER JOIN below
+        tb_ta_230516_230705_usdt --change also in INNER JOIN below              -- if new
     -- WHERE
     --     "Column" = '(''quad_long_rggg'', 8, 8, ''ETCUSDT'')'
     ORDER BY
         strat, date0
-    -- LIMIT 20
-    
 )
 SELECT --`````````````````````````````````````````````````````````````````````````````````eins
     -- strat, substring(substring(strat from ' ''.+USDT') from 3)  AS coin,
@@ -57,7 +55,7 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- date11, 
     -- date10, 
     -- date9, 
-    date8, 
+    -- date8, 
     date7, 
     date6, 
     -- date5, 
@@ -71,7 +69,7 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- pnl_11, 
     -- pnl_10, 
     -- pnl_9, 
-    pnl_8, 
+    -- pnl_8, 
     pnl_7, 
     pnl_6, 
     -- pnl_5, 
@@ -85,9 +83,8 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- cte4.date0, tbta."Entry Timestamp"
 
 -- drop, insert into, select==================================================== `````````zwei
--- INTO TABLE --SELECT * FROM --DROP TABLE
---     tb_temp_10_1_716_maxlast_wins
--- now goto vbt_resultsAnalysis\oneStratPerCoin.pgsql
+INTO TABLE --SELECT * FROM --DROP TABLE
+    tb_temp_7_1_705_maxlast_wins
 -- =============================================================================
 FROM
     cte_lag_4_1 cte4
@@ -96,7 +93,7 @@ INNER JOIN
         SELECT 
             MAX("Entry Timestamp") as max_date, "Column"
         FROM 
-            "tb_ta_230519_230716_usdt"
+            "tb_ta_230516_230705_usdt"
         GROUP BY
             "Column" ORDER BY "Column"
     ) tbta
@@ -134,22 +131,22 @@ AND
 --     cte4.pnl_3 > 0 AND 
 --     cte4.pnl_2 > 0 AND
 --     cte4.pnl_1 > 0 AND
---     -- cte4.pnl_0 > 0 
---     cte4.pnl_0 < 0 
+--     cte4.pnl_0 > 0 
+--     -- cte4.pnl_0 < 0 
 --     AND cte4.strat = cte4.strat6
--- WHERE --7+1
---     cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
---     cte4.pnl_6 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
---     cte4.pnl_5 > 0 AND 
---     cte4.pnl_4 > 0 AND
---     cte4.pnl_3 > 0 AND 
---     cte4.pnl_2 > 0 AND
---     cte4.pnl_1 > 0 AND
---     cte4.pnl_0 > 0      --wins
---     -- cte4.pnl_0 < 0 --losses
---     AND cte4.strat = cte4.strat7
--- WHERE
---     cte4.pnl_8 < 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
+WHERE --7+1
+    cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
+    cte4.pnl_6 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
+    cte4.pnl_5 > 0 AND 
+    cte4.pnl_4 > 0 AND
+    cte4.pnl_3 > 0 AND 
+    cte4.pnl_2 > 0 AND
+    cte4.pnl_1 > 0 AND
+    cte4.pnl_0 > 0      --wins
+    -- cte4.pnl_0 < 0 --losses
+    AND cte4.strat = cte4.strat7
+-- WHERE --8*1 
+--     cte4.pnl_8 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
 --     cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
 --     cte4.pnl_6 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
 --     cte4.pnl_5 > 0 AND 
@@ -173,7 +170,7 @@ AND
 --     cte4.pnl_0 > 0      --wins
 -- --     -- cte4.pnl_0 < 0 --losses
 --     AND cte4.strat = cte4.strat8 -- match the 8 in the 8+1
---     -- AND cte4.strat LIKE '%DASH%' 
+    -- AND cte4.strat LIKE '%DASH%' 
 -- WHERE --9*1
 --     cte4.pnl_9 > 0 AND 
 --     cte4.pnl_8 > 0 AND 
@@ -190,20 +187,20 @@ AND
 --     -- cte4.pnl_0 < 0 --losses
 --     )
 --     AND cte4.strat = cte4.strat9 -- match the 9 in the 9+1
-WHERE --10*1
-    cte4.pnl_10 > 0 AND --````````````````````````````````````````````````````````````````drei
-    cte4.pnl_9 > 0 AND 
-    cte4.pnl_8 > 0 AND 
-    cte4.pnl_7 > 0 AND 
-    cte4.pnl_6 > 0 AND 
-    cte4.pnl_5 > 0 AND 
-    cte4.pnl_4 > 0 AND
-    cte4.pnl_3 > 0 AND 
-    cte4.pnl_2 > 0 AND
-    cte4.pnl_1 > 0 AND
-    cte4.pnl_0 > 0      --wins
-    -- cte4.pnl_0 < 0 --losses
-    AND cte4.strat = cte4.strat10 -- match the 10 in the 10+1 ````````````````````````````fier
+-- WHERE --10*1
+--     cte4.pnl_10 > 0 AND --````````````````````````````````````````````````````````````````drei
+--     cte4.pnl_9 > 0 AND 
+--     cte4.pnl_8 > 0 AND 
+--     cte4.pnl_7 > 0 AND 
+--     cte4.pnl_6 > 0 AND 
+--     cte4.pnl_5 > 0 AND 
+--     cte4.pnl_4 > 0 AND
+--     cte4.pnl_3 > 0 AND 
+--     cte4.pnl_2 > 0 AND
+--     cte4.pnl_1 > 0 AND
+--     cte4.pnl_0 > 0      --wins
+--     -- cte4.pnl_0 < 0 --losses
+--     AND cte4.strat = cte4.strat10 -- match the 10 in the 10+1 ````````````````````````````fier
 -- WHERE --11*1
 --     cte4.pnl_11 > 0 AND --````````````````````````````````````````````````````````````````drei
 --     cte4.pnl_10 > 0 AND --````````````````````````````````````````````````````````````````drei

@@ -2,7 +2,7 @@
 this is the vbt version of ma-220-309
 
 run like this: 
-    (venv_vectorbt) D:\_\gitRepos\phoenixRisen\ta>d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe d:/_/gitRepos/phoenixRisen/ta/vbt_sushi-trio.py
+    (venv_vectorbt) D:\_\gitRepos\phoenixRisen\ta>d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe d:/_/gitRepos/phoenixRisen/ta/vbt_sushi-trioUSDT.py
     and with the interpreter set as the one in venv_vectorbt\Scripts as well (d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe)
 '''
 import vectorbt as vbt
@@ -559,7 +559,11 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-tableNameOhnePrefix   = "230519_230716_usdt" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230625_230715_usdt_right" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230705_230725_usdt_right" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230715_230804_usdt_right" # ||||||||||||||||||||||||||||||||
+tableNameOhnePrefix   = "230725_230814_usdt_right" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230804_230824_usdt_right" # ||||||||||||||||||||||||||||||||
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"

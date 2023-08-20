@@ -15,9 +15,9 @@ SELECT
 FROM
     tb_ohlcv_phemex_usdt
 WHERE
-	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00')
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00')
 AND 
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-16 23:55:00.00-00')
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00')
 AND
     vc_symbol IN (
                         WITH cte_turnovers as (
@@ -28,9 +28,9 @@ AND
                             FROM
                                 public.tb_ohlcv_phemex_usdt  
                             WHERE
-                                in_spacetime >= EXTRACT(EPOCH FROM (NOW() - INTERVAL '30 day')- INTERVAL '15 minutes')
+                                in_spacetime >= EXTRACT(EPOCH FROM (NOW() - INTERVAL '30 day')- INTERVAL '25 minutes')
                             AND 
-                                in_spacetime <= EXTRACT(EPOCH FROM  NOW()                     - INTERVAL '15 minutes')
+                                in_spacetime <= EXTRACT(EPOCH FROM  NOW()                     - INTERVAL '25 minutes')
                         ),
                         cte_top_turnovers as (
                         SELECT
@@ -57,20 +57,20 @@ AND
                         SELECT 
                             vc_symbol ,
                             to_timestamp(min(in_spacetime)) as ts_min,
-                            to_timestamp(max(in_spacetime)) as ts_max--,
+                            to_timestamp(max(in_spacetime)) as ts_max
 
                         FROM
                             tb_ohlcv_phemex_usdt
                         WHERE
-                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00') 
+                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00') 
                         AND 
-                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-16 23:55:00.00-00') 
+                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00') 
                         GROUP BY
                             vc_symbol    
                         HAVING
-                            MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00')
+                            MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00')
                             AND
-                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-16 23:55:00.00-00')
+                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00')
                         )
                         SELECT
                             vc_symbol
