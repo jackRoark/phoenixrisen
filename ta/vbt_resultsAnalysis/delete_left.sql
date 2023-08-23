@@ -4,13 +4,18 @@ FROM
     -- tb_temp_6_1_628_maxlast_wins --(1114 row(s) affected)
     -- tb_temp_6_1_511_maxlast_wins --(698 row(s) affected)
     -- tb_temp_6_1_501_maxlast_wins --(698 row(s) affected)
+    -- tb_temp_6_1_705_maxlast_wins --(239 row(s) affected)
+    
     -- tb_temp_7_1_511_maxlast_wins --(320 row(s) affected)
     -- tb_temp_7_1_610_maxlast_wins --(718 row(s) affected)
+    -- tb_temp_7_1_705_maxlast_wins --(239 row(s) affected)
 
     -- tb_temp_8_1_511_maxlast_wins --
-    tb_temp_6_1_705_maxlast_wins --(239 row(s) affected)
     -- tb_temp_8_1_610_maxlast_wins --
-
+    -- tb_temp_8_1_705_maxlast_wins --(239 row(s) affected)
+    tb_temp_8_1_715_maxlast_wins --
     -- tb_temp_9_1_511_maxlast_wins --(88 row(s) affected)
+    -- tb_temp_9_1_705_maxlast_wins --(239 row(s) affected)
+
 -- ORDER BY substring(strat from ' ''(.+)USDT') --or simply use "coin" since it's in there
 ORDER BY coin 

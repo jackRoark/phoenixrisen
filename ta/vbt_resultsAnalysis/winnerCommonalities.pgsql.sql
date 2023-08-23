@@ -212,14 +212,14 @@ SELECT
 
     -- 628 params
     substring(tb_628.strat from ' ''(.+)USDT')    AS coin,
-    -- tbaps."sn_stratToUse"                         AS stratToUse,
-    -- tbaps."sn_atrMultiplierTP"                    AS TP,
-    -- tbaps."sn_atrMultiplierSL"                    AS SL,
+    tbaps."sn_stratToUse"                         AS stratToUse,
+    tbaps."sn_atrMultiplierTP"                    AS TP,
+    tbaps."sn_atrMultiplierSL"                    AS SL
     -- ,ROUND(tbaps."Win Rate [%]"::DECIMAL , 1)     as "%" 
     -- ,ROUND(tbaps."Total Return [%]"::DECIMAL , 2) as return
     -- ,TRUNC(tbaps."Profit Factor"::DECIMAL , 2)    as pf,
     -- "Total Trades"                                as tt,
-    COUNT(substring(tb_628.strat from ' ''(.+)USDT')) as numocc
+    -- COUNT(substring(tb_628.strat from ' ''(.+)USDT')) as numocc
 -- tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
 FROM
     -- left wins````````````````````````````````````````````````````````````````***
@@ -269,8 +269,8 @@ WHERE
     AND "Total Trades" >= 10 --median
     -- AND "Total Trades" >= 11 --mean
     -- AND substring(tb_628.strat from ' ''(.+)USDT') != 'KAVA'
-GROUP BY
-    substring(tb_628.strat from ' ''(.+)USDT')
+-- GROUP BY
+--     substring(tb_628.strat from ' ''(.+)USDT')
 ORDER BY
     substring(tb_628.strat from ' ''(.+)USDT') 
 --     pnl_716 DESC

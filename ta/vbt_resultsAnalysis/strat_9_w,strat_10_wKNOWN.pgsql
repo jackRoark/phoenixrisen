@@ -22,11 +22,13 @@ tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL"
 FROM
     -- left wins```````````````````````````````````````````````EINS``````````***
     -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
+    tb_temp_8_1_804_maxlast_wins        tb_628
 
     -- tb_temp_8_1_628_maxlast_either_wins tb_628
     -- tb_temp_8_1_511_maxlast_wins        tb_628
     -- tb_temp_8_1_501_maxlast_wins        tb_628
     -- tb_temp_8_1_610_maxlast_wins        tb_628
+    -- tb_temp_8_1_705_maxlast_wins        tb_628
 
     -- tb_temp_7_1_628_maxlast_wins        tb_628
     -- tb_temp_7_1_511_maxlast_wins        tb_628
@@ -38,7 +40,7 @@ FROM
     -- tb_temp_6_1_511_maxlast_wins        tb_628
     -- tb_temp_6_1_501_maxlast_wins        tb_628
     -- tb_temp_6_1_610_maxlast_wins        tb_628
-    tb_temp_6_1_705_maxlast_wins        tb_628
+    -- tb_temp_6_1_705_maxlast_wins        tb_628
 
     -- tb_temp_5_1_628_maxlast_wins        tb_628
     -- tb_temp_4_1_628_maxlast_wins        tb_628
@@ -46,7 +48,7 @@ LEFT JOIN
     -- left strats`````````````````````````````````````````````ZWEI``````````***
     -- tb_aps_LEFT
     -- tb_aps_230509_230628_usdt tbaps--original
-    tb_aps_230516_230705_usdt tbaps
+    tb_aps_230615_230804_usdt tbaps
 
 ON --match the 4 parts of the strat
     substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
@@ -59,17 +61,7 @@ AND
 
 WHERE
     1=1 
-    -- AND "Win Rate [%]" > 99 AND 
-    -- AND "Total Return [%]" > 30 AND
-    -- AND "Profit Factor" > 2 AND
-    AND  tbaps."sn_atrMultiplierTP" >= 3 
-    AND  tbaps."sn_atrMultiplierSL" <= 6
-    -- AND  tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
-    -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-    -- AND "Total Trades" >= 12 --mode
-    -- AND "Total Trades" >= 10 --median
-    -- AND "Total Trades" >= 13 --mean
-    -- AND "Total Trades" = 9  
-    -- AND substring(tb_628.strat from ' ''(.+)USDT') != 'KAVA'
+    -- AND  tbaps."sn_atrMultiplierTP" >= 3 
+    -- AND  tbaps."sn_atrMultiplierSL" <= 6
 ORDER BY
     tt ASC

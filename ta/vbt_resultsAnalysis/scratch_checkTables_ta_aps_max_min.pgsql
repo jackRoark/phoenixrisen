@@ -28,7 +28,6 @@ set session my.vars.id = 'EXTRACT(EPOCH FROM TIMESTAMP ''2023-07-08 23:55:00.00-
 
 select current_setting('my.vars.id')::timestamp;
 
-
 EXTRACT(EPOCH FROM TIMESTAMP '2023-04-29 00:00:00.00-00')
 EXTRACT(EPOCH FROM TIMESTAMP '2023-06-18 23:55:00.00-00')
 

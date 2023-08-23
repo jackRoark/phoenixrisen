@@ -1,1 +1,1 @@
-SELECT * FROM  tb_temp2;
+SELECT * FROM  tb_aotp_all;

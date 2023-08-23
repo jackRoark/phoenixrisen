@@ -3,7 +3,8 @@ SELECT
     -- to_timestamp(in_spacetime/1000) as thisTimeStamp,
     vc_symbol ,
     COUNT(*) as numBars, 
-    60/5*24*196 as supposedToBe, 
+    60/5*24*(SELECT('2023-08-20'::DATE - '2023-02-01'::DATE)+1) as supposedToBe, 
+     
     -- to_timestamp(max(in_spacetime)/1000) as maxTS,
     to_timestamp(min(in_spacetime)) as ts_min,
     to_timestamp(max(in_spacetime)) as ts_max--,
@@ -17,7 +18,7 @@ WHERE
         '2023-02-01 00:00:00.00-00') 
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-        '2023-08-15 23:55:00.00-00') 
+        '2023-08-20 23:55:00.00-00') 
 
 --weed out undesirable coins in backtesting, not in ohlcvt database
 -- AND --list_24hTurnover_GT1M 22222222
@@ -25,12 +26,12 @@ AND
 GROUP BY
     vc_symbol    
 HAVING
-    60/5*24*196 != COUNT(*)
+    60/5*24*(SELECT('2023-08-20'::DATE - '2023-02-01'::DATE)+1) != COUNT(*)
     AND
     -- the upper and lower limits must be reached
     MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-02-01 00:00:00.00-00')
     AND
-    MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-14 23:55:00.00-00')
+    MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-20 23:55:00.00-00')
     -- count the rows to see how many you have so far
 
 ORDER BY
