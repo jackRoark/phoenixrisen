@@ -217,3 +217,14 @@ WHERE
     id NOT IN( SELECT fid FROM tb_aotp_five )
 ORDER BY
     coin;
+--==============================================================================sieben
+SELECT *-- COUNT(*) 
+FROM
+    tb_aotp_all
+WHERE 
+    id NOT IN( SELECT fid FROM tb_aotp_eins ) AND 
+    id NOT IN( SELECT fid FROM tb_aotp_zwei ) AND 
+    id NOT IN( SELECT fid FROM tb_aotp_drei ) AND 
+    id NOT IN( SELECT fid FROM tb_aotp_fier ) AND 
+    id NOT IN( SELECT fid FROM tb_aotp_five ) 
+

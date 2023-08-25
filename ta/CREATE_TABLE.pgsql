@@ -72,4 +72,5 @@ ALTER TABLE tb_ohlcv
 ADD CONSTRAINT ct_spacetime_coin
 UNIQUE (in_spacetime,vc_coin);
 
-    
+docker cp "C:\temp\sechs.txt" cn-timescaleDB:/home/postgres/CSVs/sechs_copied.txt
+    Get-Content C:\pathToDumpFolder\Mydump.sql | docker exec -i containername psql -U username -v -d dbname 

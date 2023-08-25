@@ -1,8 +1,8 @@
 -- select now() as start;
 SELECT * 
 FROM 
-    generate_series('2023-06-01 12:05'::timestamp,
-                    '2023-08-20 23:55', '5 minutes'
+    generate_series('2023-08-01 12:05'::timestamp,
+                    '2023-08-24 23:55', '5 minutes'
     ) as dates 
 WHERE
     dates NOT IN (
@@ -12,12 +12,12 @@ WHERE
                         tb_ohlcv_phemex_usdt
                     WHERE
                         in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-06-01 12:05:00.00-00')
+                            '2023-08-01 12:05:00.00-00')
                         AND 
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-08-20 23:55:00.00-00')
+                            '2023-08-24 23:55:00.00-00')
                         AND 
-                        vc_symbol = 'ENJUSDT'
+                        vc_symbol = 'AUDIOUSDT'
                 )
 ORDER BY 
     dates asc
