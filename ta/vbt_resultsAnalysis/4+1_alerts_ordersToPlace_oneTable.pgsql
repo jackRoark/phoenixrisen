@@ -6,7 +6,7 @@ tb_aotp_all_v2 (
     TP varchar,
     SL varchar, 
     vc_sub_account VARCHAR DEFAULT 'noneyet',
-    b_positionIsOpen BOOLEAN DEFAULT FALSE
+    b_positionisopen BOOLEAN DEFAULT FALSE
 );
 INSERT INTO tb_aotp_all_v2 (
     -- id,
@@ -39,83 +39,55 @@ WHERE
     AND "Total Trades" >= 15 
 ORDER BY
     coin;
-
--- from SO 6256610----------------------------------
-WITH subquery AS (
-    SELECT address_id, customer, address, partn
-    FROM  /* big hairy SQL */ ...
-)
-UPDATE dummy
-SET customer = subquery.customer,
-    address  = subquery.address,
-    partn    = subquery.partn
-FROM subquery
-WHERE dummy.address_id = subquery.address_id;
----------------------------------------------------
-
--- WITH tbb AS (
---     SELECT 
---         DISTINCT ON (coin)
---         id
---     FROM
---         tb_aotp_all_v2
---     WHERE
---         vc_sub_account = 'noneyet'
---     ORDER BY
---         coin
--- )
+--==============================================================================eins
 UPDATE
     tb_aotp_all_v2
 SET
     vc_sub_account = 'eins'
 WHERE
-    id IN (
-        
-    SELECT 
-        DISTINCT ON (coin)
-        id
-    FROM
-        tb_aotp_all_v2
-    WHERE
-        vc_sub_account = 'noneyet'
-    ORDER BY
-        coin
-    )
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-INSERT INTO tb_aotp_eins (
-    fid,
-    coin,
-    stratToUse,
-    TP,
-    SL)
-
-UPDATE tb_aotp_all
-
-SELECT 
-    DISTINCT ON (coin)
-    id,
-    coin,
-    stratToUse,
-    TP,
-    SL
-FROM
-    tb_aotp_all
--- GROUP BY
---     coin
-ORDER BY
-    coin;
+    id IN (        
+        SELECT 
+            DISTINCT ON (coin)
+            id
+        FROM
+            tb_aotp_all_v2
+        WHERE
+            vc_sub_account = 'noneyet'
+        ORDER BY
+            coin
+    );
+--==============================================================================zwei
+UPDATE
+    tb_aotp_all_v2
+SET
+    vc_sub_account = 'zwei'
+WHERE
+    id IN (        
+        SELECT 
+            DISTINCT ON (coin)
+            id
+        FROM
+            tb_aotp_all_v2
+        WHERE
+            vc_sub_account = 'noneyet'
+        ORDER BY
+            coin
+    );
+--==============================================================================drei
+UPDATE
+    tb_aotp_all_v2
+SET
+    vc_sub_account = 'drei'
+WHERE
+    id IN (        
+        SELECT 
+            DISTINCT ON (coin)
+            id
+        FROM
+            tb_aotp_all_v2
+        WHERE
+            vc_sub_account = 'noneyet'
+        ORDER BY
+            coin
+    );
+SELECT COUNT(*) FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet';

@@ -1,2 +1,2 @@
-DROP TABLE tb_aotp_sechs;
+DROP TABLE tb_aotp_all;
 COMMIT; 
