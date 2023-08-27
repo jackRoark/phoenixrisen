@@ -1,3 +1,6 @@
 {
-    "python.pythonPath": "C:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python39\\python.exe"
+    // "python.pythonPath": "c:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe"
+    // "python.pythonPath": "C:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "terminal.integrated.enablePersistentSessions": false,
+
 }
