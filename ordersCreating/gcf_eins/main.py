@@ -30,7 +30,7 @@ def fn_orderCreate_response(request):
     # tv_bandUpper        =       jsonFromTV.get("bandUpper")
     # tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
-    tv_strat            =       jsonFromTV.get("thisTimeBarClose")
+    tv_strat            =       jsonFromTV.get("xxxxxxxxxxxxxxxxxxxxxxxxxx")
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)

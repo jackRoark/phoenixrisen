@@ -1,0 +1,27 @@
+from pathlib import Path
+
+print('Path(__file__), Path(__file__)')
+print('Path(__file__).resolve()', Path(__file__).resolve().parent)
+
+script_dir_parent = Path(__file__).resolve().parent
+script_dir_grandparent = Path(__file__).resolve().parent.parent.parent
+file_path = script_dir_parent / 'action.py'
+file_path2 = script_dir_grandparent / 'reason.py'
+print('file_path1', file_path)
+print('file_path2', file_path2)
+
+
+
+# from https://www.tutorialspoint.com/How-to-open-a-file-in-the-same-directory-as-a-Python-script#:~:text=getcwd()%20to%20Get%20the,same%20directory%20as%20the%20script.
+def open_file_safely(file_name):
+   try:
+      script_dir = Path(__file__).resolve().parent
+      file_path = script_dir // file_name
+
+      with open(file_path, 'r') as file:
+         content = file.read()
+
+      return content
+   except FileNotFoundError:
+      print(f"The file '{file_name}' was not found in the same directory as the script.")
+      return None

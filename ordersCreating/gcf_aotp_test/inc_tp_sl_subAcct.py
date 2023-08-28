@@ -1,4 +1,4 @@
-exec(open('ordersCreating\elephant\inc_pypg2_imp_con_cur.py').read())
+exec(open('D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_aotp_test\inc_pypg2_imp_con_cur.py').read())
 
 
 sql_get_tp_sl_subAcct = '''
