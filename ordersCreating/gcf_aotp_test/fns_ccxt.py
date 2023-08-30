@@ -81,22 +81,23 @@ def fn_getExchangeForThisSubAcct(subAcct):
     markets = exchange.load_markets()
     return exchange
 
-def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
-    exchange = fn_getExchangeForThisSubAcct(subAcct)
-    params  = {"code": coin}
+# # don't need this for each functino anymore!
+# # just call the first line just before calling exchange each time
+# def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
+#     exchange = fn_getExchangeForThisSubAcct(subAcct)
 
-    balance = exchange.fetchBalance(params)
+#     params  = {"code": coin}
 
-    balanceFree = balance[coin].get('free')
-    balanceUsed = balance[coin].get('used')
-    balanceTotl = balance[coin].get('total')
+#     balance = exchange.fetchBalance(params)
 
-    return {
-        'params'      : params,
-        'subAcct'     : subAcct,
-        'balanceUsed' : balanceUsed,
-        'balanceFree' : balanceFree,
-        'balanceTotl' : balanceTotl
-    }
-    # balance = exchange.fetchBalance(params)
-    # return
+#     balanceFree = balance[coin].get('free')
+#     balanceUsed = balance[coin].get('used')
+#     balanceTotl = balance[coin].get('total')
+
+#     return {
+#         'params'      : params,
+#         'subAcct'     : subAcct,
+#         'balanceUsed' : balanceUsed,
+#         'balanceFree' : balanceFree,
+#         'balanceTotl' : balanceTotl
+#     }
