@@ -27,36 +27,28 @@ def fn_orderCreate_response(request):
     tv_ticker           =       jsonFromTV.get("ticker")  
     tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
-    # tv_bandUpper        =       jsonFromTV.get("bandUpper")
-    # tv_bandLower        =       jsonFromTV.get("bandLower") 
+    tv_bandUpper        =       jsonFromTV.get("bandUpper")
+    tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
-    tv_strat            =       jsonFromTV.get("thisTimeBarClose")
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     amountContracts = fn_contractQty(symbol, tv_close, 0.03)
     messages = messages + f'amountContracts::{amountContracts}<BR><BR><BR>\n'
 
-    # pass in coin and tv_strat to get available, un-opened position:
-    exec(open('ordersCreating\elephant\inc_tp_sl_subAcct.py').read())
-    tv_bandUpper = thisTP 
-    tv_bandLower = thisSL 
-    subAcctName  = thisSubAcct   
-    coinStratNotAvail = thisTP == thisSL == thisSubAcct
-    
-
-    # subAcctName = config.SUB_ACCOUNT #get above
+    subAcctName = config.SUB_ACCOUNT 
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcctName
+
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
     fn_firestoreInsert_tv(signalID, jsonFromTV) 
 
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    if not fn_positionAlreadyOpen(symbol) and not coinStratNotAvail:
+    if not fn_positionAlreadyOpen(symbol):
         
         # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````````
         long_EntrySLm_TPl  = (True if tv_side == 'long'
-                                    and not fn_positionAlreadyOpen(symbol) #why's this here again?
+                                    and not fn_positionAlreadyOpen(symbol) 
                                     and amountContracts > 0
                                     else False)
         short_EntrySLm_TPl = (True if tv_side == 'short'
@@ -87,22 +79,11 @@ def fn_orderCreate_response(request):
         #endregion
         # position mode.........................................................
         this_setPositionModeResponse = exchange.set_position_mode(hedged=False, symbol=symbol)
-
         messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR><BR>\n'
         # leverage..............................................................
         params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2
         this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol, params=params)
         messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR><BR>\n'
-        
-        print(price_tp_L)
-        print(price_sl_L)
-        print(price_sl_S)
-        print(price_tp_S)        
-        print(messages)
-        # quit()
-
-
-
 
         # 1st insert (from order response)==================================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
@@ -204,7 +185,7 @@ def fn_orderCreate_response(request):
             fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
             messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'
     else:
-        mmessages = messages + 'was NOT fn_positionAlreadyOpen or WAS coinStratNotAvail<BR><BR>\n'
+        mmessages = messages + 'was NOT fn_positionAlreadyOpen<BR><BR>\n'
     # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
