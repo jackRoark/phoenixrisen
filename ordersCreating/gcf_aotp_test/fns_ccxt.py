@@ -57,14 +57,14 @@ apiKey_eins = '6ffb8dea-4c57-43f4-9f62-e22279f0c465'
 secret_eins = 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE'
 apiKey_zwei = 'e1dad321-e8c5-4acd-8d55-dce40bf789d5'
 secret_zwei = 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY'
-dict_subAccts = {
-    'apiKey_eins' : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
-    'secret_eins' : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
-    'apiKey_zwei' : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
-    'secret_zwei' : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY'
-}
 
-def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
+def fn_getExchangeForThisSubAcct(subAcct):
+    dict_subAccts = {
+        'apiKey_eins' : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
+        'secret_eins' : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
+        'apiKey_zwei' : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
+        'secret_zwei' : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY'
+}
     thisApiKey = ('apiKey_' + subAcct) 
     thisSecret = ('secret_' + subAcct) 
     apiKey = dict_subAccts.get(thisApiKey) 
@@ -79,7 +79,10 @@ def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
         }
     })
     markets = exchange.load_markets()
+    return exchange
 
+def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
+    exchange = fn_getExchangeForThisSubAcct(subAcct)
     params  = {"code": coin}
 
     balance = exchange.fetchBalance(params)
@@ -89,17 +92,11 @@ def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
     balanceTotl = balance[coin].get('total')
 
     return {
-        'thisApiKey'  : thisApiKey,
-        'thisSecret'  : thisSecret,
-        'apiKey'      : apiKey,
-        'secret'      : secret,
         'params'      : params,
         'subAcct'     : subAcct,
         'balanceUsed' : balanceUsed,
         'balanceFree' : balanceFree,
         'balanceTotl' : balanceTotl
     }
-
-
-    balance = exchange.fetchBalance(params)
-    return
+    # balance = exchange.fetchBalance(params)
+    # return
