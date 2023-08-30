@@ -1,7 +1,5 @@
 from pathlib import Path
-
 exec(open(Path(__file__).resolve().parent / 'inc_pypg2_imp_con_cur.py').read())
-
 
 sql_get_tp_sl_subAcct = '''
     SELECT 
@@ -33,9 +31,9 @@ if records_rowcount > 0:
     thisSL      = records_tp_sl_subAcct[0][1]
     thisSubAcct = records_tp_sl_subAcct[0][2]
 else:
-    thisTP      = None
-    thisSL      = None
-    thisSubAcct = None
-    print(f'"{thisCoin}" with "{thisStrat}" returned nothing')
-    print('quit will happen next line')
-    quit()
+    thisTP      = 'noneAvailable'
+    thisSL      = 'noneAvailable'
+    thisSubAcct = 'noneAvailable'
+    # print(f'"{thisCoin}" with "{thisStrat}" returned nothing')
+    # print('quit will happen next line')
+    # quit()

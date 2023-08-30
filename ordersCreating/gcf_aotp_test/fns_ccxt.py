@@ -11,16 +11,6 @@ import ccxt
 import config
     # sub-account eins
 global exchange
-exchange = ccxt.phemex({
-    'apiKey': config.API_KEY__PHEMEX,
-    'secret': config.SECRET_KEY__PHEMEX,
-    'options': {
-        'defaultType': 'swap',
-        'enableRateLimit': True,
-        'verbose': True
-    }
-})
-markets = exchange.load_markets()
 
 from fns_misc import fn_intialAndMaintMargin, fn_contractSize, fn_phemexSymbolFromTVsymbol
 import math
@@ -61,3 +51,55 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):
     return maxQtyBuyContracts
 
 # print(fn_contractQty('DOTUSDT', 6.045))
+
+# testing subAcct selection=====================================================
+apiKey_eins = '6ffb8dea-4c57-43f4-9f62-e22279f0c465'
+secret_eins = 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE'
+apiKey_zwei = 'e1dad321-e8c5-4acd-8d55-dce40bf789d5'
+secret_zwei = 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY'
+dict_subAccts = {
+    'apiKey_eins' : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
+    'secret_eins' : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
+    'apiKey_zwei' : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
+    'secret_zwei' : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY'
+}
+
+def fetchBalance_forThisSubAcct(coin='USDT', subAcct='eins'):
+    thisApiKey = ('apiKey_' + subAcct) 
+    thisSecret = ('secret_' + subAcct) 
+    apiKey = dict_subAccts.get(thisApiKey) 
+    secret = dict_subAccts.get(thisSecret) 
+    exchange = ccxt.phemex({
+        'apiKey': apiKey,
+        'secret': secret,
+        'options': {
+            'defaultType': 'swap',
+            'enableRateLimit': True,
+            'verbose': True
+        }
+    })
+    markets = exchange.load_markets()
+
+    params  = {"code": coin}
+
+    balance = exchange.fetchBalance(params)
+
+    balanceFree = balance[coin].get('free')
+    balanceUsed = balance[coin].get('used')
+    balanceTotl = balance[coin].get('total')
+
+    return {
+        'thisApiKey'  : thisApiKey,
+        'thisSecret'  : thisSecret,
+        'apiKey'      : apiKey,
+        'secret'      : secret,
+        'params'      : params,
+        'subAcct'     : subAcct,
+        'balanceUsed' : balanceUsed,
+        'balanceFree' : balanceFree,
+        'balanceTotl' : balanceTotl
+    }
+
+
+    balance = exchange.fetchBalance(params)
+    return

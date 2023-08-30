@@ -30,7 +30,7 @@ def fn_orderCreate_response(request):
     # tv_bandUpper        =       jsonFromTV.get("bandUpper")
     # tv_bandLower        =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
-    tv_strat            =       jsonFromTV.get("xxxxxxxxxxxxxxxxxxxxxxxxxx")
+    tv_strat            =       jsonFromTV.get("thisTimeBarClose")
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
@@ -87,6 +87,7 @@ def fn_orderCreate_response(request):
         #endregion
         # position mode.........................................................
         this_setPositionModeResponse = exchange.set_position_mode(hedged=False, symbol=symbol)
+
         messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR><BR>\n'
         # leverage..............................................................
         params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2
@@ -98,7 +99,7 @@ def fn_orderCreate_response(request):
         print(price_sl_S)
         print(price_tp_S)        
         print(messages)
-        quit()
+        # quit()
 
 
 

@@ -210,7 +210,7 @@ def fn_liveSymbolsUSDT():
 # print(len(fn_liveSymbolsUSDT()))
 # print(fn_liveSymbolsUSDT(True))
 
-# convert from '2022-10-28T15:05:32+00:00' to 221028_1505
+# convert from '2022-10-28T15:05:32+00:00' to 221028_1505 (for boxes)
 def fn_nameFromDate(dateString):
     boxNameFromDateEntry = (dateString[2:4] + 
                             dateString[5:7] + 

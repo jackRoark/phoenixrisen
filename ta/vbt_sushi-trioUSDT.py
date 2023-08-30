@@ -30,7 +30,7 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='s')
 # ohlcv 10m 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-df_ohlcv_close10m = df_ohlcv.cxpy()\
+df_ohlcv_close10m = df_ohlcv.copy()\
                 .groupby('vc_symbol')['dp_close']\
                 .resample('10min')\
                 .last()\
