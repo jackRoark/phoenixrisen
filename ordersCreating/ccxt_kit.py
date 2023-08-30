@@ -1,3 +1,5 @@
+# DEP wasn't being used but now it's totally obsolete because of fn_getExchangeForThisSubAcct
+
 # a oneliner to import when ccxt is needed
 # import like this: 
 #     from gcf_mothersDay import ccxt_kit
