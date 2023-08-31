@@ -27,10 +27,11 @@ def fn_orderCreate_response(request):
     tv_ticker           =       jsonFromTV.get("ticker")  
     tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
-    # tv_bandUpper        =       jsonFromTV.get("bandUpper")
-    # tv_bandLower        =       jsonFromTV.get("bandLower") 
+    # tv_bandUpper      =       jsonFromTV.get("bandUpper")
+    # tv_bandLower      =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
     tv_strat            =       jsonFromTV.get("thisStrat")
+    tv_atr              = float(jsonFromTV.get("thisATR")) 
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
@@ -39,10 +40,14 @@ def fn_orderCreate_response(request):
     thisCoin  = coin
     thisStrat = tv_strat
     exec(open('includes\inc_tp_sl_subAcct.py').read())
-    coinStratNotAvail = thisTP == thisSL == thisSubAcct
+    coinStratNotAvail = thisTP == thisSL == thisSubAcct # if all equal 'noneAvailable', this is true
     # if None in (thisTP, thisSL, thisSubAcct)
-    tv_bandUpper = thisTP 
-    tv_bandLower = thisSL 
+
+
+    # thisTP and thisTP are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before they were 
+    # calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
+    tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr, thisTP, thisSL)
+    tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr, thisTP, thisSL)
     subAcct      = thisSubAcct
 
     # subAcctName = config.SUB_ACCOUNT #get above
@@ -59,7 +64,7 @@ def fn_orderCreate_response(request):
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #region: foo
-    if not coinStratNotAvail:
+    if not coinStratNotAvail and 1 == 2:
 
         b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct)
         if b_positionAlreadyOpen: 
@@ -68,11 +73,11 @@ def fn_orderCreate_response(request):
         
         int_amountContracts = fn_contractQty(symbol, tv_close, 0.03, subAcct)
         if int_amountContracts <= 0:
-            messages = messages + f'amountContracts::{int_amountContracts}<BR>\n'
+            messages = messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
             return
          
         messages = (messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n' +
-                               f'amountContracts::{int_amountContracts}<BR>\n'
+                               f'int_amountContracts::{int_amountContracts}<BR>\n'
         )
 
         # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````````
@@ -88,6 +93,7 @@ def fn_orderCreate_response(request):
         messages = messages + f'short_EntrySLm_TPl::{short_EntrySLm_TPl}<BR>\n'
 
         lastOrMark = "ByLastPrice"
+
         price_tp_L = tv_bandUpper
         price_sl_L = tv_bandLower
         price_sl_S = tv_bandUpper
@@ -126,7 +132,7 @@ def fn_orderCreate_response(request):
             # ``````````````````````````````````````````````sl``````````````long
             type   = "Market"
             side   =  "Buy"
-            amount = amountContracts
+            amount = int_amountContracts
             price  = None # None if market, else price_entry
             params = {
                 'stopLossPrice': price_sl_L,
@@ -148,7 +154,7 @@ def fn_orderCreate_response(request):
             # ``````````````````````````````````````````````tp``````````````long
             type   = "Limit"
             side   =  "Sell"
-            amount = amountContracts
+            amount = int_amountContracts
             price  = price_tp_L
             params = {
                 'clOrdID': "a tp long",
@@ -169,7 +175,7 @@ def fn_orderCreate_response(request):
             # ``````````````````````````````````````````````sl`````````````short
             type   = "Market"
             side   =  "Sell"
-            amount = amountContracts
+            amount = int_amountContracts
             price  = None # None if market, else price_entry
             params = {
                 'stopLossPrice': price_sl_S,
@@ -189,7 +195,7 @@ def fn_orderCreate_response(request):
             # ``````````````````````````````````````````````tp`````````````short 
             type   = "Limit"
             side   =  "Buy"
-            amount = amountContracts
+            amount = int_amountContracts
             price  = price_tp_S
             params = {
                 'clOrdID': "a tp short",
@@ -212,10 +218,10 @@ def fn_orderCreate_response(request):
                                                     f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}<BR><BR>\n' \
                                                     f'tv_side               ::{tv_side}<BR><BR>\n' \
                                                     f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}<BR><BR>\n' \
-                                                    f'amountContracts       ::{amountContracts}<BR><BR>\n' 
+                                                    f'int_amountContracts       ::{int_amountContracts}<BR><BR>\n' 
             thisErrorMessage = (f'tv_side::{tv_side} <BR><BR>\n'
                                 f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} <BR><BR>\n'
-                                f'amountContracts::{amountContracts} <BR><BR>\n'
+                                f'int_amountContracts::{int_amountContracts} <BR><BR>\n'
                                 )
             fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
             messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'

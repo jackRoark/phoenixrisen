@@ -10,7 +10,7 @@ from fns_ccxt import *
 
 def fn_orderCreate_response(subAcct):# from balance.py, for testing subAcct selection
 
-    subAcct = 'eins'
+    # subAcct = 'zwei'
     paramsUSD  = {"code":"USD"}
     paramsUSDT = {"code":"USDT"}
     

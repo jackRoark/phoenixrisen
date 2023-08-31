@@ -56,17 +56,20 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     exchange = fn_getExchangeForThisSubAcct(subAcct)
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
-    # print('balanceFree', balanceFree)
+    print('balanceFree', balanceFree)
     maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
+    print('maxLeverage', maxLeverage)
     contractSize_ = fn_contractSize(symbol_phemex)
+    print('contractSize_', contractSize_)
     
     balance3p      = balanceFree * percentOfAccount
     leveragedPower = balance3p * maxLeverage
+    print('leveragedPower', leveragedPower)
     contractCost   = contractSize_ * tv_close
+    print('contractCost', contractCost)
     maxQtyBuyContracts_gross = leveragedPower / contractCost
     maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
 
     return maxQtyBuyContracts
-
-# print(fn_contractQty('DOTUSDT', 6.045, 0.03, 'eins'))
+print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
 
