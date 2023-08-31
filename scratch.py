@@ -1,4 +1,10 @@
-import sys
-import datetime
-print(sys.path)
-print(datetime.datetime.now())
+thisStrat = 'trio_long_rgg'  
+thisStrat = 'trio_long_ggg'  
+thisStrat = 'trio_short_grr' 
+thisStrat = 'trio_short_rrr' 
+thisStrat = 'quad_long_gggg' 
+thisStrat = 'quad_short_rrrr'
+thisStrat = 'quad_long_rggg '
+# thisStrat = 'quad_short_grrr'
+tv_side  = 'long' if 'long' in thisStrat else 'short'
+print(tv_side)

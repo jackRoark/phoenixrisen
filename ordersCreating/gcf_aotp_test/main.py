@@ -20,51 +20,58 @@ from fns_ccxt import *
 
 def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "debug_thisMarketID_none yet"
-    messages = '<style> body { background-color: #12110e; color:#6b520d} </style>messages_none yet<BR>\n'
+    messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
 
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
     tv_ticker           =       jsonFromTV.get("ticker")  
-    tv_side             =       jsonFromTV.get("side")  
+    # tv_side             =       jsonFromTV.get("side")  
     tv_timeBarClose     =       jsonFromTV.get("thisTimeBarClose")
     # tv_bandUpper      =       jsonFromTV.get("bandUpper")
     # tv_bandLower      =       jsonFromTV.get("bandLower") 
     tv_close            = float(jsonFromTV.get("close"))      
-    tv_strat            =       jsonFromTV.get("thisStrat")
-    tv_atr              = float(jsonFromTV.get("thisATR")) 
+    tv_strat            =       jsonFromTV.get("stratName")
+    tv_atr14            = float(jsonFromTV.get("atr")) 
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    tv_side  = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
 
-    # pass in coin and tv_strat to get available, un-opened position (TP, SL) and subAcct````````````````````````
+    # pass in coin and tv_strat to get available, un-opened position (TP, SL) and subAcct```````````````````````````````````
     thisCoin  = coin
     thisStrat = tv_strat
     exec(open('includes\inc_tp_sl_subAcct.py').read())
     coinStratNotAvail = thisTP == thisSL == thisSubAcct # if all equal 'noneAvailable', this is true
-    # if None in (thisTP, thisSL, thisSubAcct)
-
+    # exit function if no strats available
+    if coinStratNotAvail:
+        messages = messages + f'coinStratNotAvail:::{coinStratNotAvail}<BR>\n'
+        return messages
 
     # thisTP and thisTP are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before they were 
     # calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
-    tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr, thisTP, thisSL)
-    tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr, thisTP, thisSL)
+    tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr14, thisTP, thisSL)
+    tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr14, thisTP, thisSL)
     subAcct      = thisSubAcct
 
     # subAcctName = config.SUB_ACCOUNT #get above
-    signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + subAcct
+    signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
+               subAcct + "_" + thisStrat + "_" + str(thisTP) + "_" + str(thisSL)
+
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
     fn_firestoreInsert_tv(signalID, jsonFromTV) 
 
-    messages = (messages + f'signalID::{signalID}<BR>\n'
-                           f'thisStrat::{thisStrat}<BR>\n'
-                           f'tv_bandUpper::{tv_bandUpper}; tv_bandLower::{tv_bandLower}<BR>\n'
+    messages = (messages + f'signalID::::::{signalID}<BR>\n'
+                           f'thisStrat:::::{thisStrat}<BR>\n'
+                           f'tv_bandUpper::{tv_bandUpper}<BR>\n'
+                           f'tv_close::::::{tv_close}<BR>\n'
+                           f'tv_bandLower::{tv_bandLower}<BR>\n'
     )
 
 
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #region: foo
-    if not coinStratNotAvail and 1 == 2:
+    if not coinStratNotAvail:
 
         b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct)
         if b_positionAlreadyOpen: 

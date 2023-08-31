@@ -27,8 +27,8 @@ global thisSL
 global thisSubAcct
 
 if records_rowcount > 0:
-    thisTP      = float(records_tp_sl_subAcct[0][0])
-    thisSL      = float(records_tp_sl_subAcct[0][1])
+    thisTP      = int(records_tp_sl_subAcct[0][0])
+    thisSL      = int(records_tp_sl_subAcct[0][1])
     thisSubAcct = records_tp_sl_subAcct[0][2]
 else:
     thisTP      = 'noneAvailable'
