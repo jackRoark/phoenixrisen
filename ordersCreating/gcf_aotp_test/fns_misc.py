@@ -11,6 +11,7 @@
 
 import requests
 import math
+from pathlib import Path
 phemexEndpoint      = "https://api.phemex.com/exchange/public/cfg/v2/products"
 phemexEndpointNewer = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
@@ -254,3 +255,15 @@ def fn_bandUpperLower(upperLower, side, close, atr, TP, SL):
         return bandLower
     else:
         return 'bad request for "upperLower"' 
+
+# ABORT - just do directly like in scratch_update.py, so you don't have to import this file, which defeats the purpose
+# see ordersCreating\gcf_aotp_test\includes\scratch_pathAbove.py
+def fn_getAnyPath(path_commonAncestor, path_remainingFilepath): 
+    if path_commonAncestor == 'parent':
+        path_commonAncestor = Path(__file__).resolve().parent
+    if path_commonAncestor == 'grandparent':
+        path_commonAncestor = Path(__file__).resolve().parent.parent
+    if path_commonAncestor == 'greatGrandparent':
+        path_commonAncestor = Path(__file__).resolve().parent.parent.parent
+    path_full = path_commonAncestor / path_remainingFilepath
+    return path_full

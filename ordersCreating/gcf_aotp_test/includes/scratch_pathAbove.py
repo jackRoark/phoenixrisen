@@ -1,10 +1,14 @@
 from pathlib import Path
 
-print('Path(__file__), Path(__file__)')
-print('Path(__file__).resolve()', Path(__file__).resolve().parent)
+print('Path(__file__)::::::::::::::::::::::::::::::::::', Path(__file__))
+print('Path(__file__).resolve()::::::::::::::::::::::::', Path(__file__).resolve())
+print('Path(__file__).resolve().parent:::::::::::::::::', Path(__file__).resolve().parent)
+print('Path(__file__).resolve().parent.parent.:::::::::', Path(__file__).resolve().parent.parent)
+print('Path(__file__).resolve().parent.parent.parent:::', Path(__file__).resolve().parent.parent.parent)
 
-script_dir_parent = Path(__file__).resolve().parent
-script_dir_grandparent = Path(__file__).resolve().parent.parent.parent
+script_dir_parent           = Path(__file__).resolve().parent
+script_dir_grandparent      = Path(__file__).resolve().parent.parent
+script_dir_greatGrandparent = Path(__file__).resolve().parent.parent.parent
 file_path = script_dir_parent / 'action.py'
 file_path2 = script_dir_grandparent / 'reason.py'
 print('file_path1', file_path)
@@ -16,7 +20,7 @@ print('file_path2', file_path2)
 def open_file_safely(file_name):
    try:
       script_dir = Path(__file__).resolve().parent
-      file_path = script_dir // file_name
+      file_path = script_dir / file_name
 
       with open(file_path, 'r') as file:
          content = file.read()
@@ -25,3 +29,6 @@ def open_file_safely(file_name):
    except FileNotFoundError:
       print(f"The file '{file_name}' was not found in the same directory as the script.")
       return None
+
+# see ordersCreating\elephant\scratch_update.py
+# and ordersCreating\gcf_aotp_test\fns_misc.py
