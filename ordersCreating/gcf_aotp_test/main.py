@@ -55,7 +55,7 @@ def fn_orderCreate_response(request):
 
     # subAcctName = config.SUB_ACCOUNT #get above
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-               subAcct + "_" + thisStrat + "_" + str(thisTP) + "_" + str(thisSL)
+               subAcct + "_" + thisStrat + "_" + str(thisTP) + "_" + str(thisSL) + "_id" + str(thisID)
 
     # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
     fn_firestoreInsert_tv(signalID, jsonFromTV) 
@@ -76,12 +76,12 @@ def fn_orderCreate_response(request):
         b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct)
         if b_positionAlreadyOpen: 
             messages = messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
-            return
+            return messages
         
         int_amountContracts = fn_contractQty(symbol, tv_close, 0.03, subAcct)
         if int_amountContracts <= 0:
             messages = messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
-            return
+            return messages
          
         messages = (messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n' +
                                f'int_amountContracts::{int_amountContracts}<BR>\n'
@@ -171,6 +171,7 @@ def fn_orderCreate_response(request):
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
+                exec(open('includes\inc_update_posOpen.py').read())
                 messages = messages + f'first_oc_TPl_long::{thisOrderResponse}<BR><BR>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
@@ -197,7 +198,8 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
-                messages = messages + f'first_oc_EntrySLm_short_ERROR::{thisErrorMessage}<BR><BR>\n'
+                messages = messages + f'first_oc_EntrySLm_short_ERROR::{thisErrorMessage}<BR><BR>\n' \
+                                      f'price_sl_S::{price_sl_S}<BR>\n'
         
             # ``````````````````````````````````````````````tp`````````````short 
             type   = "Limit"
@@ -212,11 +214,14 @@ def fn_orderCreate_response(request):
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
+                exec(open('includes\inc_update_posOpen.py').read())
                 messages = messages + f'first_oc_TPl_short::{thisOrderResponse}<BR><BR>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
-                messages = messages + f'first_oc_TPl_short_ERROR::{thisErrorMessage}<BR><BR>\n'
+                messages = messages + f'first_oc_TPl_short_ERROR::{thisErrorMessage}<BR>\n' \
+                                      f'price_tp_S::{price_tp_S}<BR>\n'
+                # return
 
         else:#|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR
             # neither short nor long. wtf? record error

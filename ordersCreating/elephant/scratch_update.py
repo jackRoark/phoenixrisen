@@ -11,7 +11,7 @@ sql_update_posOpen = '''
         id = %s;
     COMMIT; 
 '''
-# wait, this would never be needed
+# wait, this would never be needed #for updating by hand
 sql_update_subAcct = '''
     UPDATE  
         tb_aotp_all_v2
@@ -22,7 +22,7 @@ sql_update_subAcct = '''
     COMMIT; 
 '''
 
-thisID = 21	
+thisID = 21	#for updating by hand
 
 cursor.execute(sql_update_posOpen, (thisID,))
 # records = cursor.fetchall() 
