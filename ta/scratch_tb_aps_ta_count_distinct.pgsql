@@ -98,3 +98,42 @@ SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_705_maxlast_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_715_maxlast_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_725_maxlast_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_804_maxlast_wins;
+
+SELECT 
+    coin, COUNT(coin) AS NumOccurrences
+FROM
+    -- tb_temp_8_1_725_maxlast_wins
+    tb_temp_7_1_725_maxlast_wins 
+WHERE
+    1=1 
+    AND "sn_atrMultiplierTP" >= 3 
+    AND "sn_atrMultiplierSL" <= 6
+    -- AND "Total Trades" >= 15 
+GROUP BY coin
+--HAVING ( COUNT(ch_status) > 0 )
+ORDER BY NumOccurrences DESC
+
+
+SELECT 
+    coin, COUNT(coin) AS NumOccurrences
+FROM
+    tb_temp_7_1_725_maxlast_wins        tb_628
+LEFT JOIN
+    tb_aps_230605_230725_usdt tbaps
+ON --match the 4 parts of the strat
+    substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
+AND
+    substring(tb_628.strat from '([0-9]), ''')   = tbaps."sn_atrMultiplierSL"::text
+AND
+    substring(tb_628.strat from '''(.*)'','    ) = tbaps."sn_stratToUse"
+AND
+    substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" --85-11, 117-11 =74/106
+WHERE
+    1=1 
+    AND  tbaps."sn_atrMultiplierTP" >= 3 
+    AND  tbaps."sn_atrMultiplierSL" <= 6
+    -- AND "Total Trades" >= 15 
+GROUP BY 
+    coin
+ORDER BY
+    NumOccurrences DESC;

@@ -13,10 +13,11 @@ SELECT table_name
 --  table_name LIKE '%tb_ta_%usdt'
 --  table_name LIKE '%_oos'
 --  OR
- table_name LIKE 'tb_aotp_%'
+--  table_name LIKE 'tb_temp%'
+--  table_name LIKE 'tb_aotp_%'
 --  OR
 --  table_name LIKE '%right%'
---  table_name LIKE '%715%'
+ table_name LIKE 'tb_temp%725%'
 
 )
  ORDER BY 

@@ -21,9 +21,9 @@ SELECT
     tbaps."sn_atrMultiplierTP"           AS TP,
     tbaps."sn_atrMultiplierSL"           AS SL
 FROM
-    tb_temp_7_1_610_maxlast_wins        tb_628
+    tb_temp_7_1_725_maxlast_wins        tb_628
 LEFT JOIN
-    tb_aps_230411_23610_usdt tbaps
+    tb_aps_230605_230725_usdt tbaps
 ON --match the 4 parts of the strat
     substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
 AND
@@ -36,7 +36,7 @@ WHERE
     1=1 
     AND  tbaps."sn_atrMultiplierTP" >= 3 
     AND  tbaps."sn_atrMultiplierSL" <= 6
-    AND "Total Trades" >= 15 
+    -- AND "Total Trades" >= 15 
 ORDER BY
     coin;
 --==============================================================================eins
