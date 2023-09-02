@@ -36,3 +36,21 @@ EXTRACT(EPOCH FROM TIMESTAMP '2023-06-28 23:55:00.00-00')
 
 EXTRACT(EPOCH FROM TIMESTAMP '2023-05-19 00:00:00.00-00')
 EXTRACT(EPOCH FROM TIMESTAMP '2023-07-08 23:55:00.00-00')
+
+
+SELECT 
+    coin, COUNT(coin) AS NumOccurrences
+FROM
+    tb_aotp_all_v2    
+GROUP BY 
+    coin
+ORDER BY
+    NumOccurrences DESC;
+SELECT 
+    vc_sub_account, COUNT(vc_sub_account) AS NumOccurrences
+FROM
+    tb_aotp_all_v2    
+GROUP BY 
+    vc_sub_account
+ORDER BY
+    NumOccurrences DESC;

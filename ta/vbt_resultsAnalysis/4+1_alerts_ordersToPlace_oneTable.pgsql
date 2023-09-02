@@ -57,37 +57,35 @@ WHERE
             coin
     );
 --==============================================================================zwei
-UPDATE
-    tb_aotp_all_v2
-SET
-    vc_sub_account = 'zwei'
-WHERE
-    id IN (        
-        SELECT 
-            DISTINCT ON (coin)
-            id
-        FROM
-            tb_aotp_all_v2
-        WHERE
-            vc_sub_account = 'noneyet'
-        ORDER BY
-            coin
-    );
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'zwei' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin); 
 --==============================================================================drei
-UPDATE
-    tb_aotp_all_v2
-SET
-    vc_sub_account = 'drei'
-WHERE
-    id IN (        
-        SELECT 
-            DISTINCT ON (coin)
-            id
-        FROM
-            tb_aotp_all_v2
-        WHERE
-            vc_sub_account = 'noneyet'
-        ORDER BY
-            coin
-    );
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'drei'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'fier'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'five'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'sechs'    WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'sieben'   WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'acht'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'neun'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'zhen'     WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'elf'      WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'twelve'   WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'dreizhen' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'fierzhen' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'fifteen'  WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'sechzehn' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'siebzhen' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'achtzen'  WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'neunzehn' WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+UPDATE tb_aotp_all_v2 SET vc_sub_account = 'zwanzig'  WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
+--=============================================================================review
 SELECT COUNT(*) FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet';
+
+SELECT 
+    coin, COUNT(coin) AS NumOccurrences
+FROM
+    tb_aotp_all_v2    
+GROUP BY 
+    coin
+ORDER BY
+    NumOccurrences DESC;
+

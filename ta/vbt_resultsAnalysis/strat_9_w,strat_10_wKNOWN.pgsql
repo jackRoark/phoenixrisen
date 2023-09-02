@@ -62,7 +62,7 @@ AND
 
 WHERE
     1=1 
-    -- AND  tbaps."sn_atrMultiplierTP" >= 3 
-    -- AND  tbaps."sn_atrMultiplierSL" <= 6
+    AND  tbaps."sn_atrMultiplierTP" >= 3 
+    AND  tbaps."sn_atrMultiplierSL" <= 6
 ORDER BY
     tt ASC
