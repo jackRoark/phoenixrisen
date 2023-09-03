@@ -12,7 +12,7 @@ WITH cte_strat_9 AS(
             FROM 
                 -- tb_ta_RIGHT
                 -- tb_ta_230519_230716_usdt --original
-                tb_ta_230725_230814_usdt_right
+                tb_ta_230705_230725_usdt_right
                 
             WHERE 
                 "Entry Timestamp" > tb_628.date0 --'2023-06-26 14:50:00'
@@ -38,13 +38,13 @@ WITH cte_strat_9 AS(
         -- left wins````````````````````````````````````````````````````````````````***
         -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
         -- tb_temp_9_1_705_maxlast_wins        tb_628
-        tb_temp_6_1_804_maxlast_wins        tb_628
 
         -- tb_temp_8_1_628_maxlast_either_wins tb_628
         -- tb_temp_8_1_511_maxlast_wins        tb_628
         -- tb_temp_8_1_501_maxlast_wins        tb_628
         -- tb_temp_8_1_610_maxlast_wins        tb_628
         -- tb_temp_8_1_705_maxlast_wins        tb_628
+        -- tb_temp_8_1_715_maxlast_wins        tb_628
         -- tb_temp_8_1_725_maxlast_wins        tb_628
         -- tb_temp_8_1_804_maxlast_wins        tb_628
 
@@ -53,6 +53,7 @@ WITH cte_strat_9 AS(
         -- tb_temp_7_1_501_maxlast_wins        tb_628
         -- tb_temp_7_1_610_maxlast_wins        tb_628
         -- tb_temp_7_1_705_maxlast_wins        tb_628
+        tb_temp_7_1_715_maxlast_wins        tb_628
         -- tb_temp_7_1_725_maxlast_wins        tb_628
         
         -- tb_temp_6_1_628_maxlast_wins        tb_628
@@ -60,6 +61,8 @@ WITH cte_strat_9 AS(
         -- tb_temp_6_1_501_maxlast_wins        tb_628
         -- tb_temp_6_1_610_maxlast_wins        tb_628
         -- tb_temp_6_1_705_maxlast_wins        tb_628
+        -- tb_temp_6_1_715_maxlast_wins        tb_628
+        -- tb_temp_6_1_804_maxlast_wins        tb_628
 
         -- tb_temp_5_1_628_maxlast_wins        tb_628
         -- tb_temp_4_1_628_maxlast_wins        tb_628
@@ -67,7 +70,7 @@ WITH cte_strat_9 AS(
         -- left strats``````````````````````````````````````````````````````````````***
         -- tb_aps_LEFT
         -- tb_aps_230509_230628_usdt tbaps--original
-        tb_aps_230615_230804_usdt tbaps
+        tb_aps_230526_230715_usdt tbaps
 
     ON --match the 4 parts of the strat
         substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
@@ -83,8 +86,8 @@ WITH cte_strat_9 AS(
         -- AND "Win Rate [%]" > 99 AND 
         -- AND "Total Return [%]" > 30 AND
         -- AND "Profit Factor" > 2 AND
-        -- AND  tbaps."sn_atrMultiplierTP" >= 3 
-        -- AND  tbaps."sn_atrMultiplierSL" <= 6
+        AND  tbaps."sn_atrMultiplierTP" >= 3 
+        AND  tbaps."sn_atrMultiplierSL" <= 6
         -- AND  tbaps."sn_atrMultiplierTP" = t4aps."sn_atrMultiplierSL"
         -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
         -- AND "Total Trades" >= 7 --mode
@@ -97,14 +100,39 @@ WITH cte_strat_9 AS(
     --     pnl_716 DESC
     --     -- coin, strattouse,	tp,	sl
 )
+-- ,
+-- cte_strat_9_b AS(
+    SELECT 
+        strat628, pnl_716, coin, stratToUse, TP, SL "%", return, pf, tt, "TP-SL" , 
+        (SELECT COUNT(*)     FROM cte_strat_9 WHERE pnl_716 > 0        ) AS wins, 
+        (SELECT COUNT(*)     FROM cte_strat_9 WHERE pnl_716 IS NOT NULL) AS wins_losses, 
+        (SELECT SUM(pnl_716) FROM cte_strat_9                          ) AS pnl_sum
+    FROM
+        cte_strat_9
+    WHERE
+        1=1 
+        AND pnl_716 IS NOT NULL
+        -- AND TP >= 3 
+        -- AND SL <= 6
+        -- AND tt >=11
+    ORDER BY    
+        pnl_716 DESC
 
-SELECT 
-    strat628, pnl_716, coin, stratToUse, TP, SL "%", return, pf, tt, "TP-SL" 
-FROM
-    cte_strat_9
-WHERE
-    1=1 
-    AND pnl_716 IS NOT NULL
-    AND TP >= 3 
-    AND TP <= 6
-    AND tt >=11
+-- ,
+-- cte_strat_9_c AS (
+
+--     SELECT 
+--         SUM(pnl_716) as sum_pnl
+--     FROM
+--         cte_strat_9
+-- )--, 
+-- -- cte_strat_9_d AS(
+-- --     SELECT COUNT(*) AS wins 
+-- --     FROM cte_strat_9 WHERE pnl_716 > 0 
+-- -- )
+
+-- SELECT * FROM 
+--     cte_strat_9_b, 
+--     cte_strat_9_c
+--     -- ,
+--     -- cte_strat_9_d
