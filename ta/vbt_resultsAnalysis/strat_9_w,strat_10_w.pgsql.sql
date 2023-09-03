@@ -99,14 +99,10 @@ WITH cte_strat_9 AS(
     --     -- substring(tb_628.strat from ' ''(.+)USDT') 
     --     pnl_716 DESC
     --     -- coin, strattouse,	tp,	sl
-)
--- ,
--- cte_strat_9_b AS(
+),
+cte_strat_9_b AS(
     SELECT 
-        strat628, pnl_716, coin, stratToUse, TP, SL "%", return, pf, tt, "TP-SL" , 
-        (SELECT COUNT(*)     FROM cte_strat_9 WHERE pnl_716 > 0        ) AS wins, 
-        (SELECT COUNT(*)     FROM cte_strat_9 WHERE pnl_716 IS NOT NULL) AS wins_losses, 
-        (SELECT SUM(pnl_716) FROM cte_strat_9                          ) AS pnl_sum
+        strat628, pnl_716, coin, stratToUse, TP, SL "%", return, pf, tt, "TP-SL" 
     FROM
         cte_strat_9
     WHERE
@@ -117,22 +113,25 @@ WITH cte_strat_9 AS(
         -- AND tt >=11
     ORDER BY    
         pnl_716 DESC
+),
+cte_strat_9_c AS (
 
--- ,
--- cte_strat_9_c AS (
+    SELECT 
+        SUM(pnl_716) as sum_pnl
+    FROM
+        cte_strat_9
+    WHERE
+        1=1 
+        AND pnl_716 IS NOT NULL
+        AND TP >= 3 
+        AND SL <= 6
+), 
+cte_strat_9_d AS(
+    SELECT COUNT(*) AS wins 
+    FROM cte_strat_9 WHERE pnl_716 > 0 
+)
 
---     SELECT 
---         SUM(pnl_716) as sum_pnl
---     FROM
---         cte_strat_9
--- )--, 
--- -- cte_strat_9_d AS(
--- --     SELECT COUNT(*) AS wins 
--- --     FROM cte_strat_9 WHERE pnl_716 > 0 
--- -- )
-
--- SELECT * FROM 
---     cte_strat_9_b, 
---     cte_strat_9_c
---     -- ,
---     -- cte_strat_9_d
+SELECT * FROM 
+    cte_strat_9_b, 
+    cte_strat_9_c,
+    cte_strat_9_d
