@@ -38,3 +38,18 @@ FROM
 
 -- ORDER BY substring(strat from ' ''(.+)USDT') --or simply use "coin" since it's in there
 ORDER BY coin 
+
+tb_temp_11_1_628_maxlast_wins
+tb_temp_12_1_628_maxlast_wins
+tb_temp_4_1_628_maxlast_wins
+tb_temp_5_1_628_maxlast_wins
+tb_temp_6_1_628_maxlast_wins
+tb_temp_7_1_628_maxlast_wins
+
+
+ ALTER TABLE  tb_temp_10_1_628_maxlast_either_wins
+ RENAME TO    tb_temp_10_1_628_maxlast_wins;
+ ALTER TABLE  tb_temp_9_1_628_maxlast_either_wins
+ RENAME TO     tb_temp_9_1_628_maxlast_wins;
+ ALTER TABLE tb_temp_8_1_628_maxlast_either_wins
+ RENAME TO    tb_temp_8_1_628_maxlast_wins;
