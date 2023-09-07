@@ -1,3 +1,5 @@
+# see SO 75310173 for issues with SQLAlchemy and dataframes
+
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')
 import config_ta
@@ -46,14 +48,17 @@ sql = """
         
 
 cursor.execute(sql)
-dict_results = cursor.fetchall()
+list_results = cursor.fetchall()
+print('type(list_results)', type(list_results))
+print('list_results', list_results)
 
-df_queryResults = pd.read_sql_query(sql=sql, con=connection)
+df_queryResults = pd.read_sql(sql=sql, con=connection)
+print('len(df_queryResults)', len(df_queryResults))
 # print(df_queryResults[''"sn_stratToUse"''])
 # print(df_queryResults[''"sn_stratToUse"''])
 # quit
 
-for results in dict_results:
+for results in list_results:
     # print(results.get('sn_stratToUse'))
     print(results[1])
     print(results[2]) 
@@ -63,7 +68,7 @@ for results in dict_results:
 for result in df_queryResults:
     # price_tp_L = result.get("bandUpper")
     # print(result.get('sn_stratToUse'))
-    print(result)
+    print("result:::", result)
 
 
 for i in range(0, len(df_queryResults)):
