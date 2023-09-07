@@ -41,7 +41,8 @@ WITH cte_lag_4_1 AS(
         LAG("PnL", 1)  OVER (ORDER BY "Column", "Entry Timestamp" ASC) AS pnl_1,
             "PnL"                                                      AS pnl_0
     FROM
-        tb_ta_230605_230725_usdt --change also in INNER JOIN below              -- if new
+        -- tb_ta_230615_230804_usdt --change also in INNER JOIN below              -- if new
+        tb_ta_230625_230814_usdt --change also in INNER JOIN below              -- if new
     -- WHERE
     --     "Column" = '(''quad_long_rggg'', 8, 8, ''ETCUSDT'')'
     ORDER BY
@@ -56,10 +57,10 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- date10, 
     -- date9, 
     -- date8, 
-    date7, 
-    date6, 
-    -- date5, 
-    -- date4, 
+    -- date7, 
+    -- date6, 
+    date5,       
+    date4, 
     -- date3, 
     date2, 
     date1, 
@@ -70,10 +71,10 @@ SELECT --```````````````````````````````````````````````````````````````````````
     -- pnl_10, 
     -- pnl_9, 
     -- pnl_8, 
-    pnl_7, 
-    pnl_6, 
-    -- pnl_5, 
-    -- pnl_4, 
+    -- pnl_7, 
+    -- pnl_6, 
+    pnl_5, 
+    pnl_4, 
     -- pnl_3, 
     pnl_2, 
     pnl_1, 
@@ -85,7 +86,9 @@ SELECT --```````````````````````````````````````````````````````````````````````
 -- drop, insert into, select==================================================== `````````zwei
 INTO TABLE --SELECT * FROM --DROP TABLE
     -- tb_temp_8_1_725_maxlast_wins
-    tb_temp_7_1_725_maxlast_wins
+    -- tb_temp_5_1_804_maxlast_wins
+    tb_temp_5_1_814_maxlast_wins
+    
 -- =============================================================================
 FROM
     cte_lag_4_1 cte4
@@ -94,7 +97,8 @@ INNER JOIN
         SELECT 
             MAX("Entry Timestamp") as max_date, "Column"
         FROM 
-            "tb_ta_230605_230725_usdt"
+            -- "tb_ta_230615_230804_usdt"
+            "tb_ta_230625_230814_usdt"
         GROUP BY
             "Column" ORDER BY "Column"
     ) tbta
@@ -116,15 +120,15 @@ AND
 --     -- cte4.pnl_0 > 0      --wins
 --     cte4.pnl_0 < 0 --losses
 --     AND cte4.strat = cte4.strat4 -- match the 4 in the 4+1 ````````````````````````````fier
--- WHERE --5*1
---     cte4.pnl_5 > 0 AND --````````````````````````````````````````````````````````````````drei
---     cte4.pnl_4 > 0 AND --````````````````````````````````````````````````````````````````drei
---     cte4.pnl_3 > 0 AND 
---     cte4.pnl_2 > 0 AND
---     cte4.pnl_1 > 0 AND
---     cte4.pnl_0 > 0      --wins
---     -- cte4.pnl_0 < 0 --losses
---     AND cte4.strat = cte4.strat5 -- match the 5 in the 5+1 ````````````````````````````fier
+WHERE --5*1
+    cte4.pnl_5 > 0 AND --````````````````````````````````````````````````````````````````drei
+    cte4.pnl_4 > 0 AND --````````````````````````````````````````````````````````````````drei
+    cte4.pnl_3 > 0 AND 
+    cte4.pnl_2 > 0 AND
+    cte4.pnl_1 > 0 AND
+    cte4.pnl_0 > 0      --wins
+    -- cte4.pnl_0 < 0 --losses
+    AND cte4.strat = cte4.strat5 -- match the 5 in the 5+1 ````````````````````````````fier
 -- WHERE --6+1
 --     cte4.pnl_6 > 0 AND  
 --     cte4.pnl_5 > 0 AND 
@@ -135,17 +139,17 @@ AND
 --     cte4.pnl_0 > 0 
 --     -- cte4.pnl_0 < 0 
 --     AND cte4.strat = cte4.strat6
-WHERE --7+1
-    cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
-    cte4.pnl_6 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
-    cte4.pnl_5 > 0 AND 
-    cte4.pnl_4 > 0 AND
-    cte4.pnl_3 > 0 AND 
-    cte4.pnl_2 > 0 AND
-    cte4.pnl_1 > 0 AND
-    cte4.pnl_0 > 0      --wins
-    -- cte4.pnl_0 < 0 --losses
-    AND cte4.strat = cte4.strat7
+-- WHERE --7+1
+--     cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
+--     cte4.pnl_6 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
+--     cte4.pnl_5 > 0 AND 
+--     cte4.pnl_4 > 0 AND
+--     cte4.pnl_3 > 0 AND 
+--     cte4.pnl_2 > 0 AND
+--     cte4.pnl_1 > 0 AND
+--     cte4.pnl_0 > 0      --wins
+--     -- cte4.pnl_0 < 0 --losses
+--     AND cte4.strat = cte4.strat7
 -- WHERE --8*1 
 --     cte4.pnl_8 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)
 --     cte4.pnl_7 > 0 AND --1 red, w+1 wins (w in a row, plus 1 loss = t)

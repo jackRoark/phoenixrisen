@@ -68,7 +68,7 @@ def db_tb_aps_ALL():
         SELECT table_name
         FROM information_schema.tables
         WHERE table_schema='public'
-        AND table_name LIKE 'tb_aps_%_usdt'
+        AND table_name LIKE 'tb_aps_%_usdt%'
         ORDER BY table_name
         """
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())

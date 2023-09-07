@@ -79,6 +79,7 @@ UPDATE tb_aotp_all_v2 SET vc_sub_account = 'neunzehn' WHERE id IN (SELECT DISTIN
 UPDATE tb_aotp_all_v2 SET vc_sub_account = 'zwanzig'  WHERE id IN (SELECT DISTINCT ON (coin) id FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet' ORDER BY coin);
 --=============================================================================review
 SELECT COUNT(*) FROM tb_aotp_all_v2 WHERE vc_sub_account = 'noneyet';
+SELECT COUNT(*) FROM tb_aotp_all_v2 WHERE vc_sub_account != 'noneyet';
 
 SELECT 
     coin, COUNT(coin) AS NumOccurrences

@@ -562,8 +562,8 @@ engine                = connection_SQLAlchemy
 # tableNameOhnePrefix   = "230625_230715_usdt_right" # ||||||||||||||||||||||||||||||||
 # tableNameOhnePrefix   = "230705_230725_usdt_right" # ||||||||||||||||||||||||||||||||
 # tableNameOhnePrefix   = "230715_230804_usdt_right" # ||||||||||||||||||||||||||||||||
-tableNameOhnePrefix   = "230725_230814_usdt_right" # ||||||||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230804_230824_usdt_right" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230725_230814_usdt_right" # ||||||||||||||||||||||||||||||||
+tableNameOhnePrefix   = "230804_230824_usdt_right" # ||||||||||||||||||||||||||||||||
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"

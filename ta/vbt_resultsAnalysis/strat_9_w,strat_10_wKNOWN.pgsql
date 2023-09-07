@@ -18,38 +18,27 @@ SELECT
     ,ROUND(tbaps."Total Return [%]"::DECIMAL , 2) as return
     ,TRUNC(tbaps."Profit Factor"::DECIMAL , 2)    as pf,
     "Total Trades"                                as tt,
-tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
+    tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
 FROM
     -- left wins```````````````````````````````````````````````EINS``````````***
-    -- tb_temp_9_1_628_maxlast_EITHER_wins tb_628
-
-    -- tb_temp_8_1_628_maxlast_either_wins tb_628
-    -- tb_temp_8_1_511_maxlast_wins        tb_628
-    -- tb_temp_8_1_501_maxlast_wins        tb_628
-    -- tb_temp_8_1_610_maxlast_wins        tb_628
-    -- tb_temp_8_1_705_maxlast_wins        tb_628
+    -- tb_temp_5_1_804_maxlast_wins        tb_628
+    -- tb_temp_6_1_804_maxlast_wins        tb_628
+    -- tb_temp_7_1_804_maxlast_wins        tb_628
     -- tb_temp_8_1_804_maxlast_wins        tb_628
 
-    -- tb_temp_7_1_628_maxlast_wins        tb_628
-    -- tb_temp_7_1_511_maxlast_wins        tb_628
-    -- tb_temp_7_1_501_maxlast_wins        tb_628
-    -- tb_temp_7_1_610_maxlast_wins        tb_628
-    -- tb_temp_7_1_705_maxlast_wins        tb_628
-    tb_temp_7_1_725_maxlast_wins        tb_628
+    tb_temp_5_1_814_maxlast_wins        tb_628
+    -- tb_temp_6_1_814_maxlast_wins        tb_628
+    -- tb_temp_7_1_814_maxlast_wins        tb_628
+    -- tb_temp_8_1_814_maxlast_wins        tb_628
 
-    -- tb_temp_6_1_628_maxlast_wins        tb_628
-    -- tb_temp_6_1_511_maxlast_wins        tb_628
-    -- tb_temp_6_1_501_maxlast_wins        tb_628
-    -- tb_temp_6_1_610_maxlast_wins        tb_628
-    -- tb_temp_6_1_705_maxlast_wins        tb_628
 
-    -- tb_temp_5_1_628_maxlast_wins        tb_628
-    -- tb_temp_4_1_628_maxlast_wins        tb_628
+
 LEFT JOIN
     -- left strats`````````````````````````````````````````````ZWEI``````````***
     -- tb_aps_LEFT
     -- tb_aps_230509_230628_usdt tbaps--original
-    tb_aps_230605_230725_usdt tbaps
+    -- tb_aps_230615_230804_usdt tbaps
+    tb_aps_230625_230814_usdt tbaps
 
 ON --match the 4 parts of the strat
     substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
@@ -62,7 +51,8 @@ AND
 
 WHERE
     1=1 
-    AND  tbaps."sn_atrMultiplierTP" >= 3 
-    AND  tbaps."sn_atrMultiplierSL" <= 6
+    -- AND  tbaps."sn_atrMultiplierTP" >= 3 
+    -- AND  tbaps."sn_atrMultiplierSL" <= 6
+    AND SUBSTRING(tbaps."sn_stratToUse" , 1, 10) = 'quad_short' 
 ORDER BY
     tt ASC

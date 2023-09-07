@@ -20,7 +20,7 @@ SELECT min("Entry Timestamp"), max("Entry Timestamp") FROM  tb_ta_230519_230708_
 SELECT min("Start"), max("End") FROM  tb_aps_230201_230309_usdt;
 SELECT min("Start"), max("End") FROM  tb_aps_230429_230618_usdt;
 SELECT min("Start"), max("End") FROM  tb_aps_230509_230628_usdt;
-SELECT min("Start"), max("End") FROM  tb_aps_230519_230708_usdt;
+SELECT min("Start"), max("End") FROM  tb_aps_230625_230814_usdt;
 
 see also D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\confirm_created_tables_combine.pgsql
 
@@ -46,6 +46,7 @@ GROUP BY
     coin
 ORDER BY
     NumOccurrences DESC;
+    
 SELECT 
     vc_sub_account, COUNT(vc_sub_account) AS NumOccurrences
 FROM

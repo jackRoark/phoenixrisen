@@ -1,10 +1,8 @@
-thisStrat = 'trio_long_rgg'  
-thisStrat = 'trio_long_ggg'  
-thisStrat = 'trio_short_grr' 
-thisStrat = 'trio_short_rrr' 
-thisStrat = 'quad_long_gggg' 
-thisStrat = 'quad_short_rrrr'
-thisStrat = 'quad_long_rggg '
-# thisStrat = 'quad_short_grrr'
-tv_side  = 'long' if 'long' in thisStrat else 'short'
-print(tv_side)
+from flask import Flask
+app = Flask(__name__)
+@app.route("/")
+
+def hello():
+    return "Hello World!"
+
+app.run(debug=True)
