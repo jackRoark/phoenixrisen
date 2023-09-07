@@ -1,4 +1,14 @@
-# see SO 75310173 for issues with SQLAlchemy and dataframes
+# see SO 75310173 for issues with SQLAlchemy and dataframes and 
+# https://docs.sqlalchemy.org/en/20/core/engines.html  and (had to use "text()")
+# I commented out the psycopg2 way and made the SQLAlchemy work, because pandas
+# was saying "
+#     UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) 
+#     or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects 
+#     are not tested. Please consider using SQLAlchemy.
+#         df_queryResults = pd.read_sql_query(sql=sql, con=connection)
+# "
+# but we'll see what happens when we use latest verison of panada, psycopg, 
+# SQLAlchemy and flask in the new venv_pgsqlFlask
 
 import sys
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')
@@ -6,20 +16,20 @@ import config_ta
 import pandas as pd
 import psycopg2
 import psycopg2.extras #for dict cursor
-# from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, text
 
-connection = psycopg2.connect(
-    user     = config_ta.DB_USER,
-    password = config_ta.DB_PASS,
-    host     = config_ta.DB_HOST,
-    port     = config_ta.DB_PORT,
-    database = config_ta.DB_NAME
-)
-cursor = connection.cursor()
+# connection = psycopg2.connect(
+#     user     = config_ta.DB_USER,
+#     password = config_ta.DB_PASS,
+#     host     = config_ta.DB_HOST,
+#     port     = config_ta.DB_PORT,
+#     database = config_ta.DB_NAME
+# )
+# cursor = connection.cursor()
 # cursor = connection.cursor(cursor_factory=psycopg2.extras.DictCursor)
 
-# connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
-# engine = create_engine(connection_SQLAlchemy)
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine = create_engine(connection_SQLAlchemy)
 
 
 winrate = "50"
@@ -47,16 +57,17 @@ sql = """
     """
         
 
-cursor.execute(sql)
-list_results = cursor.fetchall()
-print('type(list_results)', type(list_results))
-print('list_results', list_results)
+# cursor.execute(sql)
+# list_results = cursor.fetchall()
+# print('type(list_results)', type(list_results))
+# print('list_results', list_results)
 
-df_queryResults = pd.read_sql(sql=sql, con=connection)
+df_queryResults = pd.read_sql(sql=text(sql), con=engine.connect())
 print('len(df_queryResults)', len(df_queryResults))
 # print(df_queryResults[''"sn_stratToUse"''])
 # print(df_queryResults[''"sn_stratToUse"''])
-# quit
+print(df_queryResults)
+quit()
 
 for results in list_results:
     # print(results.get('sn_stratToUse'))
