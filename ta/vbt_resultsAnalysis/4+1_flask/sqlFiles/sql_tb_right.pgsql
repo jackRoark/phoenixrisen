@@ -1,3 +1,4 @@
+global sql_tb_right
 sql_tb_right = """
     SELECT 
         table_name

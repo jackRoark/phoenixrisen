@@ -1,3 +1,4 @@
+global sql_tb_aps
 sql_tb_aps = """
     SELECT 
         table_name

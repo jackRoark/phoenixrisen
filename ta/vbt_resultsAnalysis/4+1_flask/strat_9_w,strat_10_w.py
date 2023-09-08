@@ -5,7 +5,7 @@ exec(open(Path(__file__).resolve().parent.parent.parent.parent / 'commonToAll\db
 
 windowNumber = '628'
 n_1          = '6'
-#region: get the 4 vars
+#region: get the 4 tablevars
 
 match windowNumber:
     case '501': tb_ta_right = '524'

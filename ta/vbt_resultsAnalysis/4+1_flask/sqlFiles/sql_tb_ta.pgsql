@@ -1,3 +1,4 @@
+global sql_tb_ta
 sql_tb_ta = """
     SELECT 
         table_name
