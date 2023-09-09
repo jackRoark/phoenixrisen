@@ -20,3 +20,10 @@ def get_asfd_from_window_name(window_name):
 
 
 app.run()
+
+{% if dict_quadTrioPnl['quad_long_rggg__sumPnl'] > 50 %}
+    <span class="positive">{{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}</span>
+{% else %}
+    {{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}
+{% endif %}
+

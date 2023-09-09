@@ -3,4 +3,12 @@ dict_asdf = {'quad_long_gggg__sumPnl': 13.608646525579402, 'quad_long_rggg__sumP
 
 for key, value in dict_asdf.items():
     if key[-6:] == 'sumPnl' and value > 50:
-        print(f''' key::{key} value::{value}''')
+        print(f''' 
+              key::{key} 
+              value:::{value:.2f}
+             {"%.2f" %  value}
+''')
+        
+my_dictionary = {key:  {"%.2f" %  value} for key, value in dict_asdf.items()}
+
+print(my_dictionary)

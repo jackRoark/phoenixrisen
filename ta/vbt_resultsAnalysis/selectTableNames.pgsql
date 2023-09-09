@@ -10,7 +10,7 @@ SELECT table_name
 -- --  table_name LIKE '%_preLive%'
 
 --  OR
---  table_name LIKE '%tb_ta_%usdt%'
+ table_name LIKE '%tb_ta_%usdt%'
 --  table_name LIKE '%_oos'
 --  OR
 --  table_name LIKE 'tb_temp%'
@@ -18,7 +18,7 @@ SELECT table_name
 --  OR
 --  table_name LIKE '%right%'
 --  table_name LIKE 'tb_temp_5_1%'
- table_name LIKE '%725%'
+--  table_name LIKE '%725%'
 
 )
  ORDER BY 

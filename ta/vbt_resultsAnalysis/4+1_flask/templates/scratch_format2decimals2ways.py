@@ -2,13 +2,25 @@ dict_asdf = {'quad_long_gggg__sumPnl': 13.608646525579402, 'quad_long_rggg__sumP
 }
 
 for key, value in dict_asdf.items():
-    if key[-6:] == 'sumPnl' and value > 50:
+    if key[-6:] == 'sumPnl' or key[-4:] == 'each': # and value > 50
         print(f''' 
-              key::{key} 
-              value:::{value:.2f}
-             {"%.2f" %  value}
-''')
-        
-my_dictionary = {key:  {"%.2f" %  value} for key, value in dict_asdf.items()}
+              key::{key} value:::{value:.2f}
+             {"%.2f" %  value}             
+            ''')
+        key:  {"%.2f" %  value} # didn't work like below bottom one-liner
+        dict_asdf[key] = "%.2f" %  value
 
+
+for key, value in dict_asdf.items():
+    if key[-6:] == 'sumPnl' or key[-4:] == 'each': # and value > 50
+        dict_asdf[key] = "%.2f" %  value #turns it into a string
+        dict_asdf[key] = round(value, 2)
+
+for strat, value in dict_asdf.items():
+    print(strat, value)
+
+my_dictionary = {k: round(v, 2) for k, v in dict_asdf.items()}
+print(my_dictionary)
+
+my_dictionary = {key:  {"%.2f" %  value} for key, value in dict_asdf.items()}
 print(my_dictionary)

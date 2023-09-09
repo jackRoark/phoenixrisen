@@ -118,6 +118,11 @@ def fn_quad_trio_pnl(windowName, n_1):
         'trio_short_grr__each' : trio_short_grr__each,
         'trio_short_rrr__each' : trio_short_rrr__each
     }
+    
+    for key, value in dict_quadTrioPnl.items():
+        if key[-6:] == 'sumPnl' or key[-4:] == 'each':
+            dict_quadTrioPnl[key] = round(value, 2)
+
     return dict_quadTrioPnl
 
     # {{dict_quadTrioPnl['quad_long_gggg__sumPnl']}}

@@ -84,10 +84,12 @@
 
     SELECT 
         -- coin,    
-        stratToUse,
-        SUM(pnl_716) AS sum_pnl, 
+        stratToUse
+        ,
+        SUM(pnl_716) AS sum_pnl
+        -- , 
         -- COUNT(coin) AS numOcc,
-        COUNT(stratToUse) AS numOccs
+        -- COUNT(stratToUse) AS numOccs
         -- , 
         -- SUM(pnl_716) / COUNT(TP) AS pnl_per
     FROM
