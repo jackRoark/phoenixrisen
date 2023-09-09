@@ -1,4 +1,4 @@
-*.html
+# *.html templates use this
 *.csv
 config.py
 #*.json

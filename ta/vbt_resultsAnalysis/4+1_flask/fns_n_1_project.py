@@ -53,22 +53,90 @@ def fn_get4tableNames(windowNumber, n_1):
 
 def fn_quad_trio_pnl(windowName, n_1):
     tableNames4 = fn_get4tableNames(windowName, n_1)
-    quad_long_gggg   = 548.77
-    quad_long_rggg   = 548.77
-    quad_short_grrr   = 548.77
-    quad_short_rrrr   = 548.77
-    trio_long_ggg   = 548.77
-    trio_long_rgg   = 548.77
-    trio_short_grr   = 548.77
-    trio_short_rrr   = 548.77
+    tb_ta_right = tableNames4['tb_ta_right']
+    tb_temp     = tableNames4['tb_temp']
+    tb_aps      = tableNames4['tb_aps']
+
+    # get tb_ta`````````````````````````````````````````````````````````````````````
+    exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_quadTrioPnl.pgsql').read())
+    cursor.execute(sql_quadTrioPnl)
+    records__sql_quadTrioPnl = cursor.fetchall()
+    
+    # assuming query results are in this order (stratToUse ASC)
+    quad_long_gggg__sumPnl = records__sql_quadTrioPnl[0][1] if records__sql_quadTrioPnl[0][1] is not None else 0 
+    quad_long_rggg__sumPnl = records__sql_quadTrioPnl[1][1] if records__sql_quadTrioPnl[1][1] is not None else 0 
+    quad_short_grrr_sumPnl = records__sql_quadTrioPnl[2][1] if records__sql_quadTrioPnl[2][1] is not None else 0 
+    quad_short_rrrr_sumPnl = records__sql_quadTrioPnl[3][1] if records__sql_quadTrioPnl[3][1] is not None else 0 
+    trio_long_ggg___sumPnl = records__sql_quadTrioPnl[4][1] if records__sql_quadTrioPnl[4][1] is not None else 0 
+    trio_long_rgg___sumPnl = records__sql_quadTrioPnl[5][1] if records__sql_quadTrioPnl[5][1] is not None else 0 
+    trio_short_grr__sumPnl = records__sql_quadTrioPnl[6][1] if records__sql_quadTrioPnl[6][1] is not None else 0 
+    trio_short_rrr__sumPnl = records__sql_quadTrioPnl[7][1] if records__sql_quadTrioPnl[7][1] is not None else 0 
+
+    quad_long_gggg__numOcc = records__sql_quadTrioPnl[0][2]
+    quad_long_rggg__numOcc = records__sql_quadTrioPnl[1][2]
+    quad_short_grrr_numOcc = records__sql_quadTrioPnl[2][2]
+    quad_short_rrrr_numOcc = records__sql_quadTrioPnl[3][2]
+    trio_long_ggg___numOcc = records__sql_quadTrioPnl[4][2]
+    trio_long_rgg___numOcc = records__sql_quadTrioPnl[5][2]
+    trio_short_grr__numOcc = records__sql_quadTrioPnl[6][2]
+    trio_short_rrr__numOcc = records__sql_quadTrioPnl[7][2]
+    
+    quad_long_gggg__each  = quad_long_gggg__sumPnl / quad_long_gggg__numOcc if None not in (quad_long_gggg__sumPnl, quad_long_gggg__numOcc) else 0
+    quad_long_rggg__each  = quad_long_rggg__sumPnl / quad_long_rggg__numOcc if None not in (quad_long_rggg__sumPnl, quad_long_rggg__numOcc) else 0
+    quad_short_grrr_each  = quad_short_grrr_sumPnl / quad_short_grrr_numOcc if None not in (quad_short_grrr_sumPnl, quad_short_grrr_numOcc) else 0
+    quad_short_rrrr_each  = quad_short_rrrr_sumPnl / quad_short_rrrr_numOcc if None not in (quad_short_rrrr_sumPnl, quad_short_rrrr_numOcc) else 0
+    trio_long_ggg___each  = trio_long_ggg___sumPnl / trio_long_ggg___numOcc if None not in (trio_long_ggg___sumPnl, trio_long_ggg___numOcc) else 0
+    trio_long_rgg___each  = trio_long_rgg___sumPnl / trio_long_rgg___numOcc if None not in (trio_long_rgg___sumPnl, trio_long_rgg___numOcc) else 0
+    trio_short_grr__each  = trio_short_grr__sumPnl / trio_short_grr__numOcc if None not in (trio_short_grr__sumPnl, trio_short_grr__numOcc) else 0
+    trio_short_rrr__each  = trio_short_rrr__sumPnl / trio_short_rrr__numOcc if None not in (trio_short_rrr__sumPnl, trio_short_rrr__numOcc) else 0
+  
     dict_quadTrioPnl = {
-        'quad_long_gggg' : quad_long_gggg,
-        'quad_long_rggg' : quad_long_rggg,
-        'quad_short_grrr' : quad_short_grrr,
-        'quad_short_rrrr' : quad_short_rrrr,
-        'trio_long_ggg' : trio_long_ggg,
-        'trio_long_rgg' : trio_long_rgg,
-        'trio_short_grr' : trio_short_grr,
-        'trio_short_rrr' : trio_short_rrr
+        'quad_long_gggg__sumPnl' : quad_long_gggg__sumPnl,
+        'quad_long_rggg__sumPnl' : quad_long_rggg__sumPnl,
+        'quad_short_grrr_sumPnl' : quad_short_grrr_sumPnl,
+        'quad_short_rrrr_sumPnl' : quad_short_rrrr_sumPnl,
+        'trio_long_ggg___sumPnl' : trio_long_ggg___sumPnl,
+        'trio_long_rgg___sumPnl' : trio_long_rgg___sumPnl,
+        'trio_short_grr__sumPnl' : trio_short_grr__sumPnl,
+        'trio_short_rrr__sumPnl' : trio_short_rrr__sumPnl,
+
+        'quad_long_gggg__numOcc' : quad_long_gggg__numOcc,
+        'quad_long_rggg__numOcc' : quad_long_rggg__numOcc,
+        'quad_short_grrr_numOcc' : quad_short_grrr_numOcc,
+        'quad_short_rrrr_numOcc' : quad_short_rrrr_numOcc,
+        'trio_long_ggg___numOcc' : trio_long_ggg___numOcc,
+        'trio_long_rgg___numOcc' : trio_long_rgg___numOcc,
+        'trio_short_grr__numOcc' : trio_short_grr__numOcc,
+        'trio_short_rrr__numOcc' : trio_short_rrr__numOcc,
+
+        'quad_long_gggg__each' : quad_long_gggg__each,
+        'quad_long_rggg__each' : quad_long_rggg__each,
+        'quad_short_grrr_each' : quad_short_grrr_each,
+        'quad_short_rrrr_each' : quad_short_rrrr_each,
+        'trio_long_ggg___each' : trio_long_ggg___each,
+        'trio_long_rgg___each' : trio_long_rgg___each,
+        'trio_short_grr__each' : trio_short_grr__each,
+        'trio_short_rrr__each' : trio_short_rrr__each
     }
     return dict_quadTrioPnl
+
+    # {{dict_quadTrioPnl['quad_long_gggg__sumPnl']}}
+    # {{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}
+    # {{dict_quadTrioPnl['quad_short_grrr_sumPnl']}}
+    # {{dict_quadTrioPnl['quad_short_rrrr_sumPnl']}}
+    # {{dict_quadTrioPnl['trio_long_ggg___sumPnl']}}
+    # {{dict_quadTrioPnl['trio_long_rgg___sumPnl']}}
+    # {{dict_quadTrioPnl['trio_short_grr__sumPnl']}}
+    # {{dict_quadTrioPnl['trio_short_rrr__sumPnl']}}
+
+    # {{dict_quadTrioPnl['quad_long_gggg__numOcc']}}
+    # {{dict_quadTrioPnl['quad_long_rggg__numOcc']}}
+    # {{dict_quadTrioPnl['quad_short_grrr_numOcc']}}
+    # {{dict_quadTrioPnl['quad_short_rrrr_numOcc']}}
+    # {{dict_quadTrioPnl['trio_long_ggg___numOcc']}}
+    # {{dict_quadTrioPnl['trio_long_rgg___numOcc']}}
+    # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
+    # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
+
+    
+# print(fn_quad_trio_pnl('715', 7))

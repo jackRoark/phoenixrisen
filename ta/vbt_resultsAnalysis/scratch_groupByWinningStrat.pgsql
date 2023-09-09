@@ -12,11 +12,8 @@
             FROM 
                 -- tb_ta_RIGHT
                 -- tb_ta_230519_230716_usdt --original
-                
-                -- tb_ta_230705_230725_usdt_right
                 tb_ta_230715_230804_usdt_right
-                -- tb_ta_230725_230814_usdt_right
-                -- tb_ta_230804_230824_usdt_right
+
             WHERE 
                 "Entry Timestamp" > tb_628.date0 --'2023-06-26 14:50:00'
             AND 
@@ -40,16 +37,7 @@
     FROM
         -- left wins````````````````````````````````````````````````````````````````***
     -- tb_temp_7_1_715_maxlast_wins        tb_628
-    tb_temp_7_1_725_maxlast_wins        tb_628
-
-    -- tb_temp_5_1_804_maxlast_wins        tb_628
-    -- tb_temp_6_1_804_maxlast_wins        tb_628
-    -- tb_temp_7_1_804_maxlast_wins        tb_628
-
-    -- tb_temp_5_1_814_maxlast_wins        tb_628
-    -- tb_temp_6_1_814_maxlast_wins        tb_628
-    -- tb_temp_7_1_814_maxlast_wins        tb_628 
-    -- tb_temp_8_1_814_maxlast_wins        tb_628
+        tb_temp_7_1_725_maxlast_wins        tb_628
 
     LEFT JOIN
         -- left strats``````````````````````````````````````````````````````````````***
@@ -57,8 +45,6 @@
         -- tb_aps_230509_230628_usdt tbaps--original
 
         tb_aps_230605_230725_usdt tbaps
-        -- tb_aps_230615_230804_usdt tbaps
-        -- tb_aps_230625_230814_usdt tbaps
 
     ON --match the 4 parts of the strat
         substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text

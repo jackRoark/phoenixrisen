@@ -1,10 +1,11 @@
 # \commonToAll\inc_pypg2_imp_con_cur_postgres.py
 from pathlib import Path
 
+# db conn
 exec(open(Path(__file__).resolve().parent.parent.parent.parent / 'commonToAll\dbConnCredentials\inc_pypg2_imp_con_cur_postgres.py').read())
 
-windowNumber = '628'
-n_1          = '6'
+windowNumber = '725'
+n_1          = '7'
 #region: get the 4 tablevars
 
 match windowNumber:
