@@ -19,11 +19,11 @@ def get_asfd_from_window_name(window_name):
     return window_name + "asdf"
 
 
-app.run()
+app.run(debug=True, port=5002)
 
-{% if dict_quadTrioPnl['quad_long_rggg__sumPnl'] > 50 %}
-    <span class="positive">{{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}</span>
-{% else %}
-    {{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}
-{% endif %}
+# {% if dict_quadTrioPnl['quad_long_rggg__sumPnl'] > 50 %}
+#     <span class="positive">{{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}</span>
+# {% else %}
+#     {{dict_quadTrioPnl['quad_long_rggg__sumPnl']}}
+# {% endif %}
 

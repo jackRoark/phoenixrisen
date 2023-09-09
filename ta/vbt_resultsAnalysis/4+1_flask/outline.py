@@ -28,4 +28,4 @@ def fn_displayTemplate_quadTrioPnl(windowName, n_1=7):
     # first confirm fns work out of here, then come back and do this one
     return render_template('quad_trio_pnl.html', dict_quadTrioPnl=dict_quadTrioPnl)
 
-app.run()
+app.run(debug=True, port=5001)
