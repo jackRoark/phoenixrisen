@@ -1,4 +1,7 @@
-WITH cte_strat_9 AS(
+    -- fuck this shit, use fn_get4tableNames() over at phoenixRisen_pqSQL_flask.code-workspace
+
+WITH cte_strat_9 AS MATERIALIZED (--16 sec
+-- WITH cte_strat_9 AS NOT MATERIALIZED (--I disconnected after 4:15
     -- left (628) right (716) -->nominal...just keep using this nomenclature
     SELECT 
         -- 628----------------------------------------------------------------------
@@ -71,14 +74,14 @@ WITH cte_strat_9 AS(
 
     WHERE
         1=1 
-        -- AND "Win Rate [%]" > 80
-        -- AND "Total Return [%]" > 30 AND
-        -- AND "Profit Factor" > 2 AND
-        -- AND  tbaps."sn_atrMultiplierTP" = 2
-        -- AND  tbaps."sn_atrMultiplierSL" <= 7
+        AND "Win Rate [%]" > 0
+        AND "Total Return [%]" > 0
+        AND "Profit Factor" > 0
+        AND  tbaps."sn_atrMultiplierTP" = 2
+        AND  tbaps."sn_atrMultiplierSL" <= 7
         -- AND  tbaps."sn_atrMultiplierTP" > tbaps."sn_atrMultiplierSL"
         -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-        -- AND "Total Trades" >= 9 --mode
+        AND "Total Trades" >= 9 --mode
         -- AND "Total Trades" >= 11 --median
         -- AND "Total Trades" >= 13 --mean
         -- AND "Total Trades" = 9  
@@ -146,3 +149,6 @@ SELECT * FROM
     cte_strat_9_d
     ,
     cte_strat_9_e
+
+
+    -- fuck this shit, use fn_get4tableNames() over at phoenixRisen_pqSQL_flask.code-workspace

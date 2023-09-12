@@ -1,6 +1,6 @@
 -- Select rows from a Table or View '[TableOrViewName]' in schema '[dbo]'
-SELECT DISTINCT 
-        substring(tb_628.strat from '''(.*)'','    )
+SELECT *
+    -- DISTINCT substring(tb_628.strat from '''(.*)'','    )
 FROM 
     -- tb_temp_5_1_804_maxlast_wins        tb_628 
     -- tb_temp_6_1_804_maxlast_wins        tb_628
@@ -9,7 +9,7 @@ FROM
 
     -- tb_temp_5_1_814_maxlast_wins        tb_628
     -- tb_temp_6_1_814_maxlast_wins        tb_628
-    tb_temp_7_1_814_maxlast_wins        tb_628
+    -- tb_temp_7_1_814_maxlast_wins        tb_628
     -- tb_temp_5_1_814_maxlast_wins        tb_628
 
     -- tb_temp_6_1_628_maxlast_wins --(1114 row(s) affected)
@@ -30,7 +30,7 @@ FROM
     -- tb_temp_8_1_511_maxlast_wins --
     -- tb_temp_8_1_610_maxlast_wins --
     -- tb_temp_8_1_705_maxlast_wins --(cccc row(s) affected)
-    -- tb_temp_8_1_715_maxlast_wins --
+    tb_temp_8_1_725_maxlast_wins         tb_628
     -- tb_temp_8_1_804_maxlast_wins --(cccc row(s) affected)
     -- tb_temp_8_1_814_maxlast_wins --
 
