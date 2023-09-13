@@ -27,13 +27,21 @@ sql_paramsWinnersVsLosers = """
         ) AS pnl_716, 
 
         -- 628 params
-        tbaps."sn_stratToUse"                         AS stratToUse
+        substring(tb_628.strat from ' ''(.+)USDT')    AS coin,
+        tbaps."sn_stratToUse"                         AS stratToUse,
+        tbaps."sn_atrMultiplierTP"                    AS TP,
+        tbaps."sn_atrMultiplierSL"                    AS SL
+        ,ROUND(tbaps."Win Rate [%]"::DECIMAL , 1)     as "%"    
+        ,ROUND(tbaps."Total Return [%]"::DECIMAL , 2) as return
+        ,TRUNC(tbaps."Profit Factor"::DECIMAL , 2)    as pf,
+        "Total Trades"                                as tt,
+        tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" AS "TP-SL" 
     FROM
         -- left wins````````````````````````````````````````````````````````````````***
     -- tb_temp_7_1_715_maxlast_wins        tb_628
         """ + tb_temp + """        tb_628
 
-    LEFT JOIN
+    LEFT JOIN 
         -- left strats``````````````````````````````````````````````````````````````***
         -- tb_aps_LEFT
         -- tb_aps_230509_230628_usdt tbaps--original
@@ -49,33 +57,18 @@ sql_paramsWinnersVsLosers = """
         substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" 
     WHERE
         1=1 
-        -- AND "Win Rate [%]" > 80
-        -- AND "Total Return [%]" > 30 AND
-        -- AND "Profit Factor" > 2 AND
-        -- AND  tbaps."sn_atrMultiplierTP" = 2
-        -- AND  tbaps."sn_atrMultiplierSL" <= 7
-        -- AND  tbaps."sn_atrMultiplierTP" > tbaps."sn_atrMultiplierSL"
-        -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-        -- AND "Total Trades" >= 9 --mode
-        -- AND "Total Trades" >= 11 --median
-        -- AND "Total Trades" >= 13 --mean
-        -- AND "Total Trades" = 9  
-        -- AND substring(tb_628.strat from ' ''(.+)USDT') = 'INJ'
-        -- AND SUBSTRING(tbaps."sn_stratToUse" , 6, 5) = 'short' 
-        -- AND SUBSTRING(tbaps."sn_stratToUse" , 6, 4) = 'long' 
-        -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 4) = 'quad' 
-        -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 9) = 'quad_long' 
-        -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 10) = 'quad_short' 
+        AND "Win Rate [%]"              >  """ + str_winrate_GTE + """
+        AND "Total Return [%]"          >  """ + str_return_GTE  + """
+        AND "Profit Factor"             >  """ + str_pf_GTE      + """
+        AND  tbaps."sn_atrMultiplierTP" >= """ + str_TP_GTE      + """--default=3 (when on)
+        AND  tbaps."sn_atrMultiplierSL" <= """ + str_SL_LTE      + """--default=7 (when on)
+        AND "Total Trades"              >= """ + str_tt_GTE      + """
+
     )
     SELECT 
-        stratToUse,
-        SUM(pnl_716) AS sum_pnl, 
-        COUNT(stratToUse) AS numOccs
+        strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
     FROM
         cte_strat_9
-    GROUP BY
-        stratToUse
-    ORDER BY    
-        -- pnl_716 DESC
-        stratToUse ASC
+    WHERE
+        pnl_716 > 0
 """

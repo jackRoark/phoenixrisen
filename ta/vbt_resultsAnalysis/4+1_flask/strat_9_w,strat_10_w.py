@@ -1,3 +1,6 @@
+# this is now fn_get4tableNames
+
+
 # \commonToAll\inc_pypg2_imp_con_cur_postgres.py
 from pathlib import Path
 

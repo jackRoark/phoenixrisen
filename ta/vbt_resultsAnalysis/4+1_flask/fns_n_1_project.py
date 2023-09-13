@@ -2,6 +2,9 @@
 from pathlib import Path
 # db conn
 exec(open(Path(__file__).resolve().parent.parent.parent.parent / 'commonToAll\dbConnCredentials\inc_pypg2_imp_con_cur_postgres.py').read())
+import pandas as pd
+import time
+
 
 def fn_get4tableNames(windowNumber, n_1):
     # windowNumber = '628'
@@ -51,7 +54,7 @@ def fn_get4tableNames(windowNumber, n_1):
     }
     return dict_tableNames    
 
-def fn_quad_trio_pnl(windowName, n_1):
+def fn_quadTrioPnl(windowName, n_1):
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
     tb_temp     = tableNames4['tb_temp']
@@ -154,5 +157,42 @@ def fn_quad_trio_pnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
+def fn_paramsWinnersVsLosers(windowName, n_1):
+    tableNames4 = fn_get4tableNames(windowName, n_1)
+    tb_ta_right = tableNames4['tb_ta_right']
+    tb_temp     = tableNames4['tb_temp']
+    tb_aps      = tableNames4['tb_aps']
+
+    str_winrate_GTE = '4 '
+    str_return_GTE  = '4'
+    str_pf_GTE      = '4'
+    str_TP_GTE      = '4'
+    str_SL_LTE      = '4'
+    str_tt_GTE      = '4'
+
+    # str_winnersOrLosers = 'WHERE pnl_716 > 0' # winners
+    str_winnersOrLosers = 'WHERE pnl_716 < 0' # losers
+    # str_winnersOrLosers = '                 ' # both
+
+    exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
+    print(sql_paramsWinnersVsLosers)
+    t0 = time.perf_counter()
+    cursor.execute(sql_paramsWinnersVsLosers)
+    t1 = time.perf_counter()
+    print(t1-t0, "seconds")   
+    records__sql_paramsWinnersVsLosers = cursor.fetchall()
+
+    df_queryResults = pd.DataFrame(records__sql_paramsWinnersVsLosers) 
     
-# print(fn_quad_trio_pnl('715', 7))
+    return records__sql_paramsWinnersVsLosers
+    # return sql_paramsWinnersVsLosers
+    # return df_queryResults
+
+
+
+# # test the function
+# import time
+# t0 = time.perf_counter()
+# print(fn_paramsWinnersVsLosers('715', 7))
+# t1 = time.perf_counter()
+# print(t1-t0, "seconds")    
