@@ -63,12 +63,14 @@ sql_paramsWinnersVsLosers = """
         AND  tbaps."sn_atrMultiplierTP" >= """ + str_TP_GTE      + """--default=3 (when on)
         AND  tbaps."sn_atrMultiplierSL" <= """ + str_SL_LTE      + """--default=7 (when on)
         AND "Total Trades"              >= """ + str_tt_GTE      + """
+        AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
+    
+    -- LIMIT 50
 
     )
     SELECT 
         strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
     FROM
         cte_strat_9
-    WHERE
-        pnl_716 > 0
+    """ + str_winnersOrLosers + """ 
 """

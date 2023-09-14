@@ -157,29 +157,40 @@ def fn_quadTrioPnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
-def fn_paramsWinnersVsLosers(windowName, n_1):
+def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt=0 ,tl=-6, wl=2):
+    
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
     tb_temp     = tableNames4['tb_temp']
     tb_aps      = tableNames4['tb_aps']
 
-    str_winrate_GTE = '4 '
-    str_return_GTE  = '4'
-    str_pf_GTE      = '4'
-    str_TP_GTE      = '4'
-    str_SL_LTE      = '4'
-    str_tt_GTE      = '4'
+    str_winrate_GTE = str(wr)
+    str_return_GTE  = str(rt)
+    str_pf_GTE      = str(pf)
+    str_TP_GTE      = str(tp)
+    str_SL_LTE      = str(sl)
+    str_tt_GTE      = str(tt)
+    str_tl_GTE      = str(tl)
 
-    # str_winnersOrLosers = 'WHERE pnl_716 > 0' # winners
-    str_winnersOrLosers = 'WHERE pnl_716 < 0' # losers
-    # str_winnersOrLosers = '                 ' # both
+    if wl == 1:
+        str_winnersOrLosers = 'WHERE pnl_716 > 0' # winners
+    elif wl == 0:
+        str_winnersOrLosers = 'WHERE pnl_716 < 0' # losers
+    elif wl == 2:
+        str_winnersOrLosers = '                 ' # both
+    else:
+        str_winnersOrLosers = 'error 230913_1694' # error
+        
 
     exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
-    print(sql_paramsWinnersVsLosers)
+
+    # print(sql_paramsWinnersVsLosers)
+
     t0 = time.perf_counter()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(t1-t0, "seconds")   
+    print(f'seconds::{t1-t0:.3f}')  
+
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 
     df_queryResults = pd.DataFrame(records__sql_paramsWinnersVsLosers) 
