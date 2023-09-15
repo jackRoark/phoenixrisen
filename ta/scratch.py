@@ -1,6 +1,6 @@
-import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-from fn_firestoreInsert import *
-
-print(fn_listOfCoins(2))
-print(len(fn_listOfCoins()))
+import numpy as np
+asdf = range(2,50,3)
+list_xLabels = []
+for i in asdf:
+    list_xLabels.append(i)
+print(list_xLabels)

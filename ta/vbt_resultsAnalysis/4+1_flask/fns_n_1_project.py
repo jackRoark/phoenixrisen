@@ -189,7 +189,8 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     t0 = time.perf_counter()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(f'seconds::{t1-t0:.3f}')  
+    print(f'''windowName::{windowName}, n_1::{n_1}, seconds::{t1-t0:.3f}
+              wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, tt={tt} ,tl={tl}, wl={wl}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 
@@ -204,6 +205,6 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
 # # test the function
 # import time
 # t0 = time.perf_counter()
-# print(fn_paramsWinnersVsLosers('715', 7))
+# print(fn_paramsWinnersVsLosers('804', '5'))
 # t1 = time.perf_counter()
 # print(t1-t0, "seconds")    

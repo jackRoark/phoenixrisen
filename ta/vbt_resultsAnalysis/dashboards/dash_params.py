@@ -4,16 +4,23 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / '4+1_flask'))
 import fns_n_1_project as fns
 import pandas as pd
 import streamlit as st
+st.set_page_config(layout="wide")
 # import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 
-if 'ss_showGraph'       not in st.session_state: st.session_state.ss_showGraph       = False
+# if 'ss_showGraph'       not in st.session_state: st.session_state.ss_showGraph       = False
+if 'ss_showGraph_col1' not in st.session_state: st.session_state.ss_showGraph_col1 = False
+if 'ss_showGraph_col2' not in st.session_state: st.session_state.ss_showGraph_col2 = False
+if 'ss_showGraph_col3' not in st.session_state: st.session_state.ss_showGraph_col3 = False
+if 'ss_fig1_col1'      not in st.session_state: st.session_state.ss_ss_fig1_col1   = False
+if 'ss_fig1_col2'      not in st.session_state: st.session_state.ss_ss_fig1_col2   = False
+if 'ss_fig1_col3'      not in st.session_state: st.session_state.ss_ss_fig1_col3   = False
 
-def showCharts(whichOne, whichOcolumn, windowName, n_1):
-    list_recordSetWinners = fns.fn_paramsWinnersVsLosers('814', '5', wl=1)
+def showCharts(whichOne, whichColumn, windowName, n_1):
+    list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
     # if you run the sql in the pd.DataFrame
     # sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1) 
-    list_recordSetLosers = fns.fn_paramsWinnersVsLosers('814', '5', wl=0)
+    list_recordSetLosers = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)
 
     # df_queryResultsWinners = pd.read_sql_query(sql=text(sql_paramsWinnersVsLosers), con=engine.connect())
     df_queryResultsWinners = pd.DataFrame(list_recordSetWinners, columns = ['stratName',
@@ -125,6 +132,42 @@ def showCharts(whichOne, whichOcolumn, windowName, n_1):
         # legend_title=f'lt {windowName}', 
         yaxis={"dtick":1} #force all x labels to show
     )
-    st.plotly_chart(fig1, use_container_width=True)
+    # in order to write "plotly_chart(fig)" before this funciton is called in the 
+    # if statement outside of this fn, below, let it be a session var first
+    if whichColumn == '1':
+        st.session_state.ss_showGraph_col1 = True
+        st.session_state.ss_fig1_col1 = fig1
+    elif whichColumn == '2':
+        st.session_state.ss_showGraph_col2 = True
+        st.session_state.ss_fig1_col2 = fig1
+    elif whichColumn == '3':
+        st.session_state.ss_showGraph_col3 = True
+        st.session_state.ss_fig1_col3 = fig1
 
-st.button(label='buttonName', on_click=showCharts, args=(wind, this_tp, this_sl, this_coin, buttonName) ) 
+# button columns
+col1, col2, col3 = st.columns(3)
+with col1:
+    st.button(label='725,7', on_click=showCharts, args=('whichOne', '1', '725', '7'), key='725_7_col1') 
+    st.button(label='814,7', on_click=showCharts, args=('whichOne', '1', '804', '7'), key='804_7_col1')
+    st.button(label='814,7', on_click=showCharts, args=('whichOne', '1', '814', '7'), key='814_7_col1')
+with col2:
+    st.button(label='725,7', on_click=showCharts, args=('whichOne', '2', '725', '7'), key='725_7_col2') 
+    st.button(label='804,7', on_click=showCharts, args=('whichOne', '2', '804', '7'), key='804_7_col2')
+    st.button(label='814,7', on_click=showCharts, args=('whichOne', '2', '814', '7'), key='814_7_col2')
+with col3:
+    st.button(label='725,7', on_click=showCharts, args=('whichOne', '3', '725', '7'), key='725_7_col3') 
+    st.button(label='814,7', on_click=showCharts, args=('whichOne', '3', '804', '7'), key='804_7_col3')
+    st.button(label='814,7', on_click=showCharts, args=('whichOne', '3', '814', '7'), key='814_7_col3')
+
+
+# graph columns
+col1, col2, col3 = st.columns(3)
+with col1:
+    if st.session_state.ss_showGraph_col1:
+        st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
+with col2:
+    if st.session_state.ss_showGraph_col2:
+        st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
+with col3:
+    if st.session_state.ss_showGraph_col3:
+        st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
