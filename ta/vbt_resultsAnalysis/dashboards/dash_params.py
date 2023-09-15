@@ -5,7 +5,12 @@ import fns_n_1_project as fns
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+# from streamlit.ReportThread import add_report_ctx
 
+# thread = threading.Thread(target=...)
+# add_report_ctx(thread)
+# thread.start()
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers('814', '5', wl=1)
 # sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
@@ -75,6 +80,44 @@ df_queryResultsLosers = pd.DataFrame(list_recordSetLosers, columns = ['stratName
 # print('df_groupedDF_tpSl_L:::', df_groupedDF_tpSl_L)
 
 df_groupedDF_tt_W = df_queryResultsWinners.groupby(['tt']).size()
-print('df_groupedDF_tt_W:::', df_groupedDF_tt_W)
+# print(type(df_groupedDF_tt_W))
+df_groupedDF_tt_W.columns = ['tt_W']
+# print(f'804_____df_groupedDF_tt_W:::\n\n{df_groupedDF_tt_W}')
+
 df_groupedDF_tt_L = df_queryResultsLosers.groupby(['tt']).size()
-print('df_groupedDF_tt_L:::', df_groupedDF_tt_L)
+df_groupedDF_tt_L.columns = [ 'tt_L']
+# print('804_____df_groupedDF_tt_L:::\n\n', df_groupedDF_tt_L)
+
+df_both = pd.concat([df_groupedDF_tt_W, df_groupedDF_tt_L], axis=1)
+# df_both.set_index([pd.Index([0, 1, 2, 3, 4, 5, 6])])
+df_both.columns = ['tt_W', 'tt_L']
+# print(df_both.tt_W)
+# print(df_both.tt_L)
+# print(df_both)
+# print(df_both.index)
+
+xValue_start = df_both.index.min()
+xValue_end   = df_both.index.max()
+xValue_all   = range(xValue_start, xValue_end+1, 1)
+list_xValues = []
+for i in xValue_all:
+    list_xValues.append(i)
+# print(list_xValues)
+fig1 = go.Figure(
+    data=[
+        go.Bar(
+            name = 'winners', 
+            x = list_xValues, 
+            y = df_both.tt_W, 
+            marker = (dict(color = 'green'))
+        ), 
+        go.Bar(
+            name = 'loserds', 
+            x = list_xValues, 
+            y = df_both.tt_L, 
+            marker = (dict(color = 'red'))
+        )
+    ]
+)
+
+st.plotly_chart(fig1, use_container_width=True)
