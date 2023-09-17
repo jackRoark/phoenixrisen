@@ -65,7 +65,7 @@ sql_paramsWinnersVsLosers = """
         AND "Total Trades"              >= """ + str_tt_GTE      + """
         AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
     
-    LIMIT 20
+    -- LIMIT 10
 
     )
     SELECT 

@@ -30,9 +30,9 @@ FROM
     -- tb_temp_8_1_511_maxlast_wins --
     -- tb_temp_8_1_610_maxlast_wins --
     -- tb_temp_8_1_705_maxlast_wins --(cccc row(s) affected)
-    tb_temp_8_1_725_maxlast_wins         tb_628
+    -- tb_temp_8_1_725_maxlast_wins         tb_628
     -- tb_temp_8_1_804_maxlast_wins --(cccc row(s) affected)
-    -- tb_temp_8_1_814_maxlast_wins --
+    tb_temp_8_1_814_maxlast_wins --
 
     -- tb_temp_9_1_511_maxlast_wins --(88 row(s) affected)
     -- tb_temp_9_1_705_maxlast_wins --(239 row(s) affected)

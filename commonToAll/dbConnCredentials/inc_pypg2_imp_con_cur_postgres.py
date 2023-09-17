@@ -11,3 +11,5 @@ connection = psycopg2.connect(
 )
 global cursor
 cursor = connection.cursor()
+print(f'connection from inc_pypg2:::{connection}')
+print(f'cursor from inc_pypg2:::{cursor}')

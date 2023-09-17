@@ -1,4 +1,4 @@
-    WITH cte_strat_9 AS(
+WITH cte_strat_9 AS(
     -- left (628) right (716) -->nominal...just keep using this nomenclature
     SELECT 
         -- 628----------------------------------------------------------------------
@@ -64,8 +64,8 @@
         -- AND  tbaps."sn_atrMultiplierSL" <= 6
         -- AND  tbaps."sn_atrMultiplierTP" > tbaps."sn_atrMultiplierSL"
         -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-        -- AND "Total Trades" >= 9 --mode
-        -- AND "Total Trades" >= 11 --median
+        AND "Total Trades" >= 14 --start
+        AND "Total Trades" <= 14 --end
         -- AND "Total Trades" >= 13 --mean
         -- AND "Total Trades" = 9  
         -- AND substring(tb_628.strat from ' ''(.+)USDT') != 'KAVA'
@@ -87,6 +87,7 @@
         stratToUse
         ,
         SUM(pnl_716) AS sum_pnl
+        -- pnl_716
         -- , 
         -- COUNT(coin) AS numOcc,
         -- COUNT(stratToUse) AS numOccs
@@ -104,7 +105,8 @@
         stratToUse
     ORDER BY    
         -- pnl_716 DESC
-        stratToUse ASC
+        -- stratToUse ASC
+        sum_pnl            
 -- )
 -- ,
 

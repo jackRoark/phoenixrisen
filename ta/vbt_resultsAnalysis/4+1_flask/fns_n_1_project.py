@@ -1,10 +1,25 @@
 # \commonToAll\inc_pypg2_imp_con_cur_postgres.py
 from pathlib import Path
 # db conn
-exec(open(Path(__file__).resolve().parent.parent.parent.parent / 'commonToAll\dbConnCredentials\inc_pypg2_imp_con_cur_postgres.py').read())
+# exec(open(Path(__file__).resolve().parent.parent.parent.parent / 'commonToAll\dbConnCredentials\inc_pypg2_imp_con_cur_postgres.py').read())
 import pandas as pd
 import time
 
+def fn_connectionCursor():
+    import psycopg2
+    # global connection
+    connection = psycopg2.connect(
+        user     = 'postgres',
+        password = 'p7432ttP',
+        host     = '127.0.0.1',
+        port     = '5432',
+        database = 'postgres'
+    )
+    # global cursor
+    cursor = connection.cursor()
+    # print(f'connection from fn_connectionCursor:::{connection}')
+    # print(f'cursor     from fn_connectionCursor:::{cursor}')
+    return cursor
 
 def fn_get4tableNames(windowNumber, n_1):
     # windowNumber = '628'
@@ -25,7 +40,21 @@ def fn_get4tableNames(windowNumber, n_1):
             print("windowNumber:::", windowNumber, "The language doesn't matter, what matters is solving problems.")
     # get tb_ta`````````````````````````````````````````````````````````````````````
     exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_tb_ta.pgsql').read())
-    cursor.execute(sql_tb_ta)
+    # print('start$$$$$$$$$$$$$$$$$$$')
+    cursor = fn_connectionCursor()
+    # print(f'connection from fn_get4tableNames+PRE:::{connection}')
+    # print(f'cursor from fn_get4tableNames+PRE:::{cursor}')
+    try:
+        # print(f'connection from fn_get4tableNames_TRY:::{connection}')
+        test = cursor.execute(sql_tb_ta)
+        # print(f'cursor from fn_get4tableNames_TRY:::{cursor}')
+    except Exception as e:
+        print(f'e:::{str(e)}')
+        # print(f'connection from fn_get4tableNames_CATCH:::{connection}')
+        print(f'cursor from fn_get4tableNames_CATCH:::{cursor}')
+        fn_connectionCursor().execute(sql_tb_ta)
+        print(f'cursor from fn_get4tableNames_CATCH2222:::{cursor}')
+
     records__sql_tb_ta = cursor.fetchall()
     # print(records__sql_tb_ta)
     tb_ta = records__sql_tb_ta[0][0]
@@ -187,10 +216,10 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     # print(sql_paramsWinnersVsLosers)
 
     t0 = time.perf_counter()
+    cursor = fn_connectionCursor()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(f'''windowName::{windowName}, n_1::{n_1}, seconds::{t1-t0:.3f}
-              wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, tt={tt} ,tl={tl}, wl={wl}''')  
+    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, tt={tt} ,tl={tl}, wl={wl}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 
