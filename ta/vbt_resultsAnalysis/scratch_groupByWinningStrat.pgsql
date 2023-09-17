@@ -64,8 +64,8 @@ WITH cte_strat_9 AS(
         -- AND  tbaps."sn_atrMultiplierSL" <= 6
         -- AND  tbaps."sn_atrMultiplierTP" > tbaps."sn_atrMultiplierSL"
         -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-        AND "Total Trades" >= 14 --start
-        AND "Total Trades" <= 14 --end
+        AND "Total Trades" >= 9 --start
+        AND "Total Trades" <= 9 --end
         -- AND "Total Trades" >= 13 --mean
         -- AND "Total Trades" = 9  
         -- AND substring(tb_628.strat from ' ''(.+)USDT') != 'KAVA'
@@ -86,7 +86,8 @@ WITH cte_strat_9 AS(
         -- coin,    
         stratToUse
         ,
-        SUM(pnl_716) AS sum_pnl
+        SUM(pnl_716) AS sum_pnl,
+        COUNT(*)
         -- pnl_716
         -- , 
         -- COUNT(coin) AS numOcc,
@@ -95,8 +96,8 @@ WITH cte_strat_9 AS(
         -- SUM(pnl_716) / COUNT(TP) AS pnl_per
     FROM
         cte_strat_9
-    -- WHERE
-    --     pnl_716 > 0
+    WHERE
+        pnl_716 < 0
         -- AND TP >= 3 
         -- AND SL <= 6
         -- AND tt >=11

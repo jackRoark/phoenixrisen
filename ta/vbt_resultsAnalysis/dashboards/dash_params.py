@@ -90,7 +90,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
         xaxis={"dtick":1}, #force all x labels to show
-        title_x=0.3
+        title_x=0.3, 
+        showlegend = False
     )
     fig2 = go.Figure(
         data=[
@@ -125,7 +126,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         yaxis_title="+/- pnl in each tt group",
         # legend_title=f'lt {windowName}', 
         xaxis={"dtick":1}, #force all x labels to show
-        title_x=0.3
+        title_x=0.3, 
+        showlegend = False
     )
     # in order to write "plotly_chart(fig)" below here, before this funciton is 
     # called, let it be a session var first, so that it exists
