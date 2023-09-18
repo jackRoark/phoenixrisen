@@ -10,6 +10,7 @@ n_1          = '7'
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
 list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)
+list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=2)
 
 df_queryResultsWinners = pd.DataFrame(list_recordSetWinners, columns = ['stratName',
                                                                 'pnl_sum',
@@ -33,6 +34,17 @@ df_queryResultsLoserds = pd.DataFrame(list_recordSetLoserds, columns = ['stratNa
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
+df_queryResultsAllNull = pd.DataFrame(list_recordSetBothhhh, columns = ['stratName',
+                                                                'pnl_sum',
+                                                                'coin',
+                                                                'stratToUse',
+                                                                'TP',
+                                                                'SL',
+                                                                'wr',
+                                                                'rt',
+                                                                'pf',
+                                                                'tt',
+                                                                'tl']) 
 
 sr_groupby_quadTrio_W_count = df_queryResultsWinners.groupby(['stratToUse']).size().rename('quadTrioCount_W')
 sr_groupby_quadTrio_L_count = df_queryResultsLoserds.groupby(['stratToUse']).size().rename('quadTrioCount_L')
@@ -44,20 +56,20 @@ df_quadTrio = pd.concat([
                         sr_groupby_quadTrioPnl_W_sum,
                         sr_groupby_quadTrioPnl_L_sum],
                         axis=1)
-print(df_quadTrio)        
+# print(df_quadTrio)        
 df_quadTrio = df_quadTrio.fillna(0)                    
 df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
-print(df_quadTrio)        
+# print(df_quadTrio)        
 
-# look on tradingview to see why all the shorts made it
+# 
 
 
 df_quadTrio = df_quadTrio.replace([0], 1)
 # df_quadTrio['quadTrioPnl_L'] = df_quadTrio['quadTrioPnl_L'].replace([0], 1)
 
 sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
-print(df_quadTrio)        
-print(sumsum)
+# print(df_quadTrio)        
+# print(sumsum)
 #                  quadTrioCount_W  quadTrioCount_L  quadTrioPnl_W  quadTrioPnl_L  quadTrioPnl_WL
 # stratToUse
 # quad_long_gggg                29             11.0      20.710410     -25.932595       -5.222185
@@ -67,3 +79,13 @@ print(sumsum)
 # trio_long_rgg                 20              9.0      23.666796     -74.240039      -50.573243
 # trio_short_grr                32             20.0      30.252973     -53.021519      -22.768546
 # trio_short_rrr                78             78.0      95.075609    -173.700664      -78.625055
+
+# 9/18/23 10:51A Monday
+# join winners and losers to get KNOWN
+# print(df_queryResultsWinners) 
+# print(df_queryResultsLoserds)
+# df_queryResultsBothNoNulls = pd.concat([df_queryResultsWinners, df_queryResultsLoserds]
+#                         # ,
+#                         # axis=1
+#                         )
+print(df_queryResultsAllNull)

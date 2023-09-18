@@ -10,6 +10,7 @@ n_1          = '7'
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
 list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)
+list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=2)
 
 # df_queryResultsWinners = pd.read_sql_query(sql=text(sql_paramsWinnersVsLoserds), con=engine.connect())
 df_queryResultsWinners = pd.DataFrame(list_recordSetWinners, columns = ['stratName',
@@ -34,20 +35,33 @@ df_queryResultsLoserds = pd.DataFrame(list_recordSetLoserds, columns = ['stratNa
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
+df_queryResultsAllNull = pd.DataFrame(list_recordSetBothhhh, columns = ['stratName',
+                                                                'pnl_sum',
+                                                                'coin',
+                                                                'stratToUse',
+                                                                'TP',
+                                                                'SL',
+                                                                'wr',
+                                                                'rt',
+                                                                'pf',
+                                                                'tt',
+                                                                'tl']) 
 
 sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
 sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
+sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
 sr_groupby_pnl_W_sum  = df_queryResultsWinners.groupby(by='tt')['pnl_sum'].sum().rename('pnl_W')
 sr_groupby_pnl_L_sum  = df_queryResultsLoserds.groupby(by='tt')['pnl_sum'].sum().rename('pnl_L')
 
 df_four = pd.concat([sr_groupby_tt_W_count,
                      sr_groupby_tt_L_count,
+                     sr_groupby_tt_U_count,
                      sr_groupby_pnl_W_sum ,
                      sr_groupby_pnl_L_sum ],
                       axis=1)
 # NaNs exist:                      
 print("\n\n1\n", df_four)
-
+quit()
 # these treat NaNs as 0
 print("\n\n2w\n", df_four.pnl_W.sum())
 print("\n\n2l\n", df_four.pnl_L.sum())
