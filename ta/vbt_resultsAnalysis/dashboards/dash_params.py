@@ -7,17 +7,23 @@ import streamlit as st
 st.set_page_config(layout="wide")
 # import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-# if 'ss_showGraph'       not in st.session_state: st.session_state.ss_showGraph       = False
-if 'ss_showGraph_col1' not in st.session_state: st.session_state.ss_showGraph_col1 = False
-if 'ss_showGraph_col2' not in st.session_state: st.session_state.ss_showGraph_col2 = False
-if 'ss_showGraph_col3' not in st.session_state: st.session_state.ss_showGraph_col3 = False
-if 'ss_fig1_col1'      not in st.session_state: st.session_state.ss_fig1_col1   = False
-if 'ss_fig1_col2'      not in st.session_state: st.session_state.ss_fig1_col2   = False
-if 'ss_fig1_col3'      not in st.session_state: st.session_state.ss_fig1_col3   = False
-if 'ss_fig2_col1'      not in st.session_state: st.session_state.ss_fig2_col1   = False
-if 'ss_fig2_col2'      not in st.session_state: st.session_state.ss_fig2_col2   = False
-if 'ss_fig2_col3'      not in st.session_state: st.session_state.ss_fig2_col3   = False
+if 'ss_showGraph_col1' not in st.session_state: st.session_state.ss_showGraph_col1     = False
+if 'ss_showGraph_col2' not in st.session_state: st.session_state.ss_showGraph_col2     = False
+if 'ss_showGraph_col3' not in st.session_state: st.session_state.ss_showGraph_col3     = False
+if 'ss_fig1_col1' not in st.session_state: st.session_state.ss_fig1_col1 = False
+if 'ss_fig1_col2' not in st.session_state: st.session_state.ss_fig1_col2 = False
+if 'ss_fig1_col3' not in st.session_state: st.session_state.ss_fig1_col3 = False
+if 'ss_fig2_col1' not in st.session_state: st.session_state.ss_fig2_col1 = False
+if 'ss_fig2_col2' not in st.session_state: st.session_state.ss_fig2_col2 = False
+if 'ss_fig2_col3' not in st.session_state: st.session_state.ss_fig2_col3 = False
+if 'ss_fig3_col1' not in st.session_state: st.session_state.ss_fig3_col1 = False
+if 'ss_fig3_col2' not in st.session_state: st.session_state.ss_fig3_col2 = False
+if 'ss_fig3_col3' not in st.session_state: st.session_state.ss_fig3_col3 = False
+if 'ss_fig4_col1' not in st.session_state: st.session_state.ss_fig4_col1 = False
+if 'ss_fig4_col2' not in st.session_state: st.session_state.ss_fig4_col2 = False
+if 'ss_fig4_col3' not in st.session_state: st.session_state.ss_fig4_col3 = False
 
 def showCharts(whichOne, whichColumn, windowName, n_1):
     list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
@@ -46,6 +52,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                                                                     'tt',
                                                                     'tl']) 
 
+#region: fig1, fig2: tt and pnl_sum (see comments in scratch_dataframes.py)-------------------------
     sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
     sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
     sr_groupby_pnl_W_sum  = df_queryResultsWinners.groupby(by='tt')['pnl_sum'].sum().rename('pnl_W')
@@ -55,8 +62,6 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                         sr_groupby_pnl_W_sum ,
                         sr_groupby_pnl_L_sum ],
                         axis=1)
-
-    # see comments in scratch_dataframes.py
     df_four = df_four.fillna(0)
     df_five = df_four.assign(pnl_WL = df_four.pnl_W + df_four.pnl_L)
     df_five['pnl_W'] = df_five['pnl_W'].replace([0], 1)
@@ -90,7 +95,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
         xaxis={"dtick":1}, #force all x labels to show
-        title_x=0.3, 
+        # title_x=0.3, 
         showlegend = False
     )
     fig2 = go.Figure(
@@ -126,39 +131,163 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         yaxis_title="+/- pnl in each tt group",
         # legend_title=f'lt {windowName}', 
         xaxis={"dtick":1}, #force all x labels to show
-        title_x=0.3, 
+        # title_x=0.3, 
         showlegend = False
     )
+#endregion fig1, fig2
+#region: fig3: quadTrioPnl count only (see comments in scratch_dataframes2_quadTrioPnl_tpSl.py)-----
+    # decided to have the pnl seprate in fig4
+    sr_groupby_quadTrio_W_count = df_queryResultsWinners.groupby(['stratToUse']).size().rename('quadTrioCount_W')
+    sr_groupby_quadTrio_L_count = df_queryResultsLoserds.groupby(['stratToUse']).size().rename('quadTrioCount_L')
+    sr_groupby_quadTrioPnl_W_sum = df_queryResultsWinners.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_W')
+    sr_groupby_quadTrioPnl_L_sum = df_queryResultsLoserds.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_L')
+    df_quadTrio = pd.concat([
+                            sr_groupby_quadTrio_W_count ,
+                            sr_groupby_quadTrio_L_count ,
+                            sr_groupby_quadTrioPnl_W_sum,
+                            sr_groupby_quadTrioPnl_L_sum],
+                            axis=1)
+    df_quadTrio = df_quadTrio.fillna(0)                    
+    df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
+    df_quadTrio = df_quadTrio.replace([0], 1)
+    strat_count_sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
+    strat_pnl_sumsum   = df_quadTrio.quadTrioPnl_WL.sum()
+    fig3 = go.Figure(
+        data=[
+            go.Bar(
+                name = 'count winners',  
+                x = df_quadTrio.index, 
+                y = df_quadTrio.quadTrioCount_W, 
+                marker = (dict(color = 'darkgreen')),
+                text = df_quadTrio.quadTrioCount_W,
+                textposition='inside' , #none=off for now
+                textfont_size=24, # doesn't work
+                textfont_color='white' ,
+                textangle=-90, 
+                showlegend = False, 
+                # yaxis='y', #SO 29046057
+                # offsetgroup=1
+
+            ), 
+            go.Bar(
+                name = 'count loserds',  
+                x = df_quadTrio.index, 
+                y = df_quadTrio.quadTrioCount_L,
+                marker = (dict(color = 'darkred')),
+                text = df_quadTrio.quadTrioCount_L,
+                textposition='inside' ,
+                textfont_size=24,
+                textfont_color='white' ,
+                textangle=-90,
+                showlegend = False, 
+                # yaxis='y2', 
+                # offsetgroup=3
+            ), 
+        ],
+        # SO 29046057
+        # layout={ 
+        #         'yaxis': {
+        #                     'title': 'strat COUNT quad/trio'},
+        #         'yaxis2': {
+        #                     'title': 'strat pnl_sum', 
+        #                     'overlaying': 'y', 
+        #                     'side': 'right'
+        #                     }
+        # }
+    )
+    fig3.update_layout(
+        title=f'strat group count ({strat_count_sumsum:.0f})  --- {windowName}, {n_1}+1',
+        xaxis_title='',
+        yaxis_title="strat COUNT quad/trio",
+        # legend_title=f'lt {windowName}', 
+        # xaxis={"dtick":1}, #force all x labels to show
+        # title_x=0.3, 
+        showlegend = False,
+        # legend=dict( #SO 29046057
+        #     # yanchor="bottom",
+        #     y=-0.5,
+        #     # xanchor="left",
+        #     # x=0.0,
+        #     orientation="h"
+        # ),
+        # barmode='group'#SO 29046057
+    )
+#endregion fig3
+#region: fig4: quadTrioPnl pnl only-----------------------------------------------------------------
+    fig4 = go.Figure(
+        data=[
+            go.Bar(
+                name = 'pnl winners',  
+                x = df_quadTrio.index, 
+                y = df_quadTrio.quadTrioPnl_W,
+                marker = (dict(color = 'darkgreen')),
+                # text = df_quadTrio.quadTrioPnl_W.map("${0:.2f}".format),
+                text = [f'{p:.2f}' if p > 0 else '' for p in df_quadTrio.quadTrioPnl_W],
+                textposition='inside' ,
+                textfont_size=24,
+                textfont_color='white' ,
+                textangle=-90, 
+                showlegend = False,
+            ), 
+            go.Bar(
+                name = 'pnl loserds',  
+                x = df_quadTrio.index, 
+                y = df_quadTrio.quadTrioPnl_L*-1,
+                marker = (dict(color = 'darkred')),
+                # text = df_quadTrio.quadTrioPnl_L,
+                text = [f'{p:.2f}' if p < 0 else '' for p in df_quadTrio.quadTrioPnl_L],
+                textposition='inside' ,
+                textfont_size=24,
+                textfont_color='white' ,
+                textangle=-90,
+                showlegend = False
+            ), 
+        ],
+    )
+    fig4.update_layout(
+        title=f'strat group pnl_sum (${strat_pnl_sumsum:.2f}) --- {windowName}, {n_1}+1',
+        xaxis_title='',
+        yaxis_title="strat pnl_sum",
+    )
+
+#endregion
+
     # in order to write "plotly_chart(fig)" below here, before this funciton is 
     # called, let it be a session var first, so that it exists
     if whichColumn == '1':
         st.session_state.ss_showGraph_col1 = True
         st.session_state.ss_fig1_col1 = fig1
-        st.session_state.ss_fig2_col1 = fig2
+        st.session_state.ss_fig2_col1 = fig2        
+        st.session_state.ss_fig3_col1 = fig3
+        st.session_state.ss_fig4_col1 = fig4
     elif whichColumn == '2':
         st.session_state.ss_showGraph_col2 = True
         st.session_state.ss_fig1_col2 = fig1
-        st.session_state.ss_fig2_col2 = fig2
+        st.session_state.ss_fig2_col2 = fig2        
+        st.session_state.ss_fig3_col2 = fig3
+        st.session_state.ss_fig4_col2 = fig4
     elif whichColumn == '3':
         st.session_state.ss_showGraph_col3 = True
         st.session_state.ss_fig1_col3 = fig1
-        st.session_state.ss_fig2_col3 = fig2
+        st.session_state.ss_fig2_col3 = fig2        
+        st.session_state.ss_fig3_col3 = fig3
+        st.session_state.ss_fig4_col3 = fig4
 
 # button columns
 col1, col2, col3 = st.columns(3)
 with col1:
     # tt
-    st.button(label='725,7', on_click=showCharts, args=('whichOne', '1', '725', '7'), key='725_7_col1') 
-    st.button(label='804,7', on_click=showCharts, args=('whichOne', '1', '804', '7'), key='804_7_col1')
-    st.button(label='814,7', on_click=showCharts, args=('whichOne', '1', '814', '7'), key='814_7_col1')
+    st.button(label='725,6', on_click=showCharts, args=('whichOne', '1', '725', '6'), key='725_6_col1') 
+    st.button(label='804,6', on_click=showCharts, args=('whichOne', '1', '804', '6'), key='804_6_col1')
+    st.button(label='814,6', on_click=showCharts, args=('whichOne', '1', '814', '6'), key='814_6_col1')
 with col2:
-    st.button(label='725,7', on_click=showCharts, args=('whichOne', '2', '725', '7'), key='725_7_col2') 
-    st.button(label='804,7', on_click=showCharts, args=('whichOne', '2', '804', '7'), key='804_7_col2')
-    st.button(label='814,7', on_click=showCharts, args=('whichOne', '2', '814', '7'), key='814_7_col2')
+    st.button(label='725,6', on_click=showCharts, args=('whichOne', '2', '725', '6'), key='725_6_col2') 
+    st.button(label='804,6', on_click=showCharts, args=('whichOne', '2', '804', '6'), key='804_6_col2')
+    st.button(label='814,6', on_click=showCharts, args=('whichOne', '2', '814', '6'), key='814_6_col2')
 with col3:
-    st.button(label='725,7', on_click=showCharts, args=('whichOne', '3', '725', '7'), key='725_7_col3') 
-    st.button(label='814,7', on_click=showCharts, args=('whichOne', '3', '804', '7'), key='804_7_col3')
-    st.button(label='814,7', on_click=showCharts, args=('whichOne', '3', '814', '7'), key='814_7_col3')
+    st.button(label='725,6', on_click=showCharts, args=('whichOne', '3', '725', '6'), key='725_6_col3') 
+    st.button(label='804,6', on_click=showCharts, args=('whichOne', '3', '804', '6'), key='804_6_col3')
+    st.button(label='814,6', on_click=showCharts, args=('whichOne', '3', '814', '6'), key='814_6_col3')
 
 
 # graph columns
@@ -167,11 +296,17 @@ with col1:
     if st.session_state.ss_showGraph_col1:
         st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig3_col1, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig4_col1, use_container_width=True)
 with col2:
     if st.session_state.ss_showGraph_col2:
         st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col2, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig3_col2, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig4_col2, use_container_width=True)
 with col3:
     if st.session_state.ss_showGraph_col3:
         st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig3_col3, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig4_col3, use_container_width=True)

@@ -18,7 +18,7 @@ FROM
     -- tb_temp_6_1_705_maxlast_wins --(239 row(s) affected)
     -- tb_temp_6_1_715_maxlast_wins --(239 row(s) affected)
     -- tb_temp_6_1_804_maxlast_wins --(xxxxxx row(s) affected)
-    -- tb_temp_6_1_814_maxlast_wins --
+    tb_temp_6_1_814_maxlast_wins --
     
     -- tb_temp_7_1_511_maxlast_wins --(320 row(s) affected)
     -- tb_temp_7_1_610_maxlast_wins --(718 row(s) affected)
@@ -32,7 +32,7 @@ FROM
     -- tb_temp_8_1_705_maxlast_wins --(cccc row(s) affected)
     -- tb_temp_8_1_725_maxlast_wins         tb_628
     -- tb_temp_8_1_804_maxlast_wins --(cccc row(s) affected)
-    tb_temp_8_1_814_maxlast_wins --
+    -- tb_temp_8_1_814_maxlast_wins --
 
     -- tb_temp_9_1_511_maxlast_wins --(88 row(s) affected)
     -- tb_temp_9_1_705_maxlast_wins --(239 row(s) affected)

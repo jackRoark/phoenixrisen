@@ -1,1 +1,1 @@
-SELECT * FROM  tb_aotp_all;
+SELECT COUNT(*) FROM  tb_temp_5_1_628_maxlast_wins;

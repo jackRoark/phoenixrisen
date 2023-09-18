@@ -96,8 +96,8 @@ WITH cte_strat_9 AS(
         -- SUM(pnl_716) / COUNT(TP) AS pnl_per
     FROM
         cte_strat_9
-    WHERE
-        pnl_716 < 0
+    -- WHERE
+    --     pnl_716 < 0
         -- AND TP >= 3 
         -- AND SL <= 6
         -- AND tt >=11

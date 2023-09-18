@@ -42,7 +42,7 @@ WITH cte_lag_4_1 AS(
             "PnL"                                                      AS pnl_0
     FROM
         -- tb_ta_230615_230804_usdt --change also in INNER JOIN below              -- if new
-        tb_ta_230625_230814_usdt --change also in INNER JOIN below              -- if new
+        tb_ta_230322_230511_usdt --change also in INNER JOIN below              -- if new
     -- WHERE
     --     "Column" = '(''quad_long_rggg'', 8, 8, ''ETCUSDT'')'
     ORDER BY
@@ -85,9 +85,9 @@ SELECT --```````````````````````````````````````````````````````````````````````
 
 -- drop, insert into, select==================================================== `````````zwei
 INTO TABLE --SELECT * FROM --DROP TABLE
-    -- tb_temp_8_1_725_maxlast_wins
+    tb_temp_5_1_511_maxlast_wins
     -- tb_temp_5_1_804_maxlast_wins
-    tb_temp_5_1_814_maxlast_wins
+    -- tb_temp_5_1_814_maxlast_wins
     
 -- =============================================================================
 FROM
@@ -98,7 +98,7 @@ INNER JOIN
             MAX("Entry Timestamp") as max_date, "Column"
         FROM 
             -- "tb_ta_230615_230804_usdt"
-            "tb_ta_230625_230814_usdt"
+            "tb_ta_230322_230511_usdt"
         GROUP BY
             "Column" ORDER BY "Column"
     ) tbta
@@ -239,5 +239,3 @@ WHERE --5*1
 --     AND cte4.strat = cte4.strat12 -- match the 12 in the 12+1 ````````````````````````````fier
 ORDER BY
     coin, pnl_0 DESC
-
- 

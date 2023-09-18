@@ -577,4 +577,14 @@ tableName_aps       = "tb_aps_" + tableNameOhnePrefix
 df=pd.read_csv(fullPath_aps)
 df.to_sql(tableName_aps, engine, if_exists='replace')
 
-print(f'created tables {tableName_ta} and {tableName_aps} at {datetime.datetime.utcnow()}')
+print(f'''created tables {tableName_ta} and {tableName_aps} at {datetime.datetime.utcnow()}
+            CREATE INDEX now...
+            
+            CREATE INDEX 
+                ix_column_pnl_entryTimestamp__524right 
+            ON 
+                tb_ta_230301_230524_usdt_right ( 
+                    "Column", 
+                    "PnL", 
+                    "Entry Timestamp" ASC )
+        ''')

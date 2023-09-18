@@ -17,8 +17,8 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
                 -- tb_ta_230519_230716_usdt --original
                 
                 -- tb_ta_230705_230725_usdt_right
-                -- tb_ta_230725_230814_usdt_right
-                tb_ta_230804_230824_usdt_right
+                tb_ta_230725_230814_usdt_right
+                -- tb_ta_230804_230824_usdt_right
                 
             WHERE 
                 "Entry Timestamp" > tb_628.date0 --'2023-06-26 14:50:00'
@@ -45,11 +45,11 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- tb_temp_7_1_715_maxlast_wins        tb_628 
 
     -- tb_temp_5_1_804_maxlast_wins        tb_628                   
-    -- tb_temp_6_1_804_maxlast_wins        tb_628
+    tb_temp_6_1_804_maxlast_wins        tb_628
     -- tb_temp_7_1_804_maxlast_wins        tb_628
     -- tb_temp_8_1_804_maxlast_wins        tb_628
 
-    tb_temp_5_1_814_maxlast_wins        tb_628
+    -- tb_temp_5_1_814_maxlast_wins        tb_628
     -- tb_temp_6_1_814_maxlast_wins        tb_628
     -- tb_temp_6_1_814_maxlast_wins        tb_628 
     -- tb_temp_8_1_814_maxlast_wins        tb_628
@@ -60,8 +60,8 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- tb_aps_230509_230628_usdt tbaps--original
 
         -- tb_aps_230526_230715_usdt tbaps
-        -- tb_aps_230615_230804_usdt tbaps
-        tb_aps_230625_230814_usdt tbaps
+        tb_aps_230615_230804_usdt tbaps
+        -- tb_aps_230625_230814_usdt tbaps
 
     ON --match the 4 parts of the strat
         substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
@@ -74,81 +74,108 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
 
     WHERE
         1=1 
-        AND "Win Rate [%]" > 0
-        AND "Total Return [%]" > 0
-        AND "Profit Factor" > 0
-        AND  tbaps."sn_atrMultiplierTP" = 2
-        AND  tbaps."sn_atrMultiplierSL" <= 7
+        -- AND "Win Rate [%]" > 0
+        -- AND "Total Return [%]" > 0
+        -- AND "Profit Factor" > 0
+        -- AND  tbaps."sn_atrMultiplierTP" = 2
+        -- AND  tbaps."sn_atrMultiplierSL" <= 7
         -- AND  tbaps."sn_atrMultiplierTP" > tbaps."sn_atrMultiplierSL"
         -- AND  tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" > -2
-        AND "Total Trades" >= 9 --mode
+        -- AND "Total Trades" >= 9 --mode
         -- AND "Total Trades" >= 11 --median
         -- AND "Total Trades" >= 13 --mean
-        -- AND "Total Trades" = 9  
+        -- AND "Total Trades" = 7 
         -- AND substring(tb_628.strat from ' ''(.+)USDT') = 'INJ'
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 6, 5) = 'short' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 6, 4) = 'long' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 4) = 'quad' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 9) = 'quad_long' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 10) = 'quad_short' 
+        AND tbaps."sn_stratToUse" = 'quad_long_gggg'
     -- ORDER BY
     --     -- substring(tb_628.strat from ' ''(.+)USDT') 
     --     pnl_716 DESC
     --     -- coin, strattouse,	tp,	sl
-),
-
-cte_strat_9_b AS(
-    SELECT 
-        strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
-    FROM
-        cte_strat_9
-    WHERE
-        1=1 
-        AND pnl_716 IS NOT NULL
-        -- AND TP >= 3 
-        -- AND SL <= 6
-        -- AND tt >=11
-    ORDER BY    
-        pnl_716 DESC
-),
-
-cte_strat_9_c AS (
-    SELECT 
-        SUM(pnl_716) as sum_pnl, COUNT(*) as wins_und_losses
-    FROM
-        cte_strat_9_b
-    -- WHERE
-    --     1=1 
-    --     AND pnl_716 IS NOT NULL
-        -- much faster if put into master query:
-    --     AND TP >= 3 
-    --     AND SL <= 6
 )
-, 
+-- ,
 
-cte_strat_9_d AS(
-    SELECT 
-        COUNT(*) AS wins 
-    FROM 
-        cte_strat_9 
-    WHERE pnl_716 > 0 
-)
-, 
+-- cte_strat_9_b AS(
+--     SELECT 
+--         strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
+--     FROM
+--         cte_strat_9
+--     WHERE
+--         1=1 
+--         -- AND pnl_716 IS NOT NULL
+--         -- AND TP >= 3 
+--         -- AND SL <= 6
+--         -- AND tt >=11
+--     ORDER BY    
+--         pnl_716 DESC
+-- ),
 
-cte_strat_9_e AS(
-    SELECT 
-        COUNT(*) AS including_nulls 
-    FROM 
-        cte_strat_9 
-)
+-- cte_strat_9_c AS (
+--     SELECT 
+--         SUM(pnl_716) as sum_pnl, COUNT(*) as wins_und_losses
+--     FROM
+--         cte_strat_9_b
+--     -- WHERE
+--     --     1=1 
+--     --     AND pnl_716 IS NOT NULL
+--         -- much faster if put into master query:
+--     --     AND TP >= 3 
+--     --     AND SL <= 6
+-- )
+-- , 
 
-SELECT * FROM 
-    cte_strat_9_b, 
-    cte_strat_9_c
-    ,
-    cte_strat_9_d
-    ,
-    cte_strat_9_e
+-- cte_strat_9_d AS(
+--     SELECT 
+--         COUNT(*) AS wins 
+--     FROM 
+--         cte_strat_9 
+--     WHERE pnl_716 > 0 
+-- )
+-- , 
+
+-- cte_strat_9_e AS(
+--     SELECT 
+--         COUNT(*) AS including_nulls 
+--     FROM 
+--         cte_strat_9 
+-- )
+
+-- SELECT * FROM 
+--     cte_strat_9_b, 
+--     cte_strat_9_c
+--     ,
+--     cte_strat_9_d
+--     ,
+--     cte_strat_9_e
 
 
     -- fuck this shit, use fn_get4tableNames() over at phoenixRisen_pqSQL_flask.code-workspace
+
+
+    SELECT 
+        -- coin,    
+        stratToUse
+        ,
+        -- SUM(pnl_716) AS sum_pnl,
+        COUNT(*)
+        -- pnl_716
+        -- , 
+        -- COUNT(coin) AS numOcc,
+        -- COUNT(stratToUse) AS numOccs
+        -- , 
+        -- SUM(pnl_716) / COUNT(TP) AS pnl_per
+        -- ,pnl_716
+    FROM
+        cte_strat_9
+    -- WHERE
+    --     pnl_716 < 0
+        -- AND TP >= 3 
+        -- AND SL <= 6
+        -- AND tt >=11
+    GROUP BY
+        -- coin, 
+        stratToUse    

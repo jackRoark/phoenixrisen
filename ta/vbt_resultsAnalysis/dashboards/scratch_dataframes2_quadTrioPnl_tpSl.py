@@ -38,7 +38,6 @@ sr_groupby_quadTrio_W_count = df_queryResultsWinners.groupby(['stratToUse']).siz
 sr_groupby_quadTrio_L_count = df_queryResultsLoserds.groupby(['stratToUse']).size().rename('quadTrioCount_L')
 sr_groupby_quadTrioPnl_W_sum  = df_queryResultsWinners.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_W')
 sr_groupby_quadTrioPnl_L_sum  = df_queryResultsLoserds.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_L')
-
 df_quadTrio = pd.concat([
                         sr_groupby_quadTrio_W_count ,
                         sr_groupby_quadTrio_L_count ,
@@ -51,3 +50,20 @@ df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df
 print(df_quadTrio)        
 
 # look on tradingview to see why all the shorts made it
+
+
+df_quadTrio = df_quadTrio.replace([0], 1)
+# df_quadTrio['quadTrioPnl_L'] = df_quadTrio['quadTrioPnl_L'].replace([0], 1)
+
+sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
+print(df_quadTrio)        
+print(sumsum)
+#                  quadTrioCount_W  quadTrioCount_L  quadTrioPnl_W  quadTrioPnl_L  quadTrioPnl_WL
+# stratToUse
+# quad_long_gggg                29             11.0      20.710410     -25.932595       -5.222185
+# quad_long_rggg                13              1.0      17.516926       1.000000       17.516926
+# quad_short_rrrr               40             40.0      39.060758    -121.712065      -82.651307
+# trio_long_ggg                 36              2.0      35.020668      -7.505425       27.515243
+# trio_long_rgg                 20              9.0      23.666796     -74.240039      -50.573243
+# trio_short_grr                32             20.0      30.252973     -53.021519      -22.768546
+# trio_short_rrr                78             78.0      95.075609    -173.700664      -78.625055
