@@ -24,7 +24,7 @@ def fn_displayTemplate_winLossSum(windowName, n_1=7):
 
 @app.route('/quad/<windowName>/<n_1>')
 def fn_displayTemplate_quadTrioPnl(windowName, n_1=7):
-    dict_quadTrioPnl = fns.fn_quad_trio_pnl(windowName, n_1)
+    dict_quadTrioPnl = fns.fn_quadTrioPnl(windowName, n_1)
     # first confirm fns work out of here, then come back and do this one
     return render_template('quad_trio_pnl.html', dict_quadTrioPnl=dict_quadTrioPnl)
 

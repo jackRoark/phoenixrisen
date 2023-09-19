@@ -186,7 +186,7 @@ def fn_quadTrioPnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
-def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt=0 ,tl=-6, wl=2):
+def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, ttGTE=0, ttE=0, tl=-6, wl=2, stratGroup=0, coinCountGTE=0):
     
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
@@ -195,23 +195,38 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
 
     str_winrate_GTE = str(wr)
     str_return_GTE  = str(rt)
-    str_pf_GTE      = str(pf)
+    str_pf_GTE      = str(pf)    
     str_TP_GTE      = str(tp)
     str_SL_LTE      = str(sl)
-    str_tt_GTE      = str(tt)
+    str_tt_GTE      = str(ttGTE)
+    str_tt_E        = str(ttE)
     str_tl_GTE      = str(tl)
-
+    str_coinCount_GTE = str(coinCountGTE)
+    
     if wl == 1:
         str_winnersOrLosers = 'WHERE pnl_716 > 0' # winners
     elif wl == 0:
         str_winnersOrLosers = 'WHERE pnl_716 < 0' # losers
     elif wl == 2:
-        str_winnersOrLosers = '                 ' # both
+        str_winnersOrLosers = '--wl is both'
     else:
         str_winnersOrLosers = 'error 230913_1694' # error
-        
+    
+    if ttE != 0:        
+        str_tt_E = f'AND "Total Trades" = {ttE}'
+    else:
+        str_tt_E = '--tt is any or see tt_GTE'
 
-    exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
+    if stratGroup != 0:
+        str_stratGroup = f'AND tbaps."sn_stratToUse" = \'{stratGroup}\''
+    else:
+        str_stratGroup = '--both'
+        
+    if coinCountGTE == 0:
+        exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
+    else:
+        exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsMostPrevalentCoins.pgsql').read())
+
 
     # print(sql_paramsWinnersVsLosers)
 
@@ -219,7 +234,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     cursor = fn_connectionCursor()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, tt={tt} ,tl={tl}, wl={wl}''')  
+    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE} ,tl={tl}, wl={wl}, stratGroup={stratGroup}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 

@@ -62,25 +62,22 @@ ORDER BY
 
 )
     SELECT 
+        *
         -- coin,    
-        stratToUse
-        ,
-        COUNT(*)
-        -- pnl_716
+        -- stratToUse
+        -- ,
+        -- COUNT(*)
         -- , 
         -- COUNT(coin) AS numOcc,
         -- COUNT(stratToUse) AS numOccs
-        -- , 
-        -- SUM(pnl_716) / COUNT(TP) AS pnl_per
     FROM
         cte_strat_9
     -- WHERE
-    --     pnl_716 < 0
         -- AND TP >= 3 
         -- AND SL <= 6
         -- AND tt >=11
-    GROUP BY
-        -- coin, 
-        stratToUse
+    -- GROUP BY
+    --     -- coin, 
+    --     stratToUse
 
         -- try excluding nulls just to confirm

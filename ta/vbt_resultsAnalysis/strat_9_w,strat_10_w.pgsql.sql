@@ -91,7 +91,7 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 4) = 'quad' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 9) = 'quad_long' 
         -- AND SUBSTRING(tbaps."sn_stratToUse" , 1, 10) = 'quad_short' 
-        AND tbaps."sn_stratToUse" = 'quad_long_gggg'
+        -- AND tbaps."sn_stratToUse" = 'quad_long_gggg'
     -- ORDER BY
     --     -- substring(tb_628.strat from ' ''(.+)USDT') 
     --     pnl_716 DESC
@@ -100,19 +100,20 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
 -- ,
 
 -- cte_strat_9_b AS(
---     SELECT 
---         strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
---     FROM
---         cte_strat_9
---     WHERE
---         1=1 
---         -- AND pnl_716 IS NOT NULL
---         -- AND TP >= 3 
---         -- AND SL <= 6
---         -- AND tt >=11
---     ORDER BY    
---         pnl_716 DESC
--- ),
+    SELECT 
+        strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
+    FROM
+        cte_strat_9
+    WHERE
+        1=1 
+        -- AND pnl_716 IS NOT NULL
+        -- AND TP >= 3 
+        -- AND SL <= 6
+        -- AND tt >=11
+    ORDER BY    
+        pnl_716 DESC
+-- )
+-- ,
 
 -- cte_strat_9_c AS (
 --     SELECT 
@@ -156,26 +157,26 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
     -- fuck this shit, use fn_get4tableNames() over at phoenixRisen_pqSQL_flask.code-workspace
 
 
-    SELECT 
-        -- coin,    
-        stratToUse
-        ,
-        -- SUM(pnl_716) AS sum_pnl,
-        COUNT(*)
-        -- pnl_716
-        -- , 
-        -- COUNT(coin) AS numOcc,
-        -- COUNT(stratToUse) AS numOccs
-        -- , 
-        -- SUM(pnl_716) / COUNT(TP) AS pnl_per
-        -- ,pnl_716
-    FROM
-        cte_strat_9
-    -- WHERE
-    --     pnl_716 < 0
-        -- AND TP >= 3 
-        -- AND SL <= 6
-        -- AND tt >=11
-    GROUP BY
-        -- coin, 
-        stratToUse    
+    -- SELECT 
+    --     -- coin,    
+    --     stratToUse
+    --     ,
+    --     -- SUM(pnl_716) AS sum_pnl,
+    --     COUNT(*)
+    --     -- pnl_716
+    --     -- , 
+    --     -- COUNT(coin) AS numOcc,
+    --     -- COUNT(stratToUse) AS numOccs
+    --     -- , 
+    --     -- SUM(pnl_716) / COUNT(TP) AS pnl_per
+    --     -- ,pnl_716
+    -- FROM
+    --     cte_strat_9
+    -- -- WHERE
+    -- --     pnl_716 < 0
+    --     -- AND TP >= 3 
+    --     -- AND SL <= 6
+    --     -- AND tt >=11
+    -- GROUP BY
+    --     -- coin, 
+    --     stratToUse    
