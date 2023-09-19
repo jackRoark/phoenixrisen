@@ -199,10 +199,11 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     str_TP_GTE      = str(tp)
     str_SL_LTE      = str(sl)
     str_tt_GTE      = str(ttGTE)
-    str_tt_E        = str(ttE)
+    # str_tt_E        = str(ttE) see below
     str_tl_GTE      = str(tl)
     str_coinCount_GTE = str(coinCountGTE)
     
+    # return winners, losers or both; default is both---------------------------
     if wl == 1:
         str_winnersOrLosers = 'WHERE pnl_716 > 0' # winners
     elif wl == 0:
@@ -211,17 +212,27 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
         str_winnersOrLosers = '--wl is both'
     else:
         str_winnersOrLosers = 'error 230913_1694' # error
-    
-    if ttE != 0:        
-        str_tt_E = f'AND "Total Trades" = {ttE}'
-    else:
+   
+    # define a SINGLE tt OR list------------------------------------------------
+    if ttE == 0:        
         str_tt_E = '--tt is any or see tt_GTE'
+    elif isinstance(ttE, int):
+        str_tt_E = f'AND "Total Trades" = {ttE}'
+    elif isinstance(ttE, list):
+        str_tt_E = ''
+        for i, tt in enumerate(ttE):
+            if i != 0:
+                str_tt_E = str_tt_E + 'OR'
+            str_tt_E = str_tt_E + f' "Total Trades" = {tt} '
+            # print(str_tt_E)
+        str_tt_E = f'AND ({str_tt_E})'
 
+    # filter by stratGroup; default is not to-----------------------------------
     if stratGroup != 0:
         str_stratGroup = f'AND tbaps."sn_stratToUse" = \'{stratGroup}\''
     else:
         str_stratGroup = '--both'
-        
+    # only get top count coins and pnl_sum--------------------------------------       
     if coinCountGTE == 0:
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
     else:

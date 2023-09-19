@@ -24,8 +24,8 @@ import pandas as pd
 
 # without fn
 
-coinCountGTE = 0
-list_recordSet = fns.fn_paramsWinnersVsLosers('814', 5, coinCountGTE=coinCountGTE)
+coinCountGTE = 10
+list_recordSet = fns.fn_paramsWinnersVsLosers('814', 6, ttE=[9,11], coinCountGTE=coinCountGTE) # tp=3, sl=6, 
 # quit()
 # sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
 # df_queryResults = pd.read_sql_query(sql=text(sql_paramsWinnersVsLosers), con=engine.connect())
@@ -51,8 +51,8 @@ else:
 
 print(df_queryResults) 
 # asfd = df_queryResults.groupby(['stratToUse']).size()
-print(df_queryResults['pnl_sum'].sum()) 
+print('sumsum:::', df_queryResults['pnl_sum'].sum()) 
 
 # fuckit I'm using a dashboard for this shit.
 
-# phoenixRisen\ta\vbt_resultsAnalysis\dashboards\dash_params.py
+# phoenixRisen\ta\vbt_resultsAnalysis\dashboards\dash_params.pyd
