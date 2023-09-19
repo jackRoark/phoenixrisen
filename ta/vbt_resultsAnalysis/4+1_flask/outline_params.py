@@ -23,11 +23,14 @@ import pandas as pd
 # graph it
 
 # without fn
-list_recordSet = fns.fn_paramsWinnersVsLosers('814', 5)
-# sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
 
+coinCountGTE = 0
+list_recordSet = fns.fn_paramsWinnersVsLosers('814', 5, coinCountGTE=coinCountGTE)
+# quit()
+# sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
 # df_queryResults = pd.read_sql_query(sql=text(sql_paramsWinnersVsLosers), con=engine.connect())
-df_queryResults = pd.DataFrame(list_recordSet, columns = ['stratName',
+if coinCountGTE == 0:
+    df_queryResults = pd.DataFrame(list_recordSet, columns = ['stratName',
                                                                 'pnl_sum',
                                                                 'coin',
                                                                 'stratToUse',
@@ -38,9 +41,17 @@ df_queryResults = pd.DataFrame(list_recordSet, columns = ['stratName',
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
+else:
+    df_queryResults = pd.DataFrame(list_recordSet, columns = [
+                                                                'coin',
+                                                                'pnl_sum',
+                                                                'count_strat_each',
+                                                                'sumsum_pnl'
+                                                                ]) 
+
 print(df_queryResults) 
-asfd = df_queryResults.groupby(['stratToUse']).size()
-print(asfd) 
+# asfd = df_queryResults.groupby(['stratToUse']).size()
+print(df_queryResults['pnl_sum'].sum()) 
 
 # fuckit I'm using a dashboard for this shit.
 
