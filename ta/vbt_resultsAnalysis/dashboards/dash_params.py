@@ -12,8 +12,8 @@ from plotly.subplots import make_subplots
 if 'ss_showGraph_col1' not in st.session_state: st.session_state.ss_showGraph_col1     = False
 if 'ss_showGraph_col2' not in st.session_state: st.session_state.ss_showGraph_col2     = False
 if 'ss_showGraph_col3' not in st.session_state: st.session_state.ss_showGraph_col3     = False
-if 'ss_fig1u_col1' not in st.session_state: st.session_state.ss_fig1u_col1 = False
-if 'ss_fig1u_col2' not in st.session_state: st.session_state.ss_fig1u_col2 = False
+if 'ss_fig1u_col1' not in st.session_state: st.session_state.ss_fig1u_col1 = 'noFigAssignedYet'
+if 'ss_fig1u_col2' not in st.session_state: st.session_state.ss_fig1u_col2 = 'noFigAssignedYet'
 if 'ss_fig1u_col3' not in st.session_state: st.session_state.ss_fig1u_col3 = False
 if 'ss_fig1_col1' not in st.session_state: st.session_state.ss_fig1_col1 = False
 if 'ss_fig1_col2' not in st.session_state: st.session_state.ss_fig1_col2 = False
@@ -27,6 +27,12 @@ if 'ss_fig3_col3' not in st.session_state: st.session_state.ss_fig3_col3 = False
 if 'ss_fig4_col1' not in st.session_state: st.session_state.ss_fig4_col1 = False
 if 'ss_fig4_col2' not in st.session_state: st.session_state.ss_fig4_col2 = False
 if 'ss_fig4_col3' not in st.session_state: st.session_state.ss_fig4_col3 = False
+
+if 'ss_df_coinCount_col1' not in st.session_state: st.session_state.ss_df_coinCount_col1 = 'waitingOnDf'
+
+if 'ss_windowName_col1'   not in st.session_state: st.session_state.ss_windowName_col1   = 'waitingOn_windowName'
+if 'ss_n_1_col1'          not in st.session_state: st.session_state.ss_n_1_col1          = 'waitingOn_n_1'
+if 'ss_coinCountGTE_col1' not in st.session_state: st.session_state.ss_coinCountGTE_col1 = 'waitingOn_coinCountGTE'
 
 def showCharts(whichOne, whichColumn, windowName, n_1):
     list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
@@ -310,15 +316,19 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
 
 #endregion
 
-    # in order to write "plotly_chart(fig)" below here, before this funciton is 
-    # called, let it be a session var first, so that it exists
+    # in order to write "plotly_chart(fig)" further below here (# graph columns...), 
+    # before this funciton is called, let it be a session var first, with a dummy 
+    # value, so that it exists, then replace the dummy with the fig:
     if whichColumn == '1':
-        st.session_state.ss_showGraph_col1 = True
         st.session_state.ss_fig1u_col1 = fig1u        
         st.session_state.ss_fig1_col1 = fig1
         st.session_state.ss_fig2_col1 = fig2        
         st.session_state.ss_fig3_col1 = fig3
         st.session_state.ss_fig4_col1 = fig4
+        st.session_state.ss_windowName_col1   = windowName
+        st.session_state.ss_n_1_col1          = n_1
+        # st.session_state.ss_coinCountGTE_col1 = coinCountGTE
+        st.session_state.ss_showGraph_col1 = True
     elif whichColumn == '2':
         st.session_state.ss_showGraph_col2 = True
         st.session_state.ss_fig1u_col2 = fig1u        
@@ -334,7 +344,26 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         st.session_state.ss_fig3_col3 = fig3
         st.session_state.ss_fig4_col3 = fig4
 
-# button columns
+
+
+
+
+def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0):
+    list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=coinCountGTE)
+    df_coinCount = pd.DataFrame(list_recordSetBothhhh, columns = [
+                                                                'coin',
+                                                                'pnl_sum',
+                                                                'coinCount'
+                                                                ]) 
+    st.session_state.ss_df_coinCount_col1 = df_coinCount
+    
+    sumsum_coinCount_int = df_coinCount['pnl_sum'].sum()
+    st.session_state.ss_df_coinCount_col1 = sumsum_coinCount_int
+
+
+
+
+# button columns -- st.button
 col1, col2, col3 = st.columns(3)
 with col1:
     # tt
@@ -351,16 +380,28 @@ with col3:
     st.button(label='814,6', on_click=showCharts, args=('whichOne', '3', '814', '6'), key='814_6_col3')
 
 
-# graph columns
+# graph columns -- st.plotly_chart(), st.number_input(), st.dataframe()
 col1, col2, col3 = st.columns(3)
 with col1:
+    st.session_state.ss_showGraph_col1
     if st.session_state.ss_showGraph_col1:
         st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)        
         st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col1, use_container_width=True)
+        numberInput_coingCountMin = st.number_input("label_coinCount", key="key_coinCount", 
+                                                    value=11, 
+                                                    min_value=None, max_value=None, step=None, 
+                                                    label_visibility="visible", 
+                                                    on_change=None)
+        st.session_state.ss_windowName_col1
+        st.session_state.ss_n_1_col1
+        numberInput_coingCountMin                                                    
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, coinCountGTE=numberInput_coingCountMin)
+        st.session_state.ss_df_coinCount_col1
 with col2:
+
     if st.session_state.ss_showGraph_col2:
         st.plotly_chart(st.session_state.ss_fig1u_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)        
@@ -374,3 +415,5 @@ with col3:
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col3, use_container_width=True)
+        # st.number_input()
+        # st.dataframe()
