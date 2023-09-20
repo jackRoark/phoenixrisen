@@ -24,7 +24,7 @@ import pandas as pd
 
 # without fn
 
-coinCountGTE = 10
+coinCountGTE = 0
 list_recordSet = fns.fn_paramsWinnersVsLosers('814', 6, ttE=[9,11], coinCountGTE=coinCountGTE) # tp=3, sl=6, 
 # quit()
 # sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
@@ -48,10 +48,13 @@ else:
                                                                 'count_strat_each',
                                                                 'sumsum_pnl'
                                                                 ]) 
+    # see scratch_dataframes3_coinCount.py
 
 print(df_queryResults) 
 # asfd = df_queryResults.groupby(['stratToUse']).size()
-print('sumsum:::', df_queryResults['pnl_sum'].sum()) 
+sumsum = df_queryResults['pnl_sum'].sum()
+print('sumsum:::', f'{"$" if sumsum > 0 else "-$"}{abs(sumsum):,.3f}') 
+
 
 # fuckit I'm using a dashboard for this shit.
 
