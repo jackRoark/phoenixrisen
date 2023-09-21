@@ -371,43 +371,56 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0):
                                                                 'coinCount',
                                                                 'pnl_sum'
                                                                 ]) 
+    st.write('sumsum:', df_coinCountMitPnl['pnl_sum'].sum(), '___sumCoinCounts:', 
+                        df_coinCountMitPnl['coinCount'].sum(), '___shape', df_coinCountMitPnl.shape)
+    
+    df_coinCountMitPnl
 
-    # ...then this one with coinCountGTE=0 to get all, but then after apply filter
+    # ...then (3 steps )this one with coinCountGTE=0 to get all, but then after apply filter
     # to just get with prevalent coins and these ttEs
     list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=0)
     # 1/3 get all---------------------------------------------------------------
     df_coinCountAll = pd.DataFrame(list_coinCountsAll, columns = [
                                                                 'stratName',
+                                                                'pnl_sum',
                                                                 'coin',
                                                                 'stratToUse',
                                                                 'TP',
                                                                 'SL',
-                                                                'pnl_sum',
                                                                 'wr',
                                                                 'rt',
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
-    # 2/3 get ones you want-----------------------------------------------------
 
-    # 3/3 filter to just get prevalent coins------------------------------------
-    # list_coinCountsAll.query
+    # 2/3 get only columns you want---------------------------------------------
+    df_coinCountAll_just = df_coinCountAll[['stratToUse', 'coin', 'TP', 'SL', 'pnl_sum', 'tt', 'wr', 'rt', 'tl']].copy()
+    st.write('rows of all:::', df_coinCountAll_just.shape, '____sumsum', df_coinCountAll_just['pnl_sum'].sum())
+    df_coinCountAll_just
 
-    # # st.session_state.ss_df_coinCountMitPnl_col1 = df_coinCountMitPnl    
-    # # st.session_state.ss_df_coinCountAll_col1    = df_coinCountAll    
-    # # # print(st.session_state.ss_df_coinCountAll_col1)
-    # # sumsum_coinCount_int = df_coinCountMitPnl['pnl_sum'].sum()
+    # 3/3 filter to just get ones with prevalent coins--------------------------
+    # list_coinCountsAll.query 
+    # the coins to filter by: 
+    # st.write("df_coinCountMitPnl['coin']", df_coinCountMitPnl['coin'])
+    # st.write("df_coinCountMitPnl['coin'].tolist()", df_coinCountMitPnl['coin'].tolist())
+    list_prevalentCoins = df_coinCountMitPnl['coin'].tolist()
+    # df                  .loc[df                   ['column_name'].isin(some_values)]
+    df_coinCountAll_just.loc[df_coinCountAll_just['coin'].isin(list_prevalentCoins)]
+    # df_coinCountAll_just = df_coinCountAll_just in df_coinCountMitPnl['coin']
+    st.write('rows of all:::', df_coinCountAll_just.shape, '____sumsum', df_coinCountAll_just['pnl_sum'].sum())
+
     # # st.session_state.ss_coinCountSumsum_col1 = sumsum_coinCount_int
     # # # print(df_coinCountMitPnl['coin'])
     # # # return df_coinCountMitPnl['coin']
     # # st.session_state.ss_coinCountSumsum_col1
     # # st.session_state.ss_df_coinCountMitPnl_col1
     # # # print(type(st.session_state.ss_df_coinCountAll_col1))
+    # sumsum--------------------------------------------------------------------
+    # df_coinCountMitPnl['pnl_sum'].sum()
+    # coinCount-----------------------------------------------------------------
     # df_coinCountMitPnl
-    # df_coinCountAll
-    st.table(df_coinCountAll)
+    # all of prevalent coins only-----------------------------------------------
 
-convert all pf to str
 
 
 
@@ -433,7 +446,7 @@ col1, col2, col3 = st.columns(3)
 with col1:
     st.session_state.ss_showGraph_col1
     if st.session_state.ss_showGraph_col1:
-        st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
+        # st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
         # st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)        
         # st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
         # st.plotly_chart(st.session_state.ss_fig3_col1, use_container_width=True)
@@ -457,10 +470,13 @@ with col1:
                                                         min_value=0, max_value=None, step=1, 
                                                         label_visibility="visible", 
                                                         on_change=None)
+
         list_ttE = [selectbox_ttE1, numberInput_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
         fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, 
                                     ttE=list_ttE, coinCountGTE=numberInput_coinCountMin)
+
+
 with col2:
 
     if st.session_state.ss_showGraph_col2:

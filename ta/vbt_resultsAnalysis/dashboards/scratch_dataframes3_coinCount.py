@@ -50,7 +50,7 @@ else:
     df_queryResults.rename(columns={'count_strat_each': 'count'}, inplace=True)
     print(df_queryResults)
     df_just3coinCount = df_queryResults[['coin', 'coinCount', 'pnl_sum']].copy()
-    sumsum_int = df_just3coinCount['pnl_sum'].sum()
+    sumsum_int = df_just3coinCount['pnl_sum'].sum() # sum it while it's an int
     df_just3coinCount['pnl_sum'] = df_just3coinCount['pnl_sum'].apply('{:.2f}'.format)
-    print(df_just3coinCount)
-    print('sumsum:::', f'{"$" if sumsum_int > 0 else "-$"}{abs(sumsum_int):,.3f}') 
+    print(df_just3coinCount) #now it's a str
+    print('sumsum:::', f'{"$" if sumsum_int > 0 else "-$"}{abs(sumsum_int):,.3f}') #do this while it's an int
