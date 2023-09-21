@@ -11,22 +11,35 @@ import pandas as pd
 windowName = '725'
 n_1          = '6'
 coinCountGTE = 10
-list_ttEs = [9,11]
-list_ttEs = 0
-list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=list_ttEs, coinCountGTE=coinCountGTE) # tp=3, sl=6, 
+list_ttE = [0,0]
+
+if list_ttE[0] == 0 and list_ttE[1] == 0:
+    ttE = 0
+else:
+    ttE = list_ttE
+list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=coinCountGTE) # tp=3, sl=6, 
+# going to get them all, but filter out later
+list_coinCountAllSome = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=0) # tp=3, sl=6, 
 
 if coinCountGTE == 0:
-    df_queryResults = pd.DataFrame(list_recordSetBothhhh, columns = ['stratName',
+    df_queryResults = pd.DataFrame(list_recordSetBothhhh, columns = [
+                                                                'stratName',
                                                                 'pnl_sum',
                                                                 'coin',
                                                                 'stratToUse',
-                                                                'TP',
+                                                                # 'TP',
                                                                 'SL',
                                                                 'wr',
                                                                 'rt',
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
+    # first make new df with only ones I need and not pf which is crashin it-----------------------------------
+    df_coinCountAllSome = df_queryResults[['coin', 'coinCount', 'pnl_sum']].copy()
+    print(df_queryResults)
+    # then get only coins from most prevalent
+    sumsum_int = df_queryResults['pnl_sum'].sum()
+    print('sumsum:::', f'{"$" if sumsum_int > 0 else "-$"}{abs(sumsum_int):,.3f}') 
 else:
     df_queryResults = pd.DataFrame(list_recordSetBothhhh, columns = [
                                                                 'coin',
@@ -41,4 +54,3 @@ else:
     df_just3coinCount['pnl_sum'] = df_just3coinCount['pnl_sum'].apply('{:.2f}'.format)
     print(df_just3coinCount)
     print('sumsum:::', f'{"$" if sumsum_int > 0 else "-$"}{abs(sumsum_int):,.3f}') 
-    quit()

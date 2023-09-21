@@ -41,3 +41,7 @@ with col1:
         # (with dataframes, booleans, strings, anything that's had something 
         # assigned to it I guess)
 
+    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", value=68   , 
+                                        min_value=0, max_value=100, step=5, 
+                                        label_visibility="collapsed", 
+                                        on_change=enableTTslider)

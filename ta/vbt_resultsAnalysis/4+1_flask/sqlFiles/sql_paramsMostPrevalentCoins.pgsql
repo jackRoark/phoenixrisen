@@ -64,7 +64,6 @@ sql_paramsWinnersVsLosers = """
         AND  tbaps."sn_atrMultiplierSL" <= """ + str_SL_LTE      + """--default=7 (when on)DEP
         AND "Total Trades"              >= """ + str_tt_GTE      + """
         AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
-        AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
         """ + str_tt_E + """ 
         """ + str_stratGroup + """ 
     )
@@ -72,8 +71,8 @@ sql_paramsWinnersVsLosers = """
     -- cte_strat_9_b AS(
         SELECT 
             coin,
-            SUM(pnl_716) AS sum_pnl,
-            COUNT(coin) as count_strat_each
+            COUNT(coin) as count_strat_each,
+            SUM(pnl_716) AS sum_pnl
         FROM
             cte_strat_9
         GROUP BY

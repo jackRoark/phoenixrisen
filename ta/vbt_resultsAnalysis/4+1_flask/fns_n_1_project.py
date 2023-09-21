@@ -213,8 +213,8 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     else:
         str_winnersOrLosers = 'error 230913_1694' # error
    
-    # define a SINGLE tt OR list------------------------------------------------
-    if ttE == 0:        
+    # define a SINGLE tt OR list------------------------------------------------ now I think it should always be a list, even with one only
+    if ttE == 0 or len(ttE) == 0:        
         str_tt_E = '--tt is any or see tt_GTE'
     elif isinstance(ttE, int):
         str_tt_E = f'AND "Total Trades" = {ttE}'
@@ -232,7 +232,9 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
         str_stratGroup = f'AND tbaps."sn_stratToUse" = \'{stratGroup}\''
     else:
         str_stratGroup = '--both'
+    
     # only get top count coins and pnl_sum--------------------------------------       
+    # 0 means we don't do coinCount, we can use 1 to mean we do coinCount, but with all coins
     if coinCountGTE == 0:
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
     else:
@@ -245,7 +247,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     cursor = fn_connectionCursor()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE} ,tl={tl}, wl={wl}, stratGroup={stratGroup}''')  
+    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, tl={tl}, wl={wl}, stratGroup={stratGroup}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 
