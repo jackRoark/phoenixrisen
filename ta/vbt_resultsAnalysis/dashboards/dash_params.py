@@ -364,19 +364,16 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0):
     if ttE[0] == 0 and ttE[1] == 0:
         ttE = 0
 
-    # get both, first this one for coinCount...
+    # (a) get both, first this one for coinCount...
     list_coinCountsMitPnl = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=coinCountGTE)
     df_coinCountMitPnl = pd.DataFrame(list_coinCountsMitPnl, columns = [
                                                                 'coin',
                                                                 'coinCount',
                                                                 'pnl_sum'
                                                                 ]) 
-    st.write('sumsum:', df_coinCountMitPnl['pnl_sum'].sum(), '___sumCoinCounts:', 
-                        df_coinCountMitPnl['coinCount'].sum(), '___shape', df_coinCountMitPnl.shape)
-    
-    df_coinCountMitPnl
+    sumsum = f"{df_coinCountMitPnl['pnl_sum'].sum():.2f}"                                                        
 
-    # ...then (3 steps )this one with coinCountGTE=0 to get all, but then after apply filter
+    # ...then (3 steps) this one with coinCountGTE=0 to get all, but then after apply filter
     # to just get with prevalent coins and these ttEs
     list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=0)
     # 1/3 get all---------------------------------------------------------------
@@ -395,33 +392,20 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0):
 
     # 2/3 get only columns you want---------------------------------------------
     df_coinCountAll_just = df_coinCountAll[['stratToUse', 'coin', 'TP', 'SL', 'pnl_sum', 'tt', 'wr', 'rt', 'tl']].copy()
-    st.write('rows of all:::', df_coinCountAll_just.shape, '____sumsum', df_coinCountAll_just['pnl_sum'].sum())
-    df_coinCountAll_just
 
-    # 3/3 filter to just get ones with prevalent coins--------------------------
-    # list_coinCountsAll.query 
-    # the coins to filter by: 
-    # st.write("df_coinCountMitPnl['coin']", df_coinCountMitPnl['coin'])
-    # st.write("df_coinCountMitPnl['coin'].tolist()", df_coinCountMitPnl['coin'].tolist())
-    list_prevalentCoins = df_coinCountMitPnl['coin'].tolist()
-    # df                  .loc[df                   ['column_name'].isin(some_values)]
-    df_coinCountAll_just.loc[df_coinCountAll_just['coin'].isin(list_prevalentCoins)]
+    # (b) 3/3 filter to just get ones with prevalent coins, SO 17071871-------------
+    df_coinCount_justPrevalent = df_coinCountAll_just.loc[df_coinCountAll_just['coin'].isin(df_coinCountMitPnl['coin'])]
     # df_coinCountAll_just = df_coinCountAll_just in df_coinCountMitPnl['coin']
-    st.write('rows of all:::', df_coinCountAll_just.shape, '____sumsum', df_coinCountAll_just['pnl_sum'].sum())
-
-    # # st.session_state.ss_coinCountSumsum_col1 = sumsum_coinCount_int
-    # # # print(df_coinCountMitPnl['coin'])
-    # # # return df_coinCountMitPnl['coin']
-    # # st.session_state.ss_coinCountSumsum_col1
-    # # st.session_state.ss_df_coinCountMitPnl_col1
-    # # # print(type(st.session_state.ss_df_coinCountAll_col1))
-    # sumsum--------------------------------------------------------------------
-    # df_coinCountMitPnl['pnl_sum'].sum()
-    # coinCount-----------------------------------------------------------------
-    # df_coinCountMitPnl
-    # all of prevalent coins only-----------------------------------------------
-
-
+    
+    # (a) 
+    st.write('sumsum:', df_coinCountMitPnl['pnl_sum'].sum(), '_sumCoinCounts:', df_coinCountMitPnl['coinCount'].sum(), '_shape', df_coinCountMitPnl.shape)
+    df_coinCountMitPnl
+    # (b) 3/3
+    st.write('idividual trades for above', df_coinCount_justPrevalent.shape, '_sumsum', df_coinCount_justPrevalent['pnl_sum'].sum())
+    df_coinCount_justPrevalent
+    # 2/3
+    st.write('all coins', df_coinCountAll_just.shape, '_sumsum', df_coinCountAll_just['pnl_sum'].sum())
+    df_coinCountAll_just
 
 
 # button columns -- st.button
@@ -455,14 +439,10 @@ with col1:
         # 3 columns within this column for 3 horizontal inputs------------------
         col1_1, col1_2, col1_3 = st.columns(3)
         with col1_1:
-            numberInput_coinCountMin = st.number_input("coinCount min", key="key_coinCount", 
-                                                        value=1, 
-                                                        min_value=0, max_value=None, step=2, 
-                                                        label_visibility="visible", 
-                                                        on_change=None)
+            numberInput_coinCountMin = st.number_input("coinCount min", key="key_coinCount", value=1, 
+                                                        min_value=0, max_value=205, step=5)
         with col1_2:
-            selectbox_ttE1 = st.selectbox(label='tt 1', 
-                                            options=st.session_state.ss_list_xValues, index=0, on_change=None)#
+            selectbox_ttE1 = st.selectbox(label='tt 1', options=st.session_state.ss_list_xValues, index=0)
 
         with col1_3:
             numberInput_ttE2 = st.number_input("tt 2", key="key_ttE2", 

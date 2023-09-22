@@ -78,7 +78,7 @@ sql_paramsWinnersVsLosers = """
         GROUP BY
             coin
         HAVING
-            COUNT(coin) > """ + str_coinCount_GTE + """
+            COUNT(coin) >= """ + str_coinCount_GTE + """
         ORDER BY   
             count_strat_each DESC
     -- )
