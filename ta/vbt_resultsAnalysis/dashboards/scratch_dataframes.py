@@ -52,7 +52,8 @@ sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt
 sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
 sr_groupby_pnl_W_sum  = df_queryResultsWinners.groupby(by='tt')['pnl_sum'].sum().rename('pnl_W')
 sr_groupby_pnl_L_sum  = df_queryResultsLoserds.groupby(by='tt')['pnl_sum'].sum().rename('pnl_L')
-
+print(sr_groupby_tt_W_count)
+print(sr_groupby_pnl_L_sum)
 df_four = pd.concat([sr_groupby_tt_W_count,
                      sr_groupby_tt_L_count,
                      sr_groupby_tt_U_count,

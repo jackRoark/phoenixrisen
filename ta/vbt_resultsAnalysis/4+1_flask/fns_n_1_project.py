@@ -186,7 +186,7 @@ def fn_quadTrioPnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
-def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, ttGTE=0, ttE=0, tl=-6, wl=2, stratGroup=0, coinCountGTE=0):
+def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, ttGTE=0, ttE=0, tl=-6, wl=2, stratGroup=0, coinCountGTE=0, whichOne=74, whichColumn=32):
     
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
@@ -247,7 +247,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     cursor = fn_connectionCursor()
     cursor.execute(sql_paramsWinnersVsLosers)
     t1 = time.perf_counter()
-    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, tl={tl}, wl={wl}, stratGroup={stratGroup}''')  
+    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, tl={tl}, wl={wl}, stratGroup={stratGroup}, coinCountGTE={coinCountGTE} whichOne={whichOne}, whichColumn={whichColumn}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 

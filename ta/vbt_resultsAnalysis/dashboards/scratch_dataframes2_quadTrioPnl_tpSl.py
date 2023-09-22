@@ -50,6 +50,8 @@ sr_groupby_quadTrio_W_count = df_queryResultsWinners.groupby(['stratToUse']).siz
 sr_groupby_quadTrio_L_count = df_queryResultsLoserds.groupby(['stratToUse']).size().rename('quadTrioCount_L')
 sr_groupby_quadTrioPnl_W_sum  = df_queryResultsWinners.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_W')
 sr_groupby_quadTrioPnl_L_sum  = df_queryResultsLoserds.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_L')
+print(sr_groupby_quadTrio_W_count)
+print(sr_groupby_quadTrioPnl_W_sum)
 df_quadTrio = pd.concat([
                         sr_groupby_quadTrio_W_count ,
                         sr_groupby_quadTrio_L_count ,
@@ -59,7 +61,7 @@ df_quadTrio = pd.concat([
 # print(df_quadTrio)        
 df_quadTrio = df_quadTrio.fillna(0)                    
 df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
-# print(df_quadTrio)        
+print(df_quadTrio)        
 
 # 
 
@@ -88,4 +90,4 @@ sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
 #                         # ,
 #                         # axis=1
 #                         )
-print(df_queryResultsAllNull)
+# print(df_queryResultsAllNull)
