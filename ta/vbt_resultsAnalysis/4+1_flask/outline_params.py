@@ -25,7 +25,7 @@ import pandas as pd
 # without fn
 
 coinCountGTE = 0
-list_recordSet = fns.fn_paramsWinnersVsLosers('814', 6, ttE=[9,11], coinCountGTE=coinCountGTE) # tp=3, sl=6, 
+list_recordSet = fns.fn_paramsWinnersVsLosers('804', 6, tp=7, sl=5, coinCountGTE=coinCountGTE) #  ttE=[9,11], 
 # quit()
 # sql_paramsWinnersVsLosers= fns.fn_paramsWinnersVsLosers(windowName, n_1)
 # df_queryResults = pd.read_sql_query(sql=text(sql_paramsWinnersVsLosers), con=engine.connect())

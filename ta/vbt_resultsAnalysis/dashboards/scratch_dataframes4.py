@@ -6,8 +6,8 @@ import fns_n_1_project as fns
 import pandas as pd
 
 
-windowName = '804'
-n_1          = '7'
+windowName = '725'
+n_1          = '6'
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
 list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)
@@ -73,6 +73,8 @@ df_tpsl = pd.concat([
 df_tpsl = df_tpsl.assign(df_tp_Wavg = df_tpsl.tp_Wsum / df_tpsl.tp_Wcount)
 df_tpsl = df_tpsl.assign(df_sl_Lavg = df_tpsl.sl_Lsum / df_tpsl.sl_Lcount)
 print(df_tpsl)
+grouped_multiple = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['size', 'sum', 'mean', 'min', 'max']})
+print(grouped_multiple)
 quit()
 
 df_quadTrio = df_quadTrio.fillna(0)                    
