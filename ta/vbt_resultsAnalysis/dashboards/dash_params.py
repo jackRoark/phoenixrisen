@@ -114,6 +114,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     df_five['tt_W'] = df_five['tt_W'].replace([0], 1)
     df_five['tt_L'] = df_five['tt_L'].replace([0], 1)
     df_five['tt_U'] = df_five['tt_U'].replace([0], 1)
+    sumsum_fiveWL_int = df_five.pnl_WL.sum()
+    sumsum_fiveWL = f'{"$" if sumsum_fiveWL_int >= 0 else "-$"}{abs(sumsum_fiveWL_int):,.3f}'   
 
     xValue_start = df_five.index.min()
     xValue_end   = df_five.index.max()
@@ -122,7 +124,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     for i in xValue_all:
         list_xValues.append(i)
     # for coinCount-------------------------------------------
-    list_xValuesMit0 = [0] + list_xValues    
+    list_xValuesMit0 = [0] + list_xValues        
     
     fig1u = go.Figure(
         data=[
@@ -135,7 +137,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ]
     )
     fig1u.update_layout(
-        title=f'tt KNOWN - {windowName}, {n_1}+1',
+        title=f'tt KNOWN --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='"Total Trades" (tt) per strat in this window',
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
@@ -166,7 +168,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ]
     )
     fig1.update_layout(
-        title=f'tt - {windowName}, {n_1}+1',
+        title=f'tt --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='"Total Trades" (tt) per strat in this window',
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
@@ -202,7 +204,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ]
     )
     fig2.update_layout(
-        title=f'pnl_sum: {df_five.pnl_WL.sum():.2f} --- {windowName}, {n_1}+1',
+        # title=f'pnl_sum: {df_five.pnl_WL.sum():.2f} --- {windowName}, {n_1}+1',
+        title=f'pnl_sum: <span style="color:yellow">{sumsum_fiveWL}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='"Total Trades" (tt) per strat in this window',
         yaxis_title="+/- pnl in each tt group",
         # legend_title=f'lt {windowName}', 
@@ -229,7 +232,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
     df_quadTrio = df_quadTrio.replace([0], 1)
     strat_count_sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
-    strat_pnl_sumsum   = df_quadTrio.quadTrioPnl_WL.sum()
+    strat_pnl_sumsum_int   = df_quadTrio.quadTrioPnl_WL.sum()
+    strat_pnl_sumsum = f'{"$" if strat_pnl_sumsum_int >= 0 else "-$"}{abs(strat_pnl_sumsum_int):,.3f}'   
     fig3 = go.Figure(
         data=[
             go.Bar(
@@ -285,7 +289,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # }
     )
     fig3.update_layout(
-        title=f'strat group count ({strat_count_sumsum:.0f})  --- {windowName}, {n_1}+1',
+        # title=f'strat group count <span style="color:violet">{strat_count_sumsum:.0f}</span>  --- {windowName}, {n_1}+1',
+        title=f'strat group count <span style="color:violet">{strat_count_sumsum:,.0f}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='',
         yaxis_title="strat COUNT quad/trio",
         # legend_title=f'lt {windowName}', 
@@ -334,7 +339,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ],
     )
     fig4.update_layout(
-        title=f'strat group pnl_sum (${strat_pnl_sumsum:.2f}) --- {windowName}, {n_1}+1',
+        title=f'strat group pnl_sum <span style="color:yellow">{strat_pnl_sumsum}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='',
         yaxis_title="strat pnl_sum",
     )
@@ -390,7 +395,9 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
                                                                 'coinCount',
                                                                 'pnl_sum'
                                                                 ]) 
-    sumsum = f"{df_coinCountMitPnl['pnl_sum'].sum():.2f}"                                                        
+    # sumsum = f"{df_coinCountMitPnl['pnl_sum'].sum():.3f}"    
+    sumsum_int = df_coinCountMitPnl['pnl_sum'].sum()
+    sumsum = f'{"$" if sumsum_int >= 0 else "-$"}{abs(sumsum_int):,.3f}'                                          
 
     # ...then (3 steps) this one with coinCountGTE=0 to get all, but then after apply filter
     # to just get with prevalent coins and these ttEs
@@ -411,19 +418,22 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
 
     # 2/3 get only columns you want---------------------------------------------
     df_coinCountAll_just = df_coinCountAll[['stratToUse', 'coin', 'TP', 'SL', 'tt', 'pnl_sum', 'wr', 'rt', 'tl']].copy()
+    sumsum_allJust_int = df_coinCountAll_just['pnl_sum'].sum()
+    sumsum_allJust = f'{"$" if sumsum_allJust_int >= 0 else "-$"}{abs(sumsum_allJust_int):,.3f}'   
 
     # (b) 3/3 filter to just get ones with prevalent coins, SO 17071871-------------
     df_coinCount_justPrevalent = df_coinCountAll_just.loc[df_coinCountAll_just['coin'].isin(df_coinCountMitPnl['coin'])]
-    # df_coinCountAll_just = df_coinCountAll_just in df_coinCountMitPnl['coin']
+    sumsum_justPrevalent_int = df_coinCount_justPrevalent['pnl_sum'].sum()
+    sumsum_justPrevalent = f'{"$" if sumsum_justPrevalent_int > 0 else "-$"}{abs(sumsum_justPrevalent_int):,.3f}'   
     
     # (a) 
-    st.write('sumsum:', df_coinCountMitPnl['pnl_sum'].sum(), '_sumCoinCounts:', df_coinCountMitPnl['coinCount'].sum(), df_coinCountMitPnl.shape)
+    st.caption(f"sumsum: {':green' if sumsum_int > 0 else ':red'}[{sumsum}]  _sumCoinCounts: :green[{df_coinCountMitPnl['coinCount'].sum()}]")
     df_coinCountMitPnl
     # (b) 3/3
-    st.write('idividual trades for above', df_coinCount_justPrevalent.shape, df_coinCount_justPrevalent['pnl_sum'].sum())
+    st.caption(f"")
     df_coinCount_justPrevalent
     # 2/3
-    st.write('all coins for these tts', df_coinCountAll_just.shape, '_sumsum', df_coinCountAll_just['pnl_sum'].sum())
+    st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
     df_coinCountAll_just
 
 
@@ -455,6 +465,7 @@ with col1:
         st.plotly_chart(st.session_state.ss_fig4_col1, use_container_width=True)
 
         # 3 columns within this column for 3 horizontal inputs------------------
+        st.markdown(f':gray[Most Prevalent Coins, tt1/tt2 --- ]:orange[{st.session_state.ss_windowName_col1}], :blue[{st.session_state.ss_n_1_col1}+1]')
         col1_1, col1_2, col1_3 = st.columns(3)
         with col1_1:
             numberInput_col1_coinCountMin = st.number_input(label="coinCount min", key='"key_col1_coinCount"', value=1, min_value=0, max_value=205, step=9)
@@ -474,7 +485,8 @@ with col2:
         st.plotly_chart(st.session_state.ss_fig2_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col2, use_container_width=True)
-
+        
+        st.markdown(f':gray[Most Prevalent Coins, tt1/tt2 --- ]:orange[{st.session_state.ss_windowName_col2}], :blue[{st.session_state.ss_n_1_col2}+1]')
         # 3 columns within this column for 3 horizontal inputs------------------
         col2_1, col2_2, col2_3 = st.columns(3)
         with col2_1:
@@ -495,7 +507,8 @@ with col3:
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col3, use_container_width=True)
-
+        
+        st.markdown(f':gray[Most Prevalent Coins, tt1/tt2 --- ]:orange[{st.session_state.ss_windowName_col3}], :blue[{st.session_state.ss_n_1_col3}+1]')
         # 3 columns within this column for 3 horizontal inputs------------------
         col3_1, col3_2, col3_3 = st.columns(3)
         with col3_1:
