@@ -559,11 +559,23 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-# tableNameOhnePrefix   = "230625_230715_usdt_right" # ||||||||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230705_230725_usdt_right" # ||||||||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230715_230804_usdt_right" # ||||||||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230725_230814_usdt_right" # ||||||||||||||||||||||||||||||||
-tableNameOhnePrefix   = "230804_230824_usdt_right" # ||||||||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230516_230705_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230526_230715_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230605_230725_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230615_230804_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230625_230814_usdt"       # large |||||||||||||||||||||||||| done
+tableNameOhnePrefix   = "230705_230824_usdt"       # large ||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230715_230903_usdt"       # large ||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230725_230913_usdt"       # large |||||||||||||||||||||||||| F O R   L I V E 
+
+# tableNameOhnePrefix   = "230625_230715_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230705_230725_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230715_230804_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230725_230814_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230804_230824_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230814_230903_usdt_right" # small ||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230824_230913_usdt_right" # small ||||||||||||||||||||||||||
+# tableNameOhnePrefix   = "230903_230923_usdt_right" # small |||||||||||||||||||||||||| F O R   L I V E 
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
