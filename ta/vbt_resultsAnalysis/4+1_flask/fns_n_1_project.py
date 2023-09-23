@@ -257,7 +257,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     # return sql_paramsWinnersVsLosers
     # return df_queryResults
 
-def fn_windowsNames_from_tb_aps_list():
+def fn_windowsNames_from_tb_aps_list(str_col):
     exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_tb_aps_list.pgsql').read())
     cursor = fn_connectionCursor()
     cursor.execute(sql_tb_aps_list)
@@ -270,7 +270,7 @@ def fn_windowsNames_from_tb_aps_list():
     # create list of tuples
     for tb_aps in records__sql_tb_aps_list:        
         for n_1 in n_1s:
-            thisTuple = ('7432', '1', tb_aps[0][-8:-5], str(n_1))
+            thisTuple = ('7432', str_col, tb_aps[0][-8:-5], str(n_1))
             list_tb_aps.append(thisTuple)
     return list_tb_aps
 

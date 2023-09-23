@@ -430,26 +430,18 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
 # button columns -- st.button ====================================================================== buttons
 col1, col2, col3 = st.columns(3)
 with col1:
-    # for tb_aps in fns.fn_windowsNames_from_tb_aps_list():
-    list1 = [['7432', 'tttt', '501', '5'], ['7432', 'tttt', '501', '6'], ['7432', 'tttt', '501', '7'], ['7432', 'tttt', '501', '8'], ['7432', 'tttt', '501', '8']]
-    asdf= [x for x in fns.fn_windowsNames_from_tb_aps_list()]
-    # print(asdf)
-    # print(type(pd.DataFrame(asdf)))
-    # df = pd.DataFrame.from_records(asdf, columns=['one', 'one', 'window', 'n_1'])
-    # print(df)
-    SELECT_tb_aps_left = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list())
-    SELECT_tb_aps_left
-    
-    st.button(label="SELECT_tb_aps_left", on_click=showCharts, args=SELECT_tb_aps_left, key='asdfasd') 
+    selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'))
+    selectbox_windowN1_col1
+    st.button(label=str(selectbox_windowN1_col1), on_click=showCharts, args=selectbox_windowN1_col1, key='button_window_n1_col1') 
 with col2:
-    st.button(label='725,6', on_click=showCharts, args=('whichOne_button_col2_725', '2', '725', '6'), key='725_6_col2') 
-    st.button(label='804,6', on_click=showCharts, args=('whichOne_button_col2_804', '2', '804', '6'), key='804_6_col2')
-    st.button(label='814,6', on_click=showCharts, args=('whichOne_button_col2_814', '2', '814', '6'), key='814_6_col2')
+    selectbox_windowN1_col2 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('2'))
+    st.button(label=str(selectbox_windowN1_col2), on_click=showCharts, args=selectbox_windowN1_col2, key='button_window_n1_col2') 
 with col3:
-    st.button(label='725,6', on_click=showCharts, args=('whichOnebutton_col3_725', '3', '725', '6'), key='725_6_col3') 
-    st.button(label='804,6', on_click=showCharts, args=('whichOnebutton_col3_804', '3', '804', '6'), key='804_6_col3')
-    st.button(label='814,6', on_click=showCharts, args=('whichOnebutton_col3_814', '3', '814', '6'), key='814_6_col3')
+    selectbox_windowN1_col3 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('3'))
+    st.button(label=str(selectbox_windowN1_col3), on_click=showCharts, args=selectbox_windowN1_col3, key='button_window_n1_col3') 
 
+
+# graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================ graphs
 
 # graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================ graphs
 col1, col2, col3 = st.columns(3)
