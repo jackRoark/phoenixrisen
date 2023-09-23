@@ -257,11 +257,40 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     # return sql_paramsWinnersVsLosers
     # return df_queryResults
 
+def fn_windowsNames_from_tb_aps_list():
+    exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_tb_aps_list.pgsql').read())
+    cursor = fn_connectionCursor()
+    cursor.execute(sql_tb_aps_list)
+    
+    records__sql_tb_aps_list = cursor.fetchall()
+    list_tb_aps = []
+    n_1s = range(5, 9, 1)
+    thisTuple = ()
+
+    # create list of tuples
+    for tb_aps in records__sql_tb_aps_list:        
+        for n_1 in n_1s:
+            thisTuple = ('7432', '1', tb_aps[0][-8:-5], str(n_1))
+            list_tb_aps.append(thisTuple)
+    return list_tb_aps
 
 
-# # test the function
+   ## # create list of tuples
+   ## for tb_aps in records__sql_tb_aps_list:        
+   ##     for n_1 in n_1s:
+   ##         listnewItems = {'whichOne': 'tttt', 'whichColumn': '1', 'windowName':tb_aps[0][-8:-5], 'n_1': str(n_1)}
+   ##         list_tb_aps.append(listnewItems)
+   ## return list_tb_aps
+
+
+# test the function
 # import time
 # t0 = time.perf_counter()
-# print(fn_paramsWinnersVsLosers('804', '5'))
+# print(fn_windowsNames_from_tb_aps_list())
 # t1 = time.perf_counter()
 # print(t1-t0, "seconds")    
+
+# for tup in fn_windowsNames_from_tb_aps_list():
+#     print(tup)
+# asdf = (thisTuple[0] for thisTuple in fn_windowsNames_from_tb_aps_list() )
+# print(fn_windowsNames_from_tb_aps_list())

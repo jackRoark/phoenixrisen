@@ -6,19 +6,25 @@ SELECT table_name
  AND 
  (
  table_name LIKE '%tb_aps_%usdt'
+ AND
+ table_name NOT IN ('tb_aps_230201_230309_usdt', 'tb_aps_230302_230414_usdt', 'tb_aps_230401_230529_usdt',
+                    'tb_aps_230401_230614_usdt','tb_aps_230429_230618_usdt', 'tb_aps_230524_23624_usdt')
+AND
+table_name NOT LIKE 'tb_aps_230519_2307%_usdt'
+
 -- --  table_name LIKE '%_inSample'
 -- --  table_name LIKE '%_preLive%'
 
- OR
+--  OR
 --  table_name LIKE '%tb_ta_%usdt'
 --  table_name LIKE '%tb_ta_%usdt%'
 --  table_name LIKE '%_oos'
 --  OR
- table_name LIKE 'tb_temp%511%'
+--  table_name LIKE 'tb_temp%511%'
 --  table_name LIKE 'tb_aotp_%'
- OR
+--  OR
 --  table_name LIKE '%right%'
- table_name LIKE 'tb_ta_%_usdt_right'
+--  table_name LIKE 'tb_ta_%_usdt_right'
 --  table_name LIKE 'tb_temp_5_1%'
 --  table_name LIKE '%_1_628_maxlast%wins%'
 

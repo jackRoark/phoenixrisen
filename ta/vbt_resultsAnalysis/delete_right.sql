@@ -4,3 +4,4 @@
 
 SELECT * FROM tb_ta_230804_230824_usdt_right
 -- ORDER BY substring(strat from ' ''(.+)USDT') 
+

@@ -54,6 +54,8 @@ if 'ss_list_xValues_col3' not in st.session_state: st.session_state.ss_list_xVal
 
 
 def showCharts(whichOne, whichColumn, windowName, n_1):
+    # windowName = int(windowName)
+    # n_1 = int(n_1)
     print(f'showCharts!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!whichOne:::{whichOne}, whichColumn:::{whichColumn}, windowName:::{windowName}, n_1:::{n_1}')
     list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1, whichOne=whichOne, whichColumn=whichColumn)
     list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0, whichOne=whichOne, whichColumn=whichColumn)
@@ -428,10 +430,17 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
 # button columns -- st.button ====================================================================== buttons
 col1, col2, col3 = st.columns(3)
 with col1:
-    # tt
-    st.button(label='725,6', on_click=showCharts, args=('whichOne_button_col1_725', '1', '725', '6'), key='725_6_col1') 
-    st.button(label='804,6', on_click=showCharts, args=('whichOne_button_col1_804', '1', '804', '6'), key='804_6_col1')
-    st.button(label='814,6', on_click=showCharts, args=('whichOne_button_col1_814', '1', '814', '6'), key='814_6_col1')
+    # for tb_aps in fns.fn_windowsNames_from_tb_aps_list():
+    list1 = [['7432', 'tttt', '501', '5'], ['7432', 'tttt', '501', '6'], ['7432', 'tttt', '501', '7'], ['7432', 'tttt', '501', '8'], ['7432', 'tttt', '501', '8']]
+    asdf= [x for x in fns.fn_windowsNames_from_tb_aps_list()]
+    # print(asdf)
+    # print(type(pd.DataFrame(asdf)))
+    # df = pd.DataFrame.from_records(asdf, columns=['one', 'one', 'window', 'n_1'])
+    # print(df)
+    SELECT_tb_aps_left = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list())
+    SELECT_tb_aps_left
+    
+    st.button(label="SELECT_tb_aps_left", on_click=showCharts, args=SELECT_tb_aps_left, key='asdfasd') 
 with col2:
     st.button(label='725,6', on_click=showCharts, args=('whichOne_button_col2_725', '2', '725', '6'), key='725_6_col2') 
     st.button(label='804,6', on_click=showCharts, args=('whichOne_button_col2_804', '2', '804', '6'), key='804_6_col2')

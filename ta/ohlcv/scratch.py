@@ -1,22 +1,9 @@
-# list_ttEs = [0,0]
-# print(len(list_ttEs))
-# print(list_ttEs[0])
-# if list_ttEs[0] == 0 and list_ttEs[1] == 0:
-#     print('both are 0')
-# else:
-#     print('no')
+import pandas as pd
+data = [('7432', 'tttt', '501', '5'), ('7432', 'tttt', '501', '6'), ('7432', 'tttt', '501', '7'), ('7432', 'tttt', '501', '8'), ('7432', 'tttt', '511', '5'), ('7432', 'tttt', '511', '6'), ('7432', 'tttt', '511', '7'), ('7432', 'tttt', '511', '8'), ('7432', 'tttt', '610', '5'), ('7432', 'tttt', '610', '6'), ('7432', 'tttt', 
+'610', '7'), ('7432', 'tttt', '610', '8'), ('7432', 'tttt', '628', '5'), ('7432', 'tttt', '628', '6'), ('7432', 'tttt', '628', '7'), ('7432', 'tttt', '628', '8'), ('7432', 'tttt', '705', '5'), ('7432', 'tttt', '705', '6'), ('7432', 'tttt', '705', '7'), ('7432', 'tttt', '705', '8'), ('7432', 'tttt', '715', '5'), ('7432', 'tttt', '715', '6'), ('7432', 'tttt', '715', '7'), ('7432', 'tttt', '715', '8'), ('7432', 'tttt', '725', '5'), ('7432', 'tttt', '725', '6'), ('7432', 'tttt', '725', '7'), ('7432', 'tttt', '725', '8'), ('7432', 'tttt', '804', '5'), ('7432', 'tttt', '804', '6'), ('7432', 'tttt', '804', '7'), ('7432', 'tttt', '804', '8'), ('7432', 'tttt', '814', '5'), ('7432', 'tttt', '814', '6'), ('7432', 'tttt', '814', '7'), ('7432', 'tttt', '814', '8')]
+ 
+ 
+# create DataFrame using data
+df = pd.DataFrame.from_records(data)
+print([{'args': t} for t in data])
 
-ttE = [0,0]
-if ttE == 0 or len(ttE) == 0:        
-    str_tt_E = '--tt is any or see tt_GTE'
-elif isinstance(ttE, int):
-    str_tt_E = f'AND "Total Trades" = {ttE}'
-elif isinstance(ttE, list):
-    str_tt_E = ''
-    for i, tt in enumerate(ttE):
-        if i != 0:
-            str_tt_E = str_tt_E + 'OR'
-        str_tt_E = str_tt_E + f' "Total Trades" = {tt} '
-        # print(str_tt_E)
-    str_tt_E = f'AND ({str_tt_E})'    
-print(str_tt_E)
