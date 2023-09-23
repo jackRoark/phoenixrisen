@@ -15,7 +15,7 @@ SELECT
 FROM
     tb_ohlcv_phemex_usdt
 WHERE
-	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00')
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-05 00:00:00.00-00')
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00')
 AND
@@ -62,13 +62,13 @@ AND
                         FROM
                             tb_ohlcv_phemex_usdt
                         WHERE
-                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00') 
+                            in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-05 00:00:00.00-00') 
                         AND 
                             in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00') 
                         GROUP BY
                             vc_symbol    
                         HAVING
-                            MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-04 00:00:00.00-00')
+                            MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-07-05 00:00:00.00-00')
                             AND
                             MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2023-08-24 23:55:00.00-00')
                         )
