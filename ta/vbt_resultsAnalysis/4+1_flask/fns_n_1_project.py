@@ -36,6 +36,8 @@ def fn_get4tableNames(windowNumber, n_1):
         case '804': tb_ta_right = '814'
         case '814': tb_ta_right = '824'
         case '824': tb_ta_right = '903'
+        case '903': tb_ta_right = '913'
+        case '913': tb_ta_right = '913'
         case _:
             print("windowNumber:::", windowNumber, "The language doesn't matter, what matters is solving problems.")
     # get tb_ta`````````````````````````````````````````````````````````````````````
@@ -283,6 +285,7 @@ def fn_windowsNames_from_tb_aps_list(str_col):
 
 def fn_formatMoney(amount):
     amountFormatted = f'{"$" if amount > 0 else "-$"}{abs(amount):,.3f}'
+    return amountFormatted
 
 
 
@@ -291,9 +294,9 @@ def fn_formatMoney(amount):
 
 
 
-# test the function
+# # test the function
 # import time
 # t0 = time.perf_counter()
-# print(fn_windowsNames_from_tb_aps_list())
+# print(fn_formatMoney(12563.256585))
 # t1 = time.perf_counter()
 # print(t1-t0, "seconds")    

@@ -17,7 +17,7 @@ FROM
     -- tb_temp_6_1_501_maxlast_wins --(698 row(s) affected)
     -- tb_temp_6_1_705_maxlast_wins --(239 row(s) affected)
     -- tb_temp_6_1_715_maxlast_wins --(239 row(s) affected)
-    tb_temp_6_1_804_maxlast_wins --(xxxxxx row(s) affected)
+    tb_temp_8_1_824_maxlast_wins --(xxxxxx row(s) affected)
     -- tb_temp_6_1_814_maxlast_wins --
     
     -- tb_temp_7_1_511_maxlast_wins --(320 row(s) affected)

@@ -1,6 +1,7 @@
 ''' vbt_sushi-trio.py (from vbt_rsi3atr3.py)
 this is the vbt version of ma-220-309
 
+set venv like this D:\_\gitRepos\phoenixRisen>ta\venv_vectorbt\Scripts\activate
 run like this: 
     (venv_vectorbt) D:\_\gitRepos\phoenixRisen\ta>d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe d:/_/gitRepos/phoenixRisen/ta/vbt_sushi-trioUSDT.py
     and with the interpreter set as the one in venv_vectorbt\Scripts as well (d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe)
@@ -564,18 +565,18 @@ engine                = connection_SQLAlchemy
 # tableNameOhnePrefix   = "230605_230725_usdt"       # large |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230615_230804_usdt"       # large |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230625_230814_usdt"       # large |||||||||||||||||||||||||| done
-tableNameOhnePrefix   = "230705_230824_usdt"       # large ||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230715_230903_usdt"       # large ||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230725_230913_usdt"       # large |||||||||||||||||||||||||| F O R   L I V E 
+# tableNameOhnePrefix   = "230705_230824_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230715_230903_usdt"       # large |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230725_230913_usdt"       # large |||||||||||||||||||||||||| done F O R   L I V E tomorrow
 
 # tableNameOhnePrefix   = "230625_230715_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230705_230725_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230715_230804_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230725_230814_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230804_230824_usdt_right" # small |||||||||||||||||||||||||| done
-# tableNameOhnePrefix   = "230814_230903_usdt_right" # small ||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230824_230913_usdt_right" # small ||||||||||||||||||||||||||
-# tableNameOhnePrefix   = "230903_230923_usdt_right" # small |||||||||||||||||||||||||| F O R   L I V E 
+# tableNameOhnePrefix   = "230814_230903_usdt_right" # small |||||||||||||||||||||||||| done
+# tableNameOhnePrefix   = "230824_230913_usdt_right" # small |||||||||||||||||||||||||| done
+tableNameOhnePrefix   = "230903_230923_usdt_right" # small |||||||||||||||||||||||||| F O R   L I V E tomorrow
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
@@ -599,4 +600,5 @@ print(f'''created tables {tableName_ta} and {tableName_aps} at {datetime.datetim
                     "Column", 
                     "PnL", 
                     "Entry Timestamp" ASC )
+        open vbt_resultsAnalysis\dashboards\scratch_createIndex.pgsql in phoenixRisen_pqSQL.code-workspace
         ''')

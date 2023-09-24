@@ -114,10 +114,10 @@
 -- SELECT COUNT(DISTINCT coin) FROM tb_temp_7_1_804_maxlast_wins;
 -- SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_804_maxlast_wins;
 
--- SELECT COUNT(DISTINCT coin) FROM tb_temp_5_1_814_maxlast_wins;
--- SELECT COUNT(DISTINCT coin) FROM tb_temp_6_1_814_maxlast_wins;
--- SELECT COUNT(DISTINCT coin) FROM tb_temp_7_1_814_maxlast_wins;
--- SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_814_maxlast_wins;
+SELECT COUNT(DISTINCT coin) FROM tb_temp_5_1_501_maxlast_wins;
+SELECT COUNT(DISTINCT coin) FROM tb_temp_6_1_814_maxlast_wins;
+SELECT COUNT(DISTINCT coin) FROM tb_temp_7_1_814_maxlast_wins;
+SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_814_maxlast_wins;
 
 SELECT 
     coin, COUNT(coin) AS NumOccurrences

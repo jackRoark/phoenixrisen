@@ -137,7 +137,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ]
     )
     fig1u.update_layout(
-        title=f'tt KNOWN --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
+        title=f'tt <span style="color:darkcyan">KNOWN</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='"Total Trades" (tt) per strat in this window',
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
@@ -427,10 +427,10 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
     sumsum_justPrevalent = f'{"$" if sumsum_justPrevalent_int > 0 else "-$"}{abs(sumsum_justPrevalent_int):,.3f}'   
     
     # (a) 
-    st.caption(f"sumsum: {':green' if sumsum_int > 0 else ':red'}[{sumsum}]  _sumCoinCounts: :green[{df_coinCountMitPnl['coinCount'].sum()}]")
+    st.caption(f"sumsum: {':green' if sumsum_int > 0 else ':red'}[{sumsum}]  _sumCoinCounts: :green[{df_coinCountMitPnl['coinCount'].sum()}] _unique coins: :blue[{len(df_coinCountMitPnl.index)}]")
     df_coinCountMitPnl
     # (b) 3/3
-    st.caption(f"")
+    st.caption(f"idividual trades for above :green[{df_coinCount_justPrevalent.shape}], _sumsum {':green' if sumsum_justPrevalent_int > 0 else ':red'}[{sumsum_justPrevalent}]")
     df_coinCount_justPrevalent
     # 2/3
     st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
@@ -441,7 +441,6 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
 col1, col2, col3 = st.columns(3)
 with col1:
     selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'))
-    selectbox_windowN1_col1
     st.button(label=str(selectbox_windowN1_col1), on_click=showCharts, args=selectbox_windowN1_col1, key='button_window_n1_col1') 
 with col2:
     selectbox_windowN1_col2 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('2'))
@@ -449,9 +448,6 @@ with col2:
 with col3:
     selectbox_windowN1_col3 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('3'))
     st.button(label=str(selectbox_windowN1_col3), on_click=showCharts, args=selectbox_windowN1_col3, key='button_window_n1_col3') 
-
-
-# graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================ graphs
 
 # graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================ graphs
 col1, col2, col3 = st.columns(3)
@@ -468,7 +464,7 @@ with col1:
         st.markdown(f':gray[Most Prevalent Coins, tt1/tt2 --- ]:orange[{st.session_state.ss_windowName_col1}], :blue[{st.session_state.ss_n_1_col1}+1]')
         col1_1, col1_2, col1_3 = st.columns(3)
         with col1_1:
-            numberInput_col1_coinCountMin = st.number_input(label="coinCount min", key='"key_col1_coinCount"', value=1, min_value=0, max_value=205, step=9)
+            numberInput_col1_coinCountMin = st.number_input(label="coinCount min", key='"key_col1_coinCount"', value=1, min_value=0, max_value=205, step=4)
         with col1_2:
             selectbox_col1_ttE1 = st.selectbox(label='tt 1', key='key_col1_tt1', options=st.session_state.ss_list_xValues_col1, index=0)
         with col1_3:
