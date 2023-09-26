@@ -46,13 +46,14 @@ df_queryResultsAllNull = pd.DataFrame(list_recordSetBothhhh, columns = ['stratNa
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
-
+# print(df_queryResultsAllNull)
 sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
 sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
 sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
+# group the tt (ie 8, 9, 10, 11, etc) then get the pnl_sum of each group:
 sr_groupby_pnl_W_sum  = df_queryResultsWinners.groupby(by='tt')['pnl_sum'].sum().rename('pnl_W')
 sr_groupby_pnl_L_sum  = df_queryResultsLoserds.groupby(by='tt')['pnl_sum'].sum().rename('pnl_L')
-print(sr_groupby_tt_W_count)
+print(sr_groupby_pnl_W_sum)
 print(sr_groupby_pnl_L_sum)
 df_four = pd.concat([sr_groupby_tt_W_count,
                      sr_groupby_tt_L_count,
@@ -62,7 +63,6 @@ df_four = pd.concat([sr_groupby_tt_W_count,
                       axis=1)
 # NaNs exist:                      
 print("\n\n1\n", df_four)
-quit()
 # these treat NaNs as 0
 print("\n\n2w\n", df_four.pnl_W.sum())
 print("\n\n2l\n", df_four.pnl_L.sum())
@@ -87,7 +87,6 @@ df_five['pnl_W'] = df_five['pnl_W'].replace([0], 1)
 df_five['pnl_L'] = df_five['pnl_L'].replace([0], 1)
 
 print(df_five)
-quit()
 
 
 df_five = df_four.assign(pnl_WL = df_four.pnl_W + df_four.pnl_L)
@@ -98,5 +97,4 @@ df_five = df_four.assign(pnl_WL = df_four.pnl_W + df_four.pnl_L)
 print("\n\n7\n", df_five.pnl_WL)
 print("\n\n8\n", df_five.pnl_WL.sum())
 
-quit()
 

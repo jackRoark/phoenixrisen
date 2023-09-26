@@ -4,13 +4,9 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / '4+1_flask'))
 import fns_n_1_project as fns
 import pandas as pd
 
-
-
-
-
-windowName = '725'
+windowName = '804'
 n_1          = '6'
-coinCountGTE = 10
+coinCountGTE = 0
 list_ttE = [0,0]
 
 if list_ttE[0] == 0 and list_ttE[1] == 0:
@@ -27,16 +23,16 @@ if coinCountGTE == 0:
                                                                 'pnl_sum',
                                                                 'coin',
                                                                 'stratToUse',
-                                                                # 'TP',
+                                                                'TP',
                                                                 'SL',
                                                                 'wr',
                                                                 'rt',
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
-    # first make new df with only ones I need and not pf which is crashin it-----------------------------------
-    df_coinCountAllSome = df_queryResults[['coin', 'coinCount', 'pnl_sum']].copy()
-    print(df_queryResults)
+    # first make new df with only ones I need (and not pf which is crashing it becasue of infinity?)-----------------------------------
+    df_coinCountAllSome = df_queryResults[['coin', 'pf', 'pnl_sum']].copy()
+    print(df_coinCountAllSome)
     # then get only coins from most prevalent
     sumsum_int = df_queryResults['pnl_sum'].sum()
     print('sumsum:::', f'{"$" if sumsum_int > 0 else "-$"}{abs(sumsum_int):,.3f}') 

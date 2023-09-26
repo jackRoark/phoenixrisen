@@ -68,7 +68,7 @@ sql_paramsWinnersVsLosers = """
         """ + str_tt_E + """ 
         """ + str_stratGroup + """ 
     
-    -- LIMIT 10
+    -- LIMIT 10 this is sql_paramsWinnersVsLosers.pgsql
 
     )
     SELECT 

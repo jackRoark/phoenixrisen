@@ -5,8 +5,8 @@ import fns_n_1_project as fns
 import pandas as pd
 
 
-windowName = '804'
-n_1          = '7'
+windowName = '913'
+n_1          = '5'
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
 list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)
@@ -50,8 +50,8 @@ sr_groupby_quadTrio_W_count = df_queryResultsWinners.groupby(['stratToUse']).siz
 sr_groupby_quadTrio_L_count = df_queryResultsLoserds.groupby(['stratToUse']).size().rename('quadTrioCount_L')
 sr_groupby_quadTrioPnl_W_sum  = df_queryResultsWinners.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_W')
 sr_groupby_quadTrioPnl_L_sum  = df_queryResultsLoserds.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_L')
-print(sr_groupby_quadTrio_W_count)
-print(sr_groupby_quadTrioPnl_W_sum)
+# print(sr_groupby_quadTrio_W_count)
+# print(sr_groupby_quadTrioPnl_W_sum)
 df_quadTrio = pd.concat([
                         sr_groupby_quadTrio_W_count ,
                         sr_groupby_quadTrio_L_count ,
@@ -63,15 +63,13 @@ df_quadTrio = df_quadTrio.fillna(0)
 df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
 print(df_quadTrio)        
 
-# 
-
-
 df_quadTrio = df_quadTrio.replace([0], 1)
 # df_quadTrio['quadTrioPnl_L'] = df_quadTrio['quadTrioPnl_L'].replace([0], 1)
 
-sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
-# print(df_quadTrio)        
-# print(sumsum)
+sumsum_eachCol = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum()
+sumsum_sumBoth = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
+print(sumsum_eachCol)
+print(sumsum_sumBoth)
 #                  quadTrioCount_W  quadTrioCount_L  quadTrioPnl_W  quadTrioPnl_L  quadTrioPnl_WL
 # stratToUse
 # quad_long_gggg                29             11.0      20.710410     -25.932595       -5.222185

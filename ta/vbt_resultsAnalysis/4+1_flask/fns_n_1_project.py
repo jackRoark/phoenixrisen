@@ -37,7 +37,8 @@ def fn_get4tableNames(windowNumber, n_1):
         case '814': tb_ta_right = '824'
         case '824': tb_ta_right = '903'
         case '903': tb_ta_right = '913'
-        case '913': tb_ta_right = '913'
+        case '913': tb_ta_right = '923'
+        case '923': tb_ta_right = '1003'
         case _:
             print("windowNumber:::", windowNumber, "The language doesn't matter, what matters is solving problems.")
     # get tb_ta`````````````````````````````````````````````````````````````````````
@@ -188,7 +189,12 @@ def fn_quadTrioPnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_grr__numOcc']}}
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
-def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, ttGTE=0, ttE=0, tl=-6, wl=2, stratGroup=0, coinCountGTE=0, whichOne=74, whichColumn=32):
+def fn_paramsWinnersVsLosers(windowName, n_1, 
+                             wr=0, rt=-50, pf=0, 
+                             tp=2, sl=8, ttGTE=0, ttE=0, 
+                             tl=-6, wl=2, 
+                             stratGroup=0, coinCountGTE=0, 
+                             whichOne=74, whichColumn=32):
     
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
@@ -233,23 +239,25 @@ def fn_paramsWinnersVsLosers(windowName, n_1, wr=0, rt=-50, pf=0, tp=2, sl=8, tt
     if stratGroup != 0:
         str_stratGroup = f'AND tbaps."sn_stratToUse" = \'{stratGroup}\''
     else:
-        str_stratGroup = '--both'
+        str_stratGroup = '--stratGroup=0'
     
     # only get top count coins and pnl_sum--------------------------------------       
     # 0 means we don't do coinCount, we can use 1 to mean we do coinCount, but with all coins
     if coinCountGTE == 0:
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsWinnersVsLosers.pgsql').read())
+        # print(f'%%% sql_paramsWinnersVsLosers was sent: coinCountGTE:::{coinCountGTE} stratGroup:::{coinCountGTE}')
     else:
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsMostPrevalentCoins.pgsql').read())
-
+        # print(f'### sql_paramsMostPrevalentCoins was sent: coinCountGTE:::{coinCountGTE} stratGroup:::{coinCountGTE}')
 
     # print(sql_paramsWinnersVsLosers)
 
-    t0 = time.perf_counter()
+    # for debug ----------------------------------------------------------------
+    # t0 = time.perf_counter()
     cursor = fn_connectionCursor()
     cursor.execute(sql_paramsWinnersVsLosers)
-    t1 = time.perf_counter()
-    print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, tl={tl}, wl={wl}, stratGroup={stratGroup}, coinCountGTE={coinCountGTE} whichOne={whichOne}, whichColumn={whichColumn}''')  
+    # t1 = time.perf_counter()
+    # print(f'''seconds::{t1-t0:.3f}, windowName::{windowName}, n_1::{n_1}, wr={wr}, rt=-{rt}, pf={pf}, tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, tl={tl}, wl={wl}, stratGroup={stratGroup}, coinCountGTE={coinCountGTE} whichOne={whichOne}, whichColumn={whichColumn}''')  
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 

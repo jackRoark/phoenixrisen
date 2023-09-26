@@ -14,7 +14,7 @@ SELECT table_name
 --  table_name LIKE '%tb_ta_%usdt%'
 --  table_name LIKE '%_oos'
 --  OR
- table_name LIKE 'tb_temp%'
+ table_name LIKE 'tb_temp%_maxlast%wins'
 --  table_name LIKE 'tb_aotp_%'
 --  OR
 --  table_name LIKE '%right%'

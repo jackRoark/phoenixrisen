@@ -81,7 +81,7 @@ sql_paramsWinnersVsLosers = """
             COUNT(coin) >= """ + str_coinCount_GTE + """
         ORDER BY   
             count_strat_each DESC
-    -- )
+    -- ) this is sql_paramsMostPrevalentCoins.pgsql
     
     -- ,
     -- cte_strat_9_c AS(

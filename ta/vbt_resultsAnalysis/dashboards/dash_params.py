@@ -1,3 +1,4 @@
+# see notes: outline of dash_params.py
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1] / '4+1_flask'))
@@ -52,11 +53,9 @@ if 'ss_list_xValues_col3' not in st.session_state: st.session_state.ss_list_xVal
 # if 'ss_df_coinCountMitPnl_col1' not in st.session_state: st.session_state.ss_df_coinCountMitPnl_col1 = 'waitingOnDfMitPnl'
 # if 'ss_df_coinCountAll_col1'    not in st.session_state: st.session_state.ss_df_coinCountAll_col1    = 'waitingOnDfAll'
 
-
+# coming from clicked button =======================================================================
 def showCharts(whichOne, whichColumn, windowName, n_1):
-    # windowName = int(windowName)
-    # n_1 = int(n_1)
-    print(f'showCharts!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!whichOne:::{whichOne}, whichColumn:::{whichColumn}, windowName:::{windowName}, n_1:::{n_1}')
+    print(f'showCharts *&*&*&*&*&*&*&*&*&*& whichOne:::{whichOne}, whichColumn:::{whichColumn}, windowName:::{windowName}, n_1:::{n_1}')
     list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1, whichOne=whichOne, whichColumn=whichColumn)
     list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0, whichOne=whichOne, whichColumn=whichColumn)
     list_recordSetBothhhh = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=2, whichOne=whichOne, whichColumn=whichColumn)
@@ -381,27 +380,38 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         st.session_state.ss_list_xValues_col3 = list_xValuesMit0
         st.session_state.ss_showGraph_col3 = True
 
-
-def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='whichOne_fnCoin', whichColumn='whichColumn_fnCoin'):
-    print(f'fn_coinCount_dfAndSumsum!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!whichOne:::{whichOne}, whichColumn:::{whichColumn}, windowName:::{windowName}, n_1:::{n_1}')
+# send whatever the fuck params to the main sql query to get a recordset back ======================
+def fn_coinCount_dfAndSumsum(windowName, n_1, 
+                             wr=0, rt=-50, pf=0, 
+                             tp=2, sl=8, ttGTE=0, ttE=0, 
+                             tl=-6, wl=2, 
+                             stratGroup=0, coinCountGTE=0, 
+                             whichOne='whichOne_fnCoin', whichColumn='whichColumn_fnCoin'):
+    print( f'fn_coinCount_dfAndSumsum !@!@!@!@!@!@!@!@!@!!@!@, '
+           f'windowName={windowName}, n_1={n_1}, '
+           f'wr={wr}, rt={rt}, pf={0}, '
+           f'tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, '
+           f'tl={tl}, wl={wl}, '
+           f'stratGroup={stratGroup}, coinCountGTE={coinCountGTE} '
+           f'whichOne={whichOne}, whichColumn={whichColumn}) '
+ )
     # ttE always coming in as list, so if both zero, send a zero to fn
     if ttE[0] == 0 and ttE[1] == 0:
         ttE = 0
 
     # (a) get both, first this one for coinCount...
-    list_coinCountsMitPnl = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=coinCountGTE, whichOne=whichOne, whichColumn=whichColumn)
+    list_coinCountsMitPnl = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, stratGroup=stratGroup, coinCountGTE=coinCountGTE, whichOne=whichOne, whichColumn=whichColumn)
     df_coinCountMitPnl = pd.DataFrame(list_coinCountsMitPnl, columns = [
                                                                 'coin',
                                                                 'coinCount',
                                                                 'pnl_sum'
                                                                 ]) 
-    # sumsum = f"{df_coinCountMitPnl['pnl_sum'].sum():.3f}"    
     sumsum_int = df_coinCountMitPnl['pnl_sum'].sum()
     sumsum = f'{"$" if sumsum_int >= 0 else "-$"}{abs(sumsum_int):,.3f}'                                          
 
-    # ...then (3 steps) this one with coinCountGTE=0 to get all, but then after apply filter
-    # to just get with prevalent coins and these ttEs
-    list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, coinCountGTE=0, whichOne=whichOne, whichColumn=whichColumn)
+    # ...then (3 steps) this one with *coinCountGTE=0* to get all, but then 
+    # after apply filter to just get with prevalent coins and these ttEs
+    list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, stratGroup=0, coinCountGTE=0, whichOne=whichOne, whichColumn=whichColumn)
     # 1/3 get all---------------------------------------------------------------
     df_coinCountAll = pd.DataFrame(list_coinCountsAll, columns = [
                                                                 'stratName',
@@ -415,29 +425,27 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, coinCountGTE=0, whichOne='w
                                                                 'pf',
                                                                 'tt',
                                                                 'tl']) 
-
     # 2/3 get only columns you want---------------------------------------------
     df_coinCountAll_just = df_coinCountAll[['stratToUse', 'coin', 'TP', 'SL', 'tt', 'pnl_sum', 'wr', 'rt', 'tl']].copy()
     sumsum_allJust_int = df_coinCountAll_just['pnl_sum'].sum()
     sumsum_allJust = f'{"$" if sumsum_allJust_int >= 0 else "-$"}{abs(sumsum_allJust_int):,.3f}'   
-
     # (b) 3/3 filter to just get ones with prevalent coins, SO 17071871-------------
     df_coinCount_justPrevalent = df_coinCountAll_just.loc[df_coinCountAll_just['coin'].isin(df_coinCountMitPnl['coin'])]
     sumsum_justPrevalent_int = df_coinCount_justPrevalent['pnl_sum'].sum()
     sumsum_justPrevalent = f'{"$" if sumsum_justPrevalent_int > 0 else "-$"}{abs(sumsum_justPrevalent_int):,.3f}'   
-    
     # (a) 
     st.caption(f"sumsum: {':green' if sumsum_int > 0 else ':red'}[{sumsum}]  _sumCoinCounts: :green[{df_coinCountMitPnl['coinCount'].sum()}] _unique coins: :blue[{len(df_coinCountMitPnl.index)}]")
     df_coinCountMitPnl
     # (b) 3/3
-    st.caption(f"idividual trades for above :green[{df_coinCount_justPrevalent.shape}], _sumsum {':green' if sumsum_justPrevalent_int > 0 else ':red'}[{sumsum_justPrevalent}]")
+    st.caption(f"individual trades for above :green[{df_coinCount_justPrevalent.shape}], _sumsum {':green' if sumsum_justPrevalent_int > 0 else ':red'}[{sumsum_justPrevalent}]")
     df_coinCount_justPrevalent
     # 2/3
     st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
     df_coinCountAll_just
 
 
-# button columns -- st.button ====================================================================== buttons
+# selectbox/button columns -- st.button, st.selectbox ============================================== selectbox/buttons
+# selectbox sends (whichOne, whichColumn, windowName, n_1) to showCharts(). the first one, 'whichOne', isn't being used right now
 col1, col2, col3 = st.columns(3)
 with col1:
     selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'))
@@ -455,12 +463,13 @@ with col1:
     if st.session_state.ss_showGraph_col1:
         # by the time these fn are called, the session var has already been assigned the fig value
         st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
-        st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)        
+        # st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col1, use_container_width=True)
 
         # 3 columns within this column for 3 horizontal inputs------------------
+        # changing one reloads the page, hence the fn, with the new value
         st.markdown(f':gray[Most Prevalent Coins, tt1/tt2 --- ]:orange[{st.session_state.ss_windowName_col1}], :blue[{st.session_state.ss_n_1_col1}+1]')
         col1_1, col1_2, col1_3 = st.columns(3)
         with col1_1:
@@ -472,12 +481,12 @@ with col1:
 
         list_col1_ttE = [selectbox_col1_ttE1, selectbox_col1_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
 
 with col2:
     if st.session_state.ss_showGraph_col2:
         st.plotly_chart(st.session_state.ss_fig1u_col2, use_container_width=True)
-        st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)        
+        # st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col2, use_container_width=True)
@@ -494,12 +503,12 @@ with col2:
 
         list_col2_ttE = [selectbox_col2_ttE1, selectbox_col2_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
 
 with col3:
     if st.session_state.ss_showGraph_col3:
         st.plotly_chart(st.session_state.ss_fig1u_col3, use_container_width=True)
-        st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)        
+        # st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col3, use_container_width=True)
@@ -516,4 +525,5 @@ with col3:
 
         list_col3_ttE = [selectbox_col3_ttE1, selectbox_col3_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
+st.markdown("<a target='_top'>top</div>", unsafe_allow_html=True) 

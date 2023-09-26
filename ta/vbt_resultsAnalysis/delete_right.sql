@@ -2,6 +2,13 @@
 -- SELECT * FROM tb_temp_6_1_529_maxlast_wins
 -- ORDER BY substring(strat from ' ''(.+)USDT') 
 
-SELECT * FROM tb_ta_230804_230824_usdt_right
+SELECT * FROM tb_temp_8_1_913_maxlast_wins;
+
+SELECT * FROM tb_temp_5_1_913_maxlast_wins;
+
+SELECT * FROM tb_temp_6_1_913_maxlast_wins;
+
+SELECT * FROM tb_temp_7_1_913_maxlast_wins;
+
 -- ORDER BY substring(strat from ' ''(.+)USDT') 
 
