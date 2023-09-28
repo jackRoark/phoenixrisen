@@ -125,7 +125,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     # for coinCount-------------------------------------------
     list_xValuesMit0 = [0] + list_xValues        
     
-    fig1u = go.Figure(
+    fig1u = go.Figure( # tt KNOWN ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
                 name = 'KNOWN', 
@@ -144,7 +144,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # title_x=0.3, 
         showlegend = False
     )
-    fig1 = go.Figure(
+    fig1 = go.Figure( # tt KNOWNS, Winners & Losers ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
                 name = 'KNOWN', 
@@ -167,7 +167,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ]
     )
     fig1.update_layout(
-        title=f'tt --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
+        title=f'tt KNOWNS, Winners & Losers counts --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='"Total Trades" (tt) per strat in this window',
         yaxis_title="# of strats having this many tt",
         # legend_title=f'lt {windowName}', 
@@ -175,7 +175,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # title_x=0.3, 
         showlegend = False
     )
-    fig2 = go.Figure(
+    fig2 = go.Figure( # tt KNOWN ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
                 name = 'pos pnl', 
@@ -233,7 +233,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     strat_count_sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
     strat_pnl_sumsum_int   = df_quadTrio.quadTrioPnl_WL.sum()
     strat_pnl_sumsum = f'{"$" if strat_pnl_sumsum_int >= 0 else "-$"}{abs(strat_pnl_sumsum_int):,.3f}'   
-    fig3 = go.Figure(
+    fig3 = go.Figure( # tt strat group count ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
                 name = 'KNOWNs',  
@@ -288,8 +288,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # }
     )
     fig3.update_layout(
-        # title=f'strat group count <span style="color:violet">{strat_count_sumsum:.0f}</span>  --- {windowName}, {n_1}+1',
-        title=f'strat group count <span style="color:violet">{strat_count_sumsum:,.0f}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
+        title=f'strat group count, KNOWNS, Winners & Losers <span style="color:violet">{strat_count_sumsum:,.0f}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='',
         yaxis_title="strat COUNT quad/trio",
         # legend_title=f'lt {windowName}', 
@@ -307,7 +306,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     )
 #endregion fig3
 #region: fig4: quadTrioPnl pnl only-----------------------------------------------------------------
-    fig4 = go.Figure(
+    fig4 = go.Figure( # strat group pnl_sum ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
                 name = 'pnl winners',  
@@ -338,7 +337,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         ],
     )
     fig4.update_layout(
-        title=f'strat group pnl_sum <span style="color:yellow">{strat_pnl_sumsum}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
+        title=f'strat group pnl_sum, Winners & Losers <span style="color:yellow">{strat_pnl_sumsum}</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
         xaxis_title='',
         yaxis_title="strat pnl_sum",
     )
@@ -463,7 +462,7 @@ with col1:
     if st.session_state.ss_showGraph_col1:
         # by the time these fn are called, the session var has already been assigned the fig value
         st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
-        # st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col1, use_container_width=True)
@@ -481,12 +480,12 @@ with col1:
 
         list_col1_ttE = [selectbox_col1_ttE1, selectbox_col1_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, stratGroup=0, coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
 
 with col2:
     if st.session_state.ss_showGraph_col2:
         st.plotly_chart(st.session_state.ss_fig1u_col2, use_container_width=True)
-        # st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col2, use_container_width=True)
@@ -503,12 +502,12 @@ with col2:
 
         list_col2_ttE = [selectbox_col2_ttE1, selectbox_col2_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, stratGroup=0, coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
 
 with col3:
     if st.session_state.ss_showGraph_col3:
         st.plotly_chart(st.session_state.ss_fig1u_col3, use_container_width=True)
-        # st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
+        st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig3_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig4_col3, use_container_width=True)
@@ -525,5 +524,5 @@ with col3:
 
         list_col3_ttE = [selectbox_col3_ttE1, selectbox_col3_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, stratGroup='quad_short_rrrr', coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, stratGroup=0, coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
 st.markdown("<a target='_top'>top</div>", unsafe_allow_html=True) 
