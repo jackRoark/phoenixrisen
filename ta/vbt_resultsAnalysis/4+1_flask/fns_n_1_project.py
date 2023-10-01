@@ -196,6 +196,14 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
                              stratGroup=0, coinCountGTE=0, 
                              whichOne=74, whichColumn=32):
     
+    print( f'fn_paramsWinnersVsLosers !%!%!%!%!%!%!%!%!%, '
+           f'windowName={windowName}, n_1={n_1}, '
+           f'wr={wr}, rt={rt}, pf={0}, '
+           f'tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, '
+           f'tl={tl}, wl={wl}, '
+           f'stratGroup={stratGroup}, coinCountGTE={coinCountGTE} '
+           f'whichOne={whichOne}, whichColumn={whichColumn}) '
+ )
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
     tb_temp     = tableNames4['tb_temp']
@@ -204,8 +212,8 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
     str_winrate_GTE = str(wr)
     str_return_GTE  = str(rt)
     str_pf_GTE      = str(pf)    
-    str_TP_GTE      = str(tp)
-    str_SL_LTE      = str(sl)
+    # str_TP_GTE      = str(tp) see below
+    # str_SL_LTE      = str(sl) see below
     str_tt_GTE      = str(ttGTE)
     # str_tt_E        = str(ttE) see below
     str_tl_GTE      = str(tl)
@@ -234,6 +242,31 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             str_tt_E = str_tt_E + f' "Total Trades" = {tt} '
             # print(str_tt_E)
         str_tt_E = f'AND ({str_tt_E})'
+    # same for tp and sl
+    if tp == 0 or len(tp) == 0:        
+        str_tp_E = '--tp is any'
+    elif isinstance(tp, int):
+        str_tp_E = f'AND tbaps."sn_atrMultiplierTP" = {tp}'
+    elif isinstance(tp, list):
+        str_tp_E = ''
+        for i, tp in enumerate(tp):
+            if i != 0:
+                str_tp_E = str_tp_E + 'OR'
+            str_tp_E = str_tp_E + f' tbaps."sn_atrMultiplierTP" = {tp} '
+            print('str_tp_E:::', str_tp_E)
+        str_tp_E = f'AND ({str_tp_E})'
+    if sl == 0 or len(sl) == 0:        
+        str_sl_E = '--sl is any'
+    elif isinstance(sl, int):
+        str_sl_E = f'AND tbaps."sn_atrMultiplierSL" = {sl}'
+    elif isinstance(sl, list):
+        str_sl_E = ''
+        for i, sl in enumerate(sl):
+            if i != 0:
+                str_sl_E = str_sl_E + 'OR'
+            str_sl_E = str_sl_E + f' tbaps."sn_atrMultiplierSL" = {sl} '
+            print('str_sl_E:::', str_sl_E)
+        str_sl_E = f'AND ({str_sl_E})'
 
     # filter by stratGroup; default is not to-----------------------------------
     if stratGroup != 0:
@@ -250,7 +283,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsMostPrevalentCoins.pgsql').read())
         # print(f'### sql_paramsMostPrevalentCoins was sent: coinCountGTE:::{coinCountGTE} stratGroup:::{coinCountGTE}')
 
-    # print(sql_paramsWinnersVsLosers)
+    print(sql_paramsWinnersVsLosers)
 
     # for debug ----------------------------------------------------------------
     # t0 = time.perf_counter()
@@ -280,7 +313,7 @@ def fn_windowsNames_from_tb_aps_list(str_col):
     # create list of tuples
     for tb_aps in records__sql_tb_aps_list:        
         for n_1 in n_1s:
-            thisTuple = ('7432', str_col, tb_aps[0][-8:-5], str(n_1))
+            thisTuple = ('window_n1', str_col, tb_aps[0][-8:-5], str(n_1))
             list_tb_aps.append(thisTuple)
     return list_tb_aps
 

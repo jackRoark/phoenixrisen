@@ -9,7 +9,7 @@ if 'ss_fig1u_col2' not in st.session_state: st.session_state.ss_fig1u_col2 = Fal
 if 'ss_fig1u_col3' not in st.session_state: st.session_state.ss_fig1u_col3 = False
 ...
 
-# coming from clicked button =======================================================================
+# called from clicked button =======================================================================
 def showCharts(whichOne, whichColumn, windowName, n_1):
     # ...you're not actually *showing* the charts--you're changing their 
     # *session_state* so that 'the veil is lifted', so that they're displayed
@@ -20,6 +20,11 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         st.session_state.ss_showGraph_col1 = True
         ...
     ...
+
+# a second fn coming from within the 'showgraph = true' block
+def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, stratGroup=0, coinCountGTE=0, 
+                             whichOne='whichOne_fnCoin', whichColumn='whichColumn_fnCoin'):
+
 
 # button columns -- st.button ======================================================================
 
@@ -41,7 +46,10 @@ with col1:
         # (with dataframes, booleans, strings, anything that's had something 
         # assigned to it I guess)
 
-    this_winrate   = st.number_input("label_winerate", key="ss_this_winrate", value=68   , 
-                                        min_value=0, max_value=100, step=5, 
-                                        label_visibility="collapsed", 
-                                        on_change=enableTTslider)
+    
+    # then you can add further functionality by calling this other function which
+    # will display stuff right here (because the funtion writes it)
+    fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, 
+                             ttE=list_col1_ttE, stratGroup='quad_short_rrrr', c
+                             oinCountGTE=numberInput_col1_coinCountMin, 
+                             whichOne='graph columns1', whichColumn='graph columns1')

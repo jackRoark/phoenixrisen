@@ -48,6 +48,9 @@ df_queryResultsAllNull = pd.DataFrame(list_recordSetBothhhh, columns = ['stratNa
                                                                 'tl']) 
 # print(df_queryResultsAllNull)
 sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
+sr_groupby_tt         = df_queryResultsWinners['tt'].drop_duplicates().sort_values()
+print(type(sr_groupby_tt))
+quit()
 sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
 sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
 # group the tt (ie 8, 9, 10, 11, etc) then get the pnl_sum of each group:
