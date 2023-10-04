@@ -158,3 +158,16 @@ GROUP BY
     coin
 ORDER BY
     NumOccurrences DESC;
+
+select * from tb_aps_230201_230501_usdt
+WHERE 
+vc_symbol = 'RENUSDT' AND
+ "sn_stratToUse" = 'quad_short_rrrr' 
+ 
+ and
+"sn_atrMultiplierTP"	= '2' and "sn_atrMultiplierSL" = '2'
+limit 10
+
+select DISTINCT "Total Return [%]" from tb_aps_230201_230501_usdt
+WHERE 
+vc_symbol = 'RENUSDT'

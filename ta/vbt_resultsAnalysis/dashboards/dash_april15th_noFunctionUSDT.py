@@ -6,7 +6,7 @@
 #     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> streamlit run dash_april15th_noFunctionUSDT.py --server.port 8502 --logger.level debug|error
 #     or (without cd-ing first)
 #     PS D:\_\gitRepos\phoenixRisen> ta\vbt_resultsAnalysis\dashboards\venv_dashboards\Scripts\activate
-#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen> streamlit run ta\vbt_resultsAnalysis\dashboards\dash_april15th_noFunctionUSDT.py --server.port 8502
+#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen> streamlit run ta\vbt_resultsAnalysis\dashboards\dash_april15th_noFunctionUSDT.py --server.port 8501
 #region: header
 import streamlit as st
 st.set_page_config(layout="wide")

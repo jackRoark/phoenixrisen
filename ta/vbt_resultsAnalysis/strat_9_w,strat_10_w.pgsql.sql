@@ -44,8 +44,8 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- left wins````````````````````````````````````````````````````````````````***
         -- tb_temp_7_1_715_maxlast_wins        tb_628 
 
-    -- tb_temp_5_1_804_maxlast_wins        tb_628                   
-    tb_temp_6_1_804_maxlast_wins        tb_628
+    tb_temp_5_1_804_maxlast_wins        tb_628                   
+    -- tb_temp_6_1_804_maxlast_wins        tb_628
     -- tb_temp_7_1_804_maxlast_wins        tb_628
     -- tb_temp_8_1_804_maxlast_wins        tb_628
 
@@ -110,8 +110,10 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- AND TP >= 3 
         -- AND SL <= 6
         -- AND tt >=11
+        AND "%" = 81.8
     ORDER BY    
         pnl_716 DESC
+        ,TP desc, SL asc
 -- )
 -- ,
 

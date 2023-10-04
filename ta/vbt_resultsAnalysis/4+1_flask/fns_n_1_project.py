@@ -190,10 +190,10 @@ def fn_quadTrioPnl(windowName, n_1):
     # {{dict_quadTrioPnl['trio_short_rrr__numOcc']}}
 
 def fn_paramsWinnersVsLosers(windowName, n_1, 
-                             wr=0, rt=-50, pf=0, 
-                             tp=2, sl=8, ttGTE=0, ttE=0, 
+                             wr=[], rt=-50, pf=0, 
+                             tp=[], sl=[], ttGTE=0, ttE=0, 
                              tl=-6, wl=2, 
-                             stratGroup=0, coinCountGTE=0, 
+                             stratGroup=[], coinCountGTE=0, 
                              whichOne=74, whichColumn=32):
     
     print( f'fn_paramsWinnersVsLosers !%!%!%!%!%!%!%!%!%, '
@@ -209,7 +209,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
     tb_temp     = tableNames4['tb_temp']
     tb_aps      = tableNames4['tb_aps']
 
-    str_winrate_GTE = str(wr)
+    # str_winrate_GTE = str(wr)
     str_return_GTE  = str(rt)
     str_pf_GTE      = str(pf)    
     # str_TP_GTE      = str(tp) see below
@@ -242,7 +242,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             str_tt_E = str_tt_E + f' "Total Trades" = {tt} '
             # print(str_tt_E)
         str_tt_E = f'AND ({str_tt_E})'
-    # same for tp and sl
+    # same for tp---------------------------------------------------------------
     if tp == 0 or len(tp) == 0:        
         str_tp_E = '--tp is any'
     elif isinstance(tp, int):
@@ -255,6 +255,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             str_tp_E = str_tp_E + f' tbaps."sn_atrMultiplierTP" = {tp} '
             print('str_tp_E:::', str_tp_E)
         str_tp_E = f'AND ({str_tp_E})'
+    # and sl--------------------------------------------------------------------
     if sl == 0 or len(sl) == 0:        
         str_sl_E = '--sl is any'
     elif isinstance(sl, int):
@@ -265,14 +266,28 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             if i != 0:
                 str_sl_E = str_sl_E + 'OR'
             str_sl_E = str_sl_E + f' tbaps."sn_atrMultiplierSL" = {sl} '
-            print('str_sl_E:::', str_sl_E)
         str_sl_E = f'AND ({str_sl_E})'
-
-    # filter by stratGroup; default is not to-----------------------------------
-    if stratGroup != 0:
-        str_stratGroup = f'AND tbaps."sn_stratToUse" = \'{stratGroup}\''
+    # wr, just list should exist from now on------------------------------------
+    if len(wr) == 0:        
+        str_wr_sql = '--wr is any (empty list)'
     else:
-        str_stratGroup = '--stratGroup=0'
+        str_wr_sql = ''
+        for i, wr in enumerate(wr):
+            if i != 0:
+                str_wr_sql = str_wr_sql + 'OR'
+            str_wr_sql = str_wr_sql + f' ROUND(tbaps."Win Rate [%]"::DECIMAL , 1) = {wr} '
+        str_wr_sql = f'AND ({str_wr_sql})'
+
+    # stratGroup is now list----------------------------------------------------
+    if len(stratGroup) == 0:        
+        str_stratGroup_sql = '--stratGroup is any (empty list)'
+    else:
+        str_stratGroup_sql = ''
+        for i, stratGroup in enumerate(stratGroup):
+            if i != 0:
+                str_stratGroup_sql = str_stratGroup_sql + 'OR'
+            str_stratGroup_sql = str_stratGroup_sql + f' tbaps."sn_stratToUse" = \'{stratGroup}\' '
+        str_stratGroup_sql = f'AND ({str_stratGroup_sql})'
     
     # only get top count coins and pnl_sum--------------------------------------       
     # 0 means we don't do coinCount, we can use 1 to mean we do coinCount, but with all coins
@@ -283,7 +298,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
         exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_paramsMostPrevalentCoins.pgsql').read())
         # print(f'### sql_paramsMostPrevalentCoins was sent: coinCountGTE:::{coinCountGTE} stratGroup:::{coinCountGTE}')
 
-    print(sql_paramsWinnersVsLosers)
+    # print(sql_paramsWinnersVsLosers)
 
     # for debug ----------------------------------------------------------------
     # t0 = time.perf_counter()
@@ -294,7 +309,7 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
 
     records__sql_paramsWinnersVsLosers = cursor.fetchall()
 
-    df_queryResults = pd.DataFrame(records__sql_paramsWinnersVsLosers) 
+    # df_queryResults = pd.DataFrame(records__sql_paramsWinnersVsLosers) 
     
     return records__sql_paramsWinnersVsLosers
     # return sql_paramsWinnersVsLosers

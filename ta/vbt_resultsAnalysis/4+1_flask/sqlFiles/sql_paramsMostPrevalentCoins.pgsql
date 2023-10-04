@@ -57,15 +57,17 @@ sql_paramsWinnersVsLosers = """
         substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" 
     WHERE
         1=1 
-        AND "Win Rate [%]"              >  """ + str_winrate_GTE + """
         AND "Total Return [%]"          >  """ + str_return_GTE  + """
         AND "Profit Factor"             >  """ + str_pf_GTE      + """
-        AND  tbaps."sn_atrMultiplierTP" >= """ + str_TP_GTE      + """--default=3 (when on)DEP
-        AND  tbaps."sn_atrMultiplierSL" <= """ + str_SL_LTE      + """--default=7 (when on)DEP
+        
+
         AND "Total Trades"              >= """ + str_tt_GTE      + """
         AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
-        """ + str_tt_E + """ 
-        """ + str_stratGroup + """ 
+        """ + str_tt_E       + """ 
+        """ + str_tp_E       + """ 
+        """ + str_sl_E       + """ 
+        """ + str_wr_sql     + """ 
+        """ + str_stratGroup_sql + """ 
     )
     -- ,
     -- cte_strat_9_b AS(

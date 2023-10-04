@@ -94,7 +94,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                                                                 'tt',
                                                                 'tl']) 
 
-#region: fig1, fig2: tt and pnl_sum (see comments in scratch_dataframes.py)-------------------------
+#region: fig1u, fig1, fig2: tt and pnl_sum (see comments in scratch_dataframes.py)------------------
     sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
     sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
     sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
@@ -384,9 +384,9 @@ def fn_coinCount_dfAndSumsum(windowName, n_1,
                              wr=0, rt=-50, pf=0, 
                              tp=2, sl=8, ttGTE=0, ttE=0, 
                              tl=-6, wl=2, 
-                             stratGroup=0, coinCountGTE=0, 
+                             stratGroup=[], coinCountGTE=0, 
                              whichOne='whichOne_fnCoin', whichColumn='whichColumn_fnCoin'):
-    print( f'fn_coinCount_dfAndSumsum !@!@!@!@!@!@!@!@!@!!@!@, '
+    print( f'fn_coinCount_dfAndSumsum !@!@!@!@!@!@!@!@!@, '
            f'windowName={windowName}, n_1={n_1}, '
            f'wr={wr}, rt={rt}, pf={0}, '
            f'tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, '
@@ -410,7 +410,7 @@ def fn_coinCount_dfAndSumsum(windowName, n_1,
 
     # ...then (3 steps) this one with *coinCountGTE=0* to get all, but then 
     # after apply filter to just get with prevalent coins and these ttEs
-    list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, stratGroup=0, coinCountGTE=0, whichOne=whichOne, whichColumn=whichColumn)
+    list_coinCountsAll = fns.fn_paramsWinnersVsLosers(windowName, n_1, ttE=ttE, stratGroup=[], coinCountGTE=0, whichOne=whichOne, whichColumn=whichColumn)
     # 1/3 get all---------------------------------------------------------------
     df_coinCountAll = pd.DataFrame(list_coinCountsAll, columns = [
                                                                 'stratName',
@@ -435,12 +435,13 @@ def fn_coinCount_dfAndSumsum(windowName, n_1,
     # (a) 
     st.caption(f"sumsum: {':green' if sumsum_int > 0 else ':red'}[{sumsum}]  _sumCoinCounts: :green[{df_coinCountMitPnl['coinCount'].sum()}] _unique coins: :blue[{len(df_coinCountMitPnl.index)}]")
     df_coinCountMitPnl
-    # (b) 3/3
-    st.caption(f"individual trades for above :green[{df_coinCount_justPrevalent.shape}], _sumsum {':green' if sumsum_justPrevalent_int > 0 else ':red'}[{sumsum_justPrevalent}]")
-    df_coinCount_justPrevalent
-    # 2/3
-    st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
-    df_coinCountAll_just
+    # hide for now:
+    # # (b) 3/3
+    # st.caption(f"individual trades for above :green[{df_coinCount_justPrevalent.shape}], _sumsum {':green' if sumsum_justPrevalent_int > 0 else ':red'}[{sumsum_justPrevalent}]")
+    # df_coinCount_justPrevalent
+    # # 2/3
+    # st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
+    # df_coinCountAll_just
 
 
 # selectbox/button columns -- st.button, st.selectbox ============================================== selectbox/buttons
@@ -480,7 +481,7 @@ with col1:
 
         list_col1_ttE = [selectbox_col1_ttE1, selectbox_col1_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, stratGroup=0, coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col1, st.session_state.ss_n_1_col1, ttE=list_col1_ttE, stratGroup=[], coinCountGTE=numberInput_col1_coinCountMin, whichOne='graph columns1', whichColumn='graph columns1')
 
 with col2:
     if st.session_state.ss_showGraph_col2:
@@ -502,7 +503,7 @@ with col2:
 
         list_col2_ttE = [selectbox_col2_ttE1, selectbox_col2_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, stratGroup=0, coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col2, st.session_state.ss_n_1_col2, ttE=list_col2_ttE, stratGroup=[], coinCountGTE=numberInput_col2_coinCountMin, whichOne='graph columns2', whichColumn='graph columns2')
 
 with col3:
     if st.session_state.ss_showGraph_col3:
@@ -524,5 +525,5 @@ with col3:
 
         list_col3_ttE = [selectbox_col3_ttE1, selectbox_col3_ttE2]
         # this fn will spit out the dataframes and sumsum, so no need for session vars
-        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, stratGroup=0, coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
+        fn_coinCount_dfAndSumsum(st.session_state.ss_windowName_col3, st.session_state.ss_n_1_col3, ttE=list_col3_ttE, stratGroup=[], coinCountGTE=numberInput_col3_coinCountMin, whichOne='graph columns3', whichColumn='graph columns3')
 st.markdown("<a target='_top'>top</div>", unsafe_allow_html=True) 

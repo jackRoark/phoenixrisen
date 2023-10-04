@@ -57,9 +57,8 @@ sql_paramsWinnersVsLosers = """
         substring(tb_628.strat from ' ''(.+USDT)')   = tbaps."vc_symbol" 
     WHERE
         1=1 
-        AND "Win Rate [%]"              >  """ + str_winrate_GTE + """
         AND "Total Return [%]"          >  """ + str_return_GTE  + """
-        AND "Profit Factor"             >  """ + str_pf_GTE      + """
+        AND "Profit Factor"             >  """ + str_pf_GTE      + """ 
         -- AND  tbaps."sn_atrMultiplierTP" >= """ + 'str_TP_GTE'      + """ --had to wrap in quotes because
         -- AND  tbaps."sn_atrMultiplierSL" <= """ + 'str_SL_LTE'      + """ --they don't exist anymore
         AND "Total Trades"              >= """ + str_tt_GTE      + """
@@ -67,10 +66,11 @@ sql_paramsWinnersVsLosers = """
         AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
         --above are GT, GTE, LTE
         --below are E (equals)
-        """ + str_tt_E + """ 
-        """ + str_stratGroup + """ 
-        """ + str_tp_E + """ 
-        """ + str_sl_E + """ 
+        """ + str_tt_E       + """ 
+        """ + str_tp_E       + """ 
+        """ + str_sl_E       + """ 
+        """ + str_wr_sql     + """ 
+        """ + str_stratGroup_sql + """ 
     
     -- LIMIT 10 this is sql_paramsWinnersVsLosers.pgsql
 

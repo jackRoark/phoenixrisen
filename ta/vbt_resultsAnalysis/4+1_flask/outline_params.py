@@ -2,7 +2,7 @@ import fns_n_1_project as fns
 import pandas as pd
 
 coinCountGTE = 0
-list_recordSet = fns.fn_paramsWinnersVsLosers(windowName='903', n_1=5, 
+list_recordSet = fns.fn_paramsWinnersVsLosers(windowName='804', n_1=5, 
                                               wr=80, rt=-50, pf=0, 
                                               ttGTE=0, ttE=[], #tp=3, sl=3, 
                                               tl=-6, wl=2, 
