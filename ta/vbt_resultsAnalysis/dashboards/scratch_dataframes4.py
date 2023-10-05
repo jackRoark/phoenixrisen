@@ -6,7 +6,7 @@ import fns_n_1_project as fns
 import pandas as pd
 
 
-windowName = '903'
+windowName = '501'
 n_1          = '5'
 
 list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
@@ -71,14 +71,56 @@ df_tpsl = pd.concat([
                 sr_groupby_sl_L_sum 
                 ],
                 axis=1)
-print(df_tpsl)
+# print(df_tpsl)
 df_tpsl = df_tpsl.assign(df_tp_Wavg = df_tpsl.tp_Wsum / df_tpsl.tp_Wcount)
 df_tpsl = df_tpsl.assign(df_sl_Lavg = df_tpsl.sl_Lsum / df_tpsl.sl_Lcount)
 # print(df_tpsl)
 grouped_multiple = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['size', 'sum', 'mean', 'min', 'max']})
+print('\noriginal sort')
 print(grouped_multiple)
+# the column name has two names tuple so I'm using its index
+sr_sum = grouped_multiple[grouped_multiple.columns[0]]
+print(type(sr_sum))
+print(sr_sum)
+
+
+# the column name has two names csv so I'm using its index
+sr_size = grouped_multiple.columns[2]
+print(type(sr_size))
+print(sr_size)
+
 quit()
 
-df_quadTrio = df_quadTrio.fillna(0)                    
-df_quadTrio = df_quadTrio.replace([0], 1)
-sumsum = df_quadTrio[['quadTrioCount_W','quadTrioCount_L']].sum().sum()
+df_gm_sort_inplaceNo = grouped_multiple.sort_values(['TP', 'SL'], ascending=[True, False], inplace=False)
+print('\n\df_gm_sort_inplaceNo, but assiged to new var:::')
+print(df_gm_sort_inplaceNo)
+
+# inplace, so don't use a new var (otherwise you get None)
+grouped_multiple.sort_values(by=['TP', 'SL'], ascending=[False, False], inplace=True)
+print('\n\df_gm_sort_inplaceYes:::')
+print(grouped_multiple)
+
+# print(grouped_multiple.index[0][0])
+
+list_tp = []
+list_sl = []
+for i in grouped_multiple.index:
+    list_tp.append(i[0])
+    list_sl.append(i[1])
+list_tp.sort(reverse=True)
+print(list_tp)
+print(list_sl)
+# x_axes = [list_tp, list_sl]
+# print(x_axes)
+quit()
+# count-------------------------------------------------------------------------
+df_size = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['size']})
+# print(type(df_size[df_size.columns[0]]))
+sr_size = df_size[df_size.columns[0]]
+# print(df_size)
+# print(type(sr_size))
+
+# pnl_sum-----------------------------------------------------------------------
+df_sum = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['sum']})
+# sr_sum = df_sum[df_size.columns[0]]
+print(df_sum.index.sort_values(['TP', 'SL'], ascending=[True, False]))

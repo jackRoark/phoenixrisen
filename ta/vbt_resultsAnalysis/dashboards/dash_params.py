@@ -28,6 +28,9 @@ if 'ss_fig3_col3' not in st.session_state: st.session_state.ss_fig3_col3 = False
 if 'ss_fig4_col1' not in st.session_state: st.session_state.ss_fig4_col1 = False
 if 'ss_fig4_col2' not in st.session_state: st.session_state.ss_fig4_col2 = False
 if 'ss_fig4_col3' not in st.session_state: st.session_state.ss_fig4_col3 = False
+if 'ss_fig_tpsp_col1' not in st.session_state: st.session_state.ss_fig_tpsp_col1 = False
+if 'ss_fig_tpsp_col2' not in st.session_state: st.session_state.ss_fig_tpsp_col2 = False
+if 'ss_fig_tpsp_col3' not in st.session_state: st.session_state.ss_fig_tpsp_col3 = False
 
 
 if 'ss_windowName_col1' not in st.session_state: st.session_state.ss_windowName_col1 = 'waitingOn_windowName_col1'
@@ -95,6 +98,104 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                                                                 'tl']) 
 
 #region: fig1u, fig1, fig2: tt and pnl_sum (see comments in scratch_dataframes.py)------------------
+# vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    grouped_multiple = df_queryResultsAllNull.groupby(['TP', 
+                                                       'SL']).agg({'pnl_sum': ['size', 
+                                                                               'sum', 
+                                                                               'mean', 
+                                                                               'min', 
+                                                                               'max']}).sort_values(['TP', 
+                                                                                                     'SL'], ascending=[True, True])
+    # for a multi, grouped x-axis (which is now the y-axis)
+    list_tp = []
+    list_sl = []
+    for i in grouped_multiple.index:
+        list_tp.append(i[0])
+        list_sl.append(i[1])
+    print(list_tp)
+    print(list_sl)
+    x_axes = [list_tp, list_sl]
+    # sort_values should match the x_axes sort
+    # df_size = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['size']})
+    # sr_size = df_size[df_size.columns[0]]
+    sr_size = grouped_multiple[grouped_multiple.columns[0]]
+
+    # df_sum = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['sum']})
+    # sr_sum = df_sum[df_sum.columns[0]]
+    sr_sum = grouped_multiple[grouped_multiple.columns[1]]
+
+    fig_tpsp = go.Figure( # tp/sl ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        data=[
+            go.Bar(
+                name = 'tp sl counts', 
+                y = x_axes, 
+                x = sr_size, 
+                marker = (dict(color = 'darkcyan')),
+                # text = [f'{p:.2f}' if p > 0 else '' for p in df_five.pnl_WL],
+                # textposition='inside' , #none=off for now
+                # textfont_size=24, # doesn't work
+                # textfont_color='white' ,
+                # textangle=-90, 
+                orientation='h',
+                xaxis='x',
+                offsetgroup=1
+
+            )
+            , 
+            go.Bar(
+                name = 'tp sl pnl_sum', 
+                y = x_axes, 
+                x = [p if p > 0 else -p for p in sr_sum], 
+                marker = (dict(color = ['green' if p > 0 else 'rgba(219, 10, 91, 1)' for p in sr_sum])),
+                # text = [f'{p:.2f}' if p > 0 else '' for p in df_five.pnl_WL],
+                # textposition='inside' , #none=off for now
+                # textfont_size=24, # doesn't work
+                # textfont_color='white' ,
+                # textangle=-90, 
+                orientation='h',
+                xaxis='x2',
+                offsetgroup=2
+            
+            )
+        ],
+        # SO 29046057
+        layout={ 
+                'xaxis': {
+                            'title'     : 'count W+L (darkcyan)'},
+                'xaxis2': {
+                            'title'     : 'pnl_sum W+L (green/red)', 
+                            'overlaying': 'x', 
+                            'side'      : 'top'
+                            }
+        }
+    )
+    fig_tpsp.update_layout(
+        # title=f'tt <span style="color:darkcyan">KNOWN</span> --- <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>',
+        # xaxis_title='"Total Trades" (tt) per strat in this window',
+        # yaxis_title="# of strats having this many tt",
+        # legend_title=f'lt {windowName}', 
+        # xaxis={"dtick":1}, #force all x labels to show
+        yaxis={"dtick":1}, #force all x labels to show
+        # title_x=0.3, 
+        showlegend = False ,
+        # barmode = 'group',
+                height = 1000
+    )
+
+
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+
+
+
+
+
+
+
+
     sr_groupby_tt_W_count = df_queryResultsWinners.groupby(['tt']).size().rename('tt_W')
     sr_groupby_tt_L_count = df_queryResultsLoserds.groupby(['tt']).size().rename('tt_L')
     sr_groupby_tt_U_count = df_queryResultsAllNull.groupby(['tt']).size().rename('tt_U')
@@ -348,6 +449,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     # before this funciton is called, let it be a session var first, with a dummy 
     # value, so that it exists, then replace the dummy with the fig:
     if whichColumn == '1':
+        st.session_state.ss_fig_tpsp_col1 = fig_tpsp     
         st.session_state.ss_fig1u_col1 = fig1u        
         st.session_state.ss_fig1_col1 = fig1
         st.session_state.ss_fig2_col1 = fig2        
@@ -359,6 +461,7 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         st.session_state.ss_list_xValues_col1 = list_xValuesMit0
         st.session_state.ss_showGraph_col1 = True
     elif whichColumn == '2':
+        st.session_state.ss_fig_tpsp_col2 = fig_tpsp     
         st.session_state.ss_fig1u_col2 = fig1u        
         st.session_state.ss_fig1_col2 = fig1
         st.session_state.ss_fig2_col2 = fig2        
@@ -369,11 +472,13 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         st.session_state.ss_list_xValues_col2 = list_xValuesMit0
         st.session_state.ss_showGraph_col2 = True
     elif whichColumn == '3':
-        st.session_state.ss_fig1u_col3 = fig1u        
+        st.session_state.ss_fig_tpsp_col3 = fig_tpsp     
+        st.session_state.ss_fig1u_col3 = fig1u
         st.session_state.ss_fig1_col3 = fig1
         st.session_state.ss_fig2_col3 = fig2        
         st.session_state.ss_fig3_col3 = fig3
         st.session_state.ss_fig4_col3 = fig4
+        st.session_state.ss_fig_tpsp = fig_tpsp
         st.session_state.ss_windowName_col3   = windowName
         st.session_state.ss_n_1_col3          = n_1
         st.session_state.ss_list_xValues_col3 = list_xValuesMit0
@@ -462,6 +567,7 @@ col1, col2, col3 = st.columns(3)
 with col1:
     if st.session_state.ss_showGraph_col1:
         # by the time these fn are called, the session var has already been assigned the fig value
+        st.plotly_chart(st.session_state.ss_fig_tpsp_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1u_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1_col1, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col1, use_container_width=True)
@@ -485,6 +591,7 @@ with col1:
 
 with col2:
     if st.session_state.ss_showGraph_col2:
+        st.plotly_chart(st.session_state.ss_fig_tpsp_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1u_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1_col2, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col2, use_container_width=True)
@@ -507,6 +614,7 @@ with col2:
 
 with col3:
     if st.session_state.ss_showGraph_col3:
+        st.plotly_chart(st.session_state.ss_fig_tpsp_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1u_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig1_col3, use_container_width=True)
         st.plotly_chart(st.session_state.ss_fig2_col3, use_container_width=True)
