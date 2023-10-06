@@ -78,7 +78,7 @@ df_tpsl = df_tpsl.assign(df_sl_Lavg = df_tpsl.sl_Lsum / df_tpsl.sl_Lcount)
 grouped_multiple = df_queryResultsAllNull.groupby(['TP', 'SL']).agg({'pnl_sum': ['size', 'sum', 'mean', 'min', 'max']})
 print('\noriginal sort')
 print(grouped_multiple)
-# the column name has two names tuple so I'm using its index
+# the column name has two names (tuple) so I'm using its index
 sr_sum = grouped_multiple[grouped_multiple.columns[0]]
 print(type(sr_sum))
 print(sr_sum)

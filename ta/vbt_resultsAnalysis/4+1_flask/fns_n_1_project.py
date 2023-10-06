@@ -253,7 +253,6 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             if i != 0:
                 str_tp_E = str_tp_E + 'OR'
             str_tp_E = str_tp_E + f' tbaps."sn_atrMultiplierTP" = {tp} '
-            print('str_tp_E:::', str_tp_E)
         str_tp_E = f'AND ({str_tp_E})'
     # and sl--------------------------------------------------------------------
     if sl == 0 or len(sl) == 0:        
