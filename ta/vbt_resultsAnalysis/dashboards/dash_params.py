@@ -155,9 +155,9 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # SO 29046057
         layout={ 
                 'xaxis': {
-                            'title'     : 'winrate --- pnl_sum W+L (green/red)'},
+                            'title'     : f'winrate --- pnl_sum W+L (green/red) <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>'},
                 'xaxis2': {
-                            'title'     : 'winrate --- count W+L (darkcyan)', 
+                            'title'     : f'winrate --- count W+L (darkcyan) <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>', 
                             'overlaying': 'x', 
                             'side'      : 'top'
                             },
@@ -178,11 +178,6 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                 height = 800
     )
 #endregion fig_wr -^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-^-
-
-
-
-
-
 #region: fig_tpsp vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     grouped_multiple = df_queryResultsAllNull.groupby(['TP', 
                                                        'SL']).agg({'pnl_sum': ['size', 
@@ -197,12 +192,9 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     for i in grouped_multiple.index:
         list_tp.append(i[0])
         list_sl.append(i[1])
-    print(list_tp)
-    print(list_sl)
     x_axes = [list_tp, list_sl]
     sr_size = grouped_multiple[grouped_multiple.columns[0]]
     sr_sum = grouped_multiple[grouped_multiple.columns[1]]
-
     fig_tpsp = go.Figure( # tp/sl ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         data=[
             go.Bar(
@@ -237,9 +229,9 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         # SO 29046057
         layout={ 
                 'xaxis': {
-                            'title'     : 'pnl_sum W+L (green/red)'},
+                            'title'     : f'TP/SP --- pnl_sum W+L (green/red) <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>'},
                 'xaxis2': {
-                            'title'     : 'count W+L (darkcyan)', 
+                            'title'     : f'TP/SP --- count W+L (darkcyan) <span style="color:orange">{windowName}</span>, <span style="color:#6698ff">{n_1}+1</span>', 
                             'overlaying': 'x', 
                             'side'      : 'top'
                             },
@@ -392,7 +384,8 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
                             sr_groupby_quadTrio_U_count ,
                             sr_groupby_quadTrioPnl_W_sum,
                             sr_groupby_quadTrioPnl_L_sum],
-                            axis=1)
+                            # axis=1).sort_values(by='quadTrioCount_W', ascending=[True])
+                            axis=1).sort_index(ascending=True)
     df_quadTrio = df_quadTrio.fillna(0)                    
     df_quadTrio = df_quadTrio.assign(quadTrioPnl_WL = df_quadTrio.quadTrioPnl_W + df_quadTrio.quadTrioPnl_L)
     df_quadTrio = df_quadTrio.replace([0], 1)
@@ -493,7 +486,6 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
         xaxis_title='',
         yaxis_title="strat pnl_sum",
     )
-
 #endregion
 
     # in order to write "plotly_chart(fig)" further below here (# graph columns...), 
@@ -602,18 +594,25 @@ def fn_coinCount_dfAndSumsum(windowName, n_1,
     # st.caption(f'all coins for these tts :green[{df_coinCountAll_just.shape}], _sumsum :violet[{sumsum_allJust}] :hibiscus:')
     # df_coinCountAll_just
 
+def fn_hideCharts(col):
+    if col == '1':
+        st.session_state.ss_showGraph_col1 = False
+    elif col == '2':
+        st.session_state.ss_showGraph_col2 = False
+    elif col == '3':
+        st.session_state.ss_showGraph_col3 = False
 
 # selectbox/button columns -- st.button, st.selectbox ============================================== selectbox/buttons
 # selectbox sends (whichOne, whichColumn, windowName, n_1) to showCharts(). the first one, 'whichOne', isn't being used right now
 col1, col2, col3 = st.columns(3)
 with col1:
-    selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'))
+    selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'), on_change=fn_hideCharts, args=('1',))
     st.button(label=str(selectbox_windowN1_col1), on_click=showCharts, args=selectbox_windowN1_col1, key='button_window_n1_col1') 
 with col2:
-    selectbox_windowN1_col2 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('2'))
+    selectbox_windowN1_col2 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('2'), on_change=fn_hideCharts, args=('2',))
     st.button(label=str(selectbox_windowN1_col2), on_click=showCharts, args=selectbox_windowN1_col2, key='button_window_n1_col2') 
 with col3:
-    selectbox_windowN1_col3 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('3'))
+    selectbox_windowN1_col3 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('3'), on_change=fn_hideCharts, args=('3',))
     st.button(label=str(selectbox_windowN1_col3), on_click=showCharts, args=selectbox_windowN1_col3, key='button_window_n1_col3') 
 
 # graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================ graphs

@@ -59,6 +59,7 @@ CREATE INDEX ix_column_pnl_entryTimestamp__804right ON tb_ta_230715_230804_usdt_
 CREATE INDEX ix_column_pnl_entryTimestamp__814right ON tb_ta_230725_230814_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); --824 is up there
 -- tb_ta_230804_230824_usdt_right
 -- 9/24/23 5:43A Sunday
-CREATE INDEX ix_column_pnl_entryTimestamp__903right ON tb_ta_230814_230903_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
-CREATE INDEX ix_column_pnl_entryTimestamp__913right ON tb_ta_230824_230913_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
-CREATE INDEX ix_column_pnl_entryTimestamp__923right ON tb_ta_230903_230923_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
+CREATE INDEX ix_column_pnl_entryTimestamp__903right  ON tb_ta_230814_230903_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
+CREATE INDEX ix_column_pnl_entryTimestamp__913right  ON tb_ta_230824_230913_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
+CREATE INDEX ix_column_pnl_entryTimestamp__923right  ON tb_ta_230903_230923_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 
+CREATE INDEX ix_column_pnl_entryTimestamp__1003right ON tb_ta_230913_231003_usdt_right ( "Column", "PnL", "Entry Timestamp" ASC ); 

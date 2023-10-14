@@ -78,6 +78,8 @@ def fn_resultsForThisWindowN1(whichOne, whichColumn, windowName, n_1, #<--4 req 
         st.session_state.ss_df_results_ohnePf_left  = df_results_ohnePf
         st.session_state.ss_pnl_sumsum_left         = df_results_ohnePf['pnl_sum'].sum()
         st.session_state.ss_pnl_sumsum_left_refined = df_results_ohnePf['pnl_sum'].sum()
+        st.session_state.ss_pnl_size___left         = df_results_ohnePf['pnl_sum'].size
+        st.session_state.ss_pnl_size___left_refined = df_results_ohnePf['pnl_sum'].size
 
         st.session_state.ss_wr_left         = sr_wr
 
@@ -135,6 +137,7 @@ def fn_refineResults(whichOne, whichColumn, windowName, n_1, #<--4 req here
     # REFINED data for dataframe -------------------------------------------------------------------
     st.session_state.ss_df_results_ohnePf_left  = df_results_ohnePf
     st.session_state.ss_pnl_sumsum_left_refined = df_results_ohnePf['pnl_sum'].sum()
+    st.session_state.ss_pnl_size___left_refined = df_results_ohnePf['pnl_sum'].size
     # show the df again
     if whichColumn == 'left':
         st.session_state.ss_showDF_left = True
@@ -176,9 +179,12 @@ if st.session_state.ss_showForm_left:
     sumsum_before = f'{"$" if sumsum_before_int >= 0 else "-$"}{abs(sumsum_before_int):,.3f}'      
     sumsum_after_int  = st.session_state.ss_pnl_sumsum_left_refined 
     sumsum_after  = f'{"$" if sumsum_after_int >= 0 else "-$"}{abs(sumsum_after_int):,.3f}'      
-    st.caption(f"sumsum before: {':green' if sumsum_before_int > 0 else ':red'}[{sumsum_before}]  _after: {':green' if sumsum_after_int > 0 else ':red'}[{sumsum_after}] ")
+    st.caption(f"sumsum before: {':green' if sumsum_before_int > 0 else ':red'}[{sumsum_before}] ({st.session_state.ss_pnl_size___left        }) "
+                      f"_after: {':green' if sumsum_after_int >  0 else ':red'}[{sumsum_after}]  ({st.session_state.ss_pnl_size___left_refined}) "
+                    #   f"# trades {st.session_state.ss_pnl_size___left}  afdter{st.session_state.ss_pnl_size___left_refined}"
+              )
     
-    # show dataframe LEFT ``````````````````````````````````````````````````````````````````````````
+    # show dataframe ```````````````````````````````````````````````````````````````````````````````
     if st.session_state.ss_showDF_left:
        st.session_state.ss_df_results_ohnePf_left
 

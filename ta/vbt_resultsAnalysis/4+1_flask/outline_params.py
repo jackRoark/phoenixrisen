@@ -2,11 +2,11 @@ import fns_n_1_project as fns
 import pandas as pd
 
 coinCountGTE = 0
-list_recordSet = fns.fn_paramsWinnersVsLosers(windowName='804', n_1=5, 
-                                              wr=80, rt=-50, pf=0, 
+list_recordSet = fns.fn_paramsWinnersVsLosers(windowName='501', n_1=5, 
+                                              wr=[], rt=50, pf=0, 
                                               ttGTE=0, ttE=[], #tp=3, sl=3, 
                                               tl=-6, wl=2, 
-                                              stratGroup='quad_short_rrrr', coinCountGTE=coinCountGTE, #'quad_short_rrrr'
+                                              stratGroup=[], coinCountGTE=coinCountGTE, #'quad_short_rrrr'
                                               whichOne=74, whichColumn=32)
 if coinCountGTE == 0:
     df_queryResults = pd.DataFrame(list_recordSet, 

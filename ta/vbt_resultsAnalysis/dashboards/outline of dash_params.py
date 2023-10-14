@@ -15,10 +15,17 @@ def showCharts(whichOne, whichColumn, windowName, n_1):
     # *session_state* so that 'the veil is lifted', so that they're displayed
     # below the buttons where they're waiting. 
     # you're setting showgraph to True, but you also gotta replace the dummy var
-    # with the fig var you just created
+    # with the fig var you just created.
     if whichColumn == '1':
         st.session_state.ss_showGraph_col1 = True
         ...
+    ...
+    # incidentally, this is where the dataframes and lists get created to populate
+    # the graphs/forms, ie:
+    ...
+    sr_groupby_quadTrioPnl_L_sum = df_queryResultsLoserds.groupby(by='stratToUse')['pnl_sum'].sum().rename('quadTrioPnl_L')
+    df_quadTrio = pd.concat([
+                            sr_groupby_quadTrio_W_count ...
     ...
 
 # a second fn coming from within the 'showgraph = true' block
@@ -27,6 +34,11 @@ def fn_coinCount_dfAndSumsum(windowName, n_1, ttE=0, stratGroup=0, coinCountGTE=
 
 
 # button columns -- st.button ======================================================================
+# populated directly from a diff fn
+col1, col2, col3 = st.columns(3)
+with col1:
+    selectbox_windowN1_col1 = st.selectbox(label='window, n_1', options=fns.fn_windowsNames_from_tb_aps_list('1'))
+    st.button(label=str(selectbox_windowN1_col1), on_click=showCharts, args=selectbox_windowN1_col1, key='button_window_n1_col1') 
 
 # graph columns -- st.plotly_chart(), st.number_input(), st.dataframe() ============================
 col1, col2, col3 = st.columns(3)

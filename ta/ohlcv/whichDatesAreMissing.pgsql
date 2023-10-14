@@ -1,8 +1,8 @@
 -- select now() as start;
 SELECT * 
 FROM 
-    generate_series('2023-08-27 12:05'::timestamp,
-                    '2023-09-23 23:55', '5 minutes'
+    generate_series('2023-09-22 12:05'::timestamp,
+                    '2023-10-03 23:55', '5 minutes'
     ) as dates 
 WHERE
     dates NOT IN (
@@ -12,12 +12,12 @@ WHERE
                         tb_ohlcv_phemex_usdt
                     WHERE
                         in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-08-27 12:05:00.00-00')
+                            '2023-09-22 12:05:00.00-00')
                         AND 
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-09-23 23:55:00.00-00')
+                            '2023-10-03 23:55:00.00-00')
                         AND 
-                        vc_symbol = 'TOMOUSDT'
+                        vc_symbol = 'ONEUSDT'
                 )
 ORDER BY 
     dates asc

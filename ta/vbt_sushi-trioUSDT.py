@@ -2,7 +2,7 @@
 this is the vbt version of ma-220-309
 
 set venv like this D:\_\gitRepos\phoenixRisen>ta\venv_vectorbt\Scripts\activate
-run like this: 
+run like this (cd to ta): 
     (venv_vectorbt) D:\_\gitRepos\phoenixRisen\ta>d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe d:/_/gitRepos/phoenixRisen/ta/vbt_sushi-trioUSDT.py
     and with the interpreter set as the one in venv_vectorbt\Scripts as well (d:/_/gitRepos/phoenixRisen/ta/venv_vectorbt/Scripts/python.exe)
 '''
@@ -567,7 +567,8 @@ engine                = connection_SQLAlchemy
 # tableNameOhnePrefix   = "230625_230814_usdt"       # large |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230705_230824_usdt"       # large |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230715_230903_usdt"       # large |||||||||||||||||||||||||| done
-# tableNameOhnePrefix   = "230725_230913_usdt"       # large |||||||||||||||||||||||||| done F O R   L I V E tomorrow
+# tableNameOhnePrefix   = "230725_230913_usdt"       # large |||||||||||||||||||||||||| done 
+# tableNameOhnePrefix   = "230804_230923_usdt"       # large |||||||||||||||||||||||||| done F O R   L I V E tomorrow
 
 # tableNameOhnePrefix   = "230625_230715_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230705_230725_usdt_right" # small |||||||||||||||||||||||||| done
@@ -576,7 +577,8 @@ engine                = connection_SQLAlchemy
 # tableNameOhnePrefix   = "230804_230824_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230814_230903_usdt_right" # small |||||||||||||||||||||||||| done
 # tableNameOhnePrefix   = "230824_230913_usdt_right" # small |||||||||||||||||||||||||| done
-tableNameOhnePrefix   = "230903_230923_usdt_right" # small |||||||||||||||||||||||||| F O R   L I V E tomorrow
+# tableNameOhnePrefix   = "230903_230923_usdt_right" # small |||||||||||||||||||||||||| 
+tableNameOhnePrefix   = "230913_231003_usdt_right" # small |||||||||||||||||||||||||| F O R   L I V E tomorrow
 
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
