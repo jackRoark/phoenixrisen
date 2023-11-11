@@ -1,4 +1,4 @@
-''' from vbt_sushi-trioUSDT.py and vbt_multiTfMacdStochRsi.py
+''' from vbt_sushi-trioUSDT.py and vbt_multiTfMacdStochRsi.py and others from the past
 this is the vbt version of ma_200_150_100_55_21.pine
 
 set venv like this D:\_\gitRepos\phoenixRisen>ta\venv_vectorbt\Scripts\activate
@@ -63,37 +63,46 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     bandLowerTP = (close - atr * atrMultiplierTP).to_numpy() 
     bandUpperSL = (close + atr * atrMultiplierSL).to_numpy()
     bandLowerSL = (close - atr * atrMultiplierSL).to_numpy() 
-    # replace nans mit zeros
+    # replace nans mit zeros (used in exits)
     bandUpper_ohneNaNsTP = np.nan_to_num(bandUpperTP)   
     bandLower_ohneNaNsTP = np.nan_to_num(bandLowerTP)  
     bandUpper_ohneNaNsSL = np.nan_to_num(bandUpperSL)   
     bandLower_ohneNaNsSL = np.nan_to_num(bandLowerSL)   
     # MAs ======================================================================
+    # dfs used for crossovers (vbt fns)
     ema005_df = vbt.MA.run(df_ohlcv_close10m,   5, ewm=True).ma
-    ema009_df = vbt.MA.run(df_ohlcv_close10m,   9, ewm=True).ma
-    ema013_df = vbt.MA.run(df_ohlcv_close10m,  13, ewm=True).ma    
-    ema021_df = vbt.MA.run(df_ohlcv_close10m,  21, ewm=True).ma
-    ema055_df = vbt.MA.run(df_ohlcv_close10m,  55, ewm=True).ma
     ema100_df = vbt.MA.run(df_ohlcv_close10m, 100, ewm=True).ma
     ema150_df = vbt.MA.run(df_ohlcv_close10m, 150, ewm=True).ma
     ema200_df = vbt.MA.run(df_ohlcv_close10m, 200, ewm=True).ma
+    # nps used for ma orders (comparisons)
     ema005_np = ema005_df.to_numpy() 
-    # ema009_np = ema009_df.to_numpy() 
-    # ema013_np = ema013_df.to_numpy() 
-    # ema021_np = ema021_df.to_numpy() 
-    # ema055_np = ema055_df.to_numpy() 
     ema100_np = ema100_df.to_numpy() 
     ema150_np = ema150_df.to_numpy() 
     ema200_np = ema200_df.to_numpy() 
-    # aroon ====================================================================
-    length    = 14
-    aroonUp   = 100 * (df_ohlcv_high10m.rolling(length + 1).max() + length)/length
-    arrowDown = 100 * (df_ohlcv_low10m.rolling( length + 1).max() + length)/length
-    # crossover/crossuder ======================================================
-    cross5over200  = ema005_df.vbt.crossed_above(ema200_df)#.to_numpy()
-    cross5under200 = ema005_df.vbt.crossed_below(ema200_df)#.to_numpy()
-    return cross5over200.head(500)
+    # the building blocks for the individual strats ============================
+    # aroon (see scratch_aroon.py)------------------------------------------1of3
+    AROON_indic = vbt.IndicatorFactory.from_talib('AROON')
+    aroon_indicResults = AROON_indic.run(
+                    high=df_ohlcv_high10m,
+                    low=df_ohlcv_low10m,
+                    timeperiod=14)
+    aroonUp   = aroon_indicResults.aroonup
+    aroonDown = aroon_indicResults.aroondown
+    # for debug
+    return aroonDown.tail(10)
+   ### # crossover/crossuder --------------------------------------------------2of3
+   ### cross5over200  = ema005_df.vbt.crossed_above(ema200_df)#.to_numpy()
+   ### cross5under200 = ema005_df.vbt.crossed_below(ema200_df)#.to_numpy()
+   ### # # for debug
+   ### # return cross5over200.head(500)
+   ### # ma orders ------------------------------------------------------------3of3
+   ### maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
+   ### maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
 
+   ### # the strats ===============================================================
+   ### revs_long = 
+
+# for debug
 print(':::', fn_aroon(df_ohlcv_close10m, 'revs_long', 10, 2))
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())

@@ -91,3 +91,6 @@ SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_628_maxlast_either_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_501_maxlast_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_610_maxlast_wins;
 SELECT COUNT(DISTINCT coin) FROM tb_temp_8_1_511_maxlast_wins;
+
+SELECT * FROM 
+tb_aotp_all_v2

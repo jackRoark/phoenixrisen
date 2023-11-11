@@ -73,7 +73,7 @@ print(talib.get_function_groups())
 # from some other scratch
 talib_indicators = vbt.IndicatorFactory.get_talib_indicators() 
 for talib_indicator in talib_indicators:
-    if talib_indicator.find('RSI') > -1:
+    if talib_indicator.find('RSI') > -1: # uppercase case sensitive
         print(talib_indicator)
     else:
         # print("nothing")
