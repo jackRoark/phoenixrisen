@@ -5,8 +5,8 @@ import fns_n_1_project as fns
 import pandas as pd
 
 
-windowName = '913'
-n_1          = '8'
+windowName = '923'
+n_1          = '5'
 
 # list_recordSetWinners = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=1)
 # list_recordSetLoserds = fns.fn_paramsWinnersVsLosers(windowName, n_1, wl=0)

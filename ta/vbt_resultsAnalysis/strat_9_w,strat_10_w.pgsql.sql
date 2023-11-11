@@ -17,8 +17,9 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
                 -- tb_ta_230519_230716_usdt --original
                 
                 -- tb_ta_230705_230725_usdt_right
-                tb_ta_230725_230814_usdt_right
+                -- tb_ta_230725_230814_usdt_right
                 -- tb_ta_230804_230824_usdt_right
+                tb_ta_230913_231003_usdt_right
                 
             WHERE 
                 "Entry Timestamp" > tb_628.date0 --'2023-06-26 14:50:00'
@@ -44,12 +45,12 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- left wins````````````````````````````````````````````````````````````````***
         -- tb_temp_7_1_715_maxlast_wins        tb_628 
 
-    tb_temp_5_1_804_maxlast_wins        tb_628                   
+    -- tb_temp_5_1_804_maxlast_wins        tb_628                   
     -- tb_temp_6_1_804_maxlast_wins        tb_628
     -- tb_temp_7_1_804_maxlast_wins        tb_628
     -- tb_temp_8_1_804_maxlast_wins        tb_628
 
-    -- tb_temp_5_1_814_maxlast_wins        tb_628
+    tb_temp_5_1_923_maxlast_wins        tb_628
     -- tb_temp_6_1_814_maxlast_wins        tb_628
     -- tb_temp_6_1_814_maxlast_wins        tb_628 
     -- tb_temp_8_1_814_maxlast_wins        tb_628
@@ -60,8 +61,9 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- tb_aps_230509_230628_usdt tbaps--original
 
         -- tb_aps_230526_230715_usdt tbaps
-        tb_aps_230615_230804_usdt tbaps
+        -- tb_aps_230615_230804_usdt tbaps
         -- tb_aps_230625_230814_usdt tbaps
+        tb_aps_230804_230923_usdt tbaps
 
     ON --match the 4 parts of the strat
         substring(tb_628.strat from ''',\s([0-9])')  = tbaps."sn_atrMultiplierTP"::text
@@ -101,7 +103,7 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
 
 -- cte_strat_9_b AS(
     SELECT 
-        strat628, pnl_716, coin, stratToUse, TP, SL, "%", return, pf, tt, "TP-SL" 
+        coin, stratToUse, TP, SL, pnl_716, "%", strat628,   return, pf, tt, "TP-SL" 
     FROM
         cte_strat_9
     WHERE
@@ -110,10 +112,12 @@ WITH cte_strat_9 AS MATERIALIZED (--16 sec
         -- AND TP >= 3 
         -- AND SL <= 6
         -- AND tt >=11
-        AND "%" = 81.8
+        -- AND "%" = 81.8
+        -- AND coin = 'AR'
     ORDER BY    
-        pnl_716 DESC
-        ,TP desc, SL asc
+        -- pnl_716 DESC
+        coin, stratToUse
+        ,TP asc, SL desc
 -- )
 -- ,
 

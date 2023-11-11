@@ -23,10 +23,10 @@ WITH cte_turnovers as (
 cte_top_turnovers as (
 SELECT
     vc_symbol 
-    ,to_char(SUM(dp_turnover)/30, '999,999,999,999') as turnover_day_avg --/28  
-    ,to_char(SUM(dp_volume)  /30, '999,999,999,999') as volume_day_avg   --/28
-    ,to_char(SUM(dp_turnover)   , '999,999,999,999') as turnover_month --/28  
-    ,to_char(SUM(dp_volume)     , '999,999,999,999') as volume_month   --/28
+    ,to_char(SUM(dp_turnover)/30, '    999,999,999,999') as turnover_day_avg --/28  
+    ,to_char(SUM(dp_volume)  /30, '    999,999,999,999') as volume_day_avg   --/28
+    ,to_char(SUM(dp_turnover)   , '    999,999,999,999') as turnover_month --/28  
+    ,to_char(SUM(dp_volume)     , '999,999,999,999,999') as volume_month   --/28
 FROM
     cte_turnovers
 GROUP BY
@@ -39,7 +39,8 @@ LIMIT 1000
 )
 
 SELECT
-    vc_symbol
+    -- vc_symbol
+    *
 FROM
     cte_top_turnovers
 ;

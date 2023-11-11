@@ -63,11 +63,12 @@ sql_paramsWinnersVsLosers = """
 
         AND "Total Trades"              >= """ + str_tt_GTE      + """
         AND tbaps."sn_atrMultiplierTP" - tbaps."sn_atrMultiplierSL" >= """ + str_tl_GTE + """
-        """ + str_tt_E       + """ 
-        """ + str_tp_E       + """ 
-        """ + str_sl_E       + """ 
-        """ + str_wr_sql     + """ 
+        """ + str_tt_E           + """ 
+        """ + str_tp_E           + """ 
+        """ + str_sl_E           + """ 
+        """ + str_wr_sql         + """ 
         """ + str_stratGroup_sql + """ 
+        """ + str_coins          + """
     )
     -- ,
     -- cte_strat_9_b AS(

@@ -41,14 +41,16 @@ def fn_resultsForThisWindowN1(whichOne, whichColumn, windowName, n_1, #<--4 req 
                                                 wr=[], rt=-50, pf=0, 
                                                 tp=[], sl=[], ttGTE=0, ttE=0, 
                                                 tl=-6, wl=2, 
-                                                stratGroup=[], coinCountGTE=0):
+                                                stratGroup=[], coinCountGTE=0, 
+                                                coins=[]):
     # get recordSet from sql query 
     list_results = fns.fn_paramsWinnersVsLosers(windowName, n_1,  #<--2 req here
                                                 wr=wr, rt=-50, pf=0, 
                                                 tp=tp, sl=sl, ttGTE=0, ttE=ttE, 
                                                 tl=-6, wl=2, 
                                                 stratGroup=stratGroup, coinCountGTE=0, 
-                                                whichOne=whichOne, whichColumn=whichColumn)
+                                                whichOne=whichOne, whichColumn=whichColumn, 
+                                                coins=coins)
     # assign col names to all that were returned
     df_results = pd.DataFrame(list_results, columns = [ 'stratName',
                                                         'pnl_sum',
@@ -70,6 +72,7 @@ def fn_resultsForThisWindowN1(whichOne, whichColumn, windowName, n_1, #<--4 req 
     sr_sl         = df_results_ohnePf['SL'        ].drop_duplicates().sort_values()
     sr_tt         = df_results_ohnePf['tt'        ].drop_duplicates().sort_values()
     sr_stratGroup = df_results_ohnePf['stratToUse'].drop_duplicates().sort_values()
+    sr_coins      = df_results_ohnePf['coin'      ].drop_duplicates().sort_values()
 
     # lift the veil on corresponding col
     if whichColumn == 'left':
@@ -88,6 +91,7 @@ def fn_resultsForThisWindowN1(whichOne, whichColumn, windowName, n_1, #<--4 req 
         st.session_state.ss_tt_left         = sr_tt
 
         st.session_state.ss_stratGroup_left = sr_stratGroup
+        st.session_state.ss_coins_left      = sr_coins
         st.session_state.ss_showForm_left   = True
         st.session_state.ss_showDF_left     = True
     elif whichColumn == 'rght':
@@ -113,13 +117,15 @@ def fn_refineResults(whichOne, whichColumn, windowName, n_1, #<--4 req here
                                                 wr=[], rt=-50, pf=0, 
                                                 tp=[], sl=[], ttGTE=0, ttE=0, 
                                                 tl=-6, wl=2, 
-                                                stratGroup=[], coinCountGTE=0):
+                                                stratGroup=[], coinCountGTE=0, 
+                                                coins=[]):
     list_results = fns.fn_paramsWinnersVsLosers(windowName, n_1,  #<--2 req here
                                                 wr=wr, rt=rt, pf=pf, 
                                                 tp=tp, sl=sl, ttGTE=ttGTE, ttE=ttE, 
                                                 tl=tl, wl=wl, 
                                                 stratGroup=stratGroup, coinCountGTE=coinCountGTE, 
-                                                whichOne=whichOne, whichColumn=whichColumn)
+                                                whichOne=whichOne, whichColumn=whichColumn,
+                                                coins=coins)
     df_results = pd.DataFrame(list_results, columns = [ 'stratName',
                                                         'pnl_sum',
                                                         'coin',
@@ -169,9 +175,10 @@ if st.session_state.ss_showForm_left:
     multiselect_sl         = st.multiselect('SLs',         st.session_state.ss_sl_left,         key='multiselect_sl_left'        , on_change=fn_hideDF, args=('left',))
     multiselect_wr         = st.multiselect('WRs',         st.session_state.ss_wr_left,         key='multiselect_wr_left'        , on_change=fn_hideDF, args=('left',))
     multiselect_stratGroup = st.multiselect('stratGroups', st.session_state.ss_stratGroup_left, key='multiselect_stratGroup_left', on_change=fn_hideDF, args=('left',))
+    multiselect_coins      = st.multiselect('coins',       st.session_state.ss_coins_left,      key='multiselect_coin_left'      , on_change=fn_hideDF, args=('left',))
     button_submit = st.button(label='submit all', on_click=fn_refineResults, 
                               args=('refineLeft', 'left', st.session_state.ss_windowName_left, st.session_state.ss_n_1_left), 
-                              kwargs=dict(ttE=multiselect_tt, tp=multiselect_tp, sl=multiselect_sl, wr=multiselect_wr, stratGroup=multiselect_stratGroup), 
+                              kwargs=dict(ttE=multiselect_tt, tp=multiselect_tp, sl=multiselect_sl, wr=multiselect_wr, stratGroup=multiselect_stratGroup, coins=multiselect_coins), 
                               key='key_button_submit')
     
     # show sumsums before and after `````````````````````````````````````````````````````````````````````

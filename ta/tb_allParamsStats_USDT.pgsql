@@ -11,22 +11,24 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2)       SL,
 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
  ,"Start"                                                                                  start
 ,substring("End" from 0 for position(' ' in "End"))                                       end
-FROM tb_aps_230401_230614_usdt
+FROM tb_aps_230804_230923_usdt
 
 
 WHERE 
-    "sn_atrMultiplierTP" = 8 AND  
-    "sn_atrMultiplierSL" = 2 AND
+    1 =1
+    -- "sn_atrMultiplierTP" = 8 AND  
+    -- "sn_atrMultiplierSL" = 2 AND
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
-    -- "Win Rate [%]"     >= 67.0 AND
+    AND "Win Rate [%]"     >= 67.0 
     -- "Total Trades"     > 30    AND 
     -- "Total Return [%]" > 30.00 AND
 -- -- WHERE
-    Left("sn_stratToUse", 5) = 'trio_' AND
-  vc_symbol = 'EOSUSDT'
+    -- Left("sn_stratToUse", 5) = 'trio_' AND
+  vc_symbol = 'WOOUSDT'
 ORDER BY
     winrate DESC,
     return DESC
+    -- vc_symbol, "sn_stratToUse", TP DESC, SL LIMIT 15
 /*
 SELECT column_name, data_type 
 FROM information_schema.columns

@@ -87,3 +87,4 @@ SELECT table_name FROM information_schema.tables WHERE table_schema='public'
 --   )
 
 --   select nspname from pg_namespace where oid  =  pg_my_temp_schema();
+

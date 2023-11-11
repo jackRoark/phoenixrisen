@@ -5,7 +5,7 @@ import numpy as np
 import datetime, time
 import talib 
 import config_ta
-
+'''
 f = open("ta/SELECT.pgsql")
 psSql_select = f.read()
 f.close()
@@ -57,6 +57,7 @@ print(piRoll)
 
 quit()
 '''
+'''
 
 crossing = (((df['SMA_15'] <= df['SMA_45']) & (previous_15 >= previous_45)) | ((df['SMA_15'] >= df['SMA_45']) & (previous_15 <= previous_45)))
 crossing = (((df['SMA_15'] <  df['SMA_45']) & (previous_15 >= previous_45)) | ((df['SMA_15'] >  df['SMA_45']) & (previous_15 <= previous_45)))
@@ -65,13 +66,13 @@ crossing = (((df['SMA_15'] <= df['SMA_45']) & (previous_15 >= previous_45)) | ((
 crossover  = p
 
 crossunder = 
-
+'''
 foo = 15
 deltaPercent = 16.8
-deltaPercent_bool = pi.vbt.crossed_above(deltaPercent)
+deltaPercent_bool = foo.crossed_above(deltaPercent)
 # df['a'].vbt.crossed_above(df['b'])
 print(deltaPercent_bool)
-
+'''
 ema_100 = vbt.MA.run(df_ohlcv_close, 100).ma
 emaFast = vbt.MA.run(df_ohlcv_close, 21).ma
 

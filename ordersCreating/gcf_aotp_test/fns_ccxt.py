@@ -51,10 +51,10 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
     if phemexSymbol in openPositions_list:
         return True
     else:
-        return False
-# phemSymbol = fn_phemexSymbolFromTVsymbol('EGLDUSDT.P')
-# print(phemSymbol)
-# print(fn_positionAlreadyOpen(phemSymbol))
+        return positions
+phemSymbol = fn_phemexSymbolFromTVsymbol('AMBUSDT.P')
+print(phemSymbol)
+print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
@@ -77,5 +77,5 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
 
     return maxQtyBuyContracts
-print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
+# print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
 

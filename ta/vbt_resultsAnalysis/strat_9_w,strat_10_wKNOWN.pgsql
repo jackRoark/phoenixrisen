@@ -22,7 +22,7 @@ SELECT
 FROM
     -- left wins```````````````````````````````````````````````EINS``````````***
     -- tb_temp_5_1_804_maxlast_wins        tb_628
-    tb_temp_6_1_804_maxlast_wins        tb_628
+    -- tb_temp_6_1_804_maxlast_wins        tb_628
     -- tb_temp_7_1_804_maxlast_wins        tb_628
     -- tb_temp_8_1_804_maxlast_wins        tb_628
 
@@ -31,13 +31,14 @@ FROM
     -- tb_temp_7_1_814_maxlast_wins        tb_628
     -- tb_temp_8_1_814_maxlast_wins        tb_628
 
+    tb_temp_5_1_923_maxlast_wins        tb_628
 
 
 LEFT JOIN
     -- left strats`````````````````````````````````````````````ZWEI``````````***
     -- tb_aps_LEFT
     -- tb_aps_230509_230628_usdt tbaps--original
-    tb_aps_230615_230804_usdt tbaps
+    tb_aps_230804_230923_usdt tbaps
     -- tb_aps_230625_230814_usdt tbaps
 
 ON --match the 4 parts of the strat

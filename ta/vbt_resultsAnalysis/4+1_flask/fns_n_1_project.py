@@ -26,18 +26,18 @@ def fn_get4tableNames(windowNumber, n_1):
     # n_1          = '6'
     #region: get the 4 tablevars
     match windowNumber:
-        case '501': tb_ta_right = '524'
-        case '511': tb_ta_right = '529'
-        case '610': tb_ta_right = '624'
-        case '628': tb_ta_right = '716'
-        case '705': tb_ta_right = '715'
-        case '715': tb_ta_right = '725'
-        case '725': tb_ta_right = '804'
-        case '804': tb_ta_right = '814'
-        case '814': tb_ta_right = '824'
-        case '824': tb_ta_right = '903'
-        case '903': tb_ta_right = '913'
-        case '913': tb_ta_right = '923'
+        case '501': tb_ta_right = '0524'
+        case '511': tb_ta_right = '0529'
+        case '610': tb_ta_right = '0624'
+        case '628': tb_ta_right = '0716'
+        case '705': tb_ta_right = '0715'
+        case '715': tb_ta_right = '0725'
+        case '725': tb_ta_right = '0804'
+        case '804': tb_ta_right = '0814'
+        case '814': tb_ta_right = '0824'
+        case '824': tb_ta_right = '0903'
+        case '903': tb_ta_right = '0913'
+        case '913': tb_ta_right = '0923'
         case '923': tb_ta_right = '1003'
         case _:
             print("windowNumber:::", windowNumber, "The language doesn't matter, what matters is solving problems.")
@@ -67,13 +67,15 @@ def fn_get4tableNames(windowNumber, n_1):
     cursor.execute(sql_tb_aps)
     records__sql_tb_aps = cursor.fetchall()
     tb_aps = records__sql_tb_aps[0][0]
-    # print(tb_aps)
+    # print(f'tb_ta_right:::::{tb_ta_right}')
     # get tb_ta_right````````````````````````````````````````````````````````````````````
     exec(open(Path(__file__).resolve().parent / 'sqlFiles\sql_tb_right.pgsql').read())
+    # print(f'sql_tb_right:::{sql_tb_right}')
     cursor.execute(sql_tb_right)
     records__sql_tb_right = cursor.fetchall()
+    # print('records__sql_tb_right:::', records__sql_tb_right)
     tb_ta_right = records__sql_tb_right[0][0]
-    # print(tb_ta_right)
+    # print('tb_ta_right:::', tb_ta_right)
 
     # get tb_temp```````````````````````````````````````````````````````````````````
     tb_temp = 'tb_temp_' + str(n_1) + '_1_' + windowNumber + '_maxlast_wins'
@@ -194,15 +196,17 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
                              tp=[], sl=[], ttGTE=0, ttE=0, 
                              tl=-6, wl=2, 
                              stratGroup=[], coinCountGTE=0, 
-                             whichOne=74, whichColumn=32):
+                             whichOne=74, whichColumn=32, 
+                             coins=[]):
     
     print( f'fn_paramsWinnersVsLosers !%!%!%!%!%!%!%!%!%, '
            f'windowName={windowName}, n_1={n_1}, '
            f'wr={wr}, rt={rt}, pf={0}, '
            f'tp={tp}, sl={sl}, ttGTE={ttGTE}, ttE={ttE}, '
            f'tl={tl}, wl={wl}, '
-           f'stratGroup={stratGroup}, coinCountGTE={coinCountGTE} '
-           f'whichOne={whichOne}, whichColumn={whichColumn}) '
+           f'stratGroup={stratGroup}, coinCountGTE={coinCountGTE}, '
+           f'whichOne={whichOne}, whichColumn={whichColumn}, '
+           f'coins={coins}) '
  )
     tableNames4 = fn_get4tableNames(windowName, n_1)
     tb_ta_right = tableNames4['tb_ta_right']
@@ -288,6 +292,20 @@ def fn_paramsWinnersVsLosers(windowName, n_1,
             str_stratGroup_sql = str_stratGroup_sql + f' tbaps."sn_stratToUse" = \'{stratGroup}\' '
         str_stratGroup_sql = f'AND ({str_stratGroup_sql})'
     
+    # coins list
+    if len(coins) == 0:
+        str_coins = '--coin list is any (emply list)'
+    else:
+        str_coins = ''
+        for i, coin in enumerate(coins):
+            if i != 0:
+                str_coins = str_coins + 'OR'
+            str_coins = str_coins + f' tbaps."vc_symbol" = \'{coin}USDT\' '
+        str_coins = f'AND ({str_coins})'
+        
+
+
+
     # only get top count coins and pnl_sum--------------------------------------       
     # 0 means we don't do coinCount, we can use 1 to mean we do coinCount, but with all coins
     if coinCountGTE == 0:
@@ -352,6 +370,6 @@ def fn_formatMoney(amount):
 # # test the function
 # import time
 # t0 = time.perf_counter()
-# print(fn_formatMoney(12563.256585))
+# print(fn_get4tableNames('923', 5))
 # t1 = time.perf_counter()
 # print(t1-t0, "seconds")    
