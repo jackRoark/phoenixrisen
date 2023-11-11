@@ -88,16 +88,19 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
                     timeperiod=14)
     aroonUp   = aroon_indicResults.aroonup
     aroonDown = aroon_indicResults.aroondown
-    # for debug
-    return aroonDown.tail(10)
-   ### # crossover/crossuder --------------------------------------------------2of3
-   ### cross5over200  = ema005_df.vbt.crossed_above(ema200_df)#.to_numpy()
-   ### cross5under200 = ema005_df.vbt.crossed_below(ema200_df)#.to_numpy()
-   ### # # for debug
-   ### # return cross5over200.head(500)
-   ### # ma orders ------------------------------------------------------------3of3
-   ### maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
-   ### maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
+    # # for debug
+    # return aroonDown.tail(10)
+    # crossover/crossuder --------------------------------------------------2of3
+    cross5over200  = ema005_df.vbt.crossed_above(ema200_df)#.to_numpy()
+    cross5under200 = ema005_df.vbt.crossed_below(ema200_df)#.to_numpy()
+    # # for debug
+    # return cross5over200.head(500)
+    # ma orders ------------------------------------------------------------3of3
+    maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
+    maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
+    # debug to see the np with timestamps
+    df_two = pd.DataFrame(maOrder_100_150_200, index=df_ohlcv_close10m.index)
+    return df_two.tail(200)
 
    ### # the strats ===============================================================
    ### revs_long = 
