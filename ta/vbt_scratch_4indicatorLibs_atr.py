@@ -15,8 +15,9 @@ from numba import njit
 import pandas_ta
 from ta import add_all_ta_features
 from ta.utils import dropna
-f = open("ta/SELECT.pgsql")         #dev ------------
+# f = open("ta/SELECT.pgsql")         #dev ------------
 # f = open("ta/SELECT_4months.pgsql") #prod -----------
+f = open("SELECT_topCoinsUSDT.pgsql") #prod -----------
 psSql_select = f.read()
 f.close()
 DB_HOST = '127.0.0.1'  
@@ -29,21 +30,21 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 df_ohlcv  = pd.read_sql_query(sql, connection_SQLAlchemy, index_col='in_spacetime')#, parse_dates='ms'
 df_ohlcv.index = pd.to_datetime(df_ohlcv.index, unit='ms')
 # ohlcv 5m, 30m 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-df_ohlcv_close5m = df_ohlcv.copy()\
-                .groupby('vc_coin')['dp_close']\
-                .resample('5min')\
+df_ohlcv_close10m = df_ohlcv.copy()\
+                .groupby('vc_symbol')['dp_close']\
+                .resample('10min')\
                 .last()\
                 .unstack()\
                 .T 
-df_ohlcv_high5m = df_ohlcv.copy()\
-               .groupby('vc_coin')['dp_high']\
-               .resample('5min')\
+df_ohlcv_high10m = df_ohlcv.copy()\
+               .groupby('vc_symbol')['dp_high']\
+               .resample('10min')\
                .last()\
                .unstack()\
                .T 
-df_ohlcv_low5m = df_ohlcv.copy()\
-               .groupby('vc_coin')['dp_low']\
-               .resample('5min')\
+df_ohlcv_low10m = df_ohlcv.copy()\
+               .groupby('vc_symbol')['dp_low']\
+               .resample('10min')\
                .last()\
                .unstack()\
                .T 
@@ -55,9 +56,9 @@ df_ohlcv_low5m = df_ohlcv.copy()\
 ###                .T 
 # begin here below =============================================================
 
-close = df_ohlcv_close5m
-high  = df_ohlcv_high5m
-low  = df_ohlcv_low5m
+close = df_ohlcv_close10m
+high  = df_ohlcv_high10m
+low  = df_ohlcv_low10m
 atrWindow = 14
 # tradingview uses rma, which uses ema
 
