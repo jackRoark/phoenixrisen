@@ -276,7 +276,7 @@ ind_sushiTrio = vbt.IndicatorFactory(
         output_names=["side", "tp", "sl"]
 ).from_apply_func(
         fn_sushiTrio, 
-        # defaults-----:
+        # defaults------------------------:
         stratToUse       = 'trio_long_rgg', 
         atrMultiplierTP = 3,
         atrMultiplierSL = 3)

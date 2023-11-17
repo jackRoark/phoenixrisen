@@ -79,93 +79,50 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     ema100_np = ema100_df.to_numpy() 
     ema150_np = ema150_df.to_numpy() 
     ema200_np = ema200_df.to_numpy() 
-    # the building blocks for the individual strats ============================
-    # aroon (see scratch_aroon.py)------------------------------------------1of3
+    # the building blocks for the individual strats =====================3 total
+    # aroon (see scratch_aroon.py, onenote:aroon, git)----------------------1of3
     AROON_indic_tl  = vbt.IndicatorFactory.from_talib('AROON')
-    AROON_indic_pa = vbt.IndicatorFactory.from_pandas_ta('AROON')
     AROON_indic_ta = vbt.IndicatorFactory.from_ta('AroonIndicator')
     aroon_indicResults_tl = AROON_indic_tl.run(
                     high=df_ohlcv_high10m,
                     low=df_ohlcv_low10m,
                     timeperiod=14)
-    aroon_indicResults_pa = AROON_indic_pa.run(
-                    high=df_ohlcv_high10m,
-                    low=df_ohlcv_low10m,
-                    length=14)
     aroon_indicResults_ta = AROON_indic_ta.run(
                     close=df_ohlcv_close10m,
                     window=14)
-    df_aroonManual = pd.DataFrame()
-    n = 14
-    df_aroonManual['aroonUp_high' ] = 100 * df_ohlcv_high10m.rolling(n + 1).apply(lambda x: x.argmax()) / n
-    df_aroonManual['aroonUp_close'] = 100 * df_ohlcv_close10m.rolling(n + 1).apply(lambda x: x.argmax()) / n
-
-
     aroonUp_tl   = aroon_indicResults_tl.aroonup
-    aroonUp_pa   = aroon_indicResults_pa.aroonu
-    aroonUp_ta   = aroon_indicResults_ta.aroon_up
-    aroonUp_high = df_aroonManual.aroonUp_high
-    aroonUp_close= df_aroonManual.aroonUp_close
     aroonDown_tl = aroon_indicResults_tl.aroondown
-    aroonDown_pa = aroon_indicResults_pa.aroond
+    aroonUp_ta   = aroon_indicResults_ta.aroon_up
     aroonDown_ta = aroon_indicResults_ta.aroon_down
-    aroonOsc_pa  = aroon_indicResults_pa.aroonosc
-    aroonOsc_ta  = aroon_indicResults_ta.aroon_indicator
-    high         = df_ohlcv_high10m
-    low          = df_ohlcv_low10m
-    df_high_low_df_np = pd.concat([aroonUp_tl  ,
-                                    aroonUp_high,
-                                    # aroonUp_pa  ,
-                                    aroonUp_ta  ,
-                                    aroonUp_close,
-                                    # aroonDown_pa,
-                                    # aroonDown_ta,
-                                    # aroonOsc_pa ,
-                                    # aroonOsc_ta ,
-                                    # high        ,
-                                    # low         
-                                    ], axis=1)
-    # because concat fucks up the index:
-    df_high_low_df_np.index = pd.to_datetime(df_high_low_df_np.index, errors='coerce') # check out why later
-    df_high_low_df_np.columns =[
-                                'aroonUp_tl  ',
-                                'aroonUp_high' , 
-                                # 'aroonUp_pa  ',
-                                'aroonUp_ta  ',
-                                'aroonUp_close',
-                                # 'aroonDown_tl',
-                                # 'aroonDown_pa',
-                                # 'aroonDown_ta',
-                                # 'aroonOsc_pa ',
-                                # 'aroonOsc_ta ',
-                                # 'high        ',
-                                # 'low         '
-                                    ]
-    return df_high_low_df_np[(df_high_low_df_np.index >= '2023-09-23 12:10:00')].iloc[0:1000]  
-    # return df_high_low_df_np[(df_high_low_df_np.in_spacetime > '2023-09-26 12:30:00')].iloc[0:100]  
-    # return df_high_low_df_np.iloc[0:1000]  
-    # return df_high_low_df_np.query('index >= "2022-07-02"')
+    # crossover/crossuder --------------------------------------------------2of3
+    cross5over200  = ema005_df.vbt.crossed_above(ema200_df).to_numpy()
+    cross5under200 = ema005_df.vbt.crossed_below(ema200_df).to_numpy()
     # # for debug
-    # return aroonDown.tail(10)
-    # df_two = pd.DataFrame(aroonDown, index=df_ohlcv_close10m.index)
-    # # crossover/crossuder --------------------------------------------------2of3
-    # cross5over200  = ema005_df.vbt.crossed_above(ema200_df)#.to_numpy()
-    # cross5under200 = ema005_df.vbt.crossed_below(ema200_df)#.to_numpy()
-    # # # for debug
-    # # return cross5over200.head(500)
-    # # ma orders ------------------------------------------------------------3of3
-    # maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
-    # maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
-    # # # debug to see the np with timestamps
-    # # df_two = pd.DataFrame(maOrder_100_150_200, index=df_ohlcv_close10m.index)
-    # # return df_two.tail(200)
-    # # the strats ===============================================================
-    # revs_long  = (cross5over200  & maOrder_200_150_100 & (aroonUp   > 90)) # parenthesis around inequality required)
-    # revs_short = (cross5under200 & maOrder_100_150_200 & (aroonDown > 90))
-    # cont_long  = (cross5over200  & maOrder_100_150_200 & (aroonUp   > 90))
-    # cont_short = (cross5under200 & maOrder_200_150_100 & (aroonDown > 90))
-    # # df_two = pd.DataFrame(revs_short, index=df_ohlcv_close10m.index)
-    # return aroonDown[(df_two.index > '2023-09-26 04:30:00')].iloc[0:1000]  
+    # return cross5over200.head(500)
+    # ma orders ------------------------------------------------------------3of3
+    maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
+    maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
+    ## debug to see the np with timestamps
+    #df_200 = pd.DataFrame(maOrder_200_150_100, index=df_ohlcv_high10m.index, columns=['asdf']) #convert to df one at a time
+    #df_100 = pd.DataFrame(maOrder_100_150_200, index=df_ohlcv_high10m.index, columns=['qwer'])
+    #df_two = pd.concat([df_200, df_100], axis=1) # x-axix (side by side, instead of both in one column)
+    # return df_two
+    # the strats ===============================================================
+    revs_long  = (cross5over200  & maOrder_200_150_100 & (aroonUp_tl   > 90) & (aroonUp_ta   > 90)) # parenthesis around inequality required)
+    revs_short = (cross5under200 & maOrder_100_150_200 & (aroonDown_tl > 90) & (aroonDown_ta > 90))
+    cont_long  = (cross5over200  & maOrder_100_150_200 & (aroonUp_tl   > 90) & (aroonUp_ta   > 90))
+    cont_short = (cross5under200 & maOrder_200_150_100 & (aroonDown_tl > 90) & (aroonDown_ta > 90))
+    df_two = pd.DataFrame(revs_long, index=df_ohlcv_close10m.index)
+    # df_revs_long  = pd.DataFrame(revs_long , index=df_ohlcv_low10m.index, columns=['revs_long '])
+    # df_revs_short = pd.DataFrame(revs_short, index=df_ohlcv_low10m.index, columns=['revs_short'])
+    # df_cont_long  = pd.DataFrame(cont_long , index=df_ohlcv_low10m.index, columns=['cont_long '])
+    # df_cont_short = pd.DataFrame(cont_short, index=df_ohlcv_low10m.index, columns=['cont_short'])
+    # above weren't needed becuase they're already dfs
+    df_four = pd.concat([   revs_long, 
+                            revs_short,
+                            cont_long ,
+                            cont_short], axis=1)
+    return df_four.iloc[:1000]
 
 
 # for debug

@@ -16,8 +16,8 @@ talib_indicators = vbt.IndicatorFactory.get_talib_indicators()
 #         # print("nothing")
 #         pass
 
-talib__AROON_indic = vbt.IndicatorFactory.from_talib('AROONOSC')
-help(talib__AROON_indic.run)
+talib__AROON_indic = vbt.IndicatorFactory.from_talib('AROON')
+# help(talib__AROON_indic.run)
 # above returns this:
 '''
 AROONOSC
@@ -83,3 +83,4 @@ run(close, window=Default(25), fillna=Default(False), short_name='aroonindicator
 
     Other keyword arguments are passed to `vectorbt.indicators.factory.run_pipeline`.
 '''
+# wait, what? no high/low? just close? fuckit
