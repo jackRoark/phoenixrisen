@@ -17,7 +17,7 @@ WHERE
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
                             '2023-11-10 23:55:00.00-00')
                         AND 
-                        vc_symbol = 'ANKRUSDT'
+                        vc_symbol = 'ADAUSDT'
                 )
 ORDER BY 
     dates asc

@@ -81,25 +81,67 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     ema200_np = ema200_df.to_numpy() 
     # the building blocks for the individual strats ============================
     # aroon (see scratch_aroon.py)------------------------------------------1of3
-    AROON_indic = vbt.IndicatorFactory.from_talib('AROON')
-    aroon_indicResults = AROON_indic.run(
+    AROON_indic_tl  = vbt.IndicatorFactory.from_talib('AROON')
+    AROON_indic_pa = vbt.IndicatorFactory.from_pandas_ta('AROON')
+    AROON_indic_ta = vbt.IndicatorFactory.from_ta('AroonIndicator')
+    aroon_indicResults_tl = AROON_indic_tl.run(
                     high=df_ohlcv_high10m,
                     low=df_ohlcv_low10m,
                     timeperiod=14)
-    aroonUp_df   = aroon_indicResults.aroonup#.to_numpy()
-    aroonDown_df = aroon_indicResults.aroondown#.to_numpy()
-    aroonUp_np   = aroon_indicResults.aroonup.to_numpy()
-    aroonDown_np = aroon_indicResults.aroondown.to_numpy()
-    aroonUp_np_asDF   = pd.DataFrame(aroonUp_np  , index=df_ohlcv_close10m.index, columns=["aroonUp_np"])#needs index
-    aroonDown_np_asDF = pd.DataFrame(aroonDown_np, index=df_ohlcv_close10m.index, columns=["aroonDown_np"])
+    aroon_indicResults_pa = AROON_indic_pa.run(
+                    high=df_ohlcv_high10m,
+                    low=df_ohlcv_low10m,
+                    length=14)
+    aroon_indicResults_ta = AROON_indic_ta.run(
+                    close=df_ohlcv_close10m,
+                    window=14)
+    df_aroonManual = pd.DataFrame()
+    n = 14
+    df_aroonManual['aroonUp_high' ] = 100 * df_ohlcv_high10m.rolling(n + 1).apply(lambda x: x.argmax()) / n
+    df_aroonManual['aroonUp_close'] = 100 * df_ohlcv_close10m.rolling(n + 1).apply(lambda x: x.argmax()) / n
+
+
+    aroonUp_tl   = aroon_indicResults_tl.aroonup
+    aroonUp_pa   = aroon_indicResults_pa.aroonu
+    aroonUp_ta   = aroon_indicResults_ta.aroon_up
+    aroonUp_high = df_aroonManual.aroonUp_high
+    aroonUp_close= df_aroonManual.aroonUp_close
+    aroonDown_tl = aroon_indicResults_tl.aroondown
+    aroonDown_pa = aroon_indicResults_pa.aroond
+    aroonDown_ta = aroon_indicResults_ta.aroon_down
+    aroonOsc_pa  = aroon_indicResults_pa.aroonosc
+    aroonOsc_ta  = aroon_indicResults_ta.aroon_indicator
     high         = df_ohlcv_high10m
     low          = df_ohlcv_low10m
-    timestampIndex = df_ohlcv_high10m.index.to_series() # because concat fucks up the index but no longer needed
-    df_high_low_df_np = pd.concat([high, low, aroonUp_df, aroonUp_np_asDF, aroonDown_df, aroonDown_np_asDF], axis=1)
+    df_high_low_df_np = pd.concat([aroonUp_tl  ,
+                                    aroonUp_high,
+                                    # aroonUp_pa  ,
+                                    aroonUp_ta  ,
+                                    aroonUp_close,
+                                    # aroonDown_pa,
+                                    # aroonDown_ta,
+                                    # aroonOsc_pa ,
+                                    # aroonOsc_ta ,
+                                    # high        ,
+                                    # low         
+                                    ], axis=1)
     # because concat fucks up the index:
-    df_high_low_df_np.index = pd.to_datetime(df_high_low_df_np.index, errors='coerce')
-    df_high_low_df_np.columns =['high', 'low', 'aroonUp_df', 'aroonUp_np', 'aroonDown_df', 'aroonDown_np']
-    return df_high_low_df_np[(df_high_low_df_np.index > '2023-09-26 12:30:00')].iloc[0:100]  
+    df_high_low_df_np.index = pd.to_datetime(df_high_low_df_np.index, errors='coerce') # check out why later
+    df_high_low_df_np.columns =[
+                                'aroonUp_tl  ',
+                                'aroonUp_high' , 
+                                # 'aroonUp_pa  ',
+                                'aroonUp_ta  ',
+                                'aroonUp_close',
+                                # 'aroonDown_tl',
+                                # 'aroonDown_pa',
+                                # 'aroonDown_ta',
+                                # 'aroonOsc_pa ',
+                                # 'aroonOsc_ta ',
+                                # 'high        ',
+                                # 'low         '
+                                    ]
+    return df_high_low_df_np[(df_high_low_df_np.index >= '2023-09-23 12:10:00')].iloc[0:1000]  
     # return df_high_low_df_np[(df_high_low_df_np.in_spacetime > '2023-09-26 12:30:00')].iloc[0:100]  
     # return df_high_low_df_np.iloc[0:1000]  
     # return df_high_low_df_np.query('index >= "2022-07-02"')
