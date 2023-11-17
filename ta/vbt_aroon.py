@@ -97,8 +97,6 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     # crossover/crossuder --------------------------------------------------2of3
     cross5over200  = ema005_df.vbt.crossed_above(ema200_df).to_numpy()
     cross5under200 = ema005_df.vbt.crossed_below(ema200_df).to_numpy()
-    # # for debug
-    # return cross5over200.head(500)
     # ma orders ------------------------------------------------------------3of3
     maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
     maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
@@ -122,7 +120,7 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
                             revs_short,
                             cont_long ,
                             cont_short], axis=1)
-    return df_four.iloc[:1000]
+    return df_four.iloc[-10:]
 
 
 # for debug
