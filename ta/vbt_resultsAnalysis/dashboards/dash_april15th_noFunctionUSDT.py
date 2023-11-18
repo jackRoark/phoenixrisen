@@ -3,7 +3,7 @@
 # iow:
 #     PS D:\_\gitRepos\phoenixRisen>cd ta\vbt_resultsAnalysis\dashboards\
 #     PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> venv_dashboards\Scripts\activate
-#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> streamlit run dash_april15th_noFunctionUSDT.py --server.port 8502 --logger.level debug|error
+#     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen\ta\vbt_resultsAnalysis\dashboards> streamlit run dash_april15th_noFunctionUSDT.py --server.port 8501 --logger.level debug|error
 #     or (without cd-ing first)
 #     PS D:\_\gitRepos\phoenixRisen> ta\vbt_resultsAnalysis\dashboards\venv_dashboards\Scripts\activate
 #     (venv_dashboards) PS D:\_\gitRepos\phoenixRisen> streamlit run ta\vbt_resultsAnalysis\dashboards\dash_april15th_noFunctionUSDT.py --server.port 8501
@@ -68,7 +68,9 @@ def db_tb_aps_ALL():
         SELECT table_name
         FROM information_schema.tables
         WHERE table_schema='public'
-        AND table_name LIKE 'tb_aps_%_usdt%'
+        AND (table_name LIKE 'tb_aps_%_usdt%'
+                OR 
+             table_name LIKE 'tb_aps_%_aroon')
         ORDER BY table_name
         """
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
@@ -109,9 +111,9 @@ def db_tb_aps(dfBelow='dontShow'):
         sql = """
             SELECT 
                 "sn_stratToUse"                               as strat,
-                to_char("sn_atrMultiplierTP", '9')            as tp,
-                to_char("sn_atrMultiplierSL", '9')            as sl,
-                "vc_symbol"                                     as coin
+               "sn_atrMultiplierTP"                           as tp,
+               "sn_atrMultiplierSL"                           as sl,
+                "vc_symbol"                                   as coin
                 ,ROUND("Win Rate [%]"::DECIMAL, 1)            as winrate
                 ,"Total Trades"                               as tt
                 ,ROUND("Total Return [%]"::DECIMAL, 2)        as return
@@ -138,8 +140,8 @@ def db_tb_aps(dfBelow='dontShow'):
         sql = """
             SELECT 
                 "sn_stratToUse"                               as strat,
-                to_char("sn_atrMultiplierTP", '9')            as tp,
-                to_char("sn_atrMultiplierSL", '9')            as sl,
+                "sn_atrMultiplierTP"            as tp,
+                "sn_atrMultiplierSL"            as sl,
                 "vc_symbol"                                     as coin
                 ,to_char("Win Rate [%]"::DECIMAL, '990.9')    as winrate --working good in df
                 ,"Total Trades"                               as tt
@@ -241,6 +243,7 @@ def db_tb_ta(leftOrRght):
             inDate 
         --LIMIT 20
         """
+    # print('sql::::::', sql)
     df_queryResults = pd.read_sql_query(sql=text(sql), con=engine.connect())
     engine.dispose() #not closing postgres connections in original location, what about here?--nope
     return df_queryResults
@@ -259,7 +262,7 @@ def showCharts(strat, tp, sl, coin, buttonName):
     rght_title = buttonName #+ ' -- ' + st.session_state.ss_tb_aps_rght#[7:20]
 
     thisColumnStripped = "'" + this_sn_stratToUse + str(this_tp).strip() + str(this_sl).strip() + this_vc_coin + "'"
-    # st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped)
+    st.write('thisColumnStripped thisColumnStripped:::', thisColumnStripped, 'this_sn_stratToUse:::', this_sn_stratToUse)
     st.session_state['ss_columnStripped'] = thisColumnStripped
 
     df_left = db_tb_ta('left')
@@ -376,9 +379,9 @@ def disableTTslider():
 #region: COLUMNS ===================================================================================
 col1, col2 = st.columns(2)
 with col1:
-    SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=1, on_change=enableTTslider)#
+    SELECT_tb_aps_left = st.selectbox(label='Select table used to get list of strats and for the left:', options= (db_tb_aps_ALL()), index=0, on_change=enableTTslider)#
 with col2:
-    SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=2, on_change=hideCharts)
+    SELECT_tb_aps_rght = st.selectbox(label='Select table for right:'                                  , options= (db_tb_aps_ALL()), index=0, on_change=hideCharts)
     if SELECT_tb_aps_rght != 'tb_aps_test':
         # set RIGHT session var for later use in charts
         st.session_state.ss_tb_aps_rght = SELECT_tb_aps_rght
@@ -420,7 +423,7 @@ st.sidebar.radio("label_orderBy", ('winrate', 'return', 'tt', 'coin', 'TP', 'SL'
 #endregion PARAMS
 
 # st.write('text_makeDF:::', text_makeDF)
-
+import uuid
 #region: BUTTONS====================================================================================
 if SELECT_tb_aps_left != 'tb_aps_test':
     # set LEFT session var for later *additional* use in charts
@@ -440,11 +443,15 @@ if SELECT_tb_aps_left != 'tb_aps_test':
         this_sl      = df_strats.iloc[i][2]
         this_coin    = df_strats.iloc[i][3]
         this_winrate = df_strats.iloc[i][4]
-        this_tt      = df_strats.iloc[i][5]
+        this_tt      = df_strats.iloc[i][5] 
         this_return  = df_strats.iloc[i][6]
         this_ttweek  = df_strats.loc[i]['ttweek']
 
-        buttonName = (this_strat + '_' + this_tp.strip() + '_' + this_sl.strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
+        if 'cont' not in  this_strat and 'revs' not in this_strat:
+            buttonName = (this_strat + '_' + str(this_tp).strip() + '_' + str(this_sl).strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
+        else:
+            buttonName = (this_strat + '_' + str(this_tp).strip() + '_' + str(this_sl).strip() + '_' + this_coin + ' (' + str(this_winrate) + '% $' + str(this_return) + ') ' +  str(this_ttweek) + 'tt/wk')
+
         button_stratClicked = st.sidebar.button(label=buttonName, on_click=showCharts, args=(this_strat, this_tp, this_sl, this_coin, buttonName))
 
         # if button_stratClicked:

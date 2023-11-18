@@ -118,13 +118,136 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     if stratToUse == 'cont_short':
        thisStrat_bull = False
        thisStrat_bear = cont_short
-    return {
-'stratToUse    ' : stratToUse     ,
-'thisStrat_bull' : thisStrat_bull ,
-'thisStrat_bear' : thisStrat_bear}    
 
-# for debug
-print(':::\n', fn_aroon(df_ohlcv_close10m, 'revs_long', 10, 2))
+    # for entries===============================================================
+    side = np.where(thisStrat_bull,  1, 0   )
+    side = np.where(thisStrat_bear, -1, side)
+    # for exits=================================================================
+    tp   = np.where(thisStrat_bull, bandUpper_ohneNaNsTP, 0 ) # if bull, tp is up   (if no bull, no order (for now))
+    tp   = np.where(thisStrat_bear, bandLower_ohneNaNsTP, tp) # if bear, tp is down (if no bear, then either bull or nothing--get what bull said above)
+    sl   = np.where(thisStrat_bull, bandLower_ohneNaNsSL, 0 ) # if bull, sl is down (if no bull, no order for now (check bear below))
+    sl   = np.where(thisStrat_bear, bandUpper_ohneNaNsSL, sl) # if bear, sl is up   (if no bear, then leave what above said (bull or nothing))
+    # they get spit out as dfs again
+    return side, tp, sl
+
+# IndicatorFactory (what to pass into the fn; and what to get back)22222222222222222222222222222222222222222222222222222
+ind_aroon = vbt.IndicatorFactory(
+        class_name="cn_aroon",
+        short_name="sn",
+        input_names=["close"],#I'm not passing in the other 3 price arrays-->you should
+        param_names=['stratToUse', 'atrMultiplierTP', 'atrMultiplierSL'],
+        output_names=["side", "tp", "sl"]
+).from_apply_func(
+        fn_aroon, 
+        # defaults------------------------:
+        stratToUse       = 'revs_long', 
+        atrMultiplierTP = 5,
+        atrMultiplierSL = 2)
+# run indicator passing params, get results for entries/exits 3333333333333333333333333333333333333333333333333333333333
+results = ind_aroon.run(
+        close = df_ohlcv_close10m, 
+        # force defaults by commenting below-------
+        stratToUse = ['revs_long', 'revs_short', 'cont_long', 'cont_short'],
+        atrMultiplierTP = [5, 10],
+        atrMultiplierSL = [1.5, 2, 3],
+        param_product=True)
+
+# create entries/exits for portfolio 44444444444444444444444444444444444444444444444444444444444444444444444444444444444
+df_entries       = results.side ==  1
+df_short_entries = results.side == -1
+df_tp            = results.tp
+df_sl            = results.sl
+
+np_entries       =       df_entries.to_numpy()
+np_short_entries = df_short_entries.to_numpy()
+np_tp            =            df_tp.to_numpy()
+np_sl            =            df_sl.to_numpy()
+
+np_ohlc_close5m = df_ohlcv_close10m.to_numpy()
+np_ohlc_high5m  = df_ohlcv_high10m.to_numpy()
+np_ohlc_low5m   = df_ohlcv_low10m.to_numpy()
+
+@njit
+def adjust_sl_func_nb(c, *adjust_sl_args):
+    sl_stopPrice_orig = np_sl[c.init_i, c.col]
+    close_now         = c.curr_price
+    sl_stopPercent_new = abs((sl_stopPrice_orig - close_now)      /close_now)
+    sl_stop            = sl_stopPercent_new
+    if 1 == 1:
+        return sl_stop, False
+    return c.curr_stop, c.curr_trail
+@njit
+def adjust_tp_func_nb(c, *adjust_tp_args):                  
+    tp_stopPrice_orig  = np_tp[c.init_i, c.col]               
+    close_now         = c.init_price
+    tp_stopPercent_new = abs((tp_stopPrice_orig - close_now)/close_now)
+    tp_stop            = tp_stopPercent_new
+
+    ### print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+    if 2 == 2:
+        return tp_stop
+    return c.curr_stop
+
+# portfolio takes in entries/exits 5555555555555555555555555555555555555555555555555555555555555555555555555555555555555
+pf = vbt.Portfolio.from_signals(
+        close         = df_ohlcv_close10m, 
+        entries       = df_entries, 
+        exits         = False,
+        short_entries = df_short_entries, 
+        short_exits   = False,
+        upon_opposite_entry='Reverse',
+        adjust_sl_func_nb=adjust_sl_func_nb,
+        adjust_sl_args=(np_ohlc_high5m, np_ohlc_low5m, np_sl),
+        adjust_tp_func_nb=adjust_tp_func_nb,
+        adjust_tp_args=(np_ohlc_high5m, np_ohlc_low5m, np_tp)
+        ) 
+
+
+# lists: entry/exits/trades/positions/orders (closedPNL)========================
+# dfs of trades/orders/allParamsStats
+df_tradesListALL = pf.entry_trades.records_readable
+df_allParamsStats = pf.stats(agg_func=None)
+# csvs of trades/orders/allParamsStats
+df_tradesListALL.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/tradesALL.csv')
+df_allParamsStats.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/allParamsStats.csv')
+
+
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
 
+# csv to sql table (from csvToPostgres.py)======================================
+from sqlalchemy import create_engine
+connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
+engine                = connection_SQLAlchemy
+tableNameOhnePrefix   = "230715_230903_aroon"       # large |||||||||||||||||||
+# tableNameOhnePrefix   = "230725_230913_aroon"       # large |||||||||||||||||||
+# tableNameOhnePrefix   = "230804_230923_aroon"       # large |||||||||||||||||||
+
+# tableNameOhnePrefix   = "230824_230913_aroon_right" # small |||||||||||||||||||
+# tableNameOhnePrefix   = "230903_230923_aroon_right" # small |||||||||||||||||||
+# tableNameOhnePrefix   = "230913_231003_aroon_right" # small |||||||||||||||||||
+
+filenameOhneExt_ta  = "tradesALL"
+fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
+tableName_ta        = "tb_ta_" + tableNameOhnePrefix
+df=pd.read_csv(fullPath_ta)
+df.to_sql(tableName_ta, engine, if_exists='replace')
+
+filenameOhneExt_aps = "allParamsStats"
+fullPath_aps        = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_aps + ".csv"
+tableName_aps       = "tb_aps_" + tableNameOhnePrefix
+df=pd.read_csv(fullPath_aps)
+df.to_sql(tableName_aps, engine, if_exists='replace')
+
+print(f'''created tables {tableName_ta} and {tableName_aps} at {datetime.datetime.utcnow()}
+            CREATE INDEX now...
+            
+            CREATE INDEX 
+                ix_column_pnl_entryTimestamp__524right 
+            ON 
+                tb_ta_230301_230524_usdt_right ( 
+                    "Column", 
+                    "PnL", 
+                    "Entry Timestamp" ASC )
+        open vbt_resultsAnalysis\dashboards\scratch_createIndex.pgsql in phoenixRisen_pqSQL.code-workspace
+        ''')

@@ -9,14 +9,14 @@ SELECT
     -- ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
     -- "tb_tradesALL"
-    tb_ta_230519_230701_usdt
+    tb_ta_230715_230903_aroon
 -- WHERE 
 
 --     "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
 --     -- SO 1490942
 --     -- SO 71437245 
 ORDER BY 
-    inDate
+    inDate, inTime
     LIMIT 1000
 /*
 SELECT column_name, data_type 
