@@ -232,6 +232,8 @@ def fn_sushiTrio(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
         np.roll(maFanBear_order             , 0, axis=0)   # red    triangle
     )
     # to determine sides (and opposites?)=======================================
+    # if strat x, along with its side, is passed in, assign it its boolean of 
+    # whether it triggered or not; also assign the other side a false (brilly)
     if stratToUse == 'trio_long_rgg': # trio_long_rgg
        thisStrat_bull = trio_long_rgg
        thisStrat_bear = False
