@@ -20,9 +20,6 @@ from numba import njit, jit
 timeStart = datetime.datetime.utcnow()
 print("start", timeStart, flush=True)
 # ohlcv data -1-1-1-1-1-1-1-1-1-1-1-1-1-1 coins *and* kline -1-1-1-1-1-1-1-1-1-1-1-1 -1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-
-# f = open("SELECT.pgsql")                
-# f = open("SELECT_singleCoin.pgsql")     
-# f = open("SELECT_secondaryCoins.pgsql") 
 f = open("SELECT_topCoinsUSDT.pgsql")         
 psSql_select = f.read()
 f.close()
@@ -90,38 +87,41 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     aroon_indicResults_ta = AROON_indic_ta.run(
                     close=df_ohlcv_close10m,
                     window=14)
-    aroonUp_tl   = aroon_indicResults_tl.aroonup
-    aroonDown_tl = aroon_indicResults_tl.aroondown
-    aroonUp_ta   = aroon_indicResults_ta.aroon_up
-    aroonDown_ta = aroon_indicResults_ta.aroon_down
+    aroonUp_tl   = aroon_indicResults_tl.aroonup.to_numpy()
+    aroonDown_tl = aroon_indicResults_tl.aroondown.to_numpy()
+    aroonUp_ta   = aroon_indicResults_ta.aroon_up.to_numpy()
+    aroonDown_ta = aroon_indicResults_ta.aroon_down.to_numpy()
     # crossover/crossuder --------------------------------------------------2of3
     cross5over200  = ema005_df.vbt.crossed_above(ema200_df).to_numpy()
     cross5under200 = ema005_df.vbt.crossed_below(ema200_df).to_numpy()
     # ma orders ------------------------------------------------------------3of3
     maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
     maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
-    ## debug to see the np with timestamps
-    #df_200 = pd.DataFrame(maOrder_200_150_100, index=df_ohlcv_high10m.index, columns=['asdf']) #convert to df one at a time
-    #df_100 = pd.DataFrame(maOrder_100_150_200, index=df_ohlcv_high10m.index, columns=['qwer'])
-    #df_two = pd.concat([df_200, df_100], axis=1) # x-axix (side by side, instead of both in one column)
-    # return df_two
     # the strats ===============================================================
     revs_long  = (cross5over200  & maOrder_200_150_100 & (aroonUp_tl   > 90) & (aroonUp_ta   > 90)) # parenthesis around inequality required)
     revs_short = (cross5under200 & maOrder_100_150_200 & (aroonDown_tl > 90) & (aroonDown_ta > 90))
     cont_long  = (cross5over200  & maOrder_100_150_200 & (aroonUp_tl   > 90) & (aroonUp_ta   > 90))
     cont_short = (cross5under200 & maOrder_200_150_100 & (aroonDown_tl > 90) & (aroonDown_ta > 90))
-    df_two = pd.DataFrame(revs_long, index=df_ohlcv_close10m.index)
-    # df_revs_long  = pd.DataFrame(revs_long , index=df_ohlcv_low10m.index, columns=['revs_long '])
-    # df_revs_short = pd.DataFrame(revs_short, index=df_ohlcv_low10m.index, columns=['revs_short'])
-    # df_cont_long  = pd.DataFrame(cont_long , index=df_ohlcv_low10m.index, columns=['cont_long '])
-    # df_cont_short = pd.DataFrame(cont_short, index=df_ohlcv_low10m.index, columns=['cont_short'])
-    # above weren't needed becuase they're already dfs
-    df_four = pd.concat([   revs_long, 
-                            revs_short,
-                            cont_long ,
-                            cont_short], axis=1)
-    return df_four.iloc[-10:]
 
+    # to determine sides (and opposites?)=======================================
+    # if strat x, along with its side, is passed in, assign it its boolean of 
+    # whether it triggered or not; also assign the other side a false (brilly)
+    if stratToUse == 'revs_long': 
+       thisStrat_bull = revs_long
+       thisStrat_bear = False
+    if stratToUse == 'revs_short': 
+       thisStrat_bull = False
+       thisStrat_bear = revs_short
+    if stratToUse == 'cont_long':
+       thisStrat_bull = cont_long
+       thisStrat_bear = False
+    if stratToUse == 'cont_short':
+       thisStrat_bull = False
+       thisStrat_bear = cont_short
+    return {
+'stratToUse    ' : stratToUse     ,
+'thisStrat_bull' : thisStrat_bull ,
+'thisStrat_bear' : thisStrat_bear}    
 
 # for debug
 print(':::\n', fn_aroon(df_ohlcv_close10m, 'revs_long', 10, 2))
