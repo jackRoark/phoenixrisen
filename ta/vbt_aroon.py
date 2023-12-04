@@ -219,14 +219,17 @@ print("time__End", datetime.datetime.utcnow())
 from sqlalchemy import create_engine
 connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 engine                = connection_SQLAlchemy
-tableNameOhnePrefix   = "230715_230903_aroon"       # large |||||||||||||||||||
+# tableNameOhnePrefix   = "230715_230903_aroon"       # large |||||||||||||||||||
 # tableNameOhnePrefix   = "230725_230913_aroon"       # large |||||||||||||||||||
 # tableNameOhnePrefix   = "230804_230923_aroon"       # large |||||||||||||||||||
+# tableNameOhnePrefix   = "230814_231003_aroon"
+# tableNameOhnePrefix   = "230824_231013_aroon"
+# tableNameOhnePrefix   = "230903_231023_aroon"
+tableNameOhnePrefix   = "230913_231102_aroon"
 
 # tableNameOhnePrefix   = "230824_230913_aroon_right" # small |||||||||||||||||||
 # tableNameOhnePrefix   = "230903_230923_aroon_right" # small |||||||||||||||||||
 # tableNameOhnePrefix   = "230913_231003_aroon_right" # small |||||||||||||||||||
-
 filenameOhneExt_ta  = "tradesALL"
 fullPath_ta         = "D:/_/gitRepos/phoenixRisen/ta/f_write/" + filenameOhneExt_ta + ".csv"
 tableName_ta        = "tb_ta_" + tableNameOhnePrefix

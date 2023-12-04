@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 
-# Here is a simple example... hope it helps:
 
 import random
 df = pd.DataFrame([random.randint(1,1000) for i in range(0,100)], columns=['sec'])

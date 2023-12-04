@@ -88,3 +88,6 @@ SELECT table_name FROM information_schema.tables WHERE table_schema='public'
 
 --   select nspname from pg_namespace where oid  =  pg_my_temp_schema();
 
+
+SELECT COUNT(*) FROM 
+tb_aps_230725_230913_aroon

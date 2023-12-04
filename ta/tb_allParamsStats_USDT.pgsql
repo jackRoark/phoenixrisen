@@ -1,8 +1,8 @@
 SELECT 
-"sn_stratToUse",
-ROUND("sn_atrMultiplierTP"::DECIMAL, 2)       TP,
-ROUND("sn_atrMultiplierSL"::DECIMAL, 2)       SL,
 "vc_symbol" 
+,"sn_stratToUse"
+,ROUND("sn_atrMultiplierTP"::DECIMAL, 2)       TP
+,ROUND("sn_atrMultiplierSL"::DECIMAL, 2)       SL
 ,ROUND("Win Rate [%]"::DECIMAL, 1)         as winrate
 ,"Total Trades"                                tt-- totalTrades
 ,ROUND("Total Return [%]"::DECIMAL, 2)     as return
@@ -11,24 +11,30 @@ ROUND("sn_atrMultiplierSL"::DECIMAL, 2)       SL,
 , substring("Max Drawdown Duration" from 0 for position(' ' in "Max Drawdown Duration")) "ddDays"
  ,"Start"                                                                                  start
 ,substring("End" from 0 for position(' ' in "End"))                                       end
-FROM tb_aps_230715_230903_aroon
-
+FROM tb_aps_230913_231102_aroon
 
 WHERE 
     1 =1
-    -- "sn_atrMultiplierTP" = 8 AND  
-    -- "sn_atrMultiplierSL" = 2 AND
+    -- AND "sn_atrMultiplierTP" = 5  
+    -- AND "sn_atrMultiplierSL" = 2
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
     -- AND "Win Rate [%]"     >= 67.0 
     -- "Total Trades"     > 30    AND 
-    -- "Total Return [%]" > 30.00 AND
+    -- AND "Total Return [%]" > 15.00
 -- -- WHERE
-    -- Left("sn_stratToUse", 5) = 'trio_' AND
---   vc_symbol = 'WOOUSDT'
+    -- AND RIGHT("sn_stratToUse", 4) = 'long' 
+    AND LEFT("sn_stratToUse", 4) = 'cont' 
+    -- AND "sn_stratToUse" = 'revs_short' -- $3176
+    -- AND "sn_stratToUse" = 'cont_short' -- $775
+    -- OR "sn_stratToUse" = 'revs_long' -- $3176
+    -- AND "sn_stratToUse" = 'cont_long' -- $775
+  AND vc_symbol = 'WOOUSDT'
 ORDER BY
     -- winrate DESC,
-    -- return DESC
-    vc_symbol, "sn_stratToUse", TP DESC, SL-- LIMIT 15
+    return DESC
+    -- vc_symbol, "sn_stratToUse", TP DESC, SL-- LIMIT 15
+    -- vc_symbol, "sn_stratToUse", return
+    -- vc_symbol, return DESC, "sn_stratToUse"
 /*
 SELECT column_name, data_type 
 FROM information_schema.columns

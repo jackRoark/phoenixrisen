@@ -22,7 +22,7 @@ def fn_connectionCursor():
     return cursor
 
 def fn_get4tableNames(windowNumber, n_1):
-    # windowNumber = '628'
+    windowNumber = '628'
     # n_1          = '6'
     #region: get the 4 tablevars
     match windowNumber:

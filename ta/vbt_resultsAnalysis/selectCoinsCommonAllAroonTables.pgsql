@@ -1,0 +1,16 @@
+
+
+SELECT DISTINCT vc_symbol FROM tb_aps_230715_230903_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230725_230913_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230804_230923_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230814_231003_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230824_231013_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230903_231023_aroon
+UNION
+SELECT DISTINCT vc_symbol FROM tb_aps_230913_231102_aroon
+is this working right?

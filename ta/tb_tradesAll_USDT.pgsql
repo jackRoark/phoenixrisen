@@ -9,14 +9,20 @@ SELECT
     -- ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
 FROM 
     -- "tb_tradesALL"
-    tb_ta_230715_230903_aroon
--- WHERE 
+    tb_ta_230913_231102_aroon
+WHERE 
 
---     "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
+    -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
+    "Column" LIKE '%WOOUSDT%'
+    -- AND
+    -- "Column" LIKE '%10%'
+    -- AND
+    -- "Column" LIKE '%revs_long%'
 --     -- SO 1490942
 --     -- SO 71437245 
 ORDER BY 
-    inDate, inTime
+    inDate, inTime, strat
+    -- strat
     LIMIT 1000
 /*
 SELECT column_name, data_type 
