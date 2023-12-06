@@ -135,21 +135,24 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     MACD_180_macd = macdBASE_indResults.macd
     MACD_180_sgnl = macdBASE_indResults.signal
     MACD_180_hist = MACD_180_macd - MACD_180_sgnl
+    # the calculations are for up to xx:59, so xx:00 has just started and hasn't 
+    # closed yet, so use previous group.
     MACD_180_his1 = MACD_180_macd.shift(1) - MACD_180_sgnl.shift(1)
+    MACD_180_hisb = MACD_180_hist.shift(1) # same as above
     print("\nVVVVVVVVvvvvvvvv MACD_180_hist\n", MACD_180_hist.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
     print("\nxxxxxxxxxxxxxxxx MACD_180_his1\n", MACD_180_his1.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
     # 180 aligned with 10; the 3 values (all DFs have to have the same shape)
     MACD_180_10_macd, _ = MACD_180_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
     MACD_180_10_sgnl, _ = MACD_180_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
     MACD_180_10_hist    = MACD_180_10_macd - MACD_180_10_sgnl
-    MACD_180_10_his1    = MACD_180_10_hist.shift(2)
+    MACD_180_10_his1    = MACD_180_10_hist.shift(2) # no
+    # shift it back first, then align
     MACD_180_10_his2, _ = MACD_180_his1.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
+    # then compare to 180 min ago
+    MACD_180_10_hisShift = MACD_180_10_his2.shift(18)
+    MACD_180_10_hisDelta = MACD_180_10_his2 - MACD_180_10_hisShift
 
-
-
-
-
-
+#region: foo
     # # macd higher TF 240 min -----------------------------------------------5of6
     # # BASE
     # macdBASE_indResults = vbt.MACD.run(
@@ -192,8 +195,21 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     # MACD_360_10_macd, _ = MACD_360_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
     # MACD_360_10_sgnl, _ = MACD_360_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
     # MACD_360_10_hist    = MACD_360_10_macd - MACD_180_10_sgnl
+#endregion
 
-    return MACD_180_10_his2.loc['2023-11-02 03:00:00':'2023-11-02 18:00:00']
+
+    df_four = pd.concat([   MACD_180_hist, 
+                            MACD_180_10_his2,
+                            MACD_180_10_hisShift,
+                            MACD_180_10_hisDelta
+                            ], axis=1, keys=[
+                            'MACD_180_10_hist', 
+                            'MACD_180_10_his2',
+                            'MACD_180_10_hisShift',
+                            'MACD_180_10_hisDelta'
+                            ])
+    
+    return df_four.loc['2023-11-02 03:00:00':'2023-11-02 18:00:00']
 
 
 # for debug
