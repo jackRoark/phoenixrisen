@@ -48,9 +48,21 @@ df_ohlcv_low10m = df_ohlcv.copy()\
                 .min()\
                 .unstack()\
                 .T 
-df_ohlcv_close30m = df_ohlcv.copy()\
+df_ohlcv_close180m = df_ohlcv.copy()\
                 .groupby('vc_symbol')['dp_close']\
-                .resample('30min')\
+                .resample('180min')\
+                .last()\
+                .unstack()\
+                .T 
+df_ohlcv_close240m = df_ohlcv.copy()\
+                .groupby('vc_symbol')['dp_close']\
+                .resample('240min')\
+                .last()\
+                .unstack()\
+                .T 
+df_ohlcv_close360m = df_ohlcv.copy()\
+                .groupby('vc_symbol')['dp_close']\
+                .resample('360min')\
                 .last()\
                 .unstack()\
                 .T 
@@ -84,8 +96,8 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     ema100_np = ema100_df.to_numpy() 
     ema150_np = ema150_df.to_numpy() 
     ema200_np = ema200_df.to_numpy() 
-    # the building blocks for the individual strats =====================3 total
-    # aroon (see scratch_aroon.py, onenote:aroon, git)----------------------1of3
+    # the building blocks for the individual strats =====================6 total
+    # aroon (see scratch_aroon.py, onenote:aroon, git)----------------------1of6
     AROON_indic_tl  = vbt.IndicatorFactory.from_talib('AROON')
     AROON_indic_ta = vbt.IndicatorFactory.from_ta('AroonIndicator')
     aroon_indicResults_tl = AROON_indic_tl.run(
@@ -99,40 +111,81 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     aroonDown_tl = aroon_indicResults_tl.aroondown.to_numpy()
     aroonUp_ta   = aroon_indicResults_ta.aroon_up.to_numpy()
     aroonDown_ta = aroon_indicResults_ta.aroon_down.to_numpy()
-    # crossover/crossuder --------------------------------------------------2of3
+    # crossover/crossuder --------------------------------------------------2of6
     cross5over200  = ema005_df.vbt.crossed_above(ema200_df).to_numpy()
     cross5under200 = ema005_df.vbt.crossed_below(ema200_df).to_numpy()
-    # ma orders ------------------------------------------------------------3of3
+    # ma 'orders' ----------------------------------------------------------3of6  --->soon DEP?
     maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
     maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
-
-    # macd 30 min===============================================================
+    # macd higher TF 180 min -----------------------------------------------4of6
     # BASE
     macdBASE_indResults = vbt.MACD.run(
-                    close=df_ohlcv_close30m,
+                    close=df_ohlcv_close180m,
                     fast_window=12,
                     slow_window=26,
                     signal_window=9,
                     macd_ewm=True,
                     signal_ewm=True,
-                    short_name='sn_macd30',
+                    short_name='sn_macd180',
                     hide_params=None,
                     hide_default=True)
-    # 30 only
-    MACD_30_macd = macdBASE_indResults.macd
-    MACD_30_sgnl = macdBASE_indResults.signal
-    print("\nVVVVVVVVvvvvvvvv MACD_30_macddddd\n", MACD_30_macd.tail(100))
-    print("\nxxxxxxxxxxxxxxxx MACD_30_sgnl\n", MACD_30_sgnl.tail(100))
-    # 30 aligned with 5; the 3 values
-    MACD_30_5_macd, _ = MACD_30_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
-    MACD_30_5_sgnl, _ = MACD_30_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
-    MACD_30_5_hist    = MACD_30_5_macd - MACD_30_5_sgnl
+    # 180 only
+    MACD_180_macd = macdBASE_indResults.macd
+    MACD_180_sgnl = macdBASE_indResults.signal
+    print("\nVVVVVVVVvvvvvvvv MACD_180_macddddd\n", MACD_180_macd.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    print("\nxxxxxxxxxxxxxxxx MACD_180_sgnl\n", MACD_180_sgnl.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    # 180 aligned with 10; the 3 values
+    MACD_180_5_macd, _ = MACD_180_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_180_5_sgnl, _ = MACD_180_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_180_5_hist    = MACD_180_5_macd - MACD_180_5_sgnl
+    # macd higher TF 240 min -----------------------------------------------5of6
+    # BASE
+    macdBASE_indResults = vbt.MACD.run(
+                    close=df_ohlcv_close240m,
+                    fast_window=12,
+                    slow_window=26,
+                    signal_window=9,
+                    macd_ewm=True,
+                    signal_ewm=True,
+                    short_name='sn_macd240',
+                    hide_params=None,
+                    hide_default=True)
+    # 240 only
+    MACD_240_macd = macdBASE_indResults.macd
+    MACD_240_sgnl = macdBASE_indResults.signal
+    print("\nVVVVVVVVvvvvvvvv MACD_240_macddddd\n", MACD_240_macd.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    print("\nxxxxxxxxxxxxxxxx MACD_240_sgnl\n", MACD_240_sgnl.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    # 240 aligned with 10; the 3 values
+    MACD_240_5_macd, _ = MACD_240_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_240_5_sgnl, _ = MACD_240_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_240_5_hist    = MACD_240_5_macd - MACD_240_5_sgnl
+    # macd higher TF 360 min -----------------------------------------------6of6
+    # BASE
+    macdBASE_indResults = vbt.MACD.run(
+                    close=df_ohlcv_close360m,
+                    fast_window=12,
+                    slow_window=26,
+                    signal_window=9,
+                    macd_ewm=True,
+                    signal_ewm=True,
+                    short_name='sn_macd360',
+                    hide_params=None,
+                    hide_default=True)
+    # 360 only
+    MACD_360_macd = macdBASE_indResults.macd
+    MACD_360_sgnl = macdBASE_indResults.signal
+    print("\nVVVVVVVVvvvvvvvv MACD_360_macddddd\n", MACD_360_macd.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    print("\nxxxxxxxxxxxxxxxx MACD_360_sgnl\n", MACD_360_sgnl.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
+    # 360 aligned with 10; the 3 values
+    MACD_360_5_macd, _ = MACD_360_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_360_5_sgnl, _ = MACD_360_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
+    MACD_360_5_hist    = MACD_360_5_macd - MACD_180_5_sgnl
 
-    return MACD_30_5_hist.tail(100)
+    return MACD_240_5_hist.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00']
 
 
 # for debug
-print('\n:::::::::::::::: MACD_30_5_hist\n', fn_aroon(df_ohlcv_close10m, 'revs_long', 10, 2))
+print('\n:::::::::::::::: MACD_240_5_hist\n', fn_aroon(df_ohlcv_close10m, 'revs_long', 10, 2))
 print("timeStart", timeStart)
 print("time__End", datetime.datetime.utcnow())
 
@@ -247,7 +300,7 @@ print("time__End", datetime.datetime.utcnow())
 ###    sqlalchemy import create_engine
 ###   ection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.DB_PASS}@{config_ta.DB_HOST}:{config_ta.DB_PORT}/{config_ta.DB_NAME}?options=-csearch_path%3Ddbo,public'
 ###   ne                = connection_SQLAlchemy
-###   bleNameOhnePrefix   = "230715_230903_aroon"       # large |||||||||||||||||||
+###   bleNameOhnePrefix   = "2180715_230903_aroon"       # large |||||||||||||||||||
 ###   bleNameOhnePrefix   = "230725_230913_aroon"       # large |||||||||||||||||||
 ###   bleNameOhnePrefix   = "230804_230923_aroon"       # large |||||||||||||||||||
 ###   bleNameOhnePrefix   = "230814_231003_aroon"

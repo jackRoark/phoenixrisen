@@ -19,7 +19,7 @@ WHERE
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2023-11-02 23:55:00.00-00')
 AND
-        vc_symbol = 'XMRUSDT'
+        vc_symbol = 'WOOUSDT'
 -- AND
 --         vc_symbol IN (
 --                         WITH cte_turnovers as (
