@@ -117,8 +117,6 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     # ma 'orders' ----------------------------------------------------------3of6  --->soon DEP?
     maOrder_200_150_100 = ((ema200_np > ema150_np) & (ema150_np > ema100_np))
     maOrder_100_150_200 = ((ema100_np > ema150_np) & (ema150_np > ema200_np))
-
-
     # macd higher TF 180 min -----------------------------------------------4of6
     # BASE
     macdBASE_indResults = vbt.MACD.run(
@@ -137,43 +135,32 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     MACD_180_hist = MACD_180_macd - MACD_180_sgnl
     # the calculations are for up to xx:59, so xx:00 has just started and hasn't 
     # closed yet, so use previous group.
-    MACD_180_his1 = MACD_180_macd.shift(1) - MACD_180_sgnl.shift(1)
-    MACD_180_hisb = MACD_180_hist.shift(1) # same as above
-    print("\nVVVVVVVVvvvvvvvv MACD_180_hist\n", MACD_180_hist.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
-    print("\nxxxxxxxxxxxxxxxx MACD_180_his1\n", MACD_180_his1.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
-    # 180 aligned with 10; the 3 values (all DFs have to have the same shape)
-    MACD_180_10_macd, _ = MACD_180_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
-    MACD_180_10_sgnl, _ = MACD_180_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
-    MACD_180_10_hist    = MACD_180_10_macd - MACD_180_10_sgnl
-    MACD_180_10_his1    = MACD_180_10_hist.shift(2) # no
-    # shift it back first, then align
+    MACD_180_his1 = MACD_180_hist.shift(1)
+    # 180 aligned with 10; shift it back first, then align
     MACD_180_10_his2, _ = MACD_180_his1.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
     # then compare to 180 min ago
     MACD_180_10_hisShift = MACD_180_10_his2.shift(18)
     MACD_180_10_hisDelta = MACD_180_10_his2 - MACD_180_10_hisShift
 
+    # macd higher TF 240 min -----------------------------------------------5of6
+    macdBASE_indResults = vbt.MACD.run(
+                    close=df_ohlcv_close240m,
+                    fast_window=12,
+                    slow_window=26,
+                    signal_window=9,
+                    macd_ewm=True,
+                    signal_ewm=True,
+                    short_name='sn_macd240',
+                    hide_params=None,
+                    hide_default=True)
+    MACD_240_macd = macdBASE_indResults.macd
+    MACD_240_sgnl = macdBASE_indResults.signal
+    MACD_240_hist = MACD_240_macd - MACD_240_sgnl
+    MACD_240_his1 = MACD_240_hist.shift(1)
+    MACD_240_10_his2, _ = MACD_240_his1.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
+    MACD_240_10_hisShift = MACD_240_10_his2.shift(24)
+    MACD_240_10_hisDelta = MACD_240_10_his2 - MACD_240_10_hisShift
 #region: foo
-    # # macd higher TF 240 min -----------------------------------------------5of6
-    # # BASE
-    # macdBASE_indResults = vbt.MACD.run(
-    #                 close=df_ohlcv_close240m,
-    #                 fast_window=12,
-    #                 slow_window=26,
-    #                 signal_window=9,
-    #                 macd_ewm=True,
-    #                 signal_ewm=True,
-    #                 short_name='sn_macd240',
-    #                 hide_params=None,
-    #                 hide_default=True)
-    # # 240 only
-    # MACD_240_macd = macdBASE_indResults.macd
-    # MACD_240_sgnl = macdBASE_indResults.signal
-    # print("\nVVVVVVVVvvvvvvvv MACD_240_macddddd\n", MACD_240_macd.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
-    # print("\nxxxxxxxxxxxxxxxx MACD_240_sgnl\n", MACD_240_sgnl.loc['2023-11-02 00:50:00':'2023-11-02 20:50:00'])
-    # # 240 aligned with 10; the 3 values
-    # MACD_240_10_macd, _ = MACD_240_macd.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
-    # MACD_240_10_sgnl, _ = MACD_240_sgnl.align(df_ohlcv_close10m, broadcast_axis=0, method='bfill', join='right')  
-    # MACD_240_10_hist    = MACD_240_10_macd - MACD_240_10_sgnl
     # # macd higher TF 360 min -----------------------------------------------6of6
     # # BASE
     # macdBASE_indResults = vbt.MACD.run(
@@ -198,15 +185,15 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
 #endregion
 
 
-    df_four = pd.concat([   MACD_180_hist, 
-                            MACD_180_10_his2,
-                            MACD_180_10_hisShift,
-                            MACD_180_10_hisDelta
+    df_four = pd.concat([   MACD_240_hist, 
+                            MACD_240_10_his2,
+                            MACD_240_10_hisShift,
+                            MACD_240_10_hisDelta
                             ], axis=1, keys=[
-                            'MACD_180_10_hist', 
-                            'MACD_180_10_his2',
-                            'MACD_180_10_hisShift',
-                            'MACD_180_10_hisDelta'
+                            'MACD_240_10_hist', 
+                            'MACD_240_10_his2',
+                            'MACD_240_10_hisShift',
+                            'MACD_240_10_hisDelta'
                             ])
     
     return df_four.loc['2023-11-02 03:00:00':'2023-11-02 18:00:00']
