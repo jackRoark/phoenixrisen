@@ -141,7 +141,6 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     # then compare to 180 min ago
     MACD_180_10_hisShift = MACD_180_10_his2.shift(18)
     MACD_180_10_hisDelta = MACD_180_10_his2 - MACD_180_10_hisShift
-
     # macd higher TF 240 min -----------------------------------------------5of6
     macdBASE_indResults = vbt.MACD.run(
                     close=df_ohlcv_close240m,
@@ -184,16 +183,33 @@ def fn_aroon(close, stratToUse, atrMultiplierTP, atrMultiplierSL):
     # MACD_360_10_hist    = MACD_360_10_macd - MACD_180_10_sgnl
 #endregion
 
+    macdBASE_indResults = vbt.MACD.run(
+                    close=df_ohlcv_close360m,
+                    fast_window=12,
+                    slow_window=26,
+                    signal_window=9,
+                    macd_ewm=True,
+                    signal_ewm=True,
+                    short_name='sn_macd360',
+                    hide_params=None,
+                    hide_default=True)
+    MACD_360_macd = macdBASE_indResults.macd
+    MACD_360_sgnl = macdBASE_indResults.signal
+    MACD_360_hist = MACD_360_macd - MACD_360_sgnl
+    MACD_360_his1 = MACD_360_hist.shift(1)
+    MACD_360_10_his2, _ = MACD_360_his1.align(df_ohlcv_close10m, broadcast_axis=0, method='ffill', join='outer')
+    MACD_360_10_hisShift = MACD_360_10_his2.shift(36)
+    MACD_360_10_hisDelta = MACD_360_10_his2 - MACD_360_10_hisShift
 
-    df_four = pd.concat([   MACD_240_hist, 
-                            MACD_240_10_his2,
-                            MACD_240_10_hisShift,
-                            MACD_240_10_hisDelta
+    df_four = pd.concat([   MACD_360_hist, 
+                            MACD_360_10_his2,
+                            MACD_360_10_hisShift,
+                            MACD_360_10_hisDelta
                             ], axis=1, keys=[
-                            'MACD_240_10_hist', 
-                            'MACD_240_10_his2',
-                            'MACD_240_10_hisShift',
-                            'MACD_240_10_hisDelta'
+                            'MACD_360_10_hist', 
+                            'MACD_360_10_his2',
+                            'MACD_360_10_hisShift',
+                            'MACD_360_10_hisDelta'
                             ])
     
     return df_four.loc['2023-11-02 03:00:00':'2023-11-02 18:00:00']
