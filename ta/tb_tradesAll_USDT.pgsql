@@ -7,9 +7,13 @@ SELECT
     ,SUBSTRING("Entry Timestamp", 12, 5) inTime
     ,LEFT("Exit Timestamp", 16)          exit
     -- ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
-FROM 
+
     -- "tb_tradesALL"
-    tb_ta_230913_231102_aroon
+-- FROM "tb_ta_230715_230903_aroon"
+-- FROM "tb_ta_230913_231102_aroon"
+FROM "tb_ta_230715_230903_aroonHTs"
+-- FROM "tb_ta_230913_231102_aroonHTs"
+
 WHERE 
 
     -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
@@ -21,7 +25,7 @@ WHERE
 --     -- SO 1490942
 --     -- SO 71437245 
 ORDER BY 
-    inDate, inTime, strat
+    inDate, inTime, exit
     -- strat
     LIMIT 1000
 /*

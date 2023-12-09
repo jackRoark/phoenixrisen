@@ -16,7 +16,7 @@ from fns_misc import *
 import time
 import config_ta
 # ~~~~~~~~
-print(__file__)
+# print(__file__)
 
 # query ========================================================================================
 f = open("tb_trades__boxes.pgsql") 
@@ -27,9 +27,14 @@ connection_SQLAlchemy = f'postgresql+psycopg2://{config_ta.DB_USER}:{config_ta.D
 df_trades  = pd.read_sql_query(sql, connection_SQLAlchemy)#, parse_dates='ms', index_col='in_spacetime'
 
 # filenames and indicator top ==================================================================
-thisCoin                  = re.sub(r'[^a-zA-Z]' , '', df_trades.iloc[0]['column']) 
-thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + thisCoin + '.pine'
-thisIndicatorTitle_box_as = "box-vbt--"   + thisCoin
+coin  = re.findall(",\s'(.*)USDT"       , df_trades.iloc[0]['column'])[0]
+thisFileName_box_as       = f'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-' + coin + '.pine'
+thisIndicatorTitle_box_as = "box-vbt--" + coin
+
+# print(
+#     f'this'
+# )
+
 
 # template - top part of printout 
 # indicator(
@@ -43,6 +48,15 @@ print(
     f'indicator("{thisIndicatorTitle_box_as}", "{thisIndicatorTitle_box_as}", true, max_boxes_count=500)'
     , file=open(thisFileName_box_as, 'w')
 )
+def fn_boxNameFromDate(dateString):
+    boxNameFromDateEntry = (dateString[2:4] + 
+                            dateString[5:7] + 
+                            dateString[8:10] + 
+                            '_' +
+                            dateString[11:13] + 
+                            dateString[14:16] )
+    return boxNameFromDateEntry 
+
 
 counter_s = 1
 for i in range(0, len(df_trades)):
@@ -56,9 +70,28 @@ for i in range(0, len(df_trades)):
     sideLong    = df_trades.iloc[i]['direction'] == 'Long'
     sideShort   = df_trades.iloc[i]['direction'] == 'Short'
   
-    print(type(dateEntered))
-    print(dateEntered)
-    quit()
+    list_tp    = re.findall("\('[a-z_]*', (.*),\s\d\.\d,\s", df_trades.iloc[i]['column'])
+    list_sl    = re.findall(",\s(\d\.\d),\s'"              , df_trades.iloc[i]['column'])
+    list_strat = re.findall("\('(.*)', "                   , df_trades.iloc[i]['column'])
+    tp         = list_tp[0]
+    sl         = list_sl[0].replace('.', '')
+    strat      = list_strat[0]
+    text_box = f'"{list_tp[0]},{list_sl[0]}"'
+    if sl == '30':
+        box_valign = 'text.align_top'
+    elif sl == '15':
+        box_valign = 'text.align_bottom'
+    else:
+        box_valign = 'text.align_center'
+
+
+    # print(type(strat))
+    # print(strat)
+    # print()
+    # print(f'list_tp   :::{list_tp   }')
+    # print(f'list_sl   :::{list_sl   }')
+    # print(f'list_strat:::{list_strat}')
+    # quit()
     # strptime (from-string-parse-time) requires a string and the format the 
     # string is coming in as
     date_pattern    = '%Y-%m-%d %H:%M:%S'# how it's coming from tb
@@ -120,19 +153,21 @@ for i in range(0, len(df_trades)):
     #      )
      # template - box ``````````````````````````````````````````````````````````
      # box.new(
-     #          left, top, right, bottom, 
+     #          lseft, top, right, bottom, 
      #          border_color, border_width, border_style, 
      #         extend, xloc, bgcolor
      #          )    
+     
     print(
-        f'box_{thisCoin}__{fn_boxNameFromDate(dateEntered)} = '
+        f'box_{coin}_{strat}_{tp}_{sl}_{fn_boxNameFromDate(dateEntered)} = '
         f'box.new({bLeft},{bTop},{bRight},{bBottom},'
         f'border_color={bBorderColor},border_width=1,'
-        f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))'
+        f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),'
+        f'text={text_box},text_color=color.yellow,text_size=size.normal,text_valign={box_valign})'
+        
         , 
         file=open(thisFileName_box_as, 'a')
          )
-
-
     counter_s += 1                       
 
+print(f'{thisFileName_box_as} printed')

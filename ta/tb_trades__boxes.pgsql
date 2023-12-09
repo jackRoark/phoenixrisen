@@ -10,6 +10,10 @@ SELECT
     ROUND("PnL"::DECIMAL, 2)            pnl,
     "Direction"                         direction
 --SELECT sum("PnL")
-FROM tb_trades
--- WHERE
+FROM "tb_ta_230913_231102_aroonHTs"
+WHERE
 --     "Direction" = 'Short'
+    "Column" LIKE '%%WOO%%'
+
+ORDER BY 
+    entry_timestamp, exit_timestamp

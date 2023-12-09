@@ -1,0 +1,12 @@
+//@version=5
+indicator("box-vbt--triolongrggSUSHI", "box-vbt--triolongrggSUSHI", true, max_boxes_count=500)
+box_triolongrggSUSHI__221110_0020 = box.new(1668043200000,1.076,1668069000000,1.19,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221116_2240 = box.new(1668642000000,1.287,1668650400000,1.323,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221118_2000 = box.new(1668805200000,1.203,1668817800000,1.219,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221121_1030 = box.new(1669030200000,1.142,1669039200000,1.168,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221121_2230 = box.new(1669073400000,1.115,1669114200000,1.083,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221126_2310 = box.new(1669507800000,1.187,1669512000000,1.201,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221207_1640 = box.new(1670434800000,1.193,1670451000000,1.172,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221209_1900 = box.new(1670616000000,1.168,1670617800000,1.181,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221211_0000 = box.new(1670720400000,1.176,1670740200000,1.186,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
+box_triolongrggSUSHI__221217_2110 = box.new(1671315000000,1.0,1671320400000,1.013,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))
