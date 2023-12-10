@@ -84,23 +84,21 @@ for i in range(0, len(df_trades)):
     else:
         box_valign = 'text.align_center'
 
-
-    # print(type(strat))
-    # print(strat)
-    # print()
-    # print(f'list_tp   :::{list_tp   }')
-    # print(f'list_sl   :::{list_sl   }')
-    # print(f'list_strat:::{list_strat}')
-    # quit()
-    # strptime (from-string-parse-time) requires a string and the format the 
+    # strptime (from-string-parse-time) requires a string and the format the =======================
     # string is coming in as
-    date_pattern    = '%Y-%m-%d %H:%M:%S'# how it's coming from tb
-    
-    dateEntry_epoch = int(time.mktime(time.strptime(dateEntered, date_pattern))-4*60*60)*1000
-                                                                               # subtract 4 hours (in seconds), then turn into milliseconds
-    dateExit_epoch  = int(time.mktime(time.strptime(dateExited , date_pattern))-4*60*60)*1000
-                                                                               # subtract 4 hours (in seconds), then turn into milliseconds
-   
+    date_pattern    = '%Y-%m-%d %H:%M:%S'# how it's coming from tb    
+    # Daylight saving time: Sun, Mar 12, 2023 – Sun, Nov 5, 2023
+    if dateEntered < '2023-11-05 02:00:00':
+        # it's timeZoneOffset, so -4
+        timeZoneOffset = 4
+    else:
+        # it's not DST, so -5
+        timeZoneOffset = 5
+    dateEntry_epoch = int(time.mktime(time.strptime(dateEntered, date_pattern))-timeZoneOffset*60*60)*1000 # subtract [4|5] hours (in seconds), then turn into milliseconds
+    dateExit_epoch  = int(time.mktime(time.strptime(dateExited , date_pattern))-timeZoneOffset*60*60)*1000 # subtract 4 hours (in seconds), then turn into milliseconds
+    # ^^^why do we even need to fuck with daylight savings time?^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
      # template - box ``````````````````````````````````````````````````````````
      # box.new(
      #          left, top, right, bottom, 
