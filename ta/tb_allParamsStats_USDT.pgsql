@@ -16,7 +16,7 @@ SELECT
 -- FROM "tb_aps_230903_231023_aroon"
 -- FROM "tb_aps_230913_231102_aroon"
 FROM "tb_aps_230725_230913_aroonHTs"
--- FROM "tb_aps_230913_231102_aroonHTs"
+-- FROM "tb_aps_230903_231023_aroonHTs"
 -- FROM "tb_aps_231013_231202_aroonHTs"
 
 WHERE 
@@ -35,7 +35,7 @@ WHERE
     -- AND "sn_stratToUse" = 'cont_short' -- $775
     -- AND "sn_stratToUse" = 'revs_long' -- $3176
     -- AND "sn_stratToUse" = 'cont_long' -- $775
---   AND vc_symbol = 'ACHUSDT'
+--   AND vc_symbol = 'FLOWUSDT'
 ORDER BY
     -- winrate DESC,
     -- return DESC

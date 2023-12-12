@@ -13,7 +13,7 @@ SELECT
 FROM "tb_ta_231013_231202_aroonHTs"
 WHERE
 --     "Direction" = 'Short'
-    "Column" LIKE '%%WOO%%'
+    "Column" LIKE '%%APTUSDT%%'
 
 ORDER BY 
     entry_timestamp, exit_timestamp
