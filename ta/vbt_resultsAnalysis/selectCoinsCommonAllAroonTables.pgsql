@@ -1,16 +1,16 @@
 
 
-SELECT DISTINCT vc_symbol FROM tb_aps_230715_230903_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230725_230913_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230804_230923_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230814_231003_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230824_231013_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230903_231023_aroon
-UNION
-SELECT DISTINCT vc_symbol FROM tb_aps_230913_231102_aroon
-is this working right?
+WITH 
+cte_0725 AS (SELECT  vc_symbol FROM "tb_aps_230725_230913_aroonHTs" WHERE "Total Return [%]" > 7.00),
+cte_0913 AS (SELECT  vc_symbol FROM "tb_aps_230913_231102_aroonHTs" WHERE "Total Return [%]" > 7.00),
+cte_1013 AS (SELECT  vc_symbol FROM "tb_aps_231013_231202_aroonHTs" WHERE "Total Return [%]" > 7.00)
+
+SELECT vc_symbol FROM cte_0725 INTERSECT
+SELECT vc_symbol FROM cte_0913 INTERSECT
+SELECT vc_symbol FROM cte_1013 
+-- WHERE
+-- is this working right?
+
+ORDER BY vc_symbol
+
+no you gotta do the sum

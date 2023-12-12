@@ -323,8 +323,12 @@ engine                = connection_SQLAlchemy
 # tableNameOhnePrefix   = "230814_231003_aroon"
 # tableNameOhnePrefix   = "230824_231013_aroon"
 # tableNameOhnePrefix   = "230903_231023_aroon"
-tableNameOhnePrefix   = "230913_231102_aroonHTs"
+# tableNameOhnePrefix   = "230913_231102_aroonHTs"
 # tableNameOhnePrefix   = "230715_230903_aroonHTs"
+# tableNameOhnePrefix   = "230715_230903_aroonHTs"
+# tableNameOhnePrefix   = "230923_231112_aroonHTs"
+# tableNameOhnePrefix   = "231003_231122_aroonHTs"
+tableNameOhnePrefix   = "230725_230913_aroonHTs"
 
 # tableNameOhnePrefix   = "230824_230913_aroon_right" # small |||||||||||||||||||
 # tableNameOhnePrefix   = "230903_230923_aroon_right" # small |||||||||||||||||||

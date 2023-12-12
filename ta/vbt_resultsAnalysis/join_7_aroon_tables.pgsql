@@ -21,4 +21,4 @@ INNER JOIN cte_102 ON cte_903.vc_symbol = cte_102.vc_symbol
 GROUP BY
     cte_903.vc_symbol
 
-is this working right?
+-- is this working right?

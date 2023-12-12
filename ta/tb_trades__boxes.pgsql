@@ -10,7 +10,7 @@ SELECT
     ROUND("PnL"::DECIMAL, 2)            pnl,
     "Direction"                         direction
 --SELECT sum("PnL")
-FROM "tb_ta_230913_231102_aroonHTs"
+FROM "tb_ta_231013_231202_aroonHTs"
 WHERE
 --     "Direction" = 'Short'
     "Column" LIKE '%%WOO%%'
