@@ -15,6 +15,7 @@ SELECT
 -- FROM "tb_aps_230715_230903_aroon"
 -- FROM "tb_aps_230903_231023_aroon"
 -- FROM "tb_aps_230913_231102_aroon"
+
 FROM "tb_aps_230725_230913_aroonHTs"
 -- FROM "tb_aps_230903_231023_aroonHTs"
 -- FROM "tb_aps_231013_231202_aroonHTs"
