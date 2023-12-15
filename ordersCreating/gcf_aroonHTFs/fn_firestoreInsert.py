@@ -1,15 +1,15 @@
 # replacing the 3 currently used firestore fns with deta
 # only replacing the guts of each function
 from deta import Deta
-import config
-deta = Deta(config.deta_key)
+deta_key = 'b0n7uuyvvbm_z4QpgunMesciTceqAcyBX3eW47NwWVBK'
+deta = Deta(deta_key)
 db_signals       = deta.Base("db_signals")
 db_ordersCreated = deta.Base("db_ordersCreated")
 db_errors        = deta.Base("db_errors")
 from fns_misc import *
 import datetime
 
-# signal from TRADINGVIEW~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# signal from TRADINGVIEW ALERT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 def fn_firestoreInsert_tv(signalID, jsonFromTV):
     # doc_ref = db.collection('signals').document(signalID)
     # doc_ref.set(jsonFromTv)

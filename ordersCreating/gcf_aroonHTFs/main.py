@@ -37,44 +37,46 @@ def fn_orderCreate_response(request):
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     tv_side  = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
 
-    # pass in coin and tv_strat to get available, un-opened position (TP, SL) and subAcct```````````````````````````````````
-    thisCoin  = coin
-    thisStrat = tv_strat
-    exec(open('includes\inc_tp_sl_subAcct.py').read())
-    coinStratNotAvail = thisTP == thisSL == thisSubAcct # if all equal 'noneAvailable', this is true
+    tuples_tpSlSubaccts =[
+        (10, 1.5, 'eins' ),
+        (10, 2  , 'zwei' ),
+        (10, 3  , 'drei' ),
+        (5 , 1.5, 'fier' ),
+        (5 , 2  , 'five' ),
+        (5 , 3  , 'sechs')
+        ]
+    
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    for tup in tuples_tpSlSubaccts:
+        print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+        thisTP      = tup[0]
+        thisSL      = tup[1]
+        thisSubAcct = tup[2]
 
-    # exit function if no strats available
-    if coinStratNotAvail:
-        messages = messages + f'coinStratNotAvail:::{coinStratNotAvail}<BR>\n'
-        return messages
+        # thisTP and thisTP are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before they were 
+        # calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
+        tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr14, thisTP, thisSL)
+        tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr14, thisTP, thisSL)
+        subAcct      = thisSubAcct
 
-    # thisTP and thisTP are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before they were 
-    # calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
-    tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr14, thisTP, thisSL)
-    tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr14, thisTP, thisSL)
-    subAcct      = thisSubAcct
+        # subAcctName = config.SUB_ACCOUNT #get above
+        signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
+                subAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL) + "_id" + str(thisID)
 
-    # subAcctName = config.SUB_ACCOUNT #get above
-    signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-               subAcct + "_" + thisStrat + "_" + str(thisTP) + "_" + str(thisSL) + "_id" + str(thisID)
+        # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````
+        fn_firestoreInsert_tv(signalID, jsonFromTV) 
 
-    # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````````
-    fn_firestoreInsert_tv(signalID, jsonFromTV) 
-
-    messages = (messages + f'signalID::::::{signalID}<BR>\n'
-                           f'thisStrat:::::{thisStrat}<BR>\n'
-                           f'tv_bandUpper::{tv_bandUpper}<BR>\n'
-                           f'tv_close::::::{tv_close}<BR>\n'
-                           f'tv_bandLower::{tv_bandLower}<BR>\n'
-    )
-
-
-    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    #region: coin/strat IS available
-    if not coinStratNotAvail:
-
-        b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct) #why again?-->because this is live and a specific subAcct
+        messages = (messages + f'signalID::::::{signalID}<BR>\n'
+                               f'thisStrat:::::{tv_strat}<BR>\n'
+                               f'tv_bandUpper::{tv_bandUpper}<BR>\n'
+                               f'tv_close::::::{tv_close}<BR>\n'
+                               f'tv_bandLower::{tv_bandLower}<BR>\n'
+        )
+        
+        # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+        #region: start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+        b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct) 
         if b_positionAlreadyOpen: 
             messages = messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
             return messages
@@ -83,12 +85,12 @@ def fn_orderCreate_response(request):
         if int_amountContracts <= 0:
             messages = messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
             return messages
-         
+            
         messages = (messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n' +
-                               f'int_amountContracts::{int_amountContracts}<BR>\n'
+                                f'int_amountContracts::{int_amountContracts}<BR>\n'
         )
 
-        # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````````
+        # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````
         long_EntrySLm_TPl  = (True if tv_side == 'long'
                                     # and not b_positionAlreadyOpen #why's this here again?--> now it IS needed
                                     # and amountContracts > 0
@@ -101,16 +103,15 @@ def fn_orderCreate_response(request):
         messages = messages + f'short_EntrySLm_TPl::{short_EntrySLm_TPl}<BR>\n'
 
         lastOrMark = "ByLastPrice"
-
         price_tp_L = tv_bandUpper
         price_sl_L = tv_bandLower
         price_sl_S = tv_bandUpper
         price_tp_S = tv_bandLower
 
-        # for set_position_mode, set_leverage, createOrder below````````````````````````````````````````````````````````````
+        # for set_position_mode, set_leverage, createOrder below````````````````````````````````````````````````````````
         exchange = fn_getExchangeForThisSubAcct(subAcct)
 
-        # leverage (see ordersCreating\positionMode.py) ````````````````````````````````````````````````````````````````````
+        # leverage (see ordersCreating\positionMode.py) ````````````````````````````````````````````````````````````````
         setThisLev = 100 # whatever--it isn't needed but required in set_leverage()--see 'set_leverage(...)' in:
         #region: lev/mode notes
         # C:\Users\newye\AppData\Local\Programs\Python\Python39\Lib\site-packages\ccxt\phemex.py
@@ -130,11 +131,9 @@ def fn_orderCreate_response(request):
         params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2
         this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol, params=params)
         messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
-        
-
         #endregion
 
-        # 1st insert (from order response)==================================================================================
+        # 1st insert (from order response)==============================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
             
             # ``````````````````````````````````````````````sl``````````````long
@@ -200,7 +199,7 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_short_ERROR", signalID, thisErrorMessage)
                 messages = messages + f'first_oc_EntrySLm_short_ERROR::{thisErrorMessage}<BR><BR>\n' \
-                                      f'price_sl_S::{price_sl_S}<BR>\n'
+                                        f'price_sl_S::{price_sl_S}<BR>\n'
         
             # ``````````````````````````````````````````````tp`````````````short 
             type   = "Limit"
@@ -221,33 +220,33 @@ def fn_orderCreate_response(request):
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
                 messages = messages + f'first_oc_TPl_short_ERROR::{thisErrorMessage}<BR>\n' \
-                                      f'price_tp_S::{price_tp_S}<BR>\n'
+                                        f'price_tp_S::{price_tp_S}<BR>\n'
                 # return
 
         else:#|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR
-            # neither short nor long. wtf? record error
-            debug_thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:<BR><BR>\n' \
-                                                    f'long_EntrySLm_TPl     ::{long_EntrySLm_TPl}<BR><BR>\n' \
-                                                    f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}<BR><BR>\n' \
-                                                    f'tv_side               ::{tv_side}<BR><BR>\n' \
-                                                    f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}<BR><BR>\n' \
-                                                    f'int_amountContracts       ::{int_amountContracts}<BR><BR>\n' 
-            thisErrorMessage = (f'tv_side::{tv_side} <BR><BR>\n'
-                                f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} <BR><BR>\n'
-                                f'int_amountContracts::{int_amountContracts} <BR><BR>\n'
-                                )
-            fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
-            messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'
-    else:
-        messages = messages + 'WAS coinStratNotAvail<BR><BR>\n'
-    # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    # bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
+                # neither short nor long. wtf? record error
+                debug_thisMarketID_for_scnd_orderDetails_e = f'this one was a failed or rather not a passed. check the following:<BR><BR>\n' \
+                                                        f'long_EntrySLm_TPl     ::{long_EntrySLm_TPl}<BR><BR>\n' \
+                                                        f'short_EntrySLm_TPl    ::{short_EntrySLm_TPl}<BR><BR>\n' \
+                                                        f'tv_side               ::{tv_side}<BR><BR>\n' \
+                                                        f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}<BR><BR>\n' \
+                                                        f'int_amountContracts       ::{int_amountContracts}<BR><BR>\n' 
+                thisErrorMessage = (f'tv_side::{tv_side} <BR><BR>\n'
+                                    f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} <BR><BR>\n'
+                                    f'int_amountContracts::{int_amountContracts} <BR><BR>\n'
+                                    )
+                fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
+                messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'
 
-    # import sys
-    # dict_3things = {'PYTHON Version': sys.version, 
-    #                 'CCXT Version:': ccxt.__version__, 
-    #                 'sys.path': sys.path,
-    #                 'bothMessages': bothMessages}
-    # return dict_3things
+        # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+        # bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
+
+        # import sys
+        # dict_3things = {'PYTHON Version': sys.version, 
+        #                 'CCXT Version:': ccxt.__version__, 
+        #                 'sys.path': sys.path,
+        #                 'bothMessages': bothMessages}
+        # return dict_3things
     return messages
