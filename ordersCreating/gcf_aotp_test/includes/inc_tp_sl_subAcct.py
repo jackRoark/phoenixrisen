@@ -36,6 +36,6 @@ else:
     thisTP      = 'noneAvailable'
     thisSL      = 'noneAvailable'
     thisSubAcct = 'noneAvailable'
-    # print(f'"{thisCoin}" with "{thisStrat}" returned nothing')
-    # print('quit will happen next line')
+    print(f'"{thisCoin}" with "{thisStrat}" returned nothing')
+    print('quit will happen next line')
     # quit()

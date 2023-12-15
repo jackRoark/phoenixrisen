@@ -1,5 +1,9 @@
-exec(open('ordersCreating\elephant\inc_pypg2_imp_con_cur.py').read())
-
+# exec(open('ordersCreating\elephant\inc_pypg2_imp_con_cur.py').read())
+from pathlib import Path
+# we're in ordersCreating\elephant\ now so go up to orderscreating...
+path_ordersCreating = Path(__file__).resolve().parents[1]
+# ...then down to gcf_aotp_test\includes, etc
+exec(open(path_ordersCreating / 'gcf_aotp_test\includes\inc_pypg2_imp_con_cur.py').read())
 
 sql_get_tp_sl_subAcct = '''
     SELECT 
@@ -14,13 +18,13 @@ sql_get_tp_sl_subAcct = '''
         b_positionisopen = false
     ORDER BY
         id
-    LIMIT
-        1
+    --LIMIT
+    --    1
 '''
 
 # thisID = 3
-thisCoin  = 'asdf'
-thisStrat = 'trio_short_rrr'
+thisCoin  = 'SSV'
+thisStrat = 'quad_short_rrrr'
 
 cursor.execute(sql_get_tp_sl_subAcct, (thisCoin, thisStrat))
 records_tp_sl_subAcct = cursor.fetchall() 

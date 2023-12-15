@@ -5,6 +5,10 @@ print('Path(__file__).resolve()::::::::::::::::::::::::', Path(__file__).resolve
 print('Path(__file__).resolve().parent:::::::::::::::::', Path(__file__).resolve().parent)
 print('Path(__file__).resolve().parent.parent.:::::::::', Path(__file__).resolve().parent.parent)
 print('Path(__file__).resolve().parent.parent.parent:::', Path(__file__).resolve().parent.parent.parent)
+print('Path(__file__).resolve().parents[0]:::::::::::::', Path(__file__).resolve().parents[0])
+print('Path(__file__).resolve().parents[1]:::::::::::::', Path(__file__).resolve().parents[1])
+print('Path(__file__).resolve().parents[2]:::::::::::::', Path(__file__).resolve().parents[2])
+# sys.path.append(str(Path(__file__).resolve().parents[1] / '4+1_flask')) #sql includes
 
 script_dir_parent           = Path(__file__).resolve().parent
 script_dir_grandparent      = Path(__file__).resolve().parent.parent

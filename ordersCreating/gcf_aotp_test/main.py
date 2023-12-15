@@ -42,6 +42,7 @@ def fn_orderCreate_response(request):
     thisStrat = tv_strat
     exec(open('includes\inc_tp_sl_subAcct.py').read())
     coinStratNotAvail = thisTP == thisSL == thisSubAcct # if all equal 'noneAvailable', this is true
+
     # exit function if no strats available
     if coinStratNotAvail:
         messages = messages + f'coinStratNotAvail:::{coinStratNotAvail}<BR>\n'
@@ -70,10 +71,10 @@ def fn_orderCreate_response(request):
 
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-#region: foo
+    #region: coin/strat IS available
     if not coinStratNotAvail:
 
-        b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct)
+        b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct) #why again?-->because this is live and a specific subAcct
         if b_positionAlreadyOpen: 
             messages = messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
             return messages
@@ -131,7 +132,7 @@ def fn_orderCreate_response(request):
         messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
         
 
-#endregion
+        #endregion
 
         # 1st insert (from order response)==================================================================================
         if long_EntrySLm_TPl:#||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG||||LONG|||
