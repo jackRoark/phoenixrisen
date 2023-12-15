@@ -1,0 +1,81 @@
+# functions that query ccxt
+# # first one from openOrdersPositions.py
+
+import ccxt
+import config # for deta only now
+from fns_misc import fn_intialAndMaintMargin, fn_contractSize, fn_phemexSymbolFromTVsymbol
+import math
+
+# exchange is now called each time to get the right api key
+def fn_getExchangeForThisSubAcct(subAcct):
+    dict_subAccts = {
+        'apiKey_eins' : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
+        'apiKey_zwei' : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
+        'apiKey_drei' : 'e3a3503c-84dd-4956-83cc-f255fdb52e4e',
+        'apiKey_fier' : '4dbba846-3662-471e-b6ec-ecf485bb4d91',
+        'apiKey_five' : '1ded46c6-9f0e-4397-b3f8-458f60bfc789',
+        'secret_eins' : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
+        'secret_zwei' : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY',
+        'secret_drei' : '4mgwiMQjjRsR0qOYge-XtD4CdjZsIfIy5rYfqfOtWYQyMDdjMGU5MS1kYWVhLTQ2NDEtOGEyYS0zZmYwYjdmYmVlMTY',
+        'secret_fier' : 'VFaB-ro8wAt5Z-1vEbgYmBaRuysrk9bzkAqCISpjAHJiNGE3ZWQ5OC1iMTI1LTQ4NGItOGNkYi05OWM0M2RiZmViMWE',
+        'secret_five' : 'U0x4UUILUIApyISw4n-PTOrH0_JJcQRnz03OQ_Sacwk2YjVkNzU0OS1jODkzLTQxMTMtODBjYy0yNDBkZTI1ZWQ5ZDQ'
+}
+    thisApiKey = ('apiKey_' + subAcct) 
+    thisSecret = ('secret_' + subAcct) 
+    apiKey = dict_subAccts.get(thisApiKey) 
+    secret = dict_subAccts.get(thisSecret) 
+    global exchange
+    exchange = ccxt.phemex({
+        'apiKey': apiKey,
+        'secret': secret,
+        'options': {
+            'defaultType': 'swap',
+            'enableRateLimit': True,
+            'verbose': True
+        }
+    })
+    markets = exchange.load_markets()
+    return exchange
+
+# apparently phemex doesn't have accountPosition (no 's') for ccxt to make a
+# fetch_position with, so do list way
+def fn_positionAlreadyOpen(phemexSymbol, subAcct):
+    params = {'settle': 'USDT'}
+    exchange = fn_getExchangeForThisSubAcct(subAcct)
+    positions = exchange.fetch_positions(params=params)
+    openPositions_list = []
+    for position in positions:
+        if position.get("contracts") > 0:
+            openPositions_list.append(position['info'].get("symbol"))    
+    # print(openPositions_list)
+    if phemexSymbol in openPositions_list:
+        return True
+    else:
+        return positions
+phemSymbol = fn_phemexSymbolFromTVsymbol('AMBUSDT.P')
+# print(phemSymbol)
+# print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
+
+# number of contracts calculated for 3% of account (from scratch_fn_contractQty)
+def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
+    params  = {"code":"USDT"}
+    exchange = fn_getExchangeForThisSubAcct(subAcct)
+    balance = exchange.fetchBalance(params)
+    balanceFree  = balance['USDT'].get('free')
+    # print('balanceFree', balanceFree)
+    maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
+    # print('maxLeverage', maxLeverage)
+    contractSize_ = fn_contractSize(symbol_phemex)
+    # print('contractSize_', contractSize_)
+    
+    balance3p      = balanceFree * percentOfAccount
+    leveragedPower = balance3p * maxLeverage
+    # print('leveragedPower', leveragedPower)
+    contractCost   = contractSize_ * tv_close
+    # print('leveragedPower', leveragedPower)
+    maxQtyBuyContracts_gross = leveragedPower / contractCost
+    maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
+
+    return maxQtyBuyContracts
+# print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
+

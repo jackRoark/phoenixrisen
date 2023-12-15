@@ -53,8 +53,8 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
     else:
         return positions
 phemSymbol = fn_phemexSymbolFromTVsymbol('AMBUSDT.P')
-print(phemSymbol)
-print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
+# print(phemSymbol)
+# print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
