@@ -243,10 +243,14 @@ def fn_orderCreate_response(request):
 
         # bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
 
-        # import sys
-        # dict_3things = {'PYTHON Version': sys.version, 
-        #                 'CCXT Version:': ccxt.__version__, 
-        #                 'sys.path': sys.path,
-        #                 'bothMessages': bothMessages}
-        # return dict_3things
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ end PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    
+    # import sys
+    # dict_3things = {'PYTHON Version': sys.version, 
+    #                 'CCXT Version:': ccxt.__version__, 
+    #                 'sys.path': sys.path,
+    #                 'bothMessages': bothMessages}
+    # return dict_3things
+    
     return messages

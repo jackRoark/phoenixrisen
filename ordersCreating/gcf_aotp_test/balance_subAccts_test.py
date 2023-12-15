@@ -36,5 +36,19 @@ def fn_orderCreate_response(subAcct):# from balance.py, for testing subAcct sele
         'balanceUsed_USDT': balanceUsed_USDT,
         'balanceTotl_USDT': balanceTotl_USDT
     }
-subAcct = 'five'
-print(f'{subAcct}:::{fn_orderCreate_response(subAcct)}')
+
+tuples_tpSlSubaccts = [
+    (10, 1.5, 'eins' ),
+    (10, 2  , 'zwei' ),
+    (10, 3  , 'drei' ),
+    (5 , 1.5, 'fier' ),
+    (5 , 2  , 'five' ),
+    (5 , 3  , 'sechs')
+]
+for tup in tuples_tpSlSubaccts:
+    print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+    thisTP      = tup[0]
+    thisSL      = tup[1]
+    thisSubAcct = tup[2]
+    
+    print(f'{thisSubAcct}:::{fn_orderCreate_response(thisSubAcct)}')
