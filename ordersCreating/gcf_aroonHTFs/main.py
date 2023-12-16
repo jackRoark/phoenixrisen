@@ -62,7 +62,7 @@ def fn_orderCreate_response(request):
 
         # subAcctName = config.SUB_ACCOUNT #get above
         signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-                subAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL) + "_id" + str(thisID)
+                subAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "")
 
         # firestore insert signal ``````````````````````````````````````````````````````````````````````````````````````````
         fn_firestoreInsert_tv(signalID, jsonFromTV) 
@@ -78,7 +78,7 @@ def fn_orderCreate_response(request):
         #region: start "if not fn_positionAlreadyOpen(symbol):" vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
         b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, subAcct) 
         if b_positionAlreadyOpen: 
-            messages = messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
+            messages = messages + f'b_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
             return messages
         
         int_amountContracts = fn_contractQty(symbol, tv_close, 0.03, subAcct)
@@ -246,11 +246,10 @@ def fn_orderCreate_response(request):
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ end PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     
-    # import sys
-    # dict_3things = {'PYTHON Version': sys.version, 
-    #                 'CCXT Version:': ccxt.__version__, 
-    #                 'sys.path': sys.path,
-    #                 'bothMessages': bothMessages}
-    # return dict_3things
-    
+    import sys
+    dict_3things = {'PYTHON Version': sys.version, 
+                    'CCXT Version:': ccxt.__version__, 
+                    'sys.path': sys.path}
+    print('dict_3things:::', dict_3things)
+
     return messages

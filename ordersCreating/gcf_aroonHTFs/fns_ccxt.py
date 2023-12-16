@@ -2,7 +2,7 @@
 # # first one from openOrdersPositions.py
 
 import ccxt
-import config # for deta only now
+# import config # for deta only now
 from fns_misc import fn_intialAndMaintMargin, fn_contractSize, fn_phemexSymbolFromTVsymbol
 import math
 
@@ -53,8 +53,8 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
     if phemexSymbol in openPositions_list:
         return True
     else:
-        return positions
-phemSymbol = fn_phemexSymbolFromTVsymbol('AMBUSDT.P')
+        return False
+# phemSymbol = fn_phemexSymbolFromTVsymbol('AMBUSDT.P')
 # print(phemSymbol)
 # print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
 

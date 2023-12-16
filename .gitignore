@@ -6,5 +6,6 @@ __pycache__/
 #jsonReturned/
 venv_vectorbt/
 venv_dashboards/
-venv_aotp/
-venv_pgsqlFlask/
+# venv_aotp/
+# venv_pgsqlFlask/
+venvs
