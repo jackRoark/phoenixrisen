@@ -123,7 +123,6 @@ def fn_orderCreate_response(request):
         # 'Hedged' See set_position_mode(...) at phemex.py as well and also: 
         # https://github.com/phemex/phemex-api-docs/blob/master/Public-Hedged-Perpetual-API.md#switch-position-mode-synchronously
         # 4/10/23 1:11P Monday another change. now I have to use params
-        #endregion
         # position mode.........................................................
         this_setPositionModeResponse = exchange.set_position_mode(hedged=False, symbol=symbol)
         messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
@@ -152,7 +151,6 @@ def fn_orderCreate_response(request):
                 print("debug_thisMarketID_for_scnd_orderDetails_e: ", debug_thisMarketID_for_scnd_orderDetails_e)
                 fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_EntrySLm_long")
                 messages = messages + f'first_oc_EntrySLm_long::{thisOrderResponse}<BR><BR>\n'
-
             except Exception as e:
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_EntrySLm_long_ERROR", signalID, thisErrorMessage)
@@ -171,7 +169,6 @@ def fn_orderCreate_response(request):
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_long")
-                exec(open('includes\inc_update_posOpen.py').read())
                 messages = messages + f'first_oc_TPl_long::{thisOrderResponse}<BR><BR>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
@@ -214,14 +211,12 @@ def fn_orderCreate_response(request):
             try:
                 thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 fn_fi_responsePlusMerge3fields(thisOrderResponse, signalID, "first_oc_TPl_short")
-                exec(open('includes\inc_update_posOpen.py').read())
                 messages = messages + f'first_oc_TPl_short::{thisOrderResponse}<BR><BR>\n'
             except Exception as e:
                 thisErrorMessage = str(e)
                 fn_firestoreInsert_error("first_oc_TPl_short_ERROR", signalID, thisErrorMessage) 
                 messages = messages + f'first_oc_TPl_short_ERROR::{thisErrorMessage}<BR>\n' \
                                         f'price_tp_S::{price_tp_S}<BR>\n'
-                # return
 
         else:#|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR|||ERROR
                 # neither short nor long. wtf? record error
@@ -231,7 +226,7 @@ def fn_orderCreate_response(request):
                                                         f'tv_side               ::{tv_side}<BR><BR>\n' \
                                                         f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))}<BR><BR>\n' \
                                                         f'int_amountContracts       ::{int_amountContracts}<BR><BR>\n' 
-                thisErrorMessage = (f'tv_side::{tv_side} <BR><BR>\n'
+                thisErrorMessage = (f'tneitherShortNorLong_ERROR::: v_side::{tv_side} <BR><BR>\n'
                                     f'fn_positionAlreadyOpen::{str(fn_positionAlreadyOpen(symbol))} <BR><BR>\n'
                                     f'int_amountContracts::{int_amountContracts} <BR><BR>\n'
                                     )
@@ -241,15 +236,13 @@ def fn_orderCreate_response(request):
         # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-        # bothMessages = debug_thisMarketID_for_scnd_orderDetails_e + '<BR><BR>\n' + messages
-
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ end PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     
-    import sys
-    dict_3things = {'PYTHON Version': sys.version, 
-                    'CCXT Version:': ccxt.__version__, 
-                    'sys.path': sys.path}
-    print('dict_3things:::', dict_3things)
+    # import sys
+    # dict_3things = {'PYTHON Version': sys.version, 
+    #                 'CCXT Version:': ccxt.__version__, 
+    #                 'sys.path': sys.path}
+    # print('dict_3things:::', dict_3things)
 
     return messages
