@@ -1,7 +1,7 @@
 
 from fns_ccxt import *
 
-symbol = fn_phemexSymbolFromTVsymbol('woo') # ||||||||||||||||
+symbol = fn_phemexSymbolFromTVsymbol('fxs')
 
 tuples_tpSlSubaccts =[
     (10, 1.5, 'eins' ),
@@ -15,10 +15,10 @@ tuples_tpSlSubaccts =[
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 for tup in tuples_tpSlSubaccts:
-    print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+    # print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
     thisTP      = tup[0]
     thisSL      = tup[1]
     thisSubAcct = tup[2]
 
     b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol, thisSubAcct) 
-    print(f'{thisSubAcct}:::{b_positionAlreadyOpen}'
+    print(f'{thisSubAcct}_{thisTP}_{thisSL}:::{b_positionAlreadyOpen}')
