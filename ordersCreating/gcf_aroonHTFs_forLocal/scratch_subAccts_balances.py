@@ -1,3 +1,6 @@
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs')) #sql includes
 from fns_ccxt import *
 
 tuples_tpSlSubaccts =[

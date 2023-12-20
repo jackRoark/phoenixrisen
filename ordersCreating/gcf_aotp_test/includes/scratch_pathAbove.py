@@ -36,3 +36,12 @@ def open_file_safely(file_name):
 
 # see ordersCreating\elephant\scratch_update.py
 # and ordersCreating\gcf_aotp_test\fns_misc.py
+   
+# # an example of accessing functions in fns_misc.py which is located in  
+# # \ordersCreating\gcf_aroonHTFs\
+# # from a template in 
+# # \ordersCreating\gcf_aroonHTFs_forLocal\
+# from pathlib import Path
+# import sys
+# sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs')) #sql includes
+# from fns_ccxt import *
