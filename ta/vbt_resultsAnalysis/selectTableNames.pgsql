@@ -3,6 +3,7 @@ SELECT table_name
   FROM information_schema.tables
  WHERE table_schema='public'
 --    AND table_type='BASE TABLE'
+and table_name LIKE '%231219%'
  AND 
  (
 -- table_name LIKE '%tb_aps_%usdt'
@@ -14,7 +15,7 @@ SELECT table_name
 --  table_name LIKE '%tb_ta_%usdt%'
 --  table_name LIKE '%_oos'
 --  OR
- table_name LIKE 'tb_temp%_maxlast%wins'
+--  table_name LIKE 'tb_temp%_maxlast%wins'
 --  table_name LIKE 'tb_aotp_%'
 --  OR
 --  table_name LIKE '%right%'
@@ -33,6 +34,8 @@ SELECT table_name
 -- tb_ta_right
 -- SUBSTRING(table_name from 17 for 3) = '804' AND
 -- RIGHT(table_name, 11) = '_usdt_right'
+-- table_name LIKE '%tb_aps_%usdt'
+table_name LIKE '%aroonHTs%'
 
 )
  ORDER BY 
@@ -55,11 +58,11 @@ SELECT table_name FROM information_schema.tables WHERE table_schema='public'
  AND table_name LIKE '%tb_ta_%usdt_right'
  ORDER BY table_name;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
--- DROP TABLE
--- -- tb_aotp_all
+DROP TABLE
+"tb_aps_tb_ta_230923_231112_aroonHTs"
 
---  ALTER TABLE  tb_temp_10_1_628_maxlast_either_wins
---  RENAME TO    tb_temp_10_1_628_maxlast_wins;
+ ALTER TABLE  "tb_ta_tb_ta_230923_231112_aroonHTs"
+ RENAME TO    "tb_ta_230923_231112_aroonHTs";
 --  ALTER TABLE  tb_temp_9_1_628_maxlast_either_wins
 --  RENAME TO     tb_temp_9_1_628_maxlast_wins;
 --  ALTER TABLE tb_temp_8_1_628_maxlast_either_wins
@@ -87,7 +90,44 @@ SELECT table_name FROM information_schema.tables WHERE table_schema='public'
 --   )
 
 --   select nspname from pg_namespace where oid  =  pg_my_temp_schema();
+SELECT table_name
+  FROM information_schema.tables
+ WHERE table_schema='public'
+--    AND table_type='BASE TABLE'
+ AND 
+table_name LIKE 'tb_%_aroon'
+
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230715_230903_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230725_230913_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230804_230923_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230814_231003_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230824_231013_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230903_231023_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM tb_ta_230913_231102_aroon;
+SELECT min("Entry Timestamp"), max("Entry Timestamp")  FROM "tb_ta_230913_231102_aroonHTs";
+
+SELECT min("Start"), max("End")     FROM tb_aps_230913_231102_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230725_230913_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230804_230923_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230814_231003_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230824_231013_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230903_231023_aroon;
+SELECT min("Start"), max("End")     FROM tb_aps_230913_231102_aroon;
+SELECT min("Start"), max("End")     FROM "tb_aps_230913_231102_aroonHTs";
 
 
-SELECT COUNT(*) FROM 
-tb_aps_230725_230913_aroon
+SELECT COUNT(*) as tb_ta_230715  FROM tb_ta_230715_230903_aroon;
+SELECT COUNT(*) as tb_ta_230725  FROM tb_ta_230725_230913_aroon;
+SELECT COUNT(*) as tb_ta_230804  FROM tb_ta_230804_230923_aroon;
+SELECT COUNT(*) as tb_ta_230814  FROM tb_ta_230814_231003_aroon;
+SELECT COUNT(*) as tb_ta_230824  FROM tb_ta_230824_231013_aroon;
+SELECT COUNT(*) as tb_ta_230903  FROM tb_ta_230903_231023_aroon;
+SELECT COUNT(*) as tb_ta_230913  FROM tb_ta_230913_231102_aroon;
+SELECT  COUNT(*) as tb_aps_230715 FROM tb_aps_230715_230903_aroon;
+SELECT  COUNT(*) as tb_aps_230725 FROM tb_aps_230725_230913_aroon;
+SELECT  COUNT(*) as tb_aps_230804 FROM tb_aps_230804_230923_aroon;
+SELECT  COUNT(*) as tb_aps_230814 FROM tb_aps_230814_231003_aroon;
+SELECT  COUNT(*) as tb_aps_230824 FROM tb_aps_230824_231013_aroon;
+SELECT  COUNT(*) as tb_aps_230903 FROM tb_aps_230903_231023_aroon;
+SELECT  COUNT(*) as tb_aps_230913 FROM tb_aps_230913_231102_aroon;
+SELECT  COUNT(*) as tb_aps_230913 FROM "tb_aps_230913_231102_aroonHTs";
