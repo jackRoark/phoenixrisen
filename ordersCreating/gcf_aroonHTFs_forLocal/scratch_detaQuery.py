@@ -22,19 +22,27 @@ thisQuery = {
 #    "last": "afsefasd" #// last key if applicable, 
 # sort	No	string	sort order based on item keys, asc or desc, default ‘asc’
 }
-# AND
 thisJson_AND = {
                 # "serverTimestamp?contains": "asdf",
-                "comingFrom": "first_oc_EntrySLm_long_ERROR",
-                "signalID?contains": "WOO"}
-# OR
-thisJson_OR = [{"serverTimestamp?contains": "asdf"}, {"signalID?contains": "WOO"}]
+                # "comingFrom": "first_oc_EntrySLm_long_ERROR",
+                "signalID?contains": "WOO" #case sensitive
+                # "signalID?not_contains": "WOO", 
+                # "signalID?gt": "WOO_231216-0330_f"
+                # "signalID?gt": "WOO_231216"
+                }
+thisJson_OR = [
+                {"serverTimestamp?contains": "asdf"}, 
+                # {"key?contains": "WOO"},
+                {"jsonFromTV.ticker?contains": "WOO"}
+                
+                ]
 
 # https://deta.space/docs/en/build/reference/sdk/base#fetch
 # response = db_errors.fetch({"serverTimestamp?contains": "231216"})
 # response = db_errors.fetch() #all
 # response = db_errors.fetch(thisQuery) #didn't work
-response = db_errors.fetch(thisJson_AND, limit=5) 
+# response = db_errors.fetch(thisJson_AND, limit=5) 
+response = db_signals.fetch(thisJson_OR, limit=4)
 
 print('count:::', response.count)
 print('last::::', response.last)
@@ -42,5 +50,6 @@ print('last::::', response.last)
 list_responseItems = response.items
 counter = 1
 for item in list_responseItems:
-    print(f'{counter}.) {item.get("serverTimestamp")} {item.get("comingFrom")}, {item.get("signalID")}')
+    # print(f'{counter}.) {item.get("serverTimestamp")} {item.get("comingFrom")}, {item.get("signalID")}')
+    print(f'{counter}.) {item.get("key")} {item.get("serverTimestamp")} {item.get("comingFrom")}, {item["jsonFromTV"].get("ticker")}')
     counter += 1
