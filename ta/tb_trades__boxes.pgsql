@@ -10,10 +10,10 @@ SELECT
     ROUND("PnL"::DECIMAL, 2)            pnl,
     "Direction"                         direction
 --SELECT sum("PnL")
-FROM "tb_ta_231013_231202_aroonHTs"
+FROM "tb_ta_231023_231212_aroonHTs"
 WHERE
 --     "Direction" = 'Short'
-    "Column" LIKE '%%APTUSDT%%'
+    "Column" LIKE '%%FXSUSDT%%'
 
 ORDER BY 
     entry_timestamp, exit_timestamp

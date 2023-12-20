@@ -1,33 +1,8 @@
+dict_3things = {
+    'PYTHON Version': '3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]', 
+    'CCXT Version:': '3.0.55', 
 
-
-# import re
-
-
-# column = "('revs_long', 15, 2.0, 'WOOUSDT')"
-
-# tpsl  = re.findall("\('[a-z_]*', (.+),\s", column)
-# tp    = re.findall("\('[a-z_]*', (.*),\s\d\.\d,\s", column)
-# sl    = re.findall(",\s(\d\.0),\s'"     , column)
-# coin  = re.findall(",\s'(.*)USDT"       , column)
-# strat = re.findall("\('(.*)', "         , column)
-# text_box = f'{tp[0]},{sl[0]}'
-
-# print(tpsl)
-# print(tp)
-# print(sl)
-# print(coin)
-# print(strat)
-# print(text_box)
-import time
-import datetime
-print(time.localtime())
-print(time.localtime().tm_isdst)
-date_pattern = '%Y-%m-%d %H:%M:%S'# how it's coming from tb
-spacetime  = '2023-12-05 00:00:00'
-spacetime2 = '2023-12-05 00:01:00'
-asdf = time.strptime(spacetime , date_pattern)
-print(asdf)
-print("tm_isdst:::", asdf.tm_isdst)
-
-isit = spacetime < spacetime2
-print(isit)
+'sys.path': [
+    'D:\\_\\gitRepos\\phoenixRisen\\venvs\\venv_functions-framework\\ScriLs', 'C:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python39\\lib', 
+    'C:\\Users\\nhon39\\python39.zip', 
+    'C:\\ewye\\AppData\\Local\\Programs\\Python\\Python39', 'D:\\_\\gitRepos\\phoenixRisen\\venvData\\Local\\Programs\\Pyths\\venv_functions-framework', 'D:\\_\\gitRepos\\phoenixRisen\\venvs\\venv_functions-fra\\_\\gitRepos\\phoenixRisenmework\\lib\\site-packages', 'D:\\_\\gitRepos\\phoenixRisen\\ordersCreating\\gcf_aroonHns-framework\\lib\\site-pacTFs']}
