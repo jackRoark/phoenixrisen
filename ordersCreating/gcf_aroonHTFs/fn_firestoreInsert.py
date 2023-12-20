@@ -9,23 +9,24 @@ db_errors        = deta.Base("db_errors")
 from fns_misc import *
 import datetime
 
+
 # signal from TRADINGVIEW ALERT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 def fn_firestoreInsert_tv(signalID, jsonFromTV):
-    # doc_ref = db.collection('signals').document(signalID)
-    # doc_ref.set(jsonFromTv)
-    keyAndJson = {"key": signalID, "jsonFromTV": jsonFromTV}
+    keyForDeta = datetime.datetime.now().strftime('%y%m%d_%H%M_%S_%f_now_') + signalID.split('_')[0]
+    keyAndJson = {
+                    "key"       : keyForDeta, 
+                    "signalID"  : signalID, 
+                    "jsonFromTV": jsonFromTV}
     putResponse_signals = db_signals.put(keyAndJson)
     return putResponse_signals
+# print('putResponse_signals:::', fn_firestoreInsert_tv('ABC_231220-2220_zwei_revs_long_10_2', '{"asfd":"qwer"}'))
 
 # response PLUS merge 3 fields (response + signalID, comingFrom, spacetime)
 def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
     spacetimeUTC = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
-    # doc_ref = db.collection('ordersCreated').document()
-    # doc_ref.set(jsonFromResponse)
-    # doc_ref.set({'aa_signalID'     : signalID    }, merge=True)
-    # doc_ref.set({'aa_comingFrom'   : comingFrom  }, merge=True)
-    # doc_ref.set({'aa_spacetimeUTC' : spacetimeUTC}, merge=True)
+    keyForDeta = datetime.datetime.now().strftime('%y%m%d_%H%M_%S_%f_now_') + signalID.split('_')[0]
     responsePLUSmerge3 = {
+                          "key"             : keyForDeta, 
                           "jsonFromResponse": jsonFromResponse, 
                           "aa_signalID"     : signalID, 
                           "aa_comingFrom"   : comingFrom,
@@ -41,17 +42,11 @@ def fn_fi_responsePlusMerge3fields(jsonFromResponse, signalID, comingFrom):
 
 # errors~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 def fn_firestoreInsert_error(comingFrom, signalID, errorMessage):
-    # doc_ref = db.collection('errors').document()
-    # doc_ref.set({
-    #             'signalID'       : signalID, 
-    #             'comingFrom'     : comingFrom,
-    #             'errorMessage'   : errorMessage,
-    #             'serverTimestamp': firestore.SERVER_TIMESTAMP
-    #             })
-    # doc_ref = db.collection('errors').document()
+    keyForDeta = datetime.datetime.now().strftime('%y%m%d_%H%M_%S_%f_now_') + signalID.split('_')[0]
     # first insert in db...........................................
     spacetimeUTC = datetime.datetime.utcnow().strftime('%y%m%d_%H%M_%S_%f_utc')
     errorPlus3 = {
+                  "key"            : keyForDeta, 
                   "signalID"       : signalID, 
                   "comingFrom"     : comingFrom,
                   "errorMessage"   : errorMessage,
@@ -64,7 +59,6 @@ def fn_firestoreInsert_error(comingFrom, signalID, errorMessage):
 
     # then send text & email .......................................
     dict_bothResponses = {'putResponse_errors': putResponse_errors, 'mailResponse': mailResponse}
-    print('mailResponse', mailResponse)
     return dict_bothResponses
 # print('fn_firestoreInsert_error()', fn_firestoreInsert_error('coming from mars', 'LTC_test_230408_121225', 'body body body'))
     

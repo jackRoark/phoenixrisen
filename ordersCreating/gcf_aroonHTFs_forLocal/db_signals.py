@@ -17,7 +17,8 @@ thisJson_OR = [
                 
                 ]
 
-response = db_signals.fetch(desc=True) #, desc=True -->does't work
+# pick one
+response = db_signals.fetch(limit=5, desc=False) 
 # response = db_signals.fetch(thisJson_OR, limit=4)
 
 print('count:::', response.count)
@@ -30,10 +31,10 @@ for item in list_responseItems:
     print(
             f'{counter}.) '
             f'{item.get("key")} '
-            f'{item["jsonFromTV"].get("atr")}   '
-            f'{item["jsonFromTV"].get("close")}   '
-            f'{item["jsonFromTV"].get("stratName")}   '
-            f'{item["jsonFromTV"].get("thisTimeBarClose")}   '
-            f'{item["jsonFromTV"].get("ticker")}'
+            f'{item.get("jsonFromTV")}   '
+            # f'{item["jsonFromTV"].get("close")}   '
+            # f'{item["jsonFromTV"].get("stratName")}   '
+            # f'{item["jsonFromTV"].get("thisTimeBarClose")}   '
+            # f'{item["jsonFromTV"].get("ticker")}'
             )
     counter += 1

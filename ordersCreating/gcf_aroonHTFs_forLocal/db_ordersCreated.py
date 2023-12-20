@@ -4,21 +4,21 @@ deta = Deta(deta_key)
 db_ordersCreated = deta.Base("db_ordersCreated")
 
 thisJson_AND = {
-                "jsonFromTV.stratName?not_contains": "revse", 
-                "jsonFromTV.stratName?not_contains": "revse", 
-                "jsonFromTV.stratName?not_contains": "revse", 
-                "jsonFromTV.ticker?contains": "WOO", 
+                # "jsonFromResponse.stratName?not_contains": "revse", 
+                "aa_signalID?contains": "ABC",
+
 
                 }
 thisJson_OR = [
-                {"serverTimestamp?contains": "asdf"}, 
-                # {"key?contains": "WOO"},
-                {"jsonFromTV.ticker?contains": "WOO"}
+                {"aa_spacetimeUTC?contains": "asdf"}, 
+                # {"key?contains": "WOO"}
+                # {"jsonFromResponse.ticker?contains": "WOO"}
                 
                 ]
 
-response = db_ordersCreated.fetch(desc=True) #, desc=True -->does't work
-# response = db_ordersCreated.fetch(thisJson_OR, limit=4)
+# pick one
+# response = db_ordersCreated.fetch(desc=True, limit=7) 
+response = db_ordersCreated.fetch(desc=True, limit=400)
 
 print('count:::', response.count)
 print('last::::', response.last)
@@ -30,9 +30,10 @@ for item in list_responseItems:
     print(
             f'{counter}.) '
             f'{item.get("key")} '
-            f'{item["aa_signalID"]}   '
-            f'{item["jsonFromResponse"]["info"].get("orderID")}   '
-            f'{item["aa_comingFrom"]}   '
+            f'{item.get("aa_comingFrom")}   '
+            f'{item.get("aa_signalID")}   '
+            # f'{item.get("jsonFromResponse")}   '
+            # f'{item["jsonFromResponse"]["info"].get("orderID")}   '
             # f'{item["jsonFromTV"].get("stratName")}   '
             # f'{item["jsonFromTV"].get("thisTimeBarClose")}   '
             # f'{item["jsonFromTV"].get("ticker")}'
