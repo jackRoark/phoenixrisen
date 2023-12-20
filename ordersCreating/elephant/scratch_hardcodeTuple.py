@@ -8,3 +8,5 @@ tuples_tpSlSubaccts =[
 ]
 for tup in tuples_tpSlSubaccts:
     print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+
+    

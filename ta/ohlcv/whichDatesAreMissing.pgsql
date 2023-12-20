@@ -2,7 +2,7 @@
 SELECT * 
 FROM 
     generate_series('2023-12-07 12:05'::timestamp,
-                    '2023-12-12 23:55', '5 minutes'
+                    '2023-12-18 23:55', '5 minutes'
     ) as dates 
 WHERE
     dates NOT IN (
@@ -15,9 +15,9 @@ WHERE
                             '2023-12-07 12:05:00.00-00')
                         AND 
                         in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP 
-                            '2023-12-12 23:55:00.00-00')
+                            '2023-12-18 23:55:00.00-00')
                         AND 
-                        vc_symbol = 'HFTUSDT'
+                        vc_symbol = '1INCHUSDT'
                 )
 ORDER BY 
     dates asc
