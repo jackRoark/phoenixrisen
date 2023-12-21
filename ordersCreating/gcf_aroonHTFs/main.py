@@ -22,7 +22,7 @@ def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "debug_thisMarketID_none yet"
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
 
-    # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````````
+    # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
     tv_ticker           =       jsonFromTV.get("ticker")  
     # tv_side             =       jsonFromTV.get("side")  
@@ -36,6 +36,48 @@ def fn_orderCreate_response(request):
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     tv_side  = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
+
+    # proceed only if incoming side matches desired side````````````````````````````````````````````````````````````````
+    coinSides = {
+'ARKM':'long',
+'CELO':'long',
+'CELR':'long',
+'DENT':'long',
+'GALA':'long',
+'GAL':'long',
+'GMX':'long',
+'HOT':'long',
+'ICX':'long',
+'MASK':'long',
+'MINA':'long',
+'MTL':'long',
+'ORDI':'long',
+'RAD':'long',
+'SAND':'long',
+'STG':'long',
+'SXP':'long',
+'THETA':'long',
+'VET':'long',
+'YFI':'long',
+
+'APT':'short',
+'ARPA':'short',
+'FIL':'short',
+'FTM':'short',
+'GRT':'short',
+'HIGH':'short',
+'ICX':'short',
+'MANA':'short',
+'MAV':'short',
+'YFI':'short',
+'ZEC':'short'
+}
+    if tv_side != coinSides.get(coin):
+        messages = messages + f'tv_side != coinSides<BR>\n'
+        return messages
+    # else:
+    #     messages = messages + f'it went through<BR>\n'
+    #     return messages
 
     tuples_tpSlSubaccts =[
         (10, 1.5, 'eins' ),
@@ -86,8 +128,8 @@ def fn_orderCreate_response(request):
             messages = messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
             return messages
             
-        messages = (messages + f'fn_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n' +
-                                f'int_amountContracts::{int_amountContracts}<BR>\n'
+        messages = (messages + f'fn_positionAlreadyOpen_b:::{b_positionAlreadyOpen}<BR>\n' +
+                                f'int_amountContracts_b::{int_amountContracts}<BR>\n'
         )
 
         # orderCreate *condition*```````````````````````````````````````````````````````````````````````````````````````
@@ -233,7 +275,7 @@ def fn_orderCreate_response(request):
                 fn_firestoreInsert_error("neitherShortNorLong_ERROR", signalID, thisErrorMessage) 
                 messages = messages + f'neitherShortNorLong::{thisErrorMessage}<BR><BR>\n'
 
-        # end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        #endregion end "if not fn_positionAlreadyOpen(symbol):" ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ end PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
