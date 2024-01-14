@@ -30,18 +30,19 @@ import math
 def fn_positionAlreadyOpen(phemexSymbol):
     params = {'settle': 'USDT'}
     positions = exchange.fetch_positions(params=params)
+    print('positions:::', positions, ':::')
     openPositions_list = []
     for position in positions:
         if position.get("contracts") > 0:
             openPositions_list.append(position['info'].get("symbol"))    
-    # print(openPositions_list)
+    # print('openPositions_list:::', openPositions_list)
     if phemexSymbol in openPositions_list:
         return True
     else:
         return False
-# phemSymbol = fn_phemexSymbolFromTVsymbol('EGLDUSDT.P')
+phemSymbol = fn_phemexSymbolFromTVsymbol('GALAUSDT.P')
 # print(phemSymbol)
-# print(fn_positionAlreadyOpen(phemSymbol))
+print('fn_positionAlreadyOpen(phemSymbol):::', fn_positionAlreadyOpen(phemSymbol))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount=0.03):

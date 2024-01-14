@@ -1,0 +1,4 @@
+ccxt == 4.2.13
+deta
+psycopg2
+pandas

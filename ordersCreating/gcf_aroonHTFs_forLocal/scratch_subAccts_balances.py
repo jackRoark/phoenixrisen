@@ -1,7 +1,10 @@
+# D:\_\gitRepos\phoenixRisen>C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe d:/_/gitRepos/phoenixRisen/ordersCreating/gcf_aroonHTFs_forLocal/scratch_subAccts_openPositionsThisSymbol.py (ONE way of doing it)
+
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs')) #sql includes
 from fns_ccxt import *
+import datetime
 
 tuples_tpSlSubaccts =[
     (10, 1.5, 'eins' ),
@@ -35,7 +38,7 @@ for tup in tuples_tpSlSubaccts:
     balanceUsed_USDT = balanceUSDT['USDT'].get('used')
     balanceTotl_USDT = balanceUSDT['USDT'].get('total')
 
-    print(f'{thisSubAcct}++++++++++++++++++++++++++++++++\n'
+    print(f'{thisSubAcct}++++++++++++++++++++++++++++++++{datetime.datetime.now()}\n'
         f'balanceFree_USD ::: {balanceFree_USD }\n'
         f'balanceUsed_USD ::: {balanceUsed_USD }\n'
         f'balanceTotl_USD ::: {balanceTotl_USD }\n'

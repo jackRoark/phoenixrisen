@@ -1,8 +1,22 @@
-dict_3things = {
-    'PYTHON Version': '3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]', 
-    'CCXT Version:': '3.0.55', 
+import datetime
 
-'sys.path': [
-    'D:\\_\\gitRepos\\phoenixRisen\\venvs\\venv_functions-framework\\ScriLs', 'C:\\Users\\newye\\AppData\\Local\\Programs\\Python\\Python39\\lib', 
-    'C:\\Users\\nhon39\\python39.zip', 
-    'C:\\ewye\\AppData\\Local\\Programs\\Python\\Python39', 'D:\\_\\gitRepos\\phoenixRisen\\venvData\\Local\\Programs\\Pyths\\venv_functions-framework', 'D:\\_\\gitRepos\\phoenixRisen\\venvs\\venv_functions-fra\\_\\gitRepos\\phoenixRisenmework\\lib\\site-packages', 'D:\\_\\gitRepos\\phoenixRisen\\ordersCreating\\gcf_aroonHns-framework\\lib\\site-pacTFs']}
+backTo_minutes = 1609545600         
+backTo_seconds = 1609545600                #10-digit means it's in seconds
+backTo_milli   = 1704284045806       / 1e3 #13-digit means it's in milli 
+backTo_micro   = 1655403312123456    / 1e6 #
+backTo_nano    = 1704284194646048267 / 1e9
+parsed_min = datetime.datetime.fromtimestamp(backTo_minutes)
+parsed_sec = datetime.datetime.fromtimestamp(backTo_seconds)
+parsed_mil = datetime.datetime.fromtimestamp(backTo_milli  )
+parsed_mic = datetime.datetime.fromtimestamp(backTo_micro  )
+parsed_nan = datetime.datetime.fromtimestamp(backTo_nano   )
+backTo_minutes = parsed_min.strftime('%Y.%m.%d %H:%M:%S.%f')
+backTo_seconds = parsed_sec.strftime('%Y.%m.%d %H:%M:%S.%f')
+backTo_milli   = parsed_mil.strftime('%Y.%m.%d %H:%M:%S.%f')
+backTo_micro   = parsed_mic.strftime('%Y.%m.%d %H:%M:%S.%f')
+backTo_nano    = parsed_nan.strftime('%Y.%m.%d %H:%M:%S.%f')
+
+backTo_milli
+# backTo_seconds
+parsed_mil
+print(backTo_milli)

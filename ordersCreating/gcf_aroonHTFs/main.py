@@ -39,6 +39,7 @@ def fn_orderCreate_response(request):
 
     # proceed only if incoming side matches desired side````````````````````````````````````````````````````````````````
     coinSides = {
+'1INCH':'long',
 'ARKM':'long',
 'CELO':'long',
 'CELR':'long',
