@@ -106,3 +106,21 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 #            ):
 #             contractSize = product.get("contractSize")
 #     return contractSize
+
+# convert to/from epoch/iso-----(from time.py)----------------------------------
+# spacetime can be iso like this: "2024-01-14 00:00:00", "2024-01-14" or epoch
+# like this: 1705074013260 [13], 1704284194646048267 [19]
+def epochIso(spacetime):
+    str_spacetime = str(spacetime)
+    # from either iso to epoch
+    if str_spacetime[4] == '-':
+        result = int(datetime.datetime.fromisoformat(spacetime).timestamp())
+    elif len(str_spacetime) == 13:
+        return datetime.datetime.fromtimestamp(spacetime/ 1e3)
+    elif len(str_spacetime) == 19:
+        return datetime.datetime.fromtimestamp(spacetime/ 1e9)
+    return result
+# print(epochIso('2024-01-14 13:55:03'))
+# print(epochIso('2024-01-17'))
+# print(epochIso(1705419487862))
+# print(epochIso(1705420800008358257))

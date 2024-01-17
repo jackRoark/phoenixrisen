@@ -1,0 +1,784 @@
+[
+    {
+        "amount": 99.0,
+        "cost": 47.3319,
+        "datetime": "2023-12-23T02:00:22.343Z",
+        "fee": {
+            "cost": 0.02839914,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02839914,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "84ca779",
+        "info": {
+            "action": "1",
+            "createdAt": "1703296822343",
+            "currency": "USDT",
+            "execFeeRv": "0.02839914",
+            "execId": "84ca779",
+            "execPriceRp": "0.4781",
+            "execQtyRq": "99",
+            "execStatus": "7",
+            "execValueRv": "47.3319",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "99",
+            "posSide": "3",
+            "priceRp": "0.464",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4781,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1703296822343,
+        "type": "market"
+    },
+    {
+        "amount": 99.0,
+        "cost": 48.0942,
+        "datetime": "2023-12-23T02:05:44.370Z",
+        "fee": {
+            "cost": 0.02885652,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02885652,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "fdf5f3b",
+        "info": {
+            "action": "1",
+            "createdAt": "1703297144370",
+            "currency": "USDT",
+            "execFeeRv": "0.02885652",
+            "execId": "fdf5f3b",
+            "execPriceRp": "0.4858",
+            "execQtyRq": "99",
+            "execStatus": "7",
+            "execValueRv": "48.0942",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "99",
+            "posSide": "3",
+            "priceRp": "0.6072",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4858,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1703297144370,
+        "type": null
+    },
+    {
+        "amount": 79.0,
+        "cost": 39.6817,
+        "datetime": "2023-12-24T07:00:18.886Z",
+        "fee": {
+            "cost": 0.02380902,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02380902,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "8f1a585",
+        "info": {
+            "action": "1",
+            "createdAt": "1703401218886",
+            "currency": "USDT",
+            "execFeeRv": "0.02380902",
+            "execId": "8f1a585",
+            "execPriceRp": "0.5023",
+            "execQtyRq": "79",
+            "execStatus": "7",
+            "execValueRv": "39.6817",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "79",
+            "posSide": "3",
+            "priceRp": "0.4872",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.5023,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1703401218886,
+        "type": "market"
+    },
+    {
+        "amount": 79.0,
+        "cost": 40.3374,
+        "datetime": "2023-12-24T08:49:54.966Z",
+        "fee": {
+            "cost": 0.02420244,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02420244,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "086afe8",
+        "info": {
+            "action": "1",
+            "createdAt": "1703407794966",
+            "currency": "USDT",
+            "execFeeRv": "0.02420244",
+            "execId": "086afe8",
+            "execPriceRp": "0.5106",
+            "execQtyRq": "79",
+            "execStatus": "7",
+            "execValueRv": "40.3374",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "79",
+            "posSide": "3",
+            "priceRp": "0.6383",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.5106,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1703407794966,
+        "type": null
+    },
+    {
+        "amount": 83.0,
+        "cost": 40.8194,
+        "datetime": "2024-01-03T11:20:11.500Z",
+        "fee": {
+            "cost": 0.02449164,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02449164,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "2f25809",
+        "info": {
+            "action": "1",
+            "createdAt": "1704280811500",
+            "currency": "USDT",
+            "execFeeRv": "0.02449164",
+            "execId": "2f25809",
+            "execPriceRp": "0.4918",
+            "execQtyRq": "83",
+            "execStatus": "7",
+            "execValueRv": "40.8194",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "83",
+            "posSide": "3",
+            "priceRp": "0.4771",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4918,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1704280811500,
+        "type": "market"
+    },
+    {
+        "amount": 83.0,
+        "cost": 38.5037,
+        "datetime": "2024-01-03T12:01:29.020Z",
+        "fee": {
+            "cost": 0.00385037,
+            "currency": "USDT",
+            "rate": 0.0001
+        },
+        "fees": [
+            {
+                "cost": 0.00385037,
+                "currency": "USDT",
+                "rate": 0.0001
+            }
+        ],
+        "id": "2a048b7",
+        "info": {
+            "action": "1",
+            "createdAt": "1704283289020",
+            "currency": "USDT",
+            "execFeeRv": "0.00385037",
+            "execId": "2a048b7",
+            "execPriceRp": "0.4639",
+            "execQtyRq": "83",
+            "execStatus": "6",
+            "execValueRv": "38.5037",
+            "feeRateRr": "0.0001",
+            "ordType": "2",
+            "orderQtyRq": "83",
+            "posSide": "3",
+            "priceRp": "0.4639",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4639,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1704283289020,
+        "type": "limit"
+    },
+    {
+        "amount": 117.0,
+        "cost": 49.0815,
+        "datetime": "2024-01-12T01:40:12.794Z",
+        "fee": {
+            "cost": 0.0294489,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.0294489,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "331b767",
+        "info": {
+            "action": "1",
+            "createdAt": "1705023612794",
+            "currency": "USDT",
+            "execFeeRv": "0.0294489",
+            "execId": "331b767",
+            "execPriceRp": "0.4195",
+            "execQtyRq": "117",
+            "execStatus": "7",
+            "execValueRv": "49.0815",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "117",
+            "posSide": "3",
+            "priceRp": "0.4067",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4195,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705023612794,
+        "type": "market"
+    },
+    {
+        "amount": 117.0,
+        "cost": 49.5846,
+        "datetime": "2024-01-12T02:50:07.084Z",
+        "fee": {
+            "cost": 0.02975076,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.02975076,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "420a00f",
+        "info": {
+            "action": "1",
+            "createdAt": "1705027807084",
+            "currency": "USDT",
+            "execFeeRv": "0.02975076",
+            "execId": "420a00f",
+            "execPriceRp": "0.4238",
+            "execQtyRq": "117",
+            "execStatus": "7",
+            "execValueRv": "49.5846",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "117",
+            "posSide": "3",
+            "priceRp": "0.5296",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4238,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705027807084,
+        "type": null
+    },
+    {
+        "amount": 126.0,
+        "cost": 52.6302,
+        "datetime": "2024-01-12T08:30:18.395Z",
+        "fee": {
+            "cost": 0.03157812,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.03157812,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "8008792",
+        "info": {
+            "action": "1",
+            "createdAt": "1705048218395",
+            "currency": "USDT",
+            "execFeeRv": "0.03157812",
+            "execId": "8008792",
+            "execPriceRp": "0.4177",
+            "execQtyRq": "126",
+            "execStatus": "7",
+            "execValueRv": "52.6302",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "126",
+            "posSide": "3",
+            "priceRp": "0.4053",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4177,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705048218395,
+        "type": "market"
+    },
+    {
+        "amount": 126.0,
+        "cost": 53.1342,
+        "datetime": "2024-01-12T11:03:21.263Z",
+        "fee": {
+            "cost": 0.03188052,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.03188052,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "f2841e1",
+        "info": {
+            "action": "1",
+            "createdAt": "1705057401263",
+            "currency": "USDT",
+            "execFeeRv": "0.03188052",
+            "execId": "f2841e1",
+            "execPriceRp": "0.4217",
+            "execQtyRq": "126",
+            "execStatus": "7",
+            "execValueRv": "53.1342",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "126",
+            "posSide": "3",
+            "priceRp": "0.5271",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4217,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705057401263,
+        "type": null
+    },
+    {
+        "amount": 126.0,
+        "cost": 51.8364,
+        "datetime": "2024-01-12T15:40:13.260Z",
+        "fee": {
+            "cost": 0.03110184,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.03110184,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "43dc849",
+        "info": {
+            "action": "1",
+            "createdAt": "1705074013260",
+            "currency": "USDT",
+            "execFeeRv": "0.03110184",
+            "execId": "43dc849",
+            "execPriceRp": "0.4114",
+            "execQtyRq": "126",
+            "execStatus": "7",
+            "execValueRv": "51.8364",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "126",
+            "posSide": "3",
+            "priceRp": "0.3989",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4114,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705074013260,
+        "type": "market"
+    },
+    {
+        "amount": 126.0,
+        "cost": 52.5546,
+        "datetime": "2024-01-16T15:38:07.865Z",
+        "fee": {
+            "cost": 0.03153276,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.03153276,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "8d946a1",
+        "info": {
+            "action": "1",
+            "createdAt": "1705419487865",
+            "currency": "USDT",
+            "execFeeRv": "0.03153276",
+            "execId": "8d946a1",
+            "execPriceRp": "0.4171",
+            "execQtyRq": "126",
+            "execStatus": "7",
+            "execValueRv": "52.5546",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "126",
+            "posSide": "3",
+            "priceRp": "0.5118",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4171,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705419487865,
+        "type": null
+    },
+    {
+        "amount": 39.0,
+        "cost": 15.7794,
+        "datetime": "2024-01-17T07:00:27.188Z",
+        "fee": {
+            "cost": 0.00946764,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.00946764,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "c96221a",
+        "info": {
+            "action": "1",
+            "createdAt": "1705474827188",
+            "currency": "USDT",
+            "execFeeRv": "0.00946764",
+            "execId": "c96221a",
+            "execPriceRp": "0.4046",
+            "execQtyRq": "39",
+            "execStatus": "7",
+            "execValueRv": "15.7794",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "39",
+            "posSide": "3",
+            "priceRp": "0.3923",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4046,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705474827188,
+        "type": "market"
+    },
+    {
+        "amount": 39.0,
+        "cost": 15.8847,
+        "datetime": "2024-01-17T09:08:14.020Z",
+        "fee": {
+            "cost": 0.00953082,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.00953082,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "7530084",
+        "info": {
+            "action": "1",
+            "createdAt": "1705482494020",
+            "currency": "USDT",
+            "execFeeRv": "0.00953082",
+            "execId": "7530084",
+            "execPriceRp": "0.4073",
+            "execQtyRq": "39",
+            "execStatus": "7",
+            "execValueRv": "15.8847",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "39",
+            "posSide": "3",
+            "priceRp": "0.5091",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4073,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705482494020,
+        "type": null
+    },
+    {
+        "amount": 38.0,
+        "cost": 15.4584,
+        "datetime": "2024-01-17T12:40:32.225Z",
+        "fee": {
+            "cost": 0.00927504,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.00927504,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "c9a96e5",
+        "info": {
+            "action": "1",
+            "createdAt": "1705495232225",
+            "currency": "USDT",
+            "execFeeRv": "0.00927504",
+            "execId": "c9a96e5",
+            "execPriceRp": "0.4068",
+            "execQtyRq": "38",
+            "execStatus": "7",
+            "execValueRv": "15.4584",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "38",
+            "posSide": "3",
+            "priceRp": "0.3948",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4068,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705495232225,
+        "type": "market"
+    },
+    {
+        "amount": 38.0,
+        "cost": 15.5496,
+        "datetime": "2024-01-17T12:59:59.676Z",
+        "fee": {
+            "cost": 0.00932976,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.00932976,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "a5e3155",
+        "info": {
+            "action": "1",
+            "createdAt": "1705496399676",
+            "currency": "USDT",
+            "execFeeRv": "0.00932976",
+            "execId": "a5e3155",
+            "execPriceRp": "0.4092",
+            "execQtyRq": "38",
+            "execStatus": "7",
+            "execValueRv": "15.5496",
+            "feeRateRr": "0.0006",
+            "ordType": "3",
+            "orderQtyRq": "38",
+            "posSide": "3",
+            "priceRp": "0.5115",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "1",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4092,
+        "side": "buy",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705496399676,
+        "type": null
+    },
+    {
+        "amount": 38.0,
+        "cost": 15.3634,
+        "datetime": "2024-01-17T13:10:13.206Z",
+        "fee": {
+            "cost": 0.00921804,
+            "currency": "USDT",
+            "rate": 0.0006
+        },
+        "fees": [
+            {
+                "cost": 0.00921804,
+                "currency": "USDT",
+                "rate": 0.0006
+            }
+        ],
+        "id": "6a7631b",
+        "info": {
+            "action": "1",
+            "createdAt": "1705497013206",
+            "currency": "USDT",
+            "execFeeRv": "0.00921804",
+            "execId": "6a7631b",
+            "execPriceRp": "0.4043",
+            "execQtyRq": "38",
+            "execStatus": "7",
+            "execValueRv": "15.3634",
+            "feeRateRr": "0.0006",
+            "ordType": "1",
+            "orderQtyRq": "38",
+            "posSide": "3",
+            "priceRp": "0.3922",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "side": "2",
+            "symbol": "FTMUSDT",
+            "tradeType": "1"
+        },
+        "order": null,
+        "price": 0.4043,
+        "side": "sell",
+        "symbol": "FTM/USDT:USDT",
+        "takerOrMaker": null,
+        "timestamp": 1705497013206,
+        "type": "market"
+    }
+]

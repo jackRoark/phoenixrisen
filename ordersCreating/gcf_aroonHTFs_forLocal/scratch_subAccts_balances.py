@@ -17,8 +17,9 @@ tuples_tpSlSubaccts =[
 
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+cumFree = cumUsed = cumTotl = 0
 for tup in tuples_tpSlSubaccts:
-    print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+    # print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
     thisTP      = tup[0]
     thisSL      = tup[1]
     thisSubAcct = tup[2]
@@ -38,13 +39,14 @@ for tup in tuples_tpSlSubaccts:
     balanceUsed_USDT = balanceUSDT['USDT'].get('used')
     balanceTotl_USDT = balanceUSDT['USDT'].get('total')
 
-    print(f'{thisSubAcct}++++++++++++++++++++++++++++++++{datetime.datetime.now()}\n'
-        f'balanceFree_USD ::: {balanceFree_USD }\n'
-        f'balanceUsed_USD ::: {balanceUsed_USD }\n'
-        f'balanceTotl_USD ::: {balanceTotl_USD }\n'
-        f'balanceFree_USDT::: {balanceFree_USDT}\n'
-        f'balanceUsed_USDT::: {balanceUsed_USDT}\n'
-        f'balanceTotl_USDT::: {balanceTotl_USDT}\n'
+    print(f'{datetime.datetime.now()} {thisSubAcct} '
+          f'({thisTP}/{thisSL})'
+          f'   {balanceFree_USDT:.2f}'
+          f' + {balanceUsed_USDT:.2f}'
+          f' = {balanceTotl_USDT:.2f}'
     )
-
+    cumFree = cumFree + balanceFree_USDT
+    cumUsed = cumUsed + balanceUsed_USDT
+    cumTotl = cumTotl + balanceTotl_USDT
+print(f'{cumFree:.2f} + {cumUsed:.2f} = {cumTotl:.2f}')
     

@@ -15,7 +15,7 @@ ordStatus	String	   order status list filter
                         New, PartiallyFilled, Untriggered, Filled, Canceled
 symbol, start, end, offset, limit, ordStatus
 
-
+--exchange/order/v2/tradingList (fetchMyTrades) vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 symbol	    String	No	which symbol needs to query	Trading symbols
 currency*	String	Yes	which currency needs to query	
 execType	Integer	No	order status code list filter	
@@ -30,7 +30,9 @@ currency*	String	Yes	which currency needs to query
 ordStatus	Integer	No	order status code list filter	
                 New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8)
 ordType	    Integer	No	order type code list filter	
-                Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
+                Market(1), Limit(2), Stop(3), StopLimit(4), MarketIfTouched(5), LimitIfTouched(6), 
+                ProtectedMarket(7), MarketAsLimit(8), StopAsLimit(9), MarketIfTouchedAsLimit(10), 
+                Bracket(11), BoTpLimit(12), BoSlLimit(13), BoSlMarket(14)
 start*	    Integer	Yes	start time range, Epoch millis，available only from the last 2 month	
 end*	        Integer	Yes	end time range, Epoch millis	
 offset*	    Integer	Yes	offset to resultset	
