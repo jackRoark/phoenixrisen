@@ -81,3 +81,12 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     return maxQtyBuyContracts
 # print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
 
+def fn_markPrice(symbol):
+    exchange = fn_getExchangeForThisSubAcct('eins')
+    list_fetchTicker = exchange.fetchTicker(symbol=symbol)
+    markPrice = list_fetchTicker['info'].get('markPriceRp')
+    spacetime = list_fetchTicker['info'].get('timestamp')
+    return {'markPrice' : markPrice, 'spacetime' : spacetime}
+mark_spacetime = fn_markPrice('MANAUSDT')
+print(type(mark_spacetime))
+print(type(mark_spacetime['spacetime']), mark_spacetime['markPrice'])

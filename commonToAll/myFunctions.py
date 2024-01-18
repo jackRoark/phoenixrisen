@@ -110,23 +110,18 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # convert to/from epoch/iso-----(from time.py)----------------------------------
 # spacetime can be iso like this: "2024-01-14 00:00:00", "2024-01-14" or epoch
 # like this: 1705074013260 [13], 1704284194646048267 [19]
-def epochIso(spacetime):
+def fn_epochIso(spacetime):
     str_spacetime = str(spacetime)
     # from either iso to epoch
     if str_spacetime[4] == '-':
-        result = int(datetime.datetime.fromisoformat(spacetime).timestamp())
+        result = int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
     elif len(str_spacetime) == 13:
         return datetime.datetime.fromtimestamp(spacetime/ 1e3)
     elif len(str_spacetime) == 19:
         return datetime.datetime.fromtimestamp(spacetime/ 1e9)
     return result
-# print(epochIso('2024-01-14 13:55:03'))
-# print(epochIso('2024-01-17'))
-# print(epochIso(1705419487862))
-print(epochIso(1705507200000000000))
-print(epochIso(1704282957846315116))
-print(epochIso(1705507200006904243))
-print(epochIso(1705507200007733482))
-print(epochIso(1705484920332321782))
-print(epochIso(1705288861523793481))
-print(epochIso(1705507200004513709))
+# print(fn_epochIso(1705288861523793481))
+# print(fn_epochIso(1705525528289))
+# print(fn_epochIso('2024-01-10 23:59:15'))
+# print(fn_epochIso(1705528758340614389))
+# print(fn_epochIso(1705528810701733765))
