@@ -15,7 +15,7 @@ SELECT
 -- FROM "tb_ta_230715_230903_aroonHTs"
 -- FROM "tb_ta_230913_231102_aroonHTs"
 
-FROM "tb_ta_230725_230913_aroonHTs"
+FROM "tb_ta_231102_231219_aroonHTs_v2"
 -- FROM "tb_ta_230913_231102_aroonHTs"
 -- FROM "tb_ta_231013_231202_aroonHTs"
 -- FROM "tb_ta_231023_231212_aroonHTs"
@@ -23,7 +23,7 @@ FROM "tb_ta_230725_230913_aroonHTs"
 WHERE 1=1
 
     -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
-    AND "Column" LIKE '%ARPAUSDT%'
+    AND "Column" LIKE '%BAKEUSDT%'
     -- AND
     -- "Column" LIKE '%10%'
     -- AND
@@ -31,9 +31,9 @@ WHERE 1=1
 --     -- SO 1490942
 --     -- SO 71437245 
 ORDER BY 
-    -- inDate, inTime, exit
-    strat
-    LIMIT 1000
+    inDate, inTime, exit
+    -- strat
+    -- LIMIT 1000
 /*
 SELECT column_name, data_type 
 FROM information_schema.columns

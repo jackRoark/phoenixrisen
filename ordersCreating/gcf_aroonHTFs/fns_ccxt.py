@@ -88,5 +88,5 @@ def fn_markPrice(symbol):
     spacetime = list_fetchTicker['info'].get('timestamp')
     return {'markPrice' : markPrice, 'spacetime' : spacetime}
 mark_spacetime = fn_markPrice('MANAUSDT')
-print(type(mark_spacetime))
-print(type(mark_spacetime['spacetime']), mark_spacetime['markPrice'])
+# print(type(mark_spacetime))
+# print(type(mark_spacetime['spacetime']), mark_spacetime['markPrice'])

@@ -11,12 +11,12 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs')) # fn_getExchangeForThisSubAcct in fns_ccxt
 from fns_ccxt import *
 
-thisSubAcct = 'drei'                                                #|||||
+thisSubAcct = 'eins'                                                #|||||
 # ********************************************************
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 # ********************************************************   
 
-thisSymbol = fn_phemexSymbolFromTVsymbol('mana')                     #|||||
+thisSymbol = fn_phemexSymbolFromTVsymbol('grt')                     #|||||
 print('thisSymbol:::', thisSymbol)
 
 params_fetchedOpenOrders       = {'symbol': thisSymbol} # symbol has to be first argumanet in function, instead of in params
@@ -33,14 +33,14 @@ list_fetchedClosedOrders = exchange.fetchClosedOrders(symbol=thisSymbol, params=
 # list_fetchedMyTrades     = exchange.fetchMyTrades(    symbol=thisSymbol, params=params_fetchedMyTrades        )
 # list_fetchedMyTrades     = exchange.fetchMyTrades(    symbol=thisSymbol, params=params_fetchedMyTrades        )
 # list_fetchedPositions    = exchange.fetchPositions(                      params=params_fetchedPositions       ) 
-# # list_fetchedPositions    = exchange.fetchPositions(                        params=params_fetchedPositions_one   ) # symbol has t o be in params instead, for this function only
-list_fetchTicker    = exchange.fetchTicker( symbol=thisSymbol)
+list_fetchedPositions    = exchange.fetchPositions(                        params=params_fetchedPositions_one   ) # symbol has t o be in params instead, for this function only
+# list_fetchTicker    = exchange.fetchTicker( symbol=thisSymbol)
 
 # fn_jsonResultsToFile('fetchOpenOrders',   list_fetchedOpenOrders  , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 fn_jsonResultsToFile('fetchClosedOrders', list_fetchedClosedOrders, inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 # fn_jsonResultsToFile('fetchMyTrades',     list_fetchedMyTrades    , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
-# fn_jsonResultsToFile('fetchPositions',    list_fetchedPositions   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
-fn_jsonResultsToFile('fetchTicker',    list_fetchTicker   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
+fn_jsonResultsToFile('fetchPositions',    list_fetchedPositions   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
+# fn_jsonResultsToFile('fetchTicker',    list_fetchTicker   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 
 
 
