@@ -1,5 +1,7 @@
+-- see individual trades for specific strats, coins, tp, sl
 SELECT 
-    "Column"                             strat
+    substring("Column" from ' ''(.+USDT)')   symbol
+    ,"Column"                             strat
     -- ,"Direction"                         side
     -- ,ROUND("Size"::DECIMAL, 2)           size
     ,ROUND("PnL"::DECIMAL, 2)            pnl
@@ -15,7 +17,7 @@ SELECT
 -- FROM "tb_ta_230715_230903_aroonHTs"
 -- FROM "tb_ta_230913_231102_aroonHTs"
 
-FROM "tb_ta_231102_231219_aroonHTs_v2"
+FROM "tb_ta_231202_240121_aroonHTs_v2"
 -- FROM "tb_ta_230913_231102_aroonHTs"
 -- FROM "tb_ta_231013_231202_aroonHTs"
 -- FROM "tb_ta_231023_231212_aroonHTs"
@@ -23,11 +25,11 @@ FROM "tb_ta_231102_231219_aroonHTs_v2"
 WHERE 1=1
 
     -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
-    AND "Column" LIKE '%BAKEUSDT%'
+    AND "Column" LIKE '%ALPHAUSDT%'
     -- AND
     -- "Column" LIKE '%10%'
     -- AND
-    -- "Column" LIKE '%revs_long%'
+    -- "Column" LIKE '%m_180_long%'
 --     -- SO 1490942
 --     -- SO 71437245 
 ORDER BY 
@@ -45,3 +47,5 @@ AND table_name   = 'tb_tradesALL'
 -- chart type: line
 -- data direction: vertical
 -- data type: point 
+
+-- SELECT * FROM "tb_ta_231202_240121_aroonHTs_v2" LIMIT 7

@@ -17,7 +17,7 @@ FROM
 WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-12-02 00:00:00.00-00')
 AND 
-	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-18 23:55:00.00-00')
+	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-19 23:55:00.00-00')
 AND
         vc_symbol IN (
                         WITH cte_turnovers as (
@@ -64,13 +64,13 @@ AND
                         WHERE
                             in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-12-02 00:00:00.00-00') 
                         AND 
-                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-18 23:55:00.00-00') 
+                            in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-19 23:55:00.00-00') 
                         GROUP BY
                             vc_symbol    
                         HAVING
                             MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-12-02 00:00:00.00-00')
                             AND
-                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-18 23:55:00.00-00')
+                            MAX(in_spacetime) >= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-19 23:55:00.00-00')
                         )
                         SELECT
                             vc_symbol

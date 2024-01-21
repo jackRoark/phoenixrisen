@@ -3,7 +3,7 @@ SELECT
     to_timestamp(in_spacetime/1000),
         *
 FROM
-    tb_ohlcv 
+    tb_ohlcv -- !!!
 ORDER BY 
     in_spacetime DESC
 LIMIT 4;
@@ -14,6 +14,8 @@ SELECT
         *
 FROM
     tb_ohlcv_phemex_usdt
+WHERE
+	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-12-02 00:00:00.00-00')
 ORDER BY 
     in_spacetime DESC
 LIMIT 4;
