@@ -39,3 +39,5 @@ sideIncoming = 'long'
 sideDesired  = coinSides.get('ICX')
 
 print(sideIncoming == sideDesired)
+
+tags: tuple which coin side 
