@@ -23,19 +23,33 @@
 -- ex: ('m_180_long', 5, 1.5, '1INCHUSDT')
 -- because I wanted to find 5 tp and 1.5 sl only in ta\tb_tradesAll_USDT.pgsql
 SELECT
-    substring("Column" from '''(.*)'','    ) strat,
-    substring("Column" from ''',\s(5|10)')  tp, 
-    substring("Column" from '5,\s(.*),')  sl,
-    substring("Column" from ' ''(.+USDT)')   symbol
+    --after a single quote, grab everything until another single quote that's
+    --followed by a comma. (if you don't include the last comma, it'll be greedy
+    -- and take everything up to the last single quote)
+    substring("Column" from '''(.*)'','     ) strat,
+    -- after a single quote, a comma, a space, grab either the 5 or the 10
+    substring("Column" from ''',\s(5|10)'   )  tp, 
+    -- + will return one or more of the preceding
+    substring("Column" from ''',\s(\d+)'   )  tp, 
+    -- after comma, space, a 5 or a 10, comma space, grab everything until the next
+    -- comma
+    substring("Column" from ''', .*,\s(.*),'     )  sl,
+    -- anything between a digit, comma, space and a comma
+    substring("Column" from '\d,\s(.*),'     )  sl,
+    substring("Column" from ' ''(.+USDT)'   )   symbol,
+    substring("Column" from ' ''(.+)USDT'   )   coin,
+    "Column"
 FROM
-    "tb_ta_231202_240121_aroonHTs_v2" 
+    "tb_ta_231102_231219_aroonHTs"
+    -- "tb_ta_231202_240121_aroonHTs_v2" 
+    -- "tb_ta_231202_240118_aroonHTs_v2__wrongShorts"
 WHERE 1=1
-    AND substring("Column" from ''',\s([0-9])')  <> '5' 
-    
+    -- AND substring("Column" from ''',\s([0-9])')  <> '5' 
     -- substring("Column" from ''',\s([0-9])')  <> '1'
     -- substring("Column" from '''(.*)'','    ) <> 'm_180_long'
     -- substring("Column" from '5,\s(.*),')  <> '1.5'
-
+ORDER BY
+    substring("Column" from ' ''(.+USDT)'   )
 LIMIT
-    50
+    5000
 -- see also scratch_tb_aps_ta_count_distinct.pgsql    

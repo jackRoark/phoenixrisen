@@ -3,7 +3,7 @@ SELECT table_name
   FROM information_schema.tables
  WHERE table_schema='public'
 --    AND table_type='BASE TABLE'
-and table_name LIKE '%231219%'
+and table_name LIKE '%_v2%'
  AND 
  (
 -- table_name LIKE '%tb_aps_%usdt'
@@ -72,13 +72,14 @@ DROP TABLE
 -- ;
 -- ALTER TABLE  tb_aps_230411_23610_usdt 
 -- RENAME TO    tb_aps_230411_230610_usdt;
--- ALTER TABLE  tb_ta_230401_230529_usdt 
--- RENAME TO    tb_ta_230401_230529_usdt_right;
--- ALTER TABLE  tb_ta_230519_230716_usdt 
--- RENAME TO    tb_ta_230519_230716_usdt_right;
--- -- {"command":"ALTER","rowCount":null,"oid":null,"rows":[],"fields":[],"RowCtor":null,"rowAsArray":true}
-
-
+ALTER TABLE "tb_aps_231102_231219_aroonHTs_v2" RENAME TO "tb_aps_231102_231219_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_aps_231112_240101_aroonHTs_v2" RENAME TO "tb_aps_231112_240101_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_aps_231122_240111_aroonHTs_v2" RENAME TO "tb_aps_231122_240111_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_aps_231202_240118_aroonHTs_v2" RENAME TO "tb_aps_231202_240118_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_ta_231102_231219_aroonHTs_v2" RENAME TO "tb_ta_231102_231219_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_ta_231112_240101_aroonHTs_v2" RENAME TO "tb_ta_231112_240101_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_ta_231122_240111_aroonHTs_v2" RENAME TO "tb_ta_231122_240111_aroonHTs_v2__wrongShorts";
+ALTER TABLE "tb_ta_231202_240118_aroonHTs_v2" RENAME TO "tb_ta_231202_240118_aroonHTs_v2__wrongShorts";
 
 -- select * 
 -- from information_schema.tables 
@@ -131,3 +132,6 @@ SELECT  COUNT(*) as tb_aps_230824 FROM tb_aps_230824_231013_aroon;
 SELECT  COUNT(*) as tb_aps_230903 FROM tb_aps_230903_231023_aroon;
 SELECT  COUNT(*) as tb_aps_230913 FROM tb_aps_230913_231102_aroon;
 SELECT  COUNT(*) as tb_aps_230913 FROM "tb_aps_230913_231102_aroonHTs";
+SELECT  COUNT(*) as tb_aps_230913 FROM "tb_aps_231102_231219_aroonHTs_v2";
+SELECT  "sn_stratToUse" , "sn_atrMultiplierTP" , "sn_atrMultiplierSL" ,   "vc_symbol"  
+   ,   "Start"    ,         "End"         , "Period"  , "Start Value" ,     "End Value"      ,  "Total Return [%]"  FROM "tb_aps_231102_231219_aroonHTs_v2" LIMIT 200;

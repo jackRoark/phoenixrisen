@@ -9,29 +9,17 @@ SELECT
     ,SUBSTRING("Entry Timestamp", 12, 5) inTime
     ,LEFT("Exit Timestamp", 16)          exit
     -- ,ROUND(SUM("PnL") OVER (ORDER BY "Exit Timestamp")::decimal, 2) as pnl_Cum
-
-    -- "tb_tradesALL"
--- FROM "tb_ta_230715_230903_aroon"
--- FROM "tb_ta_230913_231102_aroon"
-
--- FROM "tb_ta_230715_230903_aroonHTs"
--- FROM "tb_ta_230913_231102_aroonHTs"
-
 FROM "tb_ta_231202_240121_aroonHTs_v2"
--- FROM "tb_ta_230913_231102_aroonHTs"
--- FROM "tb_ta_231013_231202_aroonHTs"
--- FROM "tb_ta_231023_231212_aroonHTs"
 
 WHERE 1=1
+    -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'-----------------------
+    AND substring("Column" from '''(.*)'',') = 'm_1440_short'
+    -- AND substring("Column" from ''',\s(\d+)') = '5'
+    AND "Column" LIKE '%XVSUSDT%'
+    -- AND "Column" LIKE '%m_480_short%'
+    -- AND LEFT("Entry Timestamp", 10)         = '2023-12-05'
+    -- AND SUBSTRING("Entry Timestamp", 12, 5) = '02:10'
 
-    -- "Column" = '(''trio_short_grr'', 5, 5, ''THETA'')'
-    AND "Column" LIKE '%ALPHAUSDT%'
-    -- AND
-    -- "Column" LIKE '%10%'
-    -- AND
-    -- "Column" LIKE '%m_180_long%'
---     -- SO 1490942
---     -- SO 71437245 
 ORDER BY 
     inDate, inTime, exit
     -- strat
