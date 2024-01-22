@@ -37,56 +37,9 @@ def fn_orderCreate_response(request):
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
     tv_side  = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
 
-    # proceed only if incoming side matches desired side````````````````````````````````````````````````````````````````
-    coinSides = {
-'1INCH':'long',
-'ARKM':'long',
-'CELO':'long',
-'CELR':'long',
-'DENT':'long',
-'GALA':'long',
-'GAL':'long',
-'GMX':'long',
-'HOT':'long',
-'ICX':'long',
-'MASK':'long',
-'MINA':'long',
-'MTL':'long',
-'ORDI':'long',
-'RAD':'long',
-'SAND':'long',
-'STG':'long',
-'SXP':'long',
-'THETA':'long',
-'VET':'long',
-'YFI':'long',
-
-'APT':'short',
-'ARPA':'short',
-'FIL':'short',
-'FTM':'short',
-'GRT':'short',
-'HIGH':'short',
-'ICX':'short',
-'MANA':'short',
-'MAV':'short',
-'YFI':'short',
-'ZEC':'short'
-}
-    if tv_side != coinSides.get(coin):
-        messages = messages + f'tv_side != coinSides<BR>\n'
-        return messages
-    # else:
-    #     messages = messages + f'it went through<BR>\n'
-    #     return messages
-
     tuples_tpSlSubaccts =[
-        (10, 1.5, 'eins' ),
-        (10, 2  , 'zwei' ),
-        (10, 3  , 'drei' ),
-        (5 , 1.5, 'fier' ),
-        (5 , 2  , 'five' ),
-        (5 , 3  , 'sechs')
+        (10, 1.5, 'sieben'),
+        (5 , 1.5, 'acht'  )
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -97,8 +50,8 @@ def fn_orderCreate_response(request):
         thisSL      = tup[1]
         thisSubAcct = tup[2]
 
-        # thisTP and thisTP are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before they were 
-        # calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
+        # thisTP and thisSL are actually atr multipliers, so the bandUpper/Lower have to be calculated here now. before 
+        # they were calculated in ma-220-309pine and sent here. now we just need the atr sent here, and the close.
         tv_bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr14, thisTP, thisSL)
         tv_bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr14, thisTP, thisSL)
         subAcct      = thisSubAcct
