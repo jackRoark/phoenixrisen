@@ -41,19 +41,19 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-# str_startDate0 = '2023-11-30 00:00:00+00:00'                             #||||||                                     
+str_startDate0 = '2024-01-23 20:20:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
 # manually...(comment out second epochSeconds10digit_endDate)
 # end date is only being used for my while statement. the end date to pass to ccxt/kucoin is calculated later, below
-str_endDate0 = '2023-11-30 23:55:00+00:00'
+str_endDate0 = '2024-01-30 23:55:00+00:00'
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())   
 # print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
 epochSeconds10digit_now     = int(dt.now(timezone.utc).timestamp())
-epochSeconds10digit_endDate = epochSeconds10digit_now                   #||||||| 
+# epochSeconds10digit_endDate = epochSeconds10digit_now                   #||||||| 
 # print("epochSeconds10digit_endDate222:::", epochSeconds10digit_endDate)
 # quit()
 # coins to get ohlcv for ===============================================================================================

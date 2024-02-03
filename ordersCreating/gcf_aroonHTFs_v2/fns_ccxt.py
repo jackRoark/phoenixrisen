@@ -68,29 +68,34 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     exchange = fn_getExchangeForThisSubAcct(subAcct)
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
-    # print('balanceFree', balanceFree)
+    print('balanceFree', balanceFree)
     maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
-    # print('maxLeverage', maxLeverage)
+    print('maxLeverage', maxLeverage)
     contractSize_ = fn_contractSize(symbol_phemex)
-    # print('contractSize_', contractSize_)
+    print('contractSize_', contractSize_)
     
     balance3p      = balanceFree * percentOfAccount
     leveragedPower = balance3p * maxLeverage
-    # print('leveragedPower', leveragedPower)
+    print('leveragedPower', leveragedPower)
     contractCost   = contractSize_ * tv_close
-    # print('leveragedPower', leveragedPower)
+    print('contractCost', contractCost)
+    print(exchange.fetchTicker(symbol=symbol_phemex)['info'].get('markPriceRp'))
+    contractCost   = contractSize_ * float(exchange.fetchTicker(symbol=symbol_phemex)['info'].get('markPriceRp'))
+    print('contractCost2', contractCost)
     maxQtyBuyContracts_gross = leveragedPower / contractCost
+    print('maxQtyBuyContracts_gross', maxQtyBuyContracts_gross)
     maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
+    print('maxQtyBuyContracts', maxQtyBuyContracts)
 
     return maxQtyBuyContracts
-# print(fn_contractQty('HIGHUSDT', 1.183, 0.03, 'eins'))
+print('fn_contractQty:::', fn_contractQty(fn_phemexSymbolFromTVsymbol('mav'), 111111111, 0.03, 'acht'))
 
 def fn_markPrice(symbol):
     exchange = fn_getExchangeForThisSubAcct('eins')
-    list_fetchTicker = exchange.fetchTicker(symbol=symbol)
-    markPrice = list_fetchTicker['info'].get('markPriceRp')
+    list_fetchTicker = exchange.fetchTicker(symbol=symbol)   
+    markPrice = list_fetchTicker['info'].get('markPriceRp') # see also 'close', 'last'
     spacetime = list_fetchTicker['info'].get('timestamp')
     return {'markPrice' : markPrice, 'spacetime' : spacetime}
-mark_spacetime = fn_markPrice('MANAUSDT')
+mark_spacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('AUCtion'))
 # print(type(mark_spacetime))
-# print(type(mark_spacetime['spacetime']), mark_spacetime['markPrice'])
+# print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])

@@ -8,14 +8,17 @@ db_signals       = deta.Base("db_signals")
 thisJson_AND = {
                 # "jsonFromTV.stratName?not_contains": "revs", 
                 # "jsonFromTV.thisTimeBarClose?contains": "24.01.03",
-                "jsonFromTV.ticker?contains"          : "GRT", 
+                # "jsonFromTV.ticker?contains"          : "GRT", 
+                "jsonFromTV.ticker?contains": "GRT", 
+                "signalID?contains"         : "_240103"
 
                 }
 thisJson_OR = [
                 # {"serverTimestamp?contains": "240103_"}, 
                 # {"key?contains": "240103_"}, fuckit: https://deta.space/docs/en/build/reference/deta-base/queries#querying-keys
-                # {"signalID?contains": "_240103"},
-                {"jsonFromTV.ticker?contains": "GRT"}
+                # {"signalID?contains": "_240123"},
+                # {"signalID?contains": "_240124"},
+                {"jsonFromTV.ticker?contains": "APT"}
                 
                 ]
 
@@ -24,7 +27,7 @@ thisJson_OR = [
 # response = db_signals.fetch(thisJson_OR, limit=4)
 
 # response = db_signals.fetch(thisJson_AND, limit=50, desc=True)
-response = db_signals.fetch(thisJson_OR , limit=50, desc=True)
+response = db_signals.fetch(thisJson_OR , limit=1001, desc=True)
 
 print('count:::', response.count)
 print('last::::', response.last)

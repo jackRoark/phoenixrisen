@@ -5,7 +5,7 @@ db_ordersCreated = deta.Base("db_ordersCreated")
 
 thisJson_AND = {
                 # "jsonFromResponse.stratName?not_contains": "revse", 
-                "aa_signalID?contains": "2fasdfasd401",
+                "aa_signalID?contains": "AAVE",
 
 
                 }
@@ -17,9 +17,9 @@ thisJson_OR = [
                 ]
 
 # pick one
-response = db_ordersCreated.fetch(desc=True, limit=20) 
+# response = db_ordersCreated.fetch(desc=True, limit=20) 
 # response = db_ordersCreated.fetch(desc=True, limit=400)
-# response = db_ordersCreated.fetch(thisJson_AND, limit=50, desc=False)
+response = db_ordersCreated.fetch(thisJson_AND, limit=50, desc=True)
 
 # https://deta.space/docs/en/build/reference/sdk/base#fetch
 print('count:::', response.count)

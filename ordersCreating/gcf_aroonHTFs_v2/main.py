@@ -35,7 +35,13 @@ def fn_orderCreate_response(request):
 
     coin = tv_ticker.replace("USDT.P", "")
     symbol = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    tv_side  = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
+    # tv_side = 'long' if 'long' in tv_strat else 'short' # just keeping the old variable name
+    if '_B' in tv_strat:
+        tv_side = 'long'
+    elif '_S' in tv_strat:
+        tv_side = 'short'
+    else:
+        tv_side = 'error_side'
 
     tuples_tpSlSubaccts =[
         (10, 1.5, 'sieben'),

@@ -81,7 +81,7 @@ def fn_intialAndMaintMargin(symbol):
 # from scratch_getContractSize.py (originally in myFunctions.py)
 # print(fn_intialAndMaintMargin('ATOMUSDT'))
 
-def fn_contractSize(phemexSymbol):
+def fn_contractSize(phemexSymbo2l):
     json_phemex = requests.get(phemexEndpoint).json()
 
     contractSize = 'error 42'

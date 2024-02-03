@@ -125,3 +125,17 @@ def fn_epochIso(spacetime):
 # print(fn_epochIso('2024-01-10 23:59:15'))
 # print(fn_epochIso(1705528758340614389))
 # print(fn_epochIso(1705528810701733765))
+print(fn_epochIso(1706899756218))
+# 2/02/24 10:43A Friday
+# 2/02/24 10:43A Friday
+# # 2024-01-27 02:55:00
+#     batch start:2024.01.30 19:15:00.000000 (1706642100 -       )
+#     batch end  :2024.02.02 15:09:43.000000 (1706886583 = 244483)
+#     url        :https://api.phemex.com/exchange/public/md/v2/kline/list?symbol=FLMUSDT&from=1706642100&to=1706886583&resolution=300
+#     howManyKlines:815 returned in response
+#     waiting 2s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSecon
+
+print(fn_epochIso(1706916900 * 1000))
+print(fn_epochIso(1706917500 * 1000))
+print(fn_epochIso(1706918100 * 1000))
+print(fn_epochIso(1706918700 * 1000))
