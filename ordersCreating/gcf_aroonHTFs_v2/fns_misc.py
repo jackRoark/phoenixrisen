@@ -1,14 +1,6 @@
 # functions used in live~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # primarily phemex
 
-# in file calling this, insert:
-# import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-# from fns_misc import *
-# or just above line if in same dir
-# or try this new way!:
-# from gcf_mothersDay import fns_misc  <--dpesn't work for functions?
-
 import requests
 import math
 from pathlib import Path
@@ -94,7 +86,7 @@ def fn_contractSize(phemexSymbol):
            ):
             contractSize = product.get("minOrderValueRv")
     return contractSize 
-# print(fn_contractSize('ATOMUSDT'))
+print(fn_contractSize('ATOMUSDT'))
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))

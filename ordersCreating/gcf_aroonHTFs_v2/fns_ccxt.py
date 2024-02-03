@@ -96,6 +96,6 @@ def fn_markPrice(symbol):
     markPrice = list_fetchTicker['info'].get('markPriceRp') # see also 'close', 'last'
     spacetime = list_fetchTicker['info'].get('timestamp')
     return {'markPrice' : markPrice, 'spacetime' : spacetime}
-mark_spacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('AUCtion'))
+mark_sxacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('AUCtion'))
 # print(type(mark_spacetime))
-print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
+# print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])

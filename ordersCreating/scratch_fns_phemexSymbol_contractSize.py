@@ -5,7 +5,7 @@ from fns_misc import *
 # from myFunctions import *
 
 # |||||||||||||||||||||||||||||||||||||||||||||||||||||
-thisCoin = 'BTCUSDPERP'
+thisCoin = 'BTCUSDT'
 thisSymbol = fn_phemexSymbolFromTVsymbol(thisCoin)
 print('thisSymbol: ', thisSymbol)
 
@@ -16,5 +16,5 @@ print('maintenanceMargin: ', thisMdict['maintenanceMargin'])
 print('maintenanceMargin: ', thisMdict.get('maintenanceMargin'))
 
 
-thisContractSize = fn_contractSize('uBTCUSD')
+thisContractSize = fn_contractSize(thisCoin)
 print("thisContractSize:  ", thisContractSize)

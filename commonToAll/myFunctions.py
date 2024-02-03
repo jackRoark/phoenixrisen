@@ -137,15 +137,15 @@ def fn_epochIso(spacetime):
     else:
         return 'errorrrr in epoch'
      
-print(fn_epochIso(1705288861523793481))
-print(fn_epochIso(1705525528289))
-print(fn_epochIso(1706957114))
-print(fn_epochIso('2024-01-10 23:59:15'))
-print(fn_epochIso('2024-01-10'))
-print(fn_epochIso('2024-01-0'))
+# print(fn_epochIso(1705288861523793481))
+# print(fn_epochIso(1705525528289))
+# print(fn_epochIso(1706957114))
+# print(fn_epochIso('2024-01-10 23:59:15'))
+# print(fn_epochIso('2024-01-10'))
+# print(fn_epochIso('2024-01-0'))
 
 # print('supposed to be 10:45a')
 # print(fn_epochIso(1706957114309767723))
 # print(fn_epochIso('2024-02-03 10:45:14'))
-print(fn_epochIso(1704931155))
+# print(fn_epochIso(1704931155))
 
