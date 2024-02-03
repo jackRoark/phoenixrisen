@@ -20,7 +20,10 @@ print('thisSymbol:::', thisSymbol)
 epochSeconds10digit_now = int(dt.now(timezone.utc).timestamp())
 # subtract from end date to get start date
 interval        = 10 * 60 # 10-min candles (minutes * seconds)
-numberOfKlines  = 25 + 1 + 1 # the number of bars you want to go back (14 + 1 + 1)
+# the period + 1 outside the range + 1 for current candle which isn't done yet(?)
+# -->need a lot more for it to match tradingview-->oh, because the very first one in
+# the period needs a period of its own-->no, more still
+numberOfKlines  = 14 + 1 + 1 + 200
 secondsToGoBack = numberOfKlines * interval
 # the number of bars, in seconds, should be subtracted from end date
 epochSeconds10digit_startDate = epochSeconds10digit_now - secondsToGoBack
@@ -58,12 +61,28 @@ try:
                                                         'turnover',
                                                         'symbol'
                                                         ])
-    for index, row in df_ohlc.iterrows():
-        print(index, row["timestamp"], fn_epochIso(row["timestamp"]))
+    # for index, row in df_ohlc.iterrows():
+        # print(index, row["timestamp"], fn_epochIso(row["timestamp"]))
     # thistimestpam = df_ohlc['timestamp'] 
     # print(fn_epochIso(thistimestpam), thistimestpam, fn_epochIso(thistimestpam) )
 
 except Exception as e:
     thisErrorMessage = str(e)
-    print(f'errorMessage:::{thisErrorMessage}')
+    # print(f'errorMessage:::{thisErrorMessage}')
 
+high  = df_ohlc['high']
+low   = df_ohlc['low']
+close = df_ohlc['close']
+
+
+import talib
+real = talib.ATR(high, low, close, timeperiod=14)
+print(real.tail(5), close.tail(5))
+## # 13         NaN  0.3589
+## # 14    0.000900  0.3594
+## # 15    0.000900  0.3586
+## # 16    0.000900   0.358
+## # 17    0.000886  0.3584
+## # 18    0.000894  0.3586
+## # 19    0.000880  0.3581
+## # 20    0.000860  0.3581
