@@ -7,19 +7,23 @@ import pandas as pd
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2')) # fns_misc
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll')) # fn_epochIso
 from fns_misc import *
+from myFunctions import *
 
 thisSymbol = fn_phemexSymbolFromTVsymbol('ftm')                     #|||||
 print('thisSymbol:::', thisSymbol)
 
 
-
-str_startDate0 = '2024-02-01 00:00:00+00:00'                             #||||||                                     
-# see ta\ohlcv\epochUTC.py                                   
-epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
-# end date ---------------------------------------------------------------------
-epochSeconds10digit_startDate  = int(dt.now(timezone.utc).timestamp()) - 15 * 10 * 60 # 15 candles, 10 min, 60 sec
-epochSeconds10digit_now     = int(dt.now(timezone.utc).timestamp())
+# start/end date ---------------------------------------------------------------
+# end date first:
+epochSeconds10digit_now = int(dt.now(timezone.utc).timestamp())
+# subtract from end date to get start date
+interval        = 10 * 60 # 10-min candles (minutes * seconds)
+numberOfKlines  = 25 + 1 + 1 # the number of bars you want to go back (14 + 1 + 1)
+secondsToGoBack = numberOfKlines * interval
+# the number of bars, in seconds, should be subtracted from end date
+epochSeconds10digit_startDate = epochSeconds10digit_now - secondsToGoBack
 
 
 # job desciption ===============================================================
@@ -34,7 +38,7 @@ endpoint     = 'https://api.phemex.com/exchange/public/md/v2/kline/list?symbol='
 symbol       = thisSymbol
 fromEpochSec = str(epochSeconds10digit_startDate)
 toEpochSec   = str(epochSeconds10digit_now)
-resolution   = str(600) # 10 min * 60 sec
+resolution   = str(interval) # 10 min * 60 sec
 url          = endpoint + symbol + '&from=' + fromEpochSec + '&to=' + toEpochSec + '&resolution=' + resolution
 print(url)
 try:
@@ -53,16 +57,13 @@ try:
                                                         'volume',
                                                         'turnover',
                                                         'symbol'
-                                                        ]) 
-    print(df_ohlc)
-
+                                                        ])
+    for index, row in df_ohlc.iterrows():
+        print(index, row["timestamp"], fn_epochIso(row["timestamp"]))
+    # thistimestpam = df_ohlc['timestamp'] 
+    # print(fn_epochIso(thistimestpam), thistimestpam, fn_epochIso(thistimestpam) )
 
 except Exception as e:
     thisErrorMessage = str(e)
-    print(
-            f'    **********************************************************************************************************************\n'
-            f'    *** {thisErrorMessage} ***********************************************************************************************\n'
-            f'    **********************************************************************************************************************'
-            )
-# https://api.phemex.com/exchange/public/md/v2/kline/list?symbol=XLMUSDT&from=1706341800&to=1706641800&resolution=300
-# https://api.phemex.com/exchange/public/md/v2/kline/list?symbol=FTMUSDT&from=1706041200&to=1706341200&resolution=300
+    print(f'errorMessage:::{thisErrorMessage}')
+

@@ -12,6 +12,7 @@
 
 
 import datetime
+from datetime import timezone
 import json
 import re
 import requests
@@ -110,32 +111,41 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # convert to/from epoch/iso-----(from time.py)----------------------------------
 # spacetime can be iso like this: "2024-01-14 00:00:00", "2024-01-14" or epoch
 # like this: 1705074013260 [13], 1704284194646048267 [19]
+# force it to stay in UTC with ', tz=timezone.utc'
 def fn_epochIso(spacetime):
+    # convert to str for len tests
     str_spacetime = str(spacetime)
-    # from either iso to epoch
+    # iso to epoch
     if str_spacetime[4] == '-':
-        result = int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
+        if len(str_spacetime) == 19:
+            str_spacetime = str_spacetime + '+00:00'
+        elif len(str_spacetime) == 10:
+            str_spacetime = str_spacetime + ' 00:00:00+00:00'
+        else:
+            return 'error in iso'
+        # return int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
+        return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp())
+    # epoch10 to iso
+    elif len(str_spacetime) == 10:
+        return datetime.datetime.fromtimestamp(int(spacetime)/ 1e0, tz=timezone.utc)
+    # epoch13 to iso
     elif len(str_spacetime) == 13:
-        return datetime.datetime.fromtimestamp(spacetime/ 1e3)
+        return datetime.datetime.fromtimestamp(int(spacetime)/ 1e3, tz=timezone.utc)
+    # epoch19 to iso
     elif len(str_spacetime) == 19:
-        return datetime.datetime.fromtimestamp(spacetime/ 1e9)
-    return result
-# print(fn_epochIso(1705288861523793481))
-# print(fn_epochIso(1705525528289))
-# print(fn_epochIso('2024-01-10 23:59:15'))
-# print(fn_epochIso(1705528758340614389))
-# print(fn_epochIso(1705528810701733765))
-print(fn_epochIso(1706899756218))
-# 2/02/24 10:43A Friday
-# 2/02/24 10:43A Friday
-# # 2024-01-27 02:55:00
-#     batch start:2024.01.30 19:15:00.000000 (1706642100 -       )
-#     batch end  :2024.02.02 15:09:43.000000 (1706886583 = 244483)
-#     url        :https://api.phemex.com/exchange/public/md/v2/kline/list?symbol=FLMUSDT&from=1706642100&to=1706886583&resolution=300
-#     howManyKlines:815 returned in response
-#     waiting 2s, then next try will be (if whileLoop_startDateSeconds < whileLoop_endDateSecon
+        return datetime.datetime.fromtimestamp(int(spacetime)/ 1e9, tz=timezone.utc)
+    else:
+        return 'errorrrr in epoch'
+     
+print(fn_epochIso(1705288861523793481))
+print(fn_epochIso(1705525528289))
+print(fn_epochIso(1706957114))
+print(fn_epochIso('2024-01-10 23:59:15'))
+print(fn_epochIso('2024-01-10'))
+print(fn_epochIso('2024-01-0'))
 
-print(fn_epochIso(1706916900 * 1000))
-print(fn_epochIso(1706917500 * 1000))
-print(fn_epochIso(1706918100 * 1000))
-print(fn_epochIso(1706918700 * 1000))
+# print('supposed to be 10:45a')
+# print(fn_epochIso(1706957114309767723))
+# print(fn_epochIso('2024-02-03 10:45:14'))
+print(fn_epochIso(1704931155))
+

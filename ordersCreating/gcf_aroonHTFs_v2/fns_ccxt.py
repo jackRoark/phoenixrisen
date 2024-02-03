@@ -98,4 +98,4 @@ def fn_markPrice(symbol):
     return {'markPrice' : markPrice, 'spacetime' : spacetime}
 mark_spacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('AUCtion'))
 # print(type(mark_spacetime))
-# print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
+print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
