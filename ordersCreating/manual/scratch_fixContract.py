@@ -1,0 +1,67 @@
+# get the whole structure of the two phemex products jsonJson
+import requests
+import json
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2')) # fns_misc
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll')) # fn_epochIso
+from fns_misc import *
+import pandas as pd
+
+json_phemex = requests.get("https://api.phemex.com/public/products").json()
+
+jsonDict = json_phemex
+counter = 1
+phemexSymbol = fn_phemexSymbolFromTVsymbol('btc')                     #|||||
+phemexSymbol = 'BTCUSD'
+print('thisSymbol:::', phemexSymbol)
+
+list_contractVars = []
+for product_USDT in jsonDict['data']['perpProductsV2']:
+    counter += 1
+    if (
+        # product_USDT.get("symbol")         == phemexSymbol  and
+        product_USDT.get("type")           == "PerpetualV2" and
+        product_USDT.get("settleCurrency") == "USDT"        and
+        product_USDT.get("quoteCurrency")  == "USDT"        and
+        product_USDT.get("status")         == "Listed"
+        ):
+        symbol              = product_USDT.get("symbol")
+        maxLeverage         = product_USDT.get("maxLeverage")
+        leverageMargin      = product_USDT.get("leverageMargin")
+        maxOrderQtyRq       = product_USDT.get("maxOrderQtyRq")
+        maxPriceRp          = product_USDT.get("maxPriceRp")
+        minOrderValueRv     = product_USDT.get('minOrderValueRv')
+        minPriceRp          = product_USDT.get('minPriceRp')
+        qtyPrecision        = product_USDT.get('qtyPrecision')
+        qtyStepSize         = product_USDT.get('qtyStepSize')
+        tipOrderQtyRq       = product_USDT.get('tipOrderQtyRq')
+        maxOpenPosLeverage  = product_USDT.get('maxOpenPosLeverage')
+        list_contractVars.append(
+            {
+                'symbol' :             symbol            ,
+                'maxLeverage' :        maxLeverage       ,
+                'leverageMargin' :     leverageMargin    ,
+                'maxOrderQtyRq' :      maxOrderQtyRq     ,
+                'maxPriceRp' :         maxPriceRp        ,
+                'minOrderValueRv' :    minOrderValueRv   ,
+                'minPriceRp' :         minPriceRp        ,
+                'qtyPrecision' :       qtyPrecision      ,
+                'qtyStepSize' :        qtyStepSize       ,
+                'tipOrderQtyRq' :      tipOrderQtyRq     ,
+                'maxOpenPosLeverage' : maxOpenPosLeverage
+            }
+        )
+df_contractVars = pd.DataFrame(list_contractVars)
+print(df_contractVars)
+
+print(df_contractVars['maxLeverage'].drop_duplicates().sort_values()       , '\n')
+print(df_contractVars['leverageMargin'].drop_duplicates().sort_values()    , '\n')
+print(df_contractVars['maxOrderQtyRq'].drop_duplicates().sort_values()     , '\n')
+print(df_contractVars['maxPriceRp'].drop_duplicates().sort_values()        , '\n')
+print(df_contractVars['minOrderValueRv'].drop_duplicates().sort_values()   , '\n')
+print(df_contractVars['minPriceRp'].drop_duplicates().sort_values()        , '\n')
+print(df_contractVars['qtyPrecision'].drop_duplicates().sort_values()      , '\n')
+print(df_contractVars['qtyStepSize'].drop_duplicates().sort_values()       , '\n')
+print(df_contractVars['tipOrderQtyRq'].drop_duplicates().sort_values()     , '\n')
+print(df_contractVars['maxOpenPosLeverage'].drop_duplicates().sort_values(), '\n')
