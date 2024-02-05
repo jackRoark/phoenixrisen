@@ -72,7 +72,7 @@ def fn_intialAndMaintMargin(symbol):
     return dict_intialAndMaintMargin
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
 # from scratch_getContractSize.py (originally in myFunctions.py)
-# print(fn_intialAndMaintMargin('ATOMUSDT'))
+print('maxLeverage_from_fn_intialAndMaintMargin::', fn_intialAndMaintMargin('ATOMUSDT').get('maxLeverage'))
 
 def fn_contractSize(phemexSymbol):
     json_phemex = requests.get(phemexEndpoint).json()
@@ -86,7 +86,7 @@ def fn_contractSize(phemexSymbol):
            ):
             contractSize = product.get("minOrderValueRv")
     return contractSize 
-print(fn_contractSize('ATOMUSDT'))
+print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))

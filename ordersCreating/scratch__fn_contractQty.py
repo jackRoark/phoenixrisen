@@ -15,7 +15,7 @@ import math
 # from fns_misc import *
 # ======================================================================= symbol
 # coming from json from webhook
-symbol_tradingView = 'DOTUSDPERP'
+symbol_tradingView = 'DOTUSDT.P'
 # coin = symbol_tradingView.replace("USDPERP", "")
 # symbol_ccxt   = coin.upper() + "/USD:USD"
 symbol_phemex = fn_phemexSymbolFromTVsymbol(symbol_tradingView)
@@ -48,17 +48,17 @@ timeStart = datetime.datetime.utcnow()
 print(
     f'symbol_phemex::: {symbol_phemex }\n'
     f'free::::::::::::$ {balanceFree}\n'
-    # f'used          : {balanceUsed }\n'
-    # f'total         : {balanceTotal}\n'
-    # f'high   ::: {high   }\n'    
-    # f'low    ::: {low    }\n'    
-    # f'open   ::: {open   }\n'    
-    # f'close  ::: {close  }\n'      
-    # f'bid    ::: {bid    }\n'  
+    f'used          : {balanceUsed }\n'
+    f'total         : {balanceTotal}\n'
+    f'high   ::: {high   }\n'    
+    f'low    ::: {low    }\n'    
+    f'open   ::: {open   }\n'    
+    f'close  ::: {close  }\n'      
+    f'bid    ::: {bid    }\n'  
     f'ask:::::::::::::$ {ask    }\n'  
-    # f'vwap   ::: {vwap   }\n'    
-    # f'last   ::: {last   }\n'    
-    # f'average::: {average}\n'      
+    f'vwap   ::: {vwap   }\n'    
+    f'last   ::: {last   }\n'    
+    f'average::: {average}\n'      
     f'maxLeverage::::{maxLeverage}\n'  
     f'contractSize:::{contractSize}\n'              
 )
@@ -67,7 +67,8 @@ balance3p      = balanceFree * .03
 # power up with leverage
 leveragedPower = balance3p * maxLeverage
 # cost of one OM
-contractCost   = contractSize * ask
+# contractCost   = contractSize * ask
+contractCost   = contractSize * last
 # fee to add
 takerFee       = contractCost * 0.0006
 # cost of one OM with fee
@@ -94,7 +95,8 @@ actualPinteadOf3p = (myFinalCost / balanceFree)
 print(
         f'3% of balance     = ${balance3p}\n'
         f'leveragedPower    = ${leveragedPower}\n'
-        f'contract cost     = ${contractSize*ask}\n'
+        # f'contract cost     = ${contractSize*ask}\n'
+        f'contract cost     = ${contractSize*last}\n'
         f'takerFee%/100     =  {takerFee}\n'
         f'contractCost_wFee = ${contractCost_wFee}\n'
         f'maxQtyBuyContracts_gross = {maxQtyBuyContracts_gross}\n'

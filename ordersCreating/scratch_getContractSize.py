@@ -51,7 +51,7 @@ for product in json_phemex["data"]["products"]:
 #~#  8.287/0.18 = 46.0388 contracts can by with leverage
 #~#  floor(46.0388) = 46, so buying 46 contracts with 20x leverage costs me 
 #~#  8.28 (46*0.18)
-#~#  and I'm buy $165.6 worth (8.28*20)->what?
+#~#  and I'm buy $165.6 worth (8.28*20)->what?-->isn't it 165.6/3.62, then?
 
 taker, 0.06% (0.0006)
 
