@@ -63,6 +63,7 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
 # print(fn_positionAlreadyOpen(phemSymbol, 'eins'))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
+# (how many order multiples to order)
 def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     params  = {"code":"USDT"}
     exchange = fn_getExchangeForThisSubAcct(subAcct)

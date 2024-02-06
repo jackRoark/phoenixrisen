@@ -48,17 +48,22 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
-def fn_intialAndMaintMargin(symbol):
+# now that maxLeverage comes from maxOpenPosLeverage and fn_optimalLeverage had
+# already been deprecated when we switched from isolated to margin, this fn is
+# DEP (so I added DEP to catch if it still gets called somewhere) and I'm 
+# creating a new one just for the maxLeverage, fn_maxLeverage-->now I feel like
+# joining fn_maxLeverage and fn_contractSize
+def fn_intialAndMaintMargin_DEP(symbol):
     json_phemex = requests.get(phemexEndpoint).json()
     risklimitS = json_phemex["data"]['riskLimitsV2']
     counter = 0
-
     for risklimit in risklimitS:
         if risklimit.get('symbol') == symbol:
             symbol            = risklimit.get('symbol')
             initialMargin     = float(risklimit['riskLimits'][0].get('initialMarginRr'))
             maintenanceMargin = float(risklimit['riskLimits'][0].get('maintenanceMarginRr'))
             maxLeverage       = 1/initialMargin# added to dict to use in scratch_getContractSize.py
+            # maxLeverage       = 'use maxOpenPosLeverage, see onenote'
             dict_intialAndMaintMargin = {
                                         "symbol": symbol,
                                         "initialMargin": initialMargin,
@@ -70,21 +75,37 @@ def fn_intialAndMaintMargin(symbol):
             dict_intialAndMaintMargin = f"{counter}. (last one: {risklimit.get('symbol')}))  {symbol} returned jack shit"
         counter += 1
     return dict_intialAndMaintMargin
-# tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
-# from scratch_getContractSize.py (originally in myFunctions.py)
-print('maxLeverage_from_fn_intialAndMaintMargin::', fn_intialAndMaintMargin('ATOMUSDT').get('maxLeverage'))
+# print('maxLeverage_from_fn_intialAndMaintMargin::', fn_intialAndMaintMargin('ATOMUSDT').get('maxLeverage'))
 
-def fn_contractSize(phemexSymbol):
-    json_phemex = requests.get(phemexEndpoint).json()
-
-    contractSize = 'error 42'
-    for product in json_phemex["data"]["products"]:
+def fn_maxLeverage(symbolPhemex):
+    json_phemex = requests.get(phemexEndpointNewer).json()
+    contractSize = 'error 43'
+    for product in json_phemex["data"]["perpProductsV2"]:
         if (
-            product.get("symbol")         == phemexSymbol  and
+            product.get("symbol")         == symbolPhemex  and
+            product.get("type")           == "PerpetualV2" and
             product.get("settleCurrency") == "USDT"        and
-            product.get("type")           == "PerpetualV2"
+            product.get("quoteCurrency")  == "USDT"        and
+            product.get("status")         == "Listed"
            ):
-            contractSize = product.get("minOrderValueRv")
+            maxLeverage = product.get("maxOpenPosLeverage")
+    return maxLeverage 
+print("fn_maxLeverage('REEFUSDT'):::", fn_maxLeverage('REEFUSDT'))
+
+# from scratch_getContractSize.py (originally in myFunctions.py)
+# tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
+def fn_contractSize(symbolPhemex):
+    json_phemex = requests.get(phemexEndpointNewer).json()
+    contractSize = 'error 42'
+    for product in json_phemex["data"]["perpProductsV2"]:
+        if (
+            product.get("symbol")         == symbolPhemex  and
+            product.get("type")           == "PerpetualV2" and
+            product.get("settleCurrency") == "USDT"        and
+            product.get("quoteCurrency")  == "USDT"        and
+            product.get("status")         == "Listed"
+               ):
+            contractSize = product.get("qtyStepSize")
     return contractSize 
 print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
 
