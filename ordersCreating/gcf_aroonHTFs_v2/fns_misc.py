@@ -3,8 +3,11 @@
 
 import requests
 import math
-phemexEndpoint      = "https://api.phemex.com/exchange/public/cfg/v2/products"
-phemexEndpointNewer = "https://api.phemex.com/public/products"
+import pandas as pd
+import talib
+phemexEndpoint          = "https://api.phemex.com/exchange/public/cfg/v2/products"
+phemexEndpointNewer     = "https://api.phemex.com/public/products"
+phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
 # see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
@@ -45,6 +48,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
 #endregion
 
+#region: fn_intialAndMaintMargin
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas
 # see scratch_fns_phemexSymbol_contractSize.py
 # now that maxLeverage comes from maxOpenPosLeverage and fn_optimalLeverage had
@@ -52,6 +56,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # DEP (so I added DEP to catch if it still gets called somewhere) and I'm 
 # creating a new one just for the maxLeverage, fn_maxLeverage-->now I feel like
 # joining fn_maxLeverage and fn_contractSize
+#endregion
 def fn_intialAndMaintMargin_DEP(symbol):
     json_phemex = requests.get(phemexEndpoint).json()
     risklimitS = json_phemex["data"]['riskLimitsV2']
@@ -108,11 +113,13 @@ def fn_contractSize(symbolPhemex):
     return contractSize 
 # print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
 
+#region: fn_optimalLeverage
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
 # I believe I stopped using this because I switched from isolated to cross. You 
 # can find it in main_original.py and certainly older versions of main.py
+#endregion
 def fn_optimalLeverage(symbolPhemex, entry, sl):    
     # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
     entry = float(entry)
@@ -280,3 +287,32 @@ def fn_bandUpperLower(upperLower, side, close, atr, TP, SL):
         # path_commonAncestor = Path(__file__).resolve().parent.parent.parent
     # path_full = path_commonAncestor / path_remainingFilepath
     # return path_full
+
+# atr and close for manual order to main.py
+def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
+    symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
+    print('symbolPhemex:::', symbolPhemex)
+    urlLast = phemexEndpointKlineLast + symbolPhemex + '&limit=' + str_numberOfKlines + '&resolution=' + str_resolution
+    response = requests.get(urlLast).json()
+    list_5minKlines = response['data']['rows']
+    df_ohlc = pd.DataFrame(list_5minKlines, columns = [
+                                                        'timestamp',
+                                                        'interval',
+                                                        'last_close',
+                                                        'open',
+                                                        'high',
+                                                        'low',
+                                                        'close',
+                                                        'volume',
+                                                        'turnover',
+                                                        'symbol'
+                                                        ]).sort_values(['timestamp'], ascending=[True])
+    high  = df_ohlc['high']
+    low   = df_ohlc['low']
+    close = df_ohlc['close']
+    real = talib.ATR(high, low, close, timeperiod=14)
+    atr   = real.iloc[-1]
+    close = close.iloc[-1]
+    json_atrClose = {'atr': atr, 'close': close}
+    return json_atrClose
+print(fn_atrClose('grt'))

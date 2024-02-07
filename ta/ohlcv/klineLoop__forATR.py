@@ -11,7 +11,7 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll')) # fn_e
 from fns_misc import *
 from myFunctions import *
 
-thisSymbol = fn_phemexSymbolFromTVsymbol('ftm')                     #|||||
+thisSymbol = fn_phemexSymbolFromTVsymbol('grt')                     #|||||
 print('thisSymbol:::', thisSymbol)
 
 
@@ -27,7 +27,7 @@ numberOfKlines  = 14 + 1 + 1 + 100 # random
 secondsToGoBack = numberOfKlines * interval
 # the number of bars, in seconds, should be subtracted from end date
 epochSeconds10digit_startDate = epochSeconds10digit_now - secondsToGoBack
-str_numberOfKlines = '5' # 5,10, 50, 100, 500, 1000
+str_numberOfKlines = '500' # 5,10, 50, 100, 500, 1000
 
 
 ## # job desciption ===============================================================
@@ -46,7 +46,9 @@ toEpochSec   = str(epochSeconds10digit_now)
 resolution   = str(interval) # 10 min * 60 sec
 url          = endpoint     + symbol + '&from='  + fromEpochSec + '&to=' + toEpochSec + '&resolution=' + resolution
 urlLast      = endpointLast + symbol + '&limit=' + str_numberOfKlines                 + '&resolution=' + resolution
-# print(urlLast)
+print('list:::', url)     # ASC
+print('last:::', urlLast) # DESC
+# quit()
 try:
     response = requests.get(url).json()
     # response = requests.get(urlLast).json()
@@ -72,11 +74,11 @@ try:
 except Exception as e:
     thisErrorMessage = str(e)
     print(f'errorMessage:::{thisErrorMessage}')
-# quit()
+quit()
+    
 high  = df_ohlc['high']
 low   = df_ohlc['low']
 close = df_ohlc['close']
-
 
 import talib
 real = talib.ATR(high, low, close, timeperiod=14)
@@ -85,15 +87,18 @@ print('1111111\n', real.tail(1), '2222222\n', close.tail(3), '333333\n', df_ohlc
 
 # SO 56288949
 alone = df_ohlc['low'].tail(1).item()
-allld = df_ohlc['low'].iloc[-1]
+allld = df_ohlc['close'].iloc[-1]
+atr   = real
 print()
 print()
-print('alone:::', alone)
+print('alone:::low:::', alone)
 print(type(alone))
 print()
 print()
-print('allld:::', allld)
-print(type(allld))
+print('allld:::close:::', allld)
+print('atr:::::::::::::', atr)
+# print(type(allld))
+
 ## # 13         NaN  0.3589
 ## # 14    0.000900  0.3594
 ## # 15    0.000900  0.3586
