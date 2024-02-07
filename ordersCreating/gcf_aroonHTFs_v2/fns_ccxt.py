@@ -3,7 +3,7 @@
 
 import ccxt
 # import config # for deta only now
-from fns_misc import fn_intialAndMaintMargin, fn_contractSize, fn_phemexSymbolFromTVsymbol
+from fns_misc import *
 import math
 
 # exchange is now called each time to get the right api key
@@ -89,7 +89,7 @@ def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
     print('maxQtyBuyContracts', maxQtyBuyContracts)
 
     return maxQtyBuyContracts
-print('fn_contractQty:::', fn_contractQty(fn_phemexSymbolFromTVsymbol('mav'), 111111111, 0.03, 'acht'))
+# print('fn_contractQty:::', fn_contractQty(fn_phemexSymbolFromTVsymbol('mav'), 111111111, 0.03, 'acht'))
 
 def fn_markPrice(symbol):
     exchange = fn_getExchangeForThisSubAcct('eins')

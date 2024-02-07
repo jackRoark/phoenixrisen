@@ -3,7 +3,6 @@
 
 import requests
 import math
-from pathlib import Path
 phemexEndpoint      = "https://api.phemex.com/exchange/public/cfg/v2/products"
 phemexEndpointNewer = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
@@ -90,7 +89,7 @@ def fn_maxLeverage(symbolPhemex):
            ):
             maxLeverage = product.get("maxOpenPosLeverage")
     return maxLeverage 
-print("fn_maxLeverage('REEFUSDT'):::", fn_maxLeverage('REEFUSDT'))
+# print("fn_maxLeverage('REEFUSDT'):::", fn_maxLeverage('REEFUSDT'))
 
 # from scratch_getContractSize.py (originally in myFunctions.py)
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
@@ -107,7 +106,7 @@ def fn_contractSize(symbolPhemex):
                ):
             contractSize = product.get("qtyStepSize")
     return contractSize 
-print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
+# print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
 
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
 # (for max leverage see fn_intialAndMaintMargin(symbol))
@@ -271,12 +270,13 @@ def fn_bandUpperLower(upperLower, side, close, atr, TP, SL):
 
 # ABORT - just do directly like in scratch_update.py, so you don't have to import this file, which defeats the purpose
 # see ordersCreating\gcf_aotp_test\includes\scratch_pathAbove.py
-def fn_getAnyPath(path_commonAncestor, path_remainingFilepath): 
-    if path_commonAncestor == 'parent':
-        path_commonAncestor = Path(__file__).resolve().parent
-    if path_commonAncestor == 'grandparent':
-        path_commonAncestor = Path(__file__).resolve().parent.parent
-    if path_commonAncestor == 'greatGrandparent':
-        path_commonAncestor = Path(__file__).resolve().parent.parent.parent
-    path_full = path_commonAncestor / path_remainingFilepath
-    return path_full
+# from pathlib import Path
+# def fn_getAnyPath(path_commonAncestor, path_remainingFilepath): 
+    # if path_commonAncestor == 'parent':
+        # path_commonAncestor = Path(__file__).resolve().parent
+    # if path_commonAncestor == 'grandparent':
+        # path_commonAncestor = Path(__file__).resolve().parent.parent
+    # if path_commonAncestor == 'greatGrandparent':
+        # path_commonAncestor = Path(__file__).resolve().parent.parent.parent
+    # path_full = path_commonAncestor / path_remainingFilepath
+    # return path_full
