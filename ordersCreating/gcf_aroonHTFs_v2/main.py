@@ -16,7 +16,7 @@ from time import sleep
 #     }
 # })
 # exchange.load_markets()
-from fns_ccxt import *
+from fns_ccxt import * # includes fns_misc
 
 def fn_orderCreate_response(request):
     debug_thisMarketID_for_scnd_orderDetails_e = "debug_thisMarketID_none yet"

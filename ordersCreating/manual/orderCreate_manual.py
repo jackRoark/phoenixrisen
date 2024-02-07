@@ -1,3 +1,4 @@
+# works on venv_closedPNL
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
@@ -9,22 +10,21 @@ from datetime import datetime as dt, timezone
 # main.py at 
 # https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--aroonHTFs_v2
 # is expecting these:
-
 { 
     "ticker"            : "CFXUSDT.P", 
     "thisTimeBarClose"  : "2024.01.23 19:00:00", 
     "close"             : "0.1738", 
     "stratName"         : "__S1__S2__S3__S4", 
     "atr"               : "0.0014909502"}
- 
-coin            = 'grt'
+coin            = 'grt'                                #|||||||
 side            = 'long'
-# side            = 'short' # on/off
+side            = 'short' # on for short/off for long  #|||||||
 symbolPhemex    = fn_phemexSymbolFromTVsymbol(coin)
-utcNow_tvFormat = dt.now(timezone.utc).strftime('%Y.%m.%d %H:%M:%S')
-float_close     = fn_markPrice(symbolPhemex).get('markPrice')
+json_atrClose   = fn_atrClose(coin)
+utcNow_tvFormat = dt.fromtimestamp(json_atrClose['timestamp'], tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S')
+float_atr       = json_atrClose['atr']
+float_close     = json_atrClose['close']
 stratName       = 'manual_B' if side == 'long' else 'manual_S'
-float_atr       = 0.7432
 json_orderRequestDetails = {
     "ticker"          : symbolPhemex, 
     "thisTimeBarClose": utcNow_tvFormat, 

@@ -147,6 +147,6 @@ def fn_epochIso(spacetime):
 # print('supposed to be 10:45a')
 # print(fn_epochIso(1706957114309767723))
 # print(fn_epochIso('2024-02-03 10:45:14'))
-print('list', fn_epochIso(1707233400)) # 1707233400,600
-print('last', fn_epochIso(1707301800)) # 1707301800,600
+# print('list', fn_epochIso(1707233400)) # 1707233400,600 ASC
+# print('last', fn_epochIso(1707301800)) # 1707301800,600 DESC
 

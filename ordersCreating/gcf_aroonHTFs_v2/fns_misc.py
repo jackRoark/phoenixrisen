@@ -307,12 +307,14 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
                                                         'turnover',
                                                         'symbol'
                                                         ]).sort_values(['timestamp'], ascending=[True])
-    high  = df_ohlc['high']
-    low   = df_ohlc['low']
-    close = df_ohlc['close']
+    high      = df_ohlc['high']
+    low       = df_ohlc['low']
+    close     = df_ohlc['close']
+    timestamp = df_ohlc['timestamp']
     real = talib.ATR(high, low, close, timeperiod=14)
     atr   = real.iloc[-1]
     close = close.iloc[-1]
-    json_atrClose = {'atr': atr, 'close': close}
+    timestamp = timestamp.iloc[-1]
+    json_atrClose = {'atr': atr, 'close': close, 'timestamp': timestamp}
     return json_atrClose
-print(fn_atrClose('grt'))
+# print(fn_atrClose('grt'))

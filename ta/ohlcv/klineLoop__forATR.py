@@ -46,8 +46,8 @@ toEpochSec   = str(epochSeconds10digit_now)
 resolution   = str(interval) # 10 min * 60 sec
 url          = endpoint     + symbol + '&from='  + fromEpochSec + '&to=' + toEpochSec + '&resolution=' + resolution
 urlLast      = endpointLast + symbol + '&limit=' + str_numberOfKlines                 + '&resolution=' + resolution
-print('list:::', url)     # ASC
-print('last:::', urlLast) # DESC
+print('list:::', url)     # ASC  !!!
+print('last:::', urlLast) # DESC !!! 
 # quit()
 try:
     response = requests.get(url).json()
