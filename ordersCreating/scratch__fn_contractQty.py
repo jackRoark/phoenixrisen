@@ -113,8 +113,8 @@ print(
 {{{subtract fee from leveragedPower}}}
 or add fee to contractCost?
 '''
-
-
+DEP
+see ordersCreating\manual\orderCreate_manual.py instead
 
 
 
