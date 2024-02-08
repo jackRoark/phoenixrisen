@@ -1,4 +1,4 @@
-# works on venv_closedPNL
+# works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
@@ -7,6 +7,8 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_ar
 from fns_ccxt import * # includes fns_misc
 from datetime import datetime as dt, timezone
 import json
+import requests
+url_main = 'https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--aroonHTFs_v2'
 
 # main.py at 
 # https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--aroonHTFs_v2
@@ -17,9 +19,9 @@ import json
     "close"             : "0.1738", 
     "stratName"         : "__S1__S2__S3__S4", 
     "atr"               : "0.0014909502"}
-coin            = 'beam'                                #|||||||
+coin            = 'cfx'                                #|||||||
 side            = 'long'
-# side            = 'short' # on for short/off for long  #|||||||
+side            = 'short' # on for short/off for long  #|||||||
 symbolPhemex    = fn_phemexSymbolFromTVsymbol(coin)
 json_atrClose   = fn_atrClose(coin)
 utcNow_tvFormat = dt.fromtimestamp(json_atrClose['timestamp'], tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S')
@@ -35,4 +37,6 @@ dict_orderRequestDetails = {
 }
 jsonStr_orderRequestDetails = json.dumps(dict_orderRequestDetails)
 print(jsonStr_orderRequestDetails)
-print(type(jsonStr_orderRequestDetails))
+
+orderRequestResponse = requests.post(url_main, json=dict_orderRequestDetails)
+print(orderRequestResponse)
