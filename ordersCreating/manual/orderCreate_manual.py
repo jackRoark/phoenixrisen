@@ -6,6 +6,7 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fns_misc
 from datetime import datetime as dt, timezone
+import json
 
 # main.py at 
 # https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--aroonHTFs_v2
@@ -16,20 +17,22 @@ from datetime import datetime as dt, timezone
     "close"             : "0.1738", 
     "stratName"         : "__S1__S2__S3__S4", 
     "atr"               : "0.0014909502"}
-coin            = 'grt'                                #|||||||
+coin            = 'beam'                                #|||||||
 side            = 'long'
-side            = 'short' # on for short/off for long  #|||||||
+# side            = 'short' # on for short/off for long  #|||||||
 symbolPhemex    = fn_phemexSymbolFromTVsymbol(coin)
 json_atrClose   = fn_atrClose(coin)
 utcNow_tvFormat = dt.fromtimestamp(json_atrClose['timestamp'], tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S')
-float_atr       = json_atrClose['atr']
+float_atr       = round(json_atrClose['atr'], 6)
 float_close     = json_atrClose['close']
 stratName       = 'manual_B' if side == 'long' else 'manual_S'
-json_orderRequestDetails = {
+dict_orderRequestDetails = {
     "ticker"          : symbolPhemex, 
     "thisTimeBarClose": utcNow_tvFormat, 
     "close"           : float_close, 
     "stratName"       : stratName, 
     "atr"             : float_atr
 }
-print(json_orderRequestDetails)
+jsonStr_orderRequestDetails = json.dumps(dict_orderRequestDetails)
+print(jsonStr_orderRequestDetails)
+print(type(jsonStr_orderRequestDetails))
