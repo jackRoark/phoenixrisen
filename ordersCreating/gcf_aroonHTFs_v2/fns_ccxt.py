@@ -2,7 +2,6 @@
 # # first one from openOrdersPositions.py
 
 import ccxt
-# import config # for deta only now
 from fns_misc import *
 import math
 
@@ -64,32 +63,48 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 # (how many order multiples to order)
-def fn_contractQty(symbol_phemex, tv_close, percentOfAccount, subAcct):
+def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
+
+    # first see how much money you gonna bet--------------------------------1of3
     params  = {"code":"USDT"}
     exchange = fn_getExchangeForThisSubAcct(subAcct)
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
-    print('balanceFree', balanceFree)
-    maxLeverage = fn_intialAndMaintMargin(symbol_phemex).get('maxLeverage')
-    print('maxLeverage', maxLeverage)
-    contractSize_ = fn_contractSize(symbol_phemex)
-    print('contractSize_', contractSize_)
-    
-    balance3p      = balanceFree * percentOfAccount
-    leveragedPower = balance3p * maxLeverage
-    print('leveragedPower', leveragedPower)
-    contractCost   = contractSize_ * tv_close
-    print('contractCost', contractCost)
-    print(exchange.fetchTicker(symbol=symbol_phemex)['info'].get('markPriceRp'))
-    contractCost   = contractSize_ * float(exchange.fetchTicker(symbol=symbol_phemex)['info'].get('markPriceRp'))
-    print('contractCost2', contractCost)
-    maxQtyBuyContracts_gross = leveragedPower / contractCost
-    print('maxQtyBuyContracts_gross', maxQtyBuyContracts_gross)
-    maxQtyBuyContracts   = math.floor(maxQtyBuyContracts_gross)
-    print('maxQtyBuyContracts', maxQtyBuyContracts)
+    print('balanceFree:::::::::::::::::', balanceFree)
 
-    return maxQtyBuyContracts
-# print('fn_contractQty:::', fn_contractQty(fn_phemexSymbolFromTVsymbol('mav'), 111111111, 0.03, 'acht'))
+    balance3p = balanceFree * percentOfAccount
+    print('balance3p:::::::::::::::::::', balance3p)
+
+    maxLeverage = fn_maxLeverage(symbolPhemex)
+    print('maxLeverage:::::::::::::::::', maxLeverage)
+
+    leveragedPower = balance3p * maxLeverage
+    print('leveragedPower::::::::::::::', leveragedPower)
+
+
+    # now see how much each om cost-----------------------------------------2of3
+    contractSize_ = fn_contractSize(symbolPhemex)
+    print('contractSize_:::::::::::::::', contractSize_)
+    
+    print('tv_close::::::::::::::::::::', tv_close)
+
+    contractCost_USDT   = contractSize_ * tv_close
+    print('contractCost_USDT:::::::::::', contractCost_USDT)
+
+    # now see how many om in USDT you can buy with your leveragedPower------3of3
+    maxContractsBuy_USDT = leveragedPower / contractCost_USDT
+    print('maxContractsBuy_USDT::::::::', maxContractsBuy_USDT)
+
+    # floor the USDT
+    maxContractsBuy_USDT_floor = math.floor(maxContractsBuy_USDT)
+    print('maxContractsBuy_USDT_floor::', maxContractsBuy_USDT_floor)
+
+    # now convert contracts in USDT to contracts in coin 
+    maxContractsBuy_coin = maxContractsBuy_USDT_floor * contractSize_
+    print('maxContractsBuy_coin::::::::', maxContractsBuy_coin)
+
+    return maxContractsBuy_coin
+print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
 
 def fn_markPrice(symbol):
     exchange = fn_getExchangeForThisSubAcct('eins')
