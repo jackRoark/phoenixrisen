@@ -16,7 +16,13 @@ from datetime import timezone
 import json
 import re
 import requests
-
+import pandas as pd
+import talib
+phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroonHTFs_v2'))
+from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
 def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
 
@@ -150,3 +156,34 @@ def fn_epochIso(spacetime):
 # print('list', fn_epochIso(1707233400)) # 1707233400,600 ASC
 # print('last', fn_epochIso(1707301800)) # 1707301800,600 DESC
 
+# atr and close for manual order to main.py
+# moved here from misc because it's not needed at gcf. this is for local manual
+def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
+    symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
+    print('symbolPhemex:::', symbolPhemex)
+    urlLast = phemexEndpointKlineLast + symbolPhemex + '&limit=' + str_numberOfKlines + '&resolution=' + str_resolution
+    response = requests.get(urlLast).json()
+    list_5minKlines = response['data']['rows']
+    df_ohlc = pd.DataFrame(list_5minKlines, columns = [
+                                                        'timestamp',
+                                                        'interval',
+                                                        'last_close',
+                                                        'open',
+                                                        'high',
+                                                        'low',
+                                                        'close',
+                                                        'volume',
+                                                        'turnover',
+                                                        'symbol'
+                                                        ]).sort_values(['timestamp'], ascending=[True])
+    high      = df_ohlc['high']
+    low       = df_ohlc['low']
+    close     = df_ohlc['close']
+    timestamp = df_ohlc['timestamp']
+    real = talib.ATR(high, low, close, timeperiod=14)
+    atr   = real.iloc[-1]
+    close = close.iloc[-1]
+    timestamp = timestamp.iloc[-1]
+    json_atrClose = {'atr': atr, 'close': close, 'timestamp': timestamp}
+    return json_atrClose
+# print(fn_atrClose('grt'))
