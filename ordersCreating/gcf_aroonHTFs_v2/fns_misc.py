@@ -3,11 +3,8 @@
 
 import requests
 import math
-import pandas as pd
-import talib
 phemexEndpoint          = "https://api.phemex.com/exchange/public/cfg/v2/products"
 phemexEndpointNewer     = "https://api.phemex.com/public/products"
-phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
 # see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
@@ -109,9 +106,9 @@ def fn_contractSize(symbolPhemex):
             product.get("quoteCurrency")  == "USDT"        and
             product.get("status")         == "Listed"
                ):
-            contractSize = product.get("qtyStepSize")
+            contractSize = float(product.get("qtyStepSize"))
     return contractSize 
-# print("fn_contractSize('ATOMUSDT'):::", fn_contractSize('ATOMUSDT'))
+# print("fn_contractSize('BTCUSDT'):::", fn_contractSize('BTCUSDT'))
 
 #region: fn_optimalLeverage
 # get optimal leverage given entry and SL (from scratch_LIQ.py)
@@ -119,61 +116,61 @@ def fn_contractSize(symbolPhemex):
 # leverage =  1 / (   1 + maintMargin -( (99% of SL * (contracts*contractSize)) / ( contractSize * entry))   )
 # I believe I stopped using this because I switched from isolated to cross. You 
 # can find it in main_original.py and certainly older versions of main.py
+
+##def fn_optimalLeverage(symbolPhemex, entry, sl):    
+##    # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
+##    entry = float(entry)
+##    sl    = float(sl)
+##
+##    dict_margins  = fn_intialAndMaintMargin(symbolPhemex)
+##    initialMargin = dict_margins.get('initialMargin')
+##    maintMargin   = dict_margins.get('maintenanceMargin')
+##    contractSize  = fn_contractSize(symbolPhemex)
+##    contractQty   = fn_contractQty()
+##    value         = contractSize * entry * contractQty
+##    leverage    = 1/initialMargin# for original LIQ (for debug)
+##
+##    # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+##    if entry > sl:
+##        pushedOutLIQ = sl * 0.990 # see sheets:"crypo-0.995"
+##        optimalLev = 1 / (  1  + maintMargin - ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
+##
+##        # for original LIQ (for debug)
+##        liqValue = value + value * maintMargin - (value /leverage)
+##        originalLIQ = liqValue /(contractQty * contractSize )#repeats but has to stay here because liqValue gets redefined below
+##        # for new LIQ (for debug)
+##        leverage = optimalLev
+##        liqValue = value + value * maintMargin - (value /leverage)
+##    # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+##    else:
+##        pushedOutLIQ = sl * 1.010
+##        optimalLev = 1 / (  -1 + maintMargin + ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
+##
+##        # for original LIQ (for debug)
+##        liqValue = value - value * maintMargin + (value /leverage)
+##        originalLIQ = liqValue /(contractQty * contractSize )
+##        # for new LIQ (for debug)
+##        leverage = optimalLev
+##        liqValue = value - value * maintMargin + (value /leverage)
+##    
+##    newLIQ = liqValue /(contractQty * contractSize )# for new LIQ (for debug)
+##
+##    # optimalLev can't greater than maxLeverage
+##    maxLev = 1/initialMargin
+##    if optimalLev < maxLev:
+##        newLev = math.floor(optimalLev)
+##    else:
+##        newLev = maxLev
+##    dict_optimalLev_oldLIQ = {
+##                              "optimalLev": optimalLev, 
+##                              "oldLIQ": originalLIQ, 
+##                              "newLIQ": newLIQ,
+##                              "newLev": newLev,
+##                              "marginUsedInstead": False
+##                             }
+##
+##    return dict_optimalLev_oldLIQ
 #endregion
-def fn_optimalLeverage(symbolPhemex, entry, sl):    
-    # symbolPhemex  = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    entry = float(entry)
-    sl    = float(sl)
-
-    dict_margins  = fn_intialAndMaintMargin(symbolPhemex)
-    initialMargin = dict_margins.get('initialMargin')
-    maintMargin   = dict_margins.get('maintenanceMargin')
-    contractSize  = fn_contractSize(symbolPhemex)
-    contractQty   = fn_contractQty()
-    value         = contractSize * entry * contractQty
-    leverage    = 1/initialMargin# for original LIQ (for debug)
-
-    # long~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    if entry > sl:
-        pushedOutLIQ = sl * 0.990 # see sheets:"crypo-0.995"
-        optimalLev = 1 / (  1  + maintMargin - ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
-
-        # for original LIQ (for debug)
-        liqValue = value + value * maintMargin - (value /leverage)
-        originalLIQ = liqValue /(contractQty * contractSize )#repeats but has to stay here because liqValue gets redefined below
-        # for new LIQ (for debug)
-        leverage = optimalLev
-        liqValue = value + value * maintMargin - (value /leverage)
-    # short ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    else:
-        pushedOutLIQ = sl * 1.010
-        optimalLev = 1 / (  -1 + maintMargin + ( (pushedOutLIQ * (contractQty * contractSize)) / value )  )
-
-        # for original LIQ (for debug)
-        liqValue = value - value * maintMargin + (value /leverage)
-        originalLIQ = liqValue /(contractQty * contractSize )
-        # for new LIQ (for debug)
-        leverage = optimalLev
-        liqValue = value - value * maintMargin + (value /leverage)
-    
-    newLIQ = liqValue /(contractQty * contractSize )# for new LIQ (for debug)
-
-    # optimalLev can't greater than maxLeverage
-    maxLev = 1/initialMargin
-    if optimalLev < maxLev:
-        newLev = math.floor(optimalLev)
-    else:
-        newLev = maxLev
-    dict_optimalLev_oldLIQ = {
-                              "optimalLev": optimalLev, 
-                              "oldLIQ": originalLIQ, 
-                              "newLIQ": newLIQ,
-                              "newLev": newLev,
-                              "marginUsedInstead": False
-                             }
-
-    return dict_optimalLev_oldLIQ
-
 # texting myself ordercreate errors
 def send_simple_message(subject, body):
     API_key      = '17d3684db5c09e444411ccf98ef82e47-18e06deb-9ef5a85b'
@@ -289,32 +286,4 @@ def fn_bandUpperLower(upperLower, side, close, atr, TP, SL):
     # return path_full
 
 # atr and close for manual order to main.py
-def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
-    symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
-    print('symbolPhemex:::', symbolPhemex)
-    urlLast = phemexEndpointKlineLast + symbolPhemex + '&limit=' + str_numberOfKlines + '&resolution=' + str_resolution
-    response = requests.get(urlLast).json()
-    list_5minKlines = response['data']['rows']
-    df_ohlc = pd.DataFrame(list_5minKlines, columns = [
-                                                        'timestamp',
-                                                        'interval',
-                                                        'last_close',
-                                                        'open',
-                                                        'high',
-                                                        'low',
-                                                        'close',
-                                                        'volume',
-                                                        'turnover',
-                                                        'symbol'
-                                                        ]).sort_values(['timestamp'], ascending=[True])
-    high      = df_ohlc['high']
-    low       = df_ohlc['low']
-    close     = df_ohlc['close']
-    timestamp = df_ohlc['timestamp']
-    real = talib.ATR(high, low, close, timeperiod=14)
-    atr   = real.iloc[-1]
-    close = close.iloc[-1]
-    timestamp = timestamp.iloc[-1]
-    json_atrClose = {'atr': atr, 'close': close, 'timestamp': timestamp}
-    return json_atrClose
-# print(fn_atrClose('grt'))
+# moved to myFunctions because it's not needed at gcf
