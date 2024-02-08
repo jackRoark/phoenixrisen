@@ -44,7 +44,7 @@ def fn_orderCreate_response(request):
         tv_side = 'error_side'
 
     tuples_tpSlSubaccts =[
-        (10, 1.5, 'sieben'),
+        # (10, 1.5, 'sieben'),
         (5 , 1.5, 'acht'  )
         ]
     
