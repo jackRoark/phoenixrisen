@@ -51,6 +51,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print(fn_phemexSymbolFromTVsymbol('btc'))
 # print(fn_phemexSymbolFromTVsymbol('eth'))
 # print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+print(fn_phemexSymbolFromTVsymbol('omUsdt'))
 #endregion
 
 # get initialMargin and maintenanceMargin which is used in liq and lev formulas

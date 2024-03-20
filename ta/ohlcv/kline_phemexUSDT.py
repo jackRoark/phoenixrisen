@@ -41,7 +41,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2024-01-23 20:20:00+00:00'                             #||||||                                     
+# str_startDate0 = '2024-01-23 20:20:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------
@@ -53,7 +53,7 @@ epochSeconds10digit_endDate = int(dt.strptime(str_endDate0,'%Y-%m-%d %H:%M:00+00
 # print("epochSeconds10digit_endDate:::", epochSeconds10digit_endDate)
 # ...or now(), converted to utc...(uncomment second epoch_endDate below)
 epochSeconds10digit_now     = int(dt.now(timezone.utc).timestamp())
-# epochSeconds10digit_endDate = epochSeconds10digit_now                   #||||||| 
+epochSeconds10digit_endDate = epochSeconds10digit_now                   #||||||| 
 # print("epochSeconds10digit_endDate222:::", epochSeconds10digit_endDate)
 # quit()
 # coins to get ohlcv for ===============================================================================================

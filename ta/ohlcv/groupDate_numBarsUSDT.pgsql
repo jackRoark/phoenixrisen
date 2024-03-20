@@ -26,7 +26,7 @@ AND
 GROUP BY
     vc_symbol    
 HAVING
-    60/5*24*(SELECT('2024-02-01'::DATE - '2023-11-25'::DATE)+1) != COUNT(*)
+    60/5*24*(SELECT('2024-02-01'::DATE - '2023-11-25'::DATE)+1) = COUNT(*)
     AND
     -- the upper and lower limits must be reached
     MIN(in_spacetime) <= EXTRACT(EPOCH FROM TIMESTAMP '2023-11-25 00:00:00.00-00')

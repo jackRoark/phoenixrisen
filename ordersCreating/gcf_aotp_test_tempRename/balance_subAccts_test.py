@@ -52,3 +52,5 @@ for tup in tuples_tpSlSubaccts:
     thisSubAcct = tup[2]
     
     print(f'{thisSubAcct}:::{fn_orderCreate_response(thisSubAcct)}')
+
+see ordersCreating\gcf_aroonHTFs_forLocal_tempRename\scratch_subAccts_balances.py    

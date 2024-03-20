@@ -2,7 +2,8 @@
 
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs')) #sql includes
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs_v2')) #sql includes
+
 from fns_ccxt import *
 import datetime
 
@@ -12,7 +13,9 @@ tuples_tpSlSubaccts =[
     (10, 3  , 'drei' ),
     (5 , 1.5, 'fier' ),
     (5 , 2  , 'five' ),
-    (5 , 3  , 'sechs')
+    (5 , 3  , 'sechs'),
+    (5 , 3  , 'sieben'),
+    (5 , 3  , 'acht')
     ]
 
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -48,5 +51,5 @@ for tup in tuples_tpSlSubaccts:
     cumFree = cumFree + balanceFree_USDT
     cumUsed = cumUsed + balanceUsed_USDT
     cumTotl = cumTotl + balanceTotl_USDT
-print(f'{cumFree:.2f} + {cumUsed:.2f} = {cumTotl:.2f}')
+print(f'cumFree::{cumFree:.2f} + cumUsed::{cumUsed:.2f} = cumTotl::{cumTotl:.2f}')
     

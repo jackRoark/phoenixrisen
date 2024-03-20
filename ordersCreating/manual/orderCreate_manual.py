@@ -1,3 +1,7 @@
+# this is manual to gcf
+# for manual to local, see orderCreate_manual_LOCAL.py
+
+
 # works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
 from pathlib import Path
 import sys
@@ -19,9 +23,9 @@ url_main = 'https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--aroonHT
     "close"             : "0.1738", 
     "stratName"         : "__S1__S2__S3__S4", 
     "atr"               : "0.0014909502"}
-coin            = 'cfx'                                #|||||||
+coin            = 'ssv'                               #|||||||
 side            = 'long'
-side            = 'short' # on for short/off for long  #|||||||
+# side            = 'short' # on for short/off for long  #|||||||
 symbolPhemex    = fn_phemexSymbolFromTVsymbol(coin)
 json_atrClose   = fn_atrClose(coin)
 utcNow_tvFormat = dt.fromtimestamp(json_atrClose['timestamp'], tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S')

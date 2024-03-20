@@ -70,41 +70,41 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
     exchange = fn_getExchangeForThisSubAcct(subAcct)
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
-    print('balanceFree:::::::::::::::::', balanceFree)
+    # print('balanceFree:::::::::::::::::', balanceFree)
 
     balance3p = balanceFree * percentOfAccount
-    print('balance3p:::::::::::::::::::', balance3p)
+    # print('balance3p:::::::::::::::::::', balance3p)
 
     maxLeverage = fn_maxLeverage(symbolPhemex)
-    print('maxLeverage:::::::::::::::::', maxLeverage)
+    # print('maxLeverage:::::::::::::::::', maxLeverage)
 
     leveragedPower = balance3p * maxLeverage
-    print('leveragedPower::::::::::::::', leveragedPower)
+    # print('leveragedPower::::::::::::::', leveragedPower)
 
 
     # now see how much each om cost-----------------------------------------2of3
     contractSize_ = fn_contractSize(symbolPhemex)
-    print('contractSize_:::::::::::::::', contractSize_)
+    # print('contractSize_:::::::::::::::', contractSize_)
     
-    print('tv_close::::::::::::::::::::', tv_close)
+    # print('tv_close::::::::::::::::::::', tv_close)
 
     contractCost_USDT   = contractSize_ * tv_close
-    print('contractCost_USDT:::::::::::', contractCost_USDT)
+    # print('contractCost_USDT:::::::::::', contractCost_USDT)
 
     # now see how many om in USDT you can buy with your leveragedPower------3of3
     maxContractsBuy_USDT = leveragedPower / contractCost_USDT
-    print('maxContractsBuy_USDT::::::::', maxContractsBuy_USDT)
+    # print('maxContractsBuy_USDT::::::::', maxContractsBuy_USDT)
 
     # floor the USDT
     maxContractsBuy_USDT_floor = math.floor(maxContractsBuy_USDT)
-    print('maxContractsBuy_USDT_floor::', maxContractsBuy_USDT_floor)
+    # print('maxContractsBuy_USDT_floor::', maxContractsBuy_USDT_floor)
 
     # now convert contracts in USDT to contracts in coin 
     maxContractsBuy_coin = maxContractsBuy_USDT_floor * contractSize_
-    print('maxContractsBuy_coin::::::::', maxContractsBuy_coin)
+    # print('maxContractsBuy_coin::::::::', maxContractsBuy_coin)
 
     return maxContractsBuy_coin
-print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
+# print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
 
 def fn_markPrice(symbol):
     exchange = fn_getExchangeForThisSubAcct('eins')
