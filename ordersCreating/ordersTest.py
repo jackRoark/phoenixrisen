@@ -162,7 +162,7 @@ elif short_EntrySLm_TPl:
     }
     thisOrderResponse = exchange.createOrder(symbol, type, side, amount, price, params)
 
-elif long_ENTRY_breakout:
+elif long_ENTRY_breakout: # buy ≥ price_trigger          
     # buy ≥ price_trigger (limit is below trigger for maker)
     type   = "StopLimit" # "Stop"
     side   =  "Buy"
