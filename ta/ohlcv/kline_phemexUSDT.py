@@ -12,7 +12,7 @@
 from datetime import datetime as dt, timezone
 from time import sleep
 import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_eins')#for fns_misc, fn_liveSymbols(
+sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_aroonHTFs_v2')#for fns_misc, fn_liveSymbols(
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')#for config_ta, psycopg2 connection
 from fns_misc import *
 import config_ta
@@ -41,7 +41,7 @@ cursor.execute(sql_getStartDate0)
 dt_startDate0  = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)                                                             
 # ...or manually (uncomment second str_startDate0 below)
-# str_startDate0 = '2024-01-23 20:20:00+00:00'                             #||||||                                     
+str_startDate0 = '2024-03-05 20:20:00+00:00'                             #||||||                                     
 # see ta\ohlcv\epochUTC.py                                   
 epochSeconds10digit_startDate = int(dt.strptime(str_startDate0,'%Y-%m-%d %H:%M:00+00:00').replace(tzinfo=timezone.utc).timestamp())
 # end date ---------------------------------------------------------------------

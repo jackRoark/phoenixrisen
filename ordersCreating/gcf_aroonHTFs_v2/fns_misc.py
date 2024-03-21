@@ -101,7 +101,7 @@ def fn_maxLeverage(symbolPhemex):
            ):
             maxLeverage = product.get("maxOpenPosLeverage")
     return maxLeverage 
-# print("fn_maxLeverage('REEFUSDT'):::", fn_maxLeverage('REEFUSDT'))
+# print("fn_maxLeverage('REEFUSDT'):::", type(fn_maxLeverage('REEFUSDT')))
 
 # from scratch_getContractSize.py (originally in myFunctions.py)
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
