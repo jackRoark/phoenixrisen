@@ -8,7 +8,8 @@ phemexEndpointNewer     = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
-    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper()
+    # capitalize "u" to keep it in name
+    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '')
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -19,7 +20,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         if (
             settleCurrency == "USDT"   and
             status         == "Listed" and
-            symbolRoot in symbolPhemex 
+            symbolRoot     == symbolPhemex.replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '')
             # this_symbolCurrency == settleCurrency
             ):
             foundSymbol = symbolPhemex             
@@ -27,22 +28,31 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             # written-->why? ...fix that? now that there's also USDT?
             break
         else:
-            foundSymbol = f'{symbolRoot} not found!'
+            foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
 #region: tests
-# print(fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
-# print(fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
-# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
-# print(fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
-# print(fn_phemexSymbolFromTVsymbol('100JASMY'))
-# print(fn_phemexSymbolFromTVsymbol('JASMY'))
-# print(fn_phemexSymbolFromTVsymbol('shib'))
-# print(fn_phemexSymbolFromTVsymbol('vet'))
-# print(fn_phemexSymbolFromTVsymbol('ankr'))
-# print(fn_phemexSymbolFromTVsymbol('lever'))
-# print(fn_phemexSymbolFromTVsymbol('btc'))
-# print(fn_phemexSymbolFromTVsymbol('eth'))
-# print(fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+# print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
+# print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
+# print("('1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
+# print("('1000SHIBUSDT.P'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
+# print("('shib'))", fn_phemexSymbolFromTVsymbol('shib'))
+# print("('1000shib'))", fn_phemexSymbolFromTVsymbol('shib'))
+# print("('100JASMY'))", fn_phemexSymbolFromTVsymbol('100JASMY'))
+# print("('JASMY'))", fn_phemexSymbolFromTVsymbol('JASMY'))
+# print("('vet'))", fn_phemexSymbolFromTVsymbol('vet'))
+# print("('ankr'))", fn_phemexSymbolFromTVsymbol('ankr'))
+# print("('lever'))", fn_phemexSymbolFromTVsymbol('lever'))
+# print("('btc'))", fn_phemexSymbolFromTVsymbol('btc'))
+# print("('eth'))", fn_phemexSymbolFromTVsymbol('eth'))
+# print('ubtcUSDT', fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+# print('UbtcUSDT', fn_phemexSymbolFromTVsymbol('UbtcUSDT'))
+# print('omUSDT'  , fn_phemexSymbolFromTVsymbol('omUSDT'))
+# print('omU'     , fn_phemexSymbolFromTVsymbol('omU'))
+# print('omu'     , fn_phemexSymbolFromTVsymbol('omu'))
+# print('omg'     , fn_phemexSymbolFromTVsymbol('omg'))
+# print('om'     , fn_phemexSymbolFromTVsymbol('om'))
+# print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
+
 #endregion
 
 #region: fn_intialAndMaintMargin
