@@ -9,3 +9,4 @@ venv_dashboards/
 # venv_aotp/
 # venv_pgsqlFlask/
 venvs
+delete.*
