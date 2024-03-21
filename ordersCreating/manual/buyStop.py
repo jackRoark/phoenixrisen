@@ -18,64 +18,75 @@ messages = 'prefix'
 
 # quick entry-------------------------------------------------------------------
 coin        = 'btc'
-price_start = 66961.3
 coin_min    = 0.001
 
-symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-price_tp      = price_start + 500        # NOW LIMIT SHOULD WORK SINCE THE TRIGGER IS LESS ####################################
-price_tp_trig = price_start + 500 + 0.1
-price_limit   = price_start       # priceRp
-price_trigger = price_start - 0.1 # stopPxRp
-price_sl      = price_start - 500 # stopLossRp
-int_amountContracts = 0.001
 
-print("price_tp     :::", price_tp     )
-print("price_tp_trig:::", price_tp_trig)
-print("price_limit  :::", price_limit  )
-print("price_trigger:::", price_trigger)
-print("price_sl     :::", price_sl     )
+symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
+int_amountContracts = coin_min
+
+priceBuy_tp       = 66508.4
+priceBuy_limTrig  = 66383.3 # priceRp
+priceBuy_sl       = 66222.8
+
+priceSell_sl      = 66217.6
+priceSell_limTrig = 66103.3
+priceSell_tp      = 65993.9
+
+if not (priceBuy_tp       >       
+        priceBuy_limTrig  >             
+        priceBuy_sl) and (            
+        priceSell_sl      >              
+        priceSell_limTrig >              
+        priceSell_tp                     
+        ):
+    print('check prices')
+    quit()
+
 # quit()
 
-# oneway/hedged-----------------------------------------------------------------
+#region: hedge & lev
+# 1.) oneway/hedged-------------------------------------------------------------
 this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
 messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
 # print(messages)
 
-# leverage (cross and max leverage)---------------------------------------------
+# 2.) leverage (cross and max leverage)-----------------------------------------
 # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
 params = {'hedged': True}
 setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
 this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
 messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
 # print(messages)
+#endregion
 
-type   = "StopLimit" # "Stop"
+# 3.) the long------------------------------------------------------------------
+type   = "StopLimit"
 side   =  "Buy"
 amount = int_amountContracts
-price  = price_limit
+price  = priceBuy_limTrig
 params = {
     'posSide': 'Long',
-
-    'takeProfit': {
-        'type': 'limit',  # or 'market', this field is not necessary if limit price is specified
-        'price': price_tp,  # limit price for a limit stop loss order
-        'triggerPrice': price_tp_trig,
-    },
-
-    'stopPrice': price_trigger,
-    # 'clOrdID': "long_ENTRY_breakout" + "__" + spacetime,
-    # "triggerType": lastOrMark
-    
-    'stopLoss': {
-        # 'type': 'market',  # or 'limit', this field is not necessary if limit price is specified
-        # no limit price for a market take profit order
-        # 'price': 160.33,  # this field is not necessary for a market take profit order
-        'triggerPrice': price_sl,
-    }
+    'takeProfit': {'triggerPrice': priceBuy_tp},
+    'stopPrice': priceBuy_limTrig,    
+    'stopLoss': {'triggerPrice': priceBuy_sl}
 }
-thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-# print(thisOrderResponse)
+thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+
+# 4.) the short-----------------------------------------------------------------
+type   = "StopLimit"
+side   =  "Sell"
+amount = int_amountContracts
+price  = priceSell_limTrig
+params = {
+    'posSide': 'Short',
+    'takeProfit': {'triggerPrice': priceSell_tp},
+    'stopPrice': priceSell_limTrig,    
+    'stopLoss': {'triggerPrice': priceSell_sl}
+}
+thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
 # def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
-written = fn_jsonResultsToFile('buStopOrderResponse', thisOrderResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print('success!, ctrl-click: ', written)
+written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
