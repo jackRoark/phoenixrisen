@@ -52,6 +52,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print('omg'     , fn_phemexSymbolFromTVsymbol('omg'))
 # print('om'     , fn_phemexSymbolFromTVsymbol('om'))
 # print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
+# print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 
 #endregion
 
