@@ -160,8 +160,8 @@ def fn_epochIso(spacetime):
 # moved here from misc because it's not needed at gcf. this is for local manual
 def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
     # symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
-    symbolPhemex = coin # it's already coming as symbolPhemex
-    print('symbolPhemex:::', symbolPhemex)
+    symbolPhemex = coin # it's already coming in as symbolPhemex
+    # print('symbolPhemex:::', symbolPhemex)
     urlLast = phemexEndpointKlineLast + symbolPhemex + '&limit=' + str_numberOfKlines + '&resolution=' + str_resolution
     response = requests.get(urlLast).json()
     list_5minKlines = response['data']['rows']
