@@ -1,5 +1,5 @@
 # this is manual to gcf
-# for manual to local, see orderCreate_manual_LOCAL.py
+# for manual to local, see orderCreate_manual_LOCAL.py --> correction: buyStop.py
 
 
 # works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
