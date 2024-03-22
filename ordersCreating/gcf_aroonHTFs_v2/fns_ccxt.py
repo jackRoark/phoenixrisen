@@ -109,7 +109,7 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 def fn_markPrice(symbol):
     exchange = fn_getExchangeForThisSubAcct('eins')
     list_fetchTicker = exchange.fetchTicker(symbol=symbol)   
-    markPrice = list_fetchTicker['info'].get('markPriceRp') # see also 'close', 'last'
+    markPrice = float(list_fetchTicker['info'].get('markPriceRp')) # see also 'close', 'last'
     spacetime = list_fetchTicker['info'].get('timestamp')
     return {'markPrice' : markPrice, 'spacetime' : spacetime}
 mark_sxacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))
