@@ -159,7 +159,8 @@ def fn_epochIso(spacetime):
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
 def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
-    symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
+    # symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
+    symbolPhemex = coin # it's already coming as symbolPhemex
     print('symbolPhemex:::', symbolPhemex)
     urlLast = phemexEndpointKlineLast + symbolPhemex + '&limit=' + str_numberOfKlines + '&resolution=' + str_resolution
     response = requests.get(urlLast).json()
@@ -184,6 +185,6 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
     atr   = real.iloc[-1]
     close = close.iloc[-1]
     timestamp = timestamp.iloc[-1]
-    json_atrClose = {'atr': atr, 'close': close, 'timestamp': timestamp}
+    json_atrClose = {'atr': atr, 'close': float(close), 'timestamp': timestamp}
     return json_atrClose
 # print(fn_atrClose('grt'))
