@@ -1,7 +1,7 @@
 # works on C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
-############  
+################################################  
 ############  breakouts OHNE sl
-############  
+################################################  
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
@@ -9,12 +9,12 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'sieben'
+thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin        = 'ark' #                 |||||||||||||||
+coin        = 'btc' #                 |||||||||||||||
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -23,34 +23,23 @@ symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 # float_atr           = round(json_atrClose['atr'], 6)
 
 # mark for contractQty and price entry validation-------------------------------
-# def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 mark_spacetime = fn_markPrice(symbol_phemex)
 mark = mark_spacetime['markPrice']
 int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct)
 
-# priceBuy_tp       = 44444
-# priceBuy_limTrig  = 44444 # priceRp
-# priceBuy_sl       = 44444
-
-# priceSell_sl      = 44444
-# priceSell_limTrig = 44444
-# priceSell_tp      = 44444
-
 # in the order of tv's long/short position tools 
-priceBuy_limTrig  = 1.1016 # priceRp |||||||||||||||
-priceBuy_tp       = 1.1982 #         |||||||||||||||
-priceBuy_sl       = 1.0168 #         |||||||||||||||
+priceBuy_limTrig  = 63601.5 # priceRp |||||||||||||||
+priceBuy_tp       = 63677.7 #         |||||||||||||||
+priceBuy_sl       = 'noNoNo' #         |||||||||||||||
 
-priceSell_limTrig = 1.0163 #         |||||||||||||||
-priceSell_tp      = 0.8988 #         |||||||||||||||
-priceSell_sl      = 1.0672 #         |||||||||||||||
+priceSell_limTrig = 63089.0 #         |||||||||||||||
+priceSell_tp      = 63012.8 #         |||||||||||||||
+priceSell_sl      = 'noNoNo' #         |||||||||||||||
 
 # price entry validation--------------------------------------------------------
 if not (priceBuy_tp       > 
-        priceBuy_limTrig  > 
-        priceBuy_sl       
+        priceBuy_limTrig  
         ) and (            
-        priceSell_sl      >          
         priceSell_limTrig >              
         priceSell_tp                     
         ) and (
@@ -72,7 +61,6 @@ messages = messages + f'this_setPositionModeResponse::{this_setPositionModeRespo
 # print(messages)
 
 # 2.) leverage (cross and max leverage)-----------------------------------------
-# params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
 params = {'hedged': True}
 setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
 this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
@@ -88,8 +76,7 @@ price  = priceBuy_limTrig
 params = {
     'posSide': 'Long',
     'takeProfit': {'triggerPrice': priceBuy_tp},
-    'stopPrice': priceBuy_limTrig,    
-    'stopLoss': {'triggerPrice': priceBuy_sl}
+    'stopPrice': priceBuy_limTrig
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
@@ -101,8 +88,7 @@ price  = priceSell_limTrig
 params = {
     'posSide': 'Short',
     'takeProfit': {'triggerPrice': priceSell_tp},
-    'stopPrice': priceSell_limTrig,    
-    'stopLoss': {'triggerPrice': priceSell_sl}
+    'stopPrice': priceSell_limTrig
 }
 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
