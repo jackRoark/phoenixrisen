@@ -48,9 +48,9 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 #endregion
 
 # 3.) the long------------------------------------------------------------------
-type   = "Market" #<-----------------
+type   = "Market"
 side   =  "Buy"
-amount = int_amountContracts
+amount = int_amountContracts #!!!!!!!!!!!!!!!
 amount = 0.001
 price  = None
 params = {
@@ -59,20 +59,26 @@ params = {
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 print("time_createOrder", datetime.datetime.utcnow())
-# --------------- TS ---------------
-type   = "Stop" 
-side   =  "Sell"
-amount = 0 # had as amountContracts which didn't anchor the ts to the open position 
-price  = None # None if market, see stopPxEp below
+
+# 3.5) the trailing stop --------------------------------------------------------
+type            = "Stop" 
+side            =  "Sell"
+amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
+price           = None # None if market, see stopPxEp below
+activationPrice = mark - float_atr # base when no trigger, otherwise: trigger
+trailValue      = -float_atr # offset (if position long: negative)
+print(trailValue)
 params = {
     'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
-    "stopPxRp": mark + float_atr,
+    "stopPxRp": activationPrice,
     'closeOnTrigger': True,  
-    "pegPriceType": "TrailingTakeProfitPeg", 
-    "pegOffsetValueRp": -200,
-    "clOrdID": "a trailing stop",
+    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg or TrailingTakeProfitPeg
+    "pegOffsetValueRp": trailValue,
+    "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
+thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+print("time_createOrder", datetime.datetime.utcnow())
 # # 4.) the short-----------------------------------------------------------------
 # type   = "Stop"
 # side   =  "Sell"
@@ -86,7 +92,9 @@ params = {
 # thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
 # def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
-written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+# written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+# print('success!, ctrl-click: ', written)
+written = thisTrailResponse('thisTrailResponse', thisTrailResponse, inboundIsJSON=False, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 # written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 # print('success!, ctrl-click: ', written)
