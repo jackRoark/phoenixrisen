@@ -29,9 +29,9 @@ print("time____afterAtr", datetime.datetime.utcnow())
 # mark for contractQty and price entry validation-------------------------------
 mark_spacetime      = fn_markPrice(symbol_phemex)
 mark                = mark_spacetime['markPrice']
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct)
-print(int_amountContracts)
-print("time_aftercreOrd", datetime.datetime.utcnow())
+print("time___afterMark", datetime.datetime.utcnow())
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+print("time_afterCntrct", datetime.datetime.utcnow())
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
@@ -50,15 +50,14 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 # 3.) the long------------------------------------------------------------------
 type   = "Market"
 side   =  "Buy"
-amount = int_amountContracts #!!!!!!!!!!!!!!! put this back
-amount = 0.001 #!!!!!!!!!!!!!!! put this back
+amount = int_amountContracts
 price  = None
 params = {
     'posSide': 'Long',    
     # 'stopLoss': {'triggerPrice': mark - float_atr}
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_createOrder", datetime.datetime.utcnow())
+print("time_afterCreOrd", datetime.datetime.utcnow())
 
 # 3.5) the trailing stop --------------------------------------------------------
 type            = "Stop" 
@@ -67,11 +66,8 @@ amount          = 0 # had as amountContracts which didn't anchor the ts to the o
 price           = None # None if market, see stopPxEp below
 
 # params
-activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger (can be anything? as long as it's less than last price?)
-# activationPrice = mark - 1 
-# activationPrice = 1 
-trailValue      = -float_atr # offset (if position long: negative)
-print(f'activationPrice::{activationPrice} trailValue::{trailValue}')
+activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger
+trailValue      = -float_atr        # offset (if position long: negative)
 
 params = {
     'posSide': 'Long',    
@@ -83,7 +79,7 @@ params = {
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
 thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_createOrder", datetime.datetime.utcnow())
+print("time_____afterTS", datetime.datetime.utcnow())
 
 # # 4.) the short-----------------------------------------------------------------
 # type   = "Stop"
@@ -97,9 +93,10 @@ print("time_createOrder", datetime.datetime.utcnow())
 # }
 # thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
-# def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
-# written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-# print('success!, ctrl-click: ', written)
+print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
+
+written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print('success!, ctrl-click: ', written)
 written = fn_jsonResultsToFile('thisTrailResponse', thisTrailResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 # written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)

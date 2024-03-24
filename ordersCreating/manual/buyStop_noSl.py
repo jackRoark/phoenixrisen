@@ -30,11 +30,11 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct)
 # in the order of tv's long/short position tools 
 priceBuy_limTrig  = 63601.5 # priceRp |||||||||||||||
 priceBuy_tp       = 63677.7 #         |||||||||||||||
-priceBuy_sl       = 'noNoNo' #         |||||||||||||||
+priceBuy_sl       = 'noNoNo'
 
 priceSell_limTrig = 63089.0 #         |||||||||||||||
 priceSell_tp      = 63012.8 #         |||||||||||||||
-priceSell_sl      = 'noNoNo' #         |||||||||||||||
+priceSell_sl      = 'noNoNo'
 
 # price entry validation--------------------------------------------------------
 if not (priceBuy_tp       > 
