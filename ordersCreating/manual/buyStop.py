@@ -12,24 +12,24 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'sieben'
+thisSubAcct = 'sieben' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}}|}|}|}}|}|}|}|}|}|}|-----
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin        = 'ark' #                 |||||||||||||||
+coin        = 'ark' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
-# atr for TS--------------------------------------------------------------------
-# json_atrClose       = fn_atrClose(symbol_phemex)
-# float_atr           = round(json_atrClose['atr'], 6)
+# atr for tp/sl-----------------------------------------------------------------
+json_atrClose       = fn_atrClose(symbol_phemex)
+float_atr           = round(json_atrClose['atr'], 6)
 
 # mark for contractQty and price entry validation-------------------------------
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 mark_spacetime = fn_markPrice(symbol_phemex)
 mark = mark_spacetime['markPrice']
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct)
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|-----
 
 # priceBuy_tp       = 44444
 # priceBuy_limTrig  = 44444 # priceRp
@@ -40,13 +40,13 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct)
 # priceSell_tp      = 44444
 
 # in the order of tv's long/short position tools 
-priceBuy_limTrig  = 1.1016 # priceRp |||||||||||||||
-priceBuy_tp       = 1.1982 #         |||||||||||||||
-priceBuy_sl       = 1.0168 #         |||||||||||||||
+priceBuy_limTrig  = xxxxxxxx #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_tp       = priceBuy_limTrig + 3 * float_atr
+priceBuy_sl       = priceBuy_limTrig - 1 * float_atr
 
-priceSell_limTrig = 1.0163 #         |||||||||||||||
-priceSell_tp      = 0.8988 #         |||||||||||||||
-priceSell_sl      = 1.0672 #         |||||||||||||||
+priceSell_limTrig = xxxxxxxx #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_tp      = priceBuy_limTrig - 3 * float_atr
+priceSell_sl      = priceBuy_limTrig + 1 * float_atr
 
 # price entry validation--------------------------------------------------------
 if not (priceBuy_tp       > 
