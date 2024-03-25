@@ -12,12 +12,12 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'sieben' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}}|}|}|}}|}|}|}|}|}|}|-----
+thisSubAcct = 'eins' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin        = 'ark' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'btc' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|}|}|$}-----
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -29,7 +29,7 @@ float_atr           = round(json_atrClose['atr'], 6)
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 mark_spacetime = fn_markPrice(symbol_phemex)
 mark = mark_spacetime['markPrice']
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|-----
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
 
 # priceBuy_tp       = 44444
 # priceBuy_limTrig  = 44444 # priceRp
@@ -40,11 +40,11 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |
 # priceSell_tp      = 44444
 
 # in the order of tv's long/short position tools 
-priceBuy_limTrig  = xxxxxxxx #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_limTrig  = 67126.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceBuy_tp       = priceBuy_limTrig + 3 * float_atr
 priceBuy_sl       = priceBuy_limTrig - 1 * float_atr
 
-priceSell_limTrig = xxxxxxxx #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_limTrig = 67016.1 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceSell_tp      = priceBuy_limTrig - 3 * float_atr
 priceSell_sl      = priceBuy_limTrig + 1 * float_atr
 
@@ -109,7 +109,7 @@ params = {
 }
 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
-# def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
+print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
 written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
