@@ -102,7 +102,7 @@ thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price,
 type            = "Stop" 
 side            = "Sell"
 amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
-price           = 0 # None if market, see stopPxEp below
+price           = None # if market, see stopPxEp below
 
 # params
 activationPrice = priceBuy_limTrig - float_atr # base when no trigger, otherwise: the trigger
