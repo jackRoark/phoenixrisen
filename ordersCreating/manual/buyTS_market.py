@@ -65,7 +65,7 @@ side            = "Sell"
 amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
 price           = None # None if market, see stopPxEp below
 
-# params
+# params (*Rp for hedge)
 activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger
 trailValue      = -float_atr        # offset (if position long: negative)
 
