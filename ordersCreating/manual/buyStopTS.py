@@ -86,17 +86,17 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 #endregion
 
 # 3.) the long------------------------------------------------------------------
-type   = "Stop"
-side   =  "Buy"
-amount = int_amountContracts
-price  = priceBuy_limTrig
-params = {
-    'posSide': 'Long',
-    # 'takeProfit': {'triggerPrice': priceBuy_tp},
-    'stopPrice': priceBuy_limTrig,    
-    # 'stopLoss': {'triggerPrice': priceBuy_sl}
-}
-thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+# type   = "Stop"
+# side   =  "Buy"
+# amount = int_amountContracts
+# price  = priceBuy_limTrig
+# params = {
+#     'posSide': 'Long',
+#     # 'takeProfit': {'triggerPrice': priceBuy_tp},
+#     'stopPrice': priceBuy_limTrig,    
+#     # 'stopLoss': {'triggerPrice': priceBuy_sl}
+# }
+# thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
 # 3.5) the long trailing stop --------------------------------------------------
 type            = "Stop" 
@@ -111,13 +111,13 @@ trailValue      = -float_atr        # offset (if position long: negative)
 params = {
     'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
-    "stopPxRp": activationPrice,
+    "stopPxRp": 66500,
     'closeOnTrigger': True,  
-    "pegPriceType": "TrailingTakeProfitPeg", #TrailingStopPeg or TrailingTakeProfitPeg
+    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg or TrailingTakeProfitPeg
     "pegOffsetValueRp": trailValue,
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
-thisBuyTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+thisBuyTrailResponse = exchange.createOrder('BTCUSDT', type, side, amount, price, params)
 
 # # 4.) the short-----------------------------------------------------------------
 # type   = "Stop"
