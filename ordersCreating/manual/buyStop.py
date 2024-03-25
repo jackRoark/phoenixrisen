@@ -17,7 +17,8 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin        = 'btc' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|}|}|$}-----
+coin        = 'btc' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -29,7 +30,7 @@ float_atr           = round(json_atrClose['atr'], 6)
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 mark_spacetime = fn_markPrice(symbol_phemex)
 mark = mark_spacetime['markPrice']
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
 
 # priceBuy_tp       = 44444
 # priceBuy_limTrig  = 44444 # priceRp
@@ -40,11 +41,12 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # |
 # priceSell_tp      = 44444
 
 # in the order of tv's long/short position tools 
-priceBuy_limTrig  = 67126.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#endregion
+priceBuy_limTrig  = 66985.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceBuy_tp       = priceBuy_limTrig + 3 * float_atr
 priceBuy_sl       = priceBuy_limTrig - 1 * float_atr
 
-priceSell_limTrig = 67016.1 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_limTrig = 66771.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceSell_tp      = priceBuy_limTrig - 3 * float_atr
 priceSell_sl      = priceBuy_limTrig + 1 * float_atr
 
@@ -65,8 +67,6 @@ if not (priceBuy_tp       >
         ):
     print('check prices')
     quit()
-
-# quit()
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
@@ -109,8 +109,9 @@ params = {
 }
 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
-print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
 written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
+
+print(f'float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
