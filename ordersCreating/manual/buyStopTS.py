@@ -4,6 +4,7 @@
 # so I shortened it
 ################################################  
 ############  both breakouts mit TS only
+############  this became a TS maker
 ################################################  
 from pathlib import Path
 import sys
@@ -12,26 +13,29 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'eins' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'zwei' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin        = 'btc' #                 |||||||||||||||
+coin        = 'tlm' #                 |||||||||||||||
+#region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
 # atr for TS--------------------------------------------------------------------
 json_atrClose = fn_atrClose(symbol_phemex)
 float_atr     = round(json_atrClose['atr'], 6)
-print("time____afterAtr", datetime.datetime.utcnow())
+# float_atr     = fn_decimalize(round(json_atrClose['atr'], 3), 3)
+print(f'time____afterAtr {datetime.datetime.utcnow()} [{float_atr}]')
 
 # mark for contractQty and price entry validation-------------------------------
 mark_spacetime      = fn_markPrice(symbol_phemex)
 mark                = mark_spacetime['markPrice']
-print("time___afterMark", datetime.datetime.utcnow())
+print(f'time___afterMark {datetime.datetime.utcnow()} [{mark}]')
 int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-print("time_afterCntrct", datetime.datetime.utcnow())
+print(f'time_afterCntrct {datetime.datetime.utcnow()} [{int_amountContracts}]')
+
 
 # priceBuy_tp       = 44444
 # priceBuy_limTrig  = 44444 # priceRp
@@ -98,6 +102,7 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 # }
 # thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
+#endregion
 # 3.5) the long trailing stop --------------------------------------------------
 type            = "Stop" 
 side            = "Sell"
@@ -105,19 +110,20 @@ amount          = 0 # had as amountContracts which didn't anchor the ts to the o
 price           = None # if market, see stopPxEp below
 
 # params
-activationPrice = priceBuy_limTrig - float_atr # base when no trigger, otherwise: the trigger
+activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger
 trailValue      = -float_atr        # offset (if position long: negative)
+print(f'time______params {datetime.datetime.utcnow()} [{activationPrice}/{float_atr}]')
 
 params = {
     'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
-    "stopPxRp": 66500,
+    "stopPxRp": activationPrice,
     'closeOnTrigger': True,  
     "pegPriceType": "TrailingStopPeg", #TrailingStopPeg or TrailingTakeProfitPeg
     "pegOffsetValueRp": trailValue,
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
-thisBuyTrailResponse = exchange.createOrder('BTCUSDT', type, side, amount, price, params)
+thisBuyTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
 # # 4.) the short-----------------------------------------------------------------
 # type   = "Stop"
@@ -134,8 +140,8 @@ thisBuyTrailResponse = exchange.createOrder('BTCUSDT', type, side, amount, price
 
 print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
 
-written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-print('success!, ctrl-click: ', written)
+# written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+# print('success!, ctrl-click: ', written)
 written = fn_jsonResultsToFile('thisBuyTrailResponse', thisBuyTrailResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 # written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)

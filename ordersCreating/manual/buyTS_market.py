@@ -12,12 +12,12 @@ import datetime
 timeStart = datetime.datetime.utcnow()
 print("time_______Start", timeStart)
 
-thisSubAcct = 'eins' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'zwei' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin = 'btc' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'stpt' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -30,7 +30,7 @@ print("time____afterAtr", datetime.datetime.utcnow())
 mark_spacetime      = fn_markPrice(symbol_phemex)
 mark                = mark_spacetime['markPrice']
 print("time___afterMark", datetime.datetime.utcnow())
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.05, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 print("time_afterCntrct", datetime.datetime.utcnow())
 
 #region: hedge & lev

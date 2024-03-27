@@ -1,3 +1,4 @@
+#region: foo
 # works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
 
 # was going to call this orderCreate_manual_LOCAL.py but am going to have several
@@ -12,10 +13,11 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'eins' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
+thisSubAcct = 'zwei' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
+#endregion
 # quick entry-------------------------------------------------------------------
 coin        = 'btc' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
@@ -42,13 +44,14 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |
 
 # in the order of tv's long/short position tools 
 #endregion
-priceBuy_limTrig  = 66985.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_limTrig  = 69400 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceBuy_tp       = priceBuy_limTrig + 3 * float_atr
 priceBuy_sl       = priceBuy_limTrig - 1 * float_atr
 
-priceSell_limTrig = 66771.5 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceSell_tp      = priceBuy_limTrig - 3 * float_atr
-priceSell_sl      = priceBuy_limTrig + 1 * float_atr
+priceSell_limTrig = 68880 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_tp      = priceSell_limTrig - 3 * float_atr
+priceSell_sl      = priceSell_limTrig + 1 * float_atr
+#region: foo
 
 # price entry validation--------------------------------------------------------
 if not (priceBuy_tp       > 
@@ -114,4 +117,5 @@ print('success!, ctrl-click: ', written)
 written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 
-print(f'float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
+print(f'{symbol_phemex}; float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
+#endregion
