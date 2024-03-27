@@ -119,7 +119,8 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # convert to/from epoch/iso-----(from time.py)----------------------------------
 # spacetime can be iso like this: "2024-01-14 00:00:00", "2024-01-14" or epoch
 # like this: 1705074013260 [13], 1704284194646048267 [19]
-# force it to stay in UTC with ', tz=timezone.utc'
+# force it to stay in UTC with ', tz=timezone.utc' 
+# epoch returns milli
 def fn_epochIso(spacetime):
     # convert to str for len tests
     str_spacetime = str(spacetime)
@@ -132,7 +133,7 @@ def fn_epochIso(spacetime):
         else:
             return 'error in iso'
         # return int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
-        return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp())
+        return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp() * 1e3)
     # epoch10 to iso
     elif len(str_spacetime) == 10:
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e0, tz=timezone.utc)
@@ -149,8 +150,9 @@ def fn_epochIso(spacetime):
 # print(fn_epochIso(1705525528289))
 # print(fn_epochIso(1706957114))
 # print(fn_epochIso('2024-01-10 23:59:15'))
-# print(fn_epochIso('2024-01-10'))
+# print(type(fn_epochIso('2024-03-25')))
 # print(fn_epochIso('2024-01-0'))
+print(fn_epochIso('2024-03-25'))
 
 # print('supposed to be 10:45a')
 # print(fn_epochIso(1706957114309767723))

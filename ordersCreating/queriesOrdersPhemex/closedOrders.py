@@ -18,11 +18,16 @@ thisSubAcct = 'zwei'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-
-coin          = 'btc'
+coin          = 'mav'
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+params_fetchedClosedOrders = {'symbol': symbol_phemex, 'currency': 'USDT', 
+                            'ordStatus': '', # see below for number  
+                            'ordType'  : '', # see below for number
+                            'start': fn_epochIso('2024-03-25 12:55:56'), # 'end': '', 
+                            'offset': 0, 'limit': 200, 'withCount':''
+                              } # currency*, start*, end*, offset*, limit*
 
-json_orderHistory = exchange.fetchClosedOrders(symbol_phemex)
+json_orderHistory = exchange.fetchClosedOrders(symbol_phemex, params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1
 list_orderHistoryVars = []
@@ -31,27 +36,52 @@ for order in json_orderHistory:
     Time          = fn_epochIso(order['info'].get('createdAt'))
     Size          = order['info'].get("orderQtyRq")
     
-    side     = order['info'].get("side")
+    side          = order['info'].get("side")
     posSide       = order['info'].get("posSide")
 
     Order_Price   = order['info'].get("priceRp")
     Value         = order['info'].get('orderValueRv')
     Trigger_Price = order['info'].get('stopPxRp')
 
-    ordType          = order['info'].get('ordType')
+    ordType       = order['info'].get('ordType')
     Type          = order['info'].get('ordType')
-    ordStatus        = order['info'].get('ordStatus')
-    execStatus        = order['info'].get('execStatus')
+    ordStatus     = order['info'].get('ordStatus')
+    execStatus    = order['info'].get('execStatus')
     ID            = order['info'].get('orderId')
 
-    side = 'Buy the' if side == '1' else 'Sell the' if side == '2' else 'error_side'
+    side = ('Buy the'  if side == '1' else 
+            'Sell the' if side == '2' else 
+            'error_side')    
+    posSide = ('Long (merged)'    if posSide == '1' else 
+               'Short (merged)'   if posSide == '2' else 
+               'Merged (onewway)' if posSide == '3' else 
+               'error_posSide')
+    rdType = ('Market'          if ordType =='1' else
+              'Limit'           if ordType =='2' else
+              'Stop'            if ordType =='3' else
+              'StopLimit'       if ordType =='4' else
+              'MarketIfTouched' if ordType =='5' else
+              'LimitIfTouched'  if ordType =='6' else
+              'error_ordType')
     
-    posSide = 'Long (merged)' if posSide == '1' else 'Short (merged)' if posSide == '2' else 'Merged (onewway)' if posSide == '3' else 'error_posSide'
-    ordType = 'Market' if ordType =='1' else 'Limit' if ordType =='2' else 'Stop' if ordType =='3' else 'StopLimit' if ordType =='4' else 'MarketIfTouched' if ordType =='5' else 'LimitIfTouched' if ordType =='6' else 'error_ordType'
+    execStatus = ('Aborted'        if execStatus == '2' else
+                  'MakerFill'      if execStatus == '6' else
+                  'TakerFill'      if execStatus == '7' else
+                  'Expired'        if execStatus == '8' else
+                  'Canceled'       if execStatus == '11' else
+                  'CreateRejected' if execStatus == '19' else
+                  'error_execStatus::' + execStatus) 
     
-    execStatus = 'Aborted' if execStatus == '2' else 'MakerFill' if execStatus == '6' else 'TakerFill' if execStatus == '7' else 'Expired' if execStatus == '8' else 'Canceled' if execStatus == '11' else 'CreateRejected' if execStatus == '19' else 'error_execStatus::' + execStatus 
-    
-    ordStatus = 'Created' if ordStatus == '0' else 'Untriggered' if ordStatus == '1' else 'Deactivated' if ordStatus == '2' else 'Triggered' if ordStatus == '3' else 'Rejected' if ordStatus == '4' else 'New' if ordStatus == '5' else 'PartiallyFilled' if ordStatus == '6' else 'Filled' if ordStatus == '7' else 'Canceled' if ordStatus == '8' else 'error_orderStatus' 
+    ordStatus = ('Created'         if ordStatus == '0' else
+                 'Untriggered'     if ordStatus == '1' else
+                 'Deactivated'     if ordStatus == '2' else
+                 'Triggered'       if ordStatus == '3' else
+                 'Rejected'        if ordStatus == '4' else
+                 'New'             if ordStatus == '5' else
+                 'PartiallyFilled' if ordStatus == '6' else
+                 'Filled'          if ordStatus == '7' else
+                 'Canceled'        if ordStatus == '8' else
+                 'error_orderStatus') 
     
     list_orderHistoryVars.append(
         {
@@ -74,5 +104,9 @@ for order in json_orderHistory:
             'ID'            : ID            
         }
     )
-df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[False])
-print(df_orderHistory)
+if len(list_orderHistoryVars) > 0:
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[False])
+    print(df_orderHistory)
+else:
+    print('zero')
+fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
