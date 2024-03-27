@@ -60,7 +60,7 @@ def fn_decimalize(string, decimalPlaces, descale=False):
                 rounded  = round(floated, decimalPlaces)
             
             zeros = f'.{decimalPlaces}f'                        
-            decimalized = f'{rounded:,{zeros}}'            
+            decimalized = float(f'{rounded:,{zeros}}')            
 
             return decimalized
 
@@ -68,6 +68,8 @@ def fn_decimalize(string, decimalPlaces, descale=False):
             return "nope"
     else:
         return "none"
+# print('decimalize:::', fn_decimalize('0.037378000', 3, descale=False))
+# print('decimalize:::', type((fn_decimalize('0.037378000', 3, descale=False))))
 
 # see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
 # used in signals_aa.py
