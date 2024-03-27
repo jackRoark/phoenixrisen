@@ -6,42 +6,73 @@
 # https://github.com/phemex/phemex-api-docs/blob/master/Public-Contract-API-en.md#queryorder
 # from positions.py
 #region: import,exchange
-import ccxt
+from pathlib import Path
 import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-import config
-import json
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
+from myFunctions import * 
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+import pandas as pd
 
-exchange = ccxt.phemex({
-    'apiKey': config.API_KEY__PHEMEX,
-    'secret': config.SECRET_KEY__PHEMEX,
-    'options': {
-        'defaultType': 'swap'
-    }
-})
+thisSubAcct = 'zwei' 
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-symbol = 'SUSHI/USD:USD'
 
-positions_list = exchange.fetchClosedOrders(symbol)
-print(len(positions_list))
+coin          = 'btc'
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+
+json_orderHistory = exchange.fetchClosedOrders(symbol_phemex)
+print('len:::', len(json_orderHistory))
 counter = 1
-for position in positions_list:
-    # print just some...
-    print(
-          f'{counter}                                                 \n'
-          f'orderType  : {position["info"].get("orderType")}          \n' 
-          f'ordStatus  : {position["info"].get("ordStatus")}          \n' 
-          f'orderID  : {position["info"].get("orderID")}          \n' 
-        #   f'status/type ccxt : {position.get("status")}/{position.get("type")} \n' 
-          f'closedPnlEv/10000: {int(position["info"].get("closedPnlEv"))/10000}        \n' 
-        #   f'priceEp    : {int(position["info"].get("priceEp"))/10000}        \n' 
-          f'cumValueEv/10000: {int(position["info"].get("cumValueEv"))/10000}        \n' 
-        #   f'side       : {position["info"].get("side")}        \n' 
-          )  
-    # ...or print the whole json          
-    json_string = json.dumps(position, indent = 4, sort_keys=True) 
-    print(json_string)
-    counter += 1
+list_orderHistoryVars = []
+for order in json_orderHistory:
+    symbol        = order['info'].get("symbol")
+    Time          = fn_epochIso(order['info'].get('createdAt'))
+    Size          = order['info'].get("orderQtyRq")
+    
+    side     = order['info'].get("side")
+    posSide       = order['info'].get("posSide")
 
+    Order_Price   = order['info'].get("priceRp")
+    Value         = order['info'].get('orderValueRv')
+    Trigger_Price = order['info'].get('stopPxRp')
+
+    ordType          = order['info'].get('ordType')
+    Type          = order['info'].get('ordType')
+    ordStatus        = order['info'].get('ordStatus')
+    execStatus        = order['info'].get('execStatus')
+    ID            = order['info'].get('orderId')
+
+    side = 'Buy the' if side == '1' else 'Sell the' if side == '2' else 'error_side'
+    
+    posSide = 'Long (merged)' if posSide == '1' else 'Short (merged)' if posSide == '2' else 'Merged (onewway)' if posSide == '3' else 'error_posSide'
+    ordType = 'Market' if ordType =='1' else 'Limit' if ordType =='2' else 'Stop' if ordType =='3' else 'StopLimit' if ordType =='4' else 'MarketIfTouched' if ordType =='5' else 'LimitIfTouched' if ordType =='6' else 'error_ordType'
+    
+    execStatus = 'Aborted' if execStatus == '2' else 'MakerFill' if execStatus == '6' else 'TakerFill' if execStatus == '7' else 'Expired' if execStatus == '8' else 'Canceled' if execStatus == '11' else 'CreateRejected' if execStatus == '19' else 'error_execStatus::' + execStatus 
+    
+    ordStatus = 'Created' if ordStatus == '0' else 'Untriggered' if ordStatus == '1' else 'Deactivated' if ordStatus == '2' else 'Triggered' if ordStatus == '3' else 'Rejected' if ordStatus == '4' else 'New' if ordStatus == '5' else 'PartiallyFilled' if ordStatus == '6' else 'Filled' if ordStatus == '7' else 'Canceled' if ordStatus == '8' else 'error_orderStatus' 
+    
+    list_orderHistoryVars.append(
+        {
+            'symbol'        : symbol        ,
+            'Time'          : Time          ,
+            'Size'          : Size          ,
+
+            'side'          : side     ,
+            'posSide'       : posSide       ,
+
+            'Order_Price'   : Order_Price   ,
+            'Value'         : Value         ,
+            'Trigger_Price' : Trigger_Price ,
+
+            'Type'          : ordType       ,
+
+            'Status'     : ordStatus     ,
+            'execStatus '   : execStatus    ,
+
+            'ID'            : ID            
+        }
+    )
+df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[False])
+print(df_orderHistory)
