@@ -18,16 +18,17 @@ thisSubAcct = 'zwei'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-coin          = 'mav'
+coin          = 'TRU'
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-params_fetchedClosedOrders = {'symbol': symbol_phemex, 'currency': 'USDT', 
+symbol_phemex = None
+params_fetchedClosedOrders = {'currency': 'USDT', 
                             'ordStatus': '', # see below for number  
                             'ordType'  : '', # see below for number
-                            'start': fn_epochIso('2024-03-25 12:55:56'), # 'end': '', 
+                            'start': fn_epochIso('2024-03-24 12:55:56'), # 'end': '', 
                             'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
-json_orderHistory = exchange.fetchClosedOrders(symbol_phemex, params=params_fetchedClosedOrders)
+json_orderHistory = exchange.fetchClosedOrders(params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1
 list_orderHistoryVars = []
@@ -105,7 +106,7 @@ for order in json_orderHistory:
         }
     )
 if len(list_orderHistoryVars) > 0:
-    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[False])
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
     print(df_orderHistory)
 else:
     print('zero')
