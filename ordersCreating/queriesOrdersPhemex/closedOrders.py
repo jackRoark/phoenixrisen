@@ -18,29 +18,35 @@ thisSubAcct = 'zwei'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-coin          = 'TRU'
+coin          = 'dent'
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-symbol_phemex = None
-params_fetchedClosedOrders = {'currency': 'USDT', 
-                            'ordStatus': '', # see below for number  
-                            'ordType'  : '', # see below for number
-                            'start': fn_epochIso('2024-03-24 12:55:56'), # 'end': '', 
-                            'offset': 0, 'limit': 200, 'withCount':''
+params_fetchedClosedOrders = {
+                            #   'symbol': symbol_phemex, # comment out for all
+                              'currency': 'USDT', 
+                              'ordStatus': '', # see below for number  
+                              'ordType'  : '', # see below for number
+                              'start': fn_epochIso('2024-03-25 10:00:00'), 
+                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
 
-json_orderHistory = exchange.fetchClosedOrders(params=params_fetchedClosedOrders)
+json_orderHistory = exchange.fetchClosedOrders(
+                                                # symbol_phemex, 
+                                                params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1
 list_orderHistoryVars = []
 for order in json_orderHistory:
     symbol        = order['info'].get("symbol")
     Time          = fn_epochIso(order['info'].get('createdAt'))
+    updatedAt     = fn_epochIso(order['info'].get('updatedAt'))
     Size          = order['info'].get("orderQtyRq")
     
     side          = order['info'].get("side")
     posSide       = order['info'].get("posSide")
 
     Order_Price   = order['info'].get("priceRp")
+    execPriceRp   = order['info'].get("execPriceRp")
     Value         = order['info'].get('orderValueRv')
     Trigger_Price = order['info'].get('stopPxRp')
 
@@ -57,7 +63,7 @@ for order in json_orderHistory:
                'Short (merged)'   if posSide == '2' else 
                'Merged (onewway)' if posSide == '3' else 
                'error_posSide')
-    rdType = ('Market'          if ordType =='1' else
+    ordType = ('Market'          if ordType =='1' else
               'Limit'           if ordType =='2' else
               'Stop'            if ordType =='3' else
               'StopLimit'       if ordType =='4' else
@@ -88,18 +94,20 @@ for order in json_orderHistory:
         {
             'symbol'        : symbol        ,
             'Time'          : Time          ,
+            'updatedAt'     : updatedAt     ,
             'Size'          : Size          ,
 
-            'side'          : side     ,
+            'side'          : side          ,
             'posSide'       : posSide       ,
 
             'Order_Price'   : Order_Price   ,
+            'execPriceRp'   : execPriceRp   ,
             'Value'         : Value         ,
             'Trigger_Price' : Trigger_Price ,
 
             'Type'          : ordType       ,
 
-            'Status'     : ordStatus     ,
+            'Status'        : ordStatus     ,
             'execStatus '   : execStatus    ,
 
             'ID'            : ID            
@@ -107,7 +115,9 @@ for order in json_orderHistory:
     )
 if len(list_orderHistoryVars) > 0:
     df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
-    print(df_orderHistory)
+    print(df_orderHistory.head(10))
+    print(df_orderHistory.tail(10))
+    df_orderHistory.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orderHistory240325.csv')
 else:
     print('zero')
 fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)

@@ -144,7 +144,7 @@ def fn_epochIso(spacetime):
     elif len(str_spacetime) == 19:
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e9, tz=timezone.utc)
     else:
-        return 'errorrrr in epoch'
+        return f'errorrrr in epoch::{spacetime}::::'
      
 # print(fn_epochIso(1705288861523793481))
 # print(fn_epochIso(1705525528289))
@@ -152,7 +152,7 @@ def fn_epochIso(spacetime):
 # print(fn_epochIso('2024-01-10 23:59:15'))
 # print(type(fn_epochIso('2024-03-25')))
 # print(fn_epochIso('2024-01-0'))
-print(fn_epochIso('2024-03-25'))
+# print(fn_epochIso('2024-03-25'))
 
 # print('supposed to be 10:45a')
 # print(fn_epochIso(1706957114309767723))

@@ -1,11 +1,9 @@
 # see also: 
 # ordersCreating\queriesOrdersPhemex\openOrdersPositions.py
-
+# "phemex api/ccxt api/under chart/contract history":
+# https://docs.google.com/spreadsheets/d/1H30QKdCQ4lUnEnyuArTIC0TQyz92-yyKNV1yiGmRr_s/edit#gid=0
 from pathlib import Path
 import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-# sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_mothersDay'))
-# import config
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs')) # fn_getExchangeForThisSubAcct in fns_ccxt
@@ -29,31 +27,19 @@ params_fetchedPositions_one    = {'symbol': thisSymbol, 'settle':   'USDT'} # sy
 
 # list_fetchedOpenOrders   = exchange.fetchOpenOrders(  symbol=thisSymbol, params=params_fetchedOpenOrders    ) 
 # list_fetchedClosedOrders = exchange.fetchClosedOrders(symbol=thisSymbol, params=params_fetchedClosedOrders    )
-list_fetchedClosedOrders = exchange.fetchClosedOrders(                   params=params_fetchedClosedOrders_all) # omit symbol from BOTH
+# list_fetchedClosedOrders = exchange.fetchClosedOrders(                   params=params_fetchedClosedOrders_all) # omit symbol from BOTH
 # list_fetchedMyTrades     = exchange.fetchMyTrades(    symbol=thisSymbol, params=params_fetchedMyTrades        )
-# list_fetchedMyTrades     = exchange.fetchMyTrades(    symbol=thisSymbol, params=params_fetchedMyTrades        )
+list_fetchedMyTrades     = exchange.fetchMyTrades(     params=params_fetchedMyTrades_all        )
 # list_fetchedPositions    = exchange.fetchPositions(                      params=params_fetchedPositions       ) 
 # list_fetchedPositions    = exchange.fetchPositions(                        params=params_fetchedPositions_one   ) # symbol has t o be in params instead, for this function only
 # list_fetchTicker    = exchange.fetchTicker( symbol=thisSymbol)
 
 # fn_jsonResultsToFile('fetchOpenOrders',   list_fetchedOpenOrders  , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
-fn_jsonResultsToFile('fetchClosedOrders', list_fetchedClosedOrders, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-# fn_jsonResultsToFile('fetchMyTrades',     list_fetchedMyTrades    , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
+# fn_jsonResultsToFile('fetchClosedOrders', list_fetchedClosedOrders, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+fn_jsonResultsToFile('fetchMyTrades',     list_fetchedMyTrades    , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 # fn_jsonResultsToFile('fetchPositions',    list_fetchedPositions   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 # fn_jsonResultsToFile('fetchTicker',    list_fetchTicker   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
-
-
-
-
 
 # jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
 # printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
 # print("open this file for json returned: ", printed2)
-
-# phemSymbol = fn_phemexSymbolFromTVsymbol('EGLDUSDT.P')
-# print(phemSymbol)
-
-# params = {'settle': 'USDT'}
-# jsonText = exchange.fetch_positions(params=params)
-# printed3 = fn_jsonResultsToFile("positions", jsonText, sort_keys=False)
-# print("open this file for json returned: ", printed3)
