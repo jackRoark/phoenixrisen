@@ -1,6 +1,9 @@
 # instead of as in closedOrders.py, create df from json, after first creating new
 # json with only 'info' keys
 # from scratch_jsonDataframeApplyFunctionColumn.py
+# I started doing this because I didn't want to deal with the download limit and 
+# waiting of Closed PNL (and I couldn't sort the web version), up I'm just going 
+# to pause here and use the downloaded csv
 #region: foo
 from pathlib import Path
 import sys
