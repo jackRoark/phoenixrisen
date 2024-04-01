@@ -31,11 +31,12 @@ for i in range(0, len(df_closedPNL)):
     dateExited  = df_closedPNL.iloc[i]['Close Time (UTC)']
     priceUpper  = df_closedPNL.iloc[i]['Open Price' ]
     priceLower  = df_closedPNL.iloc[i]['Close Price']
-    outcomeWon  = df_closedPNL.iloc[i]['ROI'][0] == '-' !=  0
-    outcomeLost = df_closedPNL.iloc[i]['ROI'][0] == '-' == 0
+    outcomeWon  = df_closedPNL.iloc[i]['ROI'][0] != '-'
+    outcomeLost = df_closedPNL.iloc[i]['ROI'][0] == '-'
     sideLong    = df_closedPNL.iloc[i]['Total Size'] > 0
     sideShort   = df_closedPNL.iloc[i]['Total Size'] < 0
     coin        = df_closedPNL.iloc[i]['Symbol'].replace('USDT USDT-Margin', '')
+    print('coin::', coin, 'outcomeWon::', outcomeWon, 'roi::', df_closedPNL.iloc[i]['ROI'][0])
 
     bLeft        = dateEntered
     bTop         = priceUpper
@@ -70,9 +71,12 @@ for i in range(0, len(df_closedPNL)):
         a = "WTF"   
     print(
         f'box_{coin}_{fn_nameFromDate(str(fn_epochIso(dateEntered)))} = '
-        f'box.new({bLeft},{bTop},{bRight},{bBottom},'
+        f'box.new('
+        f'{bLeft},{bTop},{bRight},{bBottom},'
         f'border_color={bBorderColor},border_width=1,'
-        f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na))'
+        f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),' 
+        f'text="{coin}"'
+        f')'
         , 
         file=open(thisFileName_box_as, 'a')
          )
