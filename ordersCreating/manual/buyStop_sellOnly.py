@@ -19,7 +19,7 @@ messages = 'prefix'
 #endregion  
 
 # quick entry-------------------------------------------------------------------
-coin        = 'celr' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'bel' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
@@ -45,9 +45,9 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |
 # in the order of tv's long/short position tools 
 #endregion
 
-priceSell_limTrig = 0.03192 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_limTrig = 1.4641 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceSell_tp      = priceSell_limTrig - 3 * float_atr
-priceSell_sl      = priceSell_limTrig + 1 * float_atr
+priceSell_sl      = priceSell_limTrig + 3 * float_atr
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------

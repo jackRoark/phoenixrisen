@@ -1,0 +1,80 @@
+#region: foo
+# works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
+from myFunctions import * 
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+
+thisSubAcct = 'sieben' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+messages = 'prefix'   
+
+#endregion
+# quick entry-------------------------------------------------------------------
+coin        = 'ens' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#region: foo
+
+symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
+
+# atr for tp/sl-----------------------------------------------------------------
+json_atrClose       = fn_atrClose(symbol_phemex)
+float_atr           = round(json_atrClose['atr'], 6)
+
+# mark for contractQty and price entry validation-------------------------------
+# def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
+mark_spacetime = fn_markPrice(symbol_phemex)
+mark = mark_spacetime['markPrice']
+int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
+
+#endregion
+priceBuy_limTrig  = 13.883 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_tp       = 14.297 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_sl       = 13.595 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+ #region: foo
+
+# price entry validation--------------------------------------------------------
+if not (priceBuy_tp       > 
+        priceBuy_limTrig  > 
+        priceBuy_sl       
+        ) and (
+        priceBuy_limTrig  > 
+        mark 
+        ) :
+    print('check prices')
+    quit()
+
+#region: hedge & lev
+# 1.) oneway/hedged-------------------------------------------------------------
+this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+# print(messages)
+
+# 2.) leverage (cross and max leverage)-----------------------------------------
+# params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
+params = {'hedged': True}
+setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+# print(messages)
+#endregion
+
+# 3.) the long------------------------------------------------------------------
+type   = "Stop"
+side   =  "Buy"
+amount = int_amountContracts
+price  = priceBuy_limTrig
+params = {
+    'posSide': 'Long',
+    'takeProfit': {'triggerPrice': priceBuy_tp},
+    'stopPrice': priceBuy_limTrig,    
+    'stopLoss': {'triggerPrice': priceBuy_sl}
+}
+thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+
+written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print('success!, ctrl-click: ', written)
+
+print(f'{symbol_phemex}; float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
+#endregion

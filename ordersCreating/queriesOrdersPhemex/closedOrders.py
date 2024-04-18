@@ -13,25 +13,47 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
+pd.set_option('display.max_rows', 1001)
+pd.set_option('display.max_columns', 1002)
+pd.set_option('display.width', 1003)
+pd.set_option('display.max_colwidth', 150)
+import json
 
-thisSubAcct = 'zwei' 
+thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-coin          = 'dent'
+coin          = 'doge' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+
+
+# omit symbol param for all coins
+allOrOne = f"'symbol': {symbol_phemex},"
+allOrOne2 = f'{symbol_phemex},'
+if coin == 'all':
+    allOrOne = ''
+    allOrOne2 = ''
+
 params_fetchedClosedOrders = {
-                            #   'symbol': symbol_phemex, # comment out for all
+                              'symbol': symbol_phemex, # comment out for all 1of2
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-03-25 10:00:00'), 
+                              'start': fn_epochIso('2024-04-15 00:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
-
+test_ = f"{{'symbol': '{symbol_phemex}',}}"
+# test2 = json.loads(test_)
+print('type::', type(test_))
+# print('type::', type(test2))
+import ast
+test3 = ast.literal_eval(test_)
+print(type(test3))
+quit()
 json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex, 
+                                                symbol_phemex,  # comment out for all 2of2
                                                 params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1
@@ -113,11 +135,21 @@ for order in json_orderHistory:
             'ID'            : ID            
         }
     )
-if len(list_orderHistoryVars) > 0:
-    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
-    print(df_orderHistory.head(10))
-    print(df_orderHistory.tail(10))
-    df_orderHistory.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orderHistory240325.csv')
-else:
-    print('zero')
-fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+#endregion
+## if len(list_orderHistoryVars) > 10:
+##     df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
+##     print(df_orderHistory.head(5))
+##     print(df_orderHistory.tail(5))
+##     df_orderHistory.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orderHistory240401.csv')
+## elif len(list_orderHistoryVars) > 0:
+##     df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
+##     print(df_orderHistory)
+##     df_orderHistory.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orderHistory240401.csv')
+## else:
+##     print('zero')
+## fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+
+
+
+df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
+print(df_orderHistory)

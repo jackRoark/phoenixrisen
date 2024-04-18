@@ -44,13 +44,13 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |
 
 # in the order of tv's long/short position tools 
 #endregion
-priceBuy_limTrig  = 69400 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceBuy_limTrig  = 67999.3 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceBuy_tp       = priceBuy_limTrig + 3 * float_atr
-priceBuy_sl       = priceBuy_limTrig - 1 * float_atr
+priceBuy_sl       = priceBuy_limTrig - 3 * float_atr
 
-priceSell_limTrig = 68880 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_limTrig = 64329.2 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceSell_tp      = priceSell_limTrig - 3 * float_atr
-priceSell_sl      = priceSell_limTrig + 1 * float_atr
+priceSell_sl      = priceSell_limTrig + 3 * float_atr
 #region: foo
 
 # price entry validation--------------------------------------------------------

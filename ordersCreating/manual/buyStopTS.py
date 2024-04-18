@@ -1,10 +1,11 @@
+#region: foo
 # works on venv_closedPNL or C:/Users/newye/AppData/Local/Programs/Python/Python39/python.exe
 
 # was going to call this orderCreate_manual_LOCAL.py but am going to have several
 # so I shortened it
 ################################################  
 ############  both breakouts mit TS only
-############  this became a TS maker
+############  this became a TS maker (market?)
 ################################################  
 from pathlib import Path
 import sys
@@ -16,6 +17,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 thisSubAcct = 'zwei' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
+#endregion
 
 # quick entry-------------------------------------------------------------------
 coin        = 'tlm' #                 |||||||||||||||
@@ -45,6 +47,7 @@ print(f'time_afterCntrct {datetime.datetime.utcnow()} [{int_amountContracts}]')
 # priceSell_limTrig = 44444
 # priceSell_tp      = 44444
 
+#endregion
 # in the order of tv's long/short position tools 
 priceBuy_limTrig  = 68000.0 # priceRp |||||||||||||||
 priceBuy_tp       = 'noNoNo' 

@@ -14,18 +14,18 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
 import json
 
-thisSubAcct = 'zwei' 
+thisSubAcct = 'sieben' 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-coin          = 'dent'
+coin          = 'doge'
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2)
+                              # 'symbol': symbol_phemex, # comment out for all (1of2)
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-03-25 10:00:00'), 
+                              'start': fn_epochIso('2024-04-12 00:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
@@ -61,4 +61,6 @@ df_trades['posSide'] = df_trades['posSide'].apply(lambda posSide: 'Long (merged)
                                                             'Short (merged)'   if posSide == '2' else 
                                                             'Merged (onewway)' if posSide == '3' else 'error_posSide')
 
+df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
+df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'feeRateRr']]
 print(df_trades)
