@@ -23,7 +23,7 @@ thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
-coin          = 'doge' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'egld' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -40,7 +40,7 @@ params_fetchedClosedOrders = {
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-04-15 00:00:00'), 
+                              'start': fn_epochIso('2024-04-25 00:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
@@ -51,7 +51,7 @@ print('type::', type(test_))
 import ast
 test3 = ast.literal_eval(test_)
 print(type(test3))
-quit()
+# quit()
 json_orderHistory = exchange.fetchClosedOrders(
                                                 symbol_phemex,  # comment out for all 2of2
                                                 params=params_fetchedClosedOrders)

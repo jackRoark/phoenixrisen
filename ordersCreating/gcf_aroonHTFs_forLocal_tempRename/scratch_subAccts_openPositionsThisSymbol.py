@@ -2,18 +2,20 @@
 
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs')) #sql includes
+# sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_aroonHTFs')) #sql includes
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import *
 
-symbol = fn_phemexSymbolFromTVsymbol('gal')
+symbol = fn_phemexSymbolFromTVsymbol('btc')
 
 tuples_tpSlSubaccts =[
-    (10, 1.5, 'eins' ),
-    (10, 2  , 'zwei' ),
-    (10, 3  , 'drei' ),
-    (5 , 1.5, 'fier' ),
-    (5 , 2  , 'five' ),
-    (5 , 3  , 'sechs')
+    # (10, 1.5, 'eins' ),
+    # (10, 2  , 'zwei' ),
+    # (10, 3  , 'drei' ),
+    # (5 , 1.5, 'fier' ),
+    # (5 , 2  , 'five' ),
+    # (5 , 3  , 'sechs'),
+    (5 , 3  , 'sieben')
     ]
 
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

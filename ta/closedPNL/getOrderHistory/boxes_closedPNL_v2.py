@@ -8,13 +8,13 @@ sys.path.append(str(Path(__file__).resolve().parents[3] / 'gcf_aroonHTFs_v2'))
 from fns_ccxt import *
 import pandas as pd
 
-df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2024-04-09.csv')
+df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2024-04-24.csv')
 df_closedPNL['Open Time (UTC)' ] = df_closedPNL['Open Time (UTC)' ].apply(fn_epochIso)
 df_closedPNL['Close Time (UTC)'] = df_closedPNL['Close Time (UTC)'].apply(fn_epochIso)
 
 # filenames and indicator top ==========================================================================================
 # thisCoin                  =  df_trades.iloc[0]['column'].replace('USD', '') see 'coin' below
-thisCoin                  =  'all_240404'
+thisCoin                  =  'all_240424'
 thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + thisCoin + '_closedPNL.pine'
 thisIndicatorTitle_box_as = "box-cPNL-"   + thisCoin
 

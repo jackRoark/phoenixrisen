@@ -14,22 +14,22 @@ SELECT
 ,substring("End" from 0 for position(' ' in "End"))                                       end
 -- FROM "tb_aps_230715_230903_aroon"
 -- FROM "tb_aps_230903_231023_aroon"
--- FROM "tb_aps_230913_231102_aroon"
+FROM "tb_aps_230913_231102_aroon"
 
 -- FROM "tb_aps_230725_230913_aroonHTs"
 -- FROM "tb_aps_231102_231219_aroonHTs_v2" 
-FROM "tb_aps_231202_240121_aroonHTs_v2" 
+-- FROM "tb_aps_231202_240121_aroonHTs_v2" 
 
 -- FROM "tb_aps_230903_231023_aroonHTs"
 -- FROM "tb_aps_231013_231202_aroonHTs"
 
 WHERE 
     1 =1
-    AND "sn_atrMultiplierTP" = 5  
+    -- AND "sn_atrMultiplierTP" = 5  
     -- AND "sn_atrMultiplierSL" >= 2
 -- --     -- "sn_atrMultiplierTP" > "sn_atrMultiplierSL"  AND
     -- AND "Win Rate [%]"     >= 67.0 
-    AND "Total Trades"     >= 20     
+    AND "Total Trades"     >= 5     
     -- AND "Total Return [%]" > 5.00
 -- -- WHERE
     -- AND RIGHT("sn_stratToUse", 4) = 'long' 

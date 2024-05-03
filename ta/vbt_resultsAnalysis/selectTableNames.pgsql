@@ -3,7 +3,7 @@ SELECT table_name
   FROM information_schema.tables
  WHERE table_schema='public'
 --    AND table_type='BASE TABLE'
-and table_name LIKE '%_v2%'
+-- and table_name LIKE '%_v2%'
  AND 
  (
 -- table_name LIKE '%tb_aps_%usdt'
@@ -35,7 +35,7 @@ and table_name LIKE '%_v2%'
 -- SUBSTRING(table_name from 17 for 3) = '804' AND
 -- RIGHT(table_name, 11) = '_usdt_right'
 -- table_name LIKE '%tb_aps_%usdt'
-table_name LIKE '%aroonHTs%'
+table_name LIKE '%close%'
 
 )
  ORDER BY 
