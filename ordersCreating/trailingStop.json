@@ -7,8 +7,8 @@
 "triggerType": "ByLastPrice",
 
 "stopPxEp": 315000, // "if position is long, this value 
-should be less than last-price; if position is short, 
-this value is larger than last-price",
+// should be less than last-price; if position is short, 
+// this value is larger than last-price",
 
 "timeInForce": "ImmediateOrCancel",
 "closeOnTrigger": true, 
@@ -16,9 +16,9 @@ this value is larger than last-price",
 "pegPriceType": "TrailingStopPeg",
 
 "pegOffsetValueEp": -10000000, // retraces by $1000.0 from the 
-optimal price, sign is opposite to position side, 
-i.e. Long Position => negative sign; Shot 
-Position => positive sign
+// optimal price, sign is opposite to position side, 
+// i.e. Long Position => negative sign; Shot 
+// Position => positive sign
 "clOrdID": "cl-order-id"
 }
 
