@@ -25,7 +25,7 @@ params_fetchMyTrades = {
                               # 'symbol': symbol_phemex, # comment out for all (1of2)
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-04-12 00:00:00'), 
+                              'start': fn_epochIso('2024-05-04 00:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
