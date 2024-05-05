@@ -48,7 +48,7 @@ def fn_orderCreate_response(request):
 
     # the gates---------------------------------------------------------------------
     accepting_longs  = True
-    accepting_shorts = False
+    accepting_shorts = True
     if not accepting_longs and tv_side == 'long':
         tv_side = 'no_longs_today'
     elif not accepting_shorts and tv_side == 'short':
