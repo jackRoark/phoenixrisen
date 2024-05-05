@@ -12,7 +12,7 @@ import datetime
 timeStart = datetime.datetime.utcnow()
 print("time_______Start", timeStart)
 
-thisSubAcct = 'zwei' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'sieben' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
