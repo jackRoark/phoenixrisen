@@ -42,7 +42,7 @@ def fn_orderCreate_response(request):
     priceBuy_tp       = bandUpper 
     priceBuy_sl       = bandLower 
     
-    priceSell_limTrig = tv_close * 0.9974 # add 0.26%
+    priceSell_limTrig = tv_close * 0.9974 # subtract 0.26%
     priceSell_tp      = bandLower 
     priceSell_sl      = bandUpper 
 
