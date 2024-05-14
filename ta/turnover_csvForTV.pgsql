@@ -29,10 +29,13 @@ LIMIT 1000
 )
 
 SELECT
-    REPLACE(CONCAT('PHEMEX:', vc_symbol, '.P'), ':u', ':') AS allPhemex_240306
+    --for tradingview watchlist import
+    -- REPLACE(CONCAT('PHEMEX:', vc_symbol, '.P'), ':u', ':') AS allPhemex_240505
+    -- for aroon_5_200_v4.pine
+    REPLACE(CONCAT('f_checkThisCoin("PHEMEX:', vc_symbol, '.P")'), ':u', ':') AS allPhemex_240505
     -- *
 FROM
     cte_top_turnovers
 ;
 
--- SELECT now();
+-- PHEMEX:PAXGUSDT.P was last and I deleted it
