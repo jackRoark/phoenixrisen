@@ -12,15 +12,17 @@ def fn_orderCreate_response(request):
     tv_side          =       jsonFromTV.get("side")  
     tv_timeBarClose  =       jsonFromTV.get("thisTimeBarClose")
     tv_close         = float(jsonFromTV.get("close"))      
-    tv_atr14         = float(jsonFromTV.get("atr")) 
+    tv_high          = float(jsonFromTV.get("high"))      
+    tv_low           = float(jsonFromTV.get("low"))      
+    tv_atr3          = float(jsonFromTV.get("atr")) 
      
     coin = tv_ticker.replace("USDT.P", "")
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
     thisTP = 3 # if tv_side == 'long' else 2 --> no! the tp stays the same, 
     thisSL = 2 # if tv_side == 'long' else 3 --> whether long or short. see fn.
-    bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_atr14, thisTP, thisSL)
-    bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_atr14, thisTP, thisSL)
+    bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
+    bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
     
     tv_strat = 'aroonV3'
     signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
