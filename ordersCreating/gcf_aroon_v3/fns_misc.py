@@ -260,25 +260,25 @@ def fn_nameFromDate(dateString):
 # the TP is the first number, regardless of whether long or short (the strat name format stays the same)
 #     trio_long_ggg_3_7_OCEANUSDT  trio_long_ggg_TP_SL_...
 #     quad_short_rrrr_2_8_AAVEUSDT quad_short_rrrr_TP_SL_...
-
-def fn_bandUpperLower(upperLower, side, close, atr, TP, SL):
+# tp/sl better with high/low instead of close, so added them
+def fn_bandUpperLower(upperLower, side, close, high, low, atr, TP, SL):
     if upperLower == 'upper':
         # on longs, the bandUPPER is the FIRST number, the TP, which is hit when going up
         if side == 'long':
-            bandUpper = close + atr * TP
+            bandUpper = high + atr * TP
         # on shorts, the bandUPPER is the SECOND number, the SL, which is also hit when going up
         elif side == 'short':
-            bandUpper = close + atr * SL
+            bandUpper = high + atr * SL
         else:
             bandUpper = 'bad request for "side"'
         return bandUpper
     elif upperLower == 'lower':
         # on longs, the bandLOWER is the SECOND number, the SL, which is hit when going down
         if side == 'long':
-            bandLower = close - atr * SL
+            bandLower = low - atr * SL
         # on shorts, the bandLOWER is the FIRST number, the TP, which is hit when going DOWN
         elif side == 'short':
-            bandLower = close - atr * TP
+            bandLower = low - atr * TP
         else:
             bandLower = 'bad request for "side"'
         return bandLower
