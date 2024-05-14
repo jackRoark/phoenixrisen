@@ -1,10 +1,10 @@
+#region: foo
 # instead of as in closedOrders.py, create df from json, after first creating new
 # json with only 'info' keys
 # from scratch_jsonDataframeApplyFunctionColumn.py
 # I started doing this because I didn't want to deal with the download limit and 
 # waiting of Closed PNL (and I couldn't sort the web version), up I'm just going 
 # to pause here and use the downloaded csv
-#region: foo
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
@@ -14,25 +14,26 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
 import json
 
-thisSubAcct = 'sieben' 
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
+thisSubAcct = 'eins' #|||||||||||||||||||||||||||||||| 
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'doge'
+coin          = 'inj' #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades = {
-                              # 'symbol': symbol_phemex, # comment out for all (1of2)
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-04 00:00:00'), 
+                              'start': fn_epochIso('2024-05-07 00:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
 list_fetchMyTrades = exchange.fetchMyTrades(
-                                                # symbol_phemex,  # comment out for all (2of2)
+                                                symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
                                                 params=params_fetchMyTrades)
+if len(list_fetchMyTrades) == 0:print('empty');quit()
 
 list_justInfo = []
 for infoKey in list_fetchMyTrades:
