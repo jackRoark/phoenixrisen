@@ -1,3 +1,4 @@
+#region
 # not to be confused with CLosed Positions which doesn't exist
 # gets 20 individual order responses with one of the following statuses:
 # Filled Deactivated Canceled Rejected
@@ -5,7 +6,7 @@
 # yet-->yes, but getting it at signals_aa.py
 # https://github.com/phemex/phemex-api-docs/blob/master/Public-Contract-API-en.md#queryorder
 # from positions.py
-#region: import,exchange
+# misnomer because includes untriggered
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
@@ -19,11 +20,11 @@ pd.set_option('display.width', 1003)
 pd.set_option('display.max_colwidth', 150)
 import json
 
+#endregion
 thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-#endregion
 
-coin          = 'egld' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'zk' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -36,24 +37,26 @@ if coin == 'all':
     allOrOne2 = ''
 
 params_fetchedClosedOrders = {
-                            #   'symbol': symbol_phemex, # comment out for all 1of2
+                              'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-04 00:00:00'), 
+                              'start': fn_epochIso('2024-05-06 13:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
-test_ = f"{{'symbol': '{symbol_phemex}',}}"
+#region: ast.literal_eval
+# test_ = f"{{'symbol': '{symbol_phemex}',}}"
 # test2 = json.loads(test_)
-print('type::', type(test_))
+# print('type::', type(test_))
 # print('type::', type(test2))
-import ast
-test3 = ast.literal_eval(test_)
-print(type(test3))
+# import ast
+# test3 = ast.literal_eval(test_)
+# print(type(test3))
 # quit()
+#endregion
 json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2
+                                                symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1
