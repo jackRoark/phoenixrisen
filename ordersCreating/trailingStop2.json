@@ -7,8 +7,8 @@
 "triggerType": "ByLastPrice",
 
 "stopPxEp": 340000000, // activation price of this 
-trailing order, this value should be larger than 
-last-price
+// trailing order, this value should be larger than 
+// last-price
 
 "timeInForce": "ImmediateOrCancel",
 "closeOnTrigger": true,
@@ -16,8 +16,8 @@ last-price
 "pegPriceType": "TrailingTakeProfitPeg",
 
 "pegOffsetValueEp": -10000000,//retraces by $1000.0 from the 
-optimal price, sign is opposite to position side, 
-i.e. Long Position => negative sign; Shot 
-Position => positive sign  
+// optimal price, sign is opposite to position side, 
+// i.e. Long Position => negative sign; Shot 
+// Position => positive sign  
 "clOrdID": "cl-order-id"
 }
