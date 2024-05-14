@@ -159,9 +159,9 @@ def fn_epochIso(spacetime):
 # print(fn_epochIso('2024-02-03 10:45:14'))
 # print('list', fn_epochIso(1706041200)) # 1706041200,600 ASC
 # print('last', fn_epochIso(1706340900)) # 1706340900,600 DESC
-print('1711434900', fn_epochIso(1711434900))
-print('1711435500', fn_epochIso(1711435500))
-print('1711435800', fn_epochIso(1711435800))
+# print('1711434900', fn_epochIso(1711434900))
+# print('1711435500', fn_epochIso(1711435500))
+# print('1711435800', fn_epochIso(1711435800))
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
