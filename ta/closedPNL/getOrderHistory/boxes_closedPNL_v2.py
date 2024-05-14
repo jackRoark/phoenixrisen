@@ -8,13 +8,14 @@ sys.path.append(str(Path(__file__).resolve().parents[3] / 'gcf_aroonHTFs_v2'))
 from fns_ccxt import *
 import pandas as pd
 
-df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2024-04-24.csv')
+df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2024-05-08.csv')
 df_closedPNL['Open Time (UTC)' ] = df_closedPNL['Open Time (UTC)' ].apply(fn_epochIso)
 df_closedPNL['Close Time (UTC)'] = df_closedPNL['Close Time (UTC)'].apply(fn_epochIso)
+# print(df_closedPNL);quit()
 
 # filenames and indicator top ==========================================================================================
 # thisCoin                  =  df_trades.iloc[0]['column'].replace('USD', '') see 'coin' below
-thisCoin                  =  'all_240424'
+thisCoin                  =  'all_240508'
 thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + thisCoin + '_closedPNL.pine'
 thisIndicatorTitle_box_as = "box-cPNL-"   + thisCoin
 
@@ -36,6 +37,8 @@ for i in range(0, len(df_closedPNL)):
     sideLong    = df_closedPNL.iloc[i]['Total Size'] > 0
     sideShort   = df_closedPNL.iloc[i]['Total Size'] < 0
     coin        = df_closedPNL.iloc[i]['Symbol'].replace('USDT USDT-Margin', '')
+    coin        = coin.replace(' ', '_')
+    roiP        = df_closedPNL.iloc[i]['ROI']
     print('coin::', coin, 'outcomeWon::', outcomeWon, 'roi::', df_closedPNL.iloc[i]['ROI'][0])
 
     bLeft        = dateEntered
@@ -75,7 +78,7 @@ for i in range(0, len(df_closedPNL)):
         f'{bLeft},{bTop},{bRight},{bBottom},'
         f'border_color={bBorderColor},border_width=1,'
         f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),' 
-        f'text="{coin}"'
+        f'text="{coin}\\n{roiP}"'
         f')'
         , 
         file=open(thisFileName_box_as, 'a')
