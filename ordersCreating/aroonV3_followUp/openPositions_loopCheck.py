@@ -62,19 +62,20 @@ for position in list_positions:
         mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
 #endregion
         
-        # if mark > entry-----------------------------------------------------
-        # createdAt_milli = float(order['info'].get('createdAt'))
-        # createdAt_sec   = int(createdAt_milli / 1e3)
-        # nowEpoch_sec    = fn_epochIso('now_epoch')
-        # age_min = int((nowEpoch_sec - createdAt_sec) / 60)
+    # if mark > entry-----------------------------------------------------
+    edited_slQ = 'no'
+    canceledQ = 'no'
 
-        # canceledQ = 'no'
-        # if mark > entry:
-            # # Deactivate/Cancel
-            # params = {'posSide': posSide_cancel}
-            # response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
-            # # print('response_cancelOrder::', response_cancelOrder)
-            # canceledQ = 'yes'
+    if mark_float > entry:
+        exchange.editOrder()
+
+    # canceledQ = 'no'
+    # if mark > entry:
+        # # Deactivate/Cancel
+        # params = {'posSide': posSide_cancel}
+        # response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
+        # # print('response_cancelOrder::', response_cancelOrder)
+        # canceledQ = 'yes'
         
         list_openPositions.append(
             {
@@ -86,10 +87,13 @@ for position in list_positions:
                 'entry'          :  entry          ,
 
                 'mark_float'     :  mark_float     ,
-                'mark_formatted' :  mark_formatted ,
+                # 'mark_formatted' :  mark_formatted ,
 
                 'timePosition'  :  transactTimeNs ,
-                'timeMark'      :  mark_time      
+                'timeMark'      :  mark_time      ,
+                
+                'edited_slQ' : edited_slQ , 
+                'canceledQ'  : canceledQ
             }
         )
     else:
