@@ -33,7 +33,7 @@ for tup in tuples_tpSlSubaccts:
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
     # ********************************************************  
     list_fetchedPositions = exchange.fetchPositions(params=params_fetchedPositions) 
-    cumsumSub = 0
+    pnl_cumSum = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
         if position['contracts'] != 0: # or position['info'].get('size')
@@ -41,29 +41,31 @@ for tup in tuples_tpSlSubaccts:
             size                = float(position['info'].get('size'))
             side                = position['info'].get('side')
             entry               = float(position['info'].get('avgEntryPrice'))
-            # mark                = float(position['info'].get('markPriceRp'))
+            mark_stale          = float(position['info'].get('markPriceRp'))
             # get live mark because the one in positions is stale
             mark_spacetime      = fn_markPrice(symbol)
             mark_float          = float(mark_spacetime['markPrice'])
             mark_formatted      = f'{mark_float:.4f}'
             transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
-            unrealizedPNL       = float(position['unrealizedPnl'])
+            unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct
             if side == 'Buy':
                 unrealizedPNL_mine = size * (mark_float - entry)
             elif side == 'Sell':
                 unrealizedPNL_mine = size * (entry - mark_float)
             else:
                 side == 'wtf'
-            cumsumSub           = cumsumSub   + unrealizedPNL_mine
-            cumsumTotal         = cumsumTotal + unrealizedPNL_mine
+            pnl_lineSum        = unrealizedPNL_mine + realizedPNL
+            pnl_cumSum         = pnl_cumSum + pnl_lineSum
 
             list_openPositions.append((
                 thisSubAcct, thisTpSl, symbol, side, 
-                size, entry, mark_formatted, 
-                unrealizedPNL_mine, realizedPNL, unrealizedPNL, 
-                cumsumSub, cumsumTotal, transactTimeNs
+                size, entry, mark_formatted, mark_stale,
+                unrealizedPNL_mine, unrealizedPNL, realizedPNL, 
+                pnl_lineSum, pnl_cumSum, transactTimeNs
             ))
+
+#region: debug and extra headers column
             # # for debug
             # df_openPositions = pd.DataFrame(list_openPositions, columns=(
             #                 'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
@@ -72,16 +74,17 @@ for tup in tuples_tpSlSubaccts:
             #                 'cumsumSub', 'cumsumTotal', 'transactTimeNs'))      
             # print(df_openPositions)
             # quit()
-    list_openPositions.append((
-                'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
-                'size', 'entry', 'mark', 
-                'unrealizedPNL_mine', 'realizedPNL', 'unrealizedPNL', 
-                'cumsumSub', 'cumsumTotal', 'transactTimeNs'
-        ))
+    # list_openPositions.append((
+    #             'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
+    #             'size', 'entry', 'mark', 'mark_stale',
+    #             'unrealizedPNL_mine', 'realizedPNL', 'unrealizedPNL', 
+    #             'cumsumSub', 'cumsumTotal', 'transactTimeNs'
+    #     ))
+#endregion
     
 df_openPositions = pd.DataFrame(list_openPositions, columns=(
                 'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
-                'size', 'entry', 'mark', 
-                'unrealizedPNL_mine', 'realizedPNL', 'unrealizedPNL', 
-                'cumsumSub', 'cumsumTotal', 'transactTimeNs'))            
+                'size', 'entry', 'mark', 'mark_stale',
+                'unrealizedPNL_mine', 'unrealizedPNL', 'realizedPNL', 
+                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs'))            
 print(df_openPositions)
