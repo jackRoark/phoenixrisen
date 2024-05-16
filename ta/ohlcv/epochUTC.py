@@ -23,8 +23,11 @@ print('now_to_formatted:::', now_to_formatted)
 # dt_now = datetime.now(tz=timezone.utc)
 
 # timezone.utc - **now to epoch**---------------------------------------------
-now_to_epoc = datetime.now(timezone.utc).timestamp()
-print('now_to_epoc:::', now_to_epoc)
+now_to_epochSec = datetime.now(timezone.utc).timestamp()
+print('now_to_epochSec:::', now_to_epochSec)
+print('now_to_epochSec:::::', int(now_to_epochSec))
+now_to_epochMilli = int(datetime.now(timezone.utc).timestamp() * 1e3)
+print('now_to_epochMilli:::', now_to_epochMilli)
 # :2023.04.21 23:55:00.000000
 # :2023.04.20 02:45:00.000000
 #           1 21:10
