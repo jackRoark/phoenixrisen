@@ -14,7 +14,7 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'sieben'
+thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchedClosedOrders = {
@@ -31,6 +31,8 @@ list_closedOrders = exchange.fetchClosedOrders(
                                                 # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
 if len(list_closedOrders) == 0:print('empty');quit()
+printed = fn_jsonResultsToFile('fetchClosedOrders',    list_closedOrders   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print("open this file for json returned: ", printed)
 
 list_conditionalOrders = []
 #region: all, for debug
@@ -43,8 +45,12 @@ list_conditionalOrders = []
 ## quit()
 #endregion
 for order in list_closedOrders:
-    ordStatus_number = order['info'].get('ordStatus')
-    if ordStatus_number == '1': # 'Untriggered' 
+    ordStatus_number =       order['info'].get('ordStatus')
+    orderQtyRq_int   = float(order['info'].get('orderQtyRq'))
+    if (ordStatus_number == '1' # 'Untriggered' -->no longer needed with condition below?
+        and
+        orderQtyRq_int > 0      # qty of coin to order
+        ):
         symbol        = order['info'].get("symbol")
         Time          = fn_epochIso(order['info'].get('createdAt'))
         updatedAt     = fn_epochIso(order['info'].get('updatedAt'))
@@ -111,7 +117,7 @@ for order in list_closedOrders:
         age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
         canceledQ = 'no'
-        if age_min > 21:
+        if age_min > 201:
             # Deactivate/Cancel
             params = {'posSide': posSide_cancel}
             response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
