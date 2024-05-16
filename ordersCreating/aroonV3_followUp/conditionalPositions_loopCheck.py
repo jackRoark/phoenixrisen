@@ -44,7 +44,7 @@ list_conditionalOrders = []
 #endregion
 for order in list_closedOrders:
     ordStatus_number = order['info'].get('ordStatus')
-    if ordStatus_number == '1':
+    if ordStatus_number == '1': # 'Untriggered' 
         symbol        = order['info'].get("symbol")
         Time          = fn_epochIso(order['info'].get('createdAt'))
         updatedAt     = fn_epochIso(order['info'].get('updatedAt'))
@@ -64,16 +64,14 @@ for order in list_closedOrders:
         execStatus    = order['info'].get('execStatus')
         ID            = order['info'].get('orderId')
 
-        # get age
-        createdAt_milli = float(order['info'].get('createdAt'))
-        createdAt_sec   = int(createdAt_milli / 1e3)
-        nowEpoch_sec    = fn_epochIso('now_epoch')
-        age_min = (nowEpoch_sec - createdAt_sec) / 60
-
 #region: number representations
         side = ('Buy the'  if side == '1' else 
                 'Sell the' if side == '2' else 
                 'error_side')    
+        posSide_cancel = ('Long' if posSide == '1' else # moved above posSide so
+                         'Short' if posSide == '2' else 
+                        'Merged' if posSide == '3' else 
+                        'error_posSide_cancel')
         posSide = ('Long (merged)'    if posSide == '1' else 
                 'Short (merged)'   if posSide == '2' else 
                 'Merged (onewway)' if posSide == '3' else 
@@ -106,6 +104,19 @@ for order in list_closedOrders:
                     'error_orderStatus') 
 #endregion
         
+        # get age
+        createdAt_milli = float(order['info'].get('createdAt'))
+        createdAt_sec   = int(createdAt_milli / 1e3)
+        nowEpoch_sec    = fn_epochIso('now_epoch')
+        age_min = int((nowEpoch_sec - createdAt_sec) / 60)
+
+        canceledQ = 'no'
+        if age_min > 21:
+            # Deactivate/Cancel
+            params = {'posSide': posSide_cancel}
+            response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
+            # print('response_cancelOrder::', response_cancelOrder)
+            canceledQ = 'yes'
         list_conditionalOrders.append(
             {
                 'symbol'        : symbol        ,
@@ -127,7 +138,9 @@ for order in list_closedOrders:
                 'execStatus '   : execStatus    ,
 
                 'ID'            : ID            ,
-                'age_min' : age_min 
+
+                'age_min'   : age_min , 
+                'canceledQ' : canceledQ
             }
         )
     else:

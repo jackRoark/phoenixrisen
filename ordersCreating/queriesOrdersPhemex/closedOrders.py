@@ -115,6 +115,11 @@ for order in json_orderHistory:
                  'Canceled'        if ordStatus == '8' else
                  'error_orderStatus') 
     
+    createdAt_milli = float(order['info'].get('createdAt'))
+    createdAt_sec   = int(createdAt_milli / 1e3)
+    nowEpoch_sec    = fn_epochIso('now_epoch')
+    age_min = int((nowEpoch_sec - createdAt_sec) / 60)
+
     list_orderHistoryVars.append(
         {
             'symbol'        : symbol        ,
@@ -135,7 +140,9 @@ for order in json_orderHistory:
             'Status'        : ordStatus     ,
             'execStatus '   : execStatus    ,
 
-            'ID'            : ID            
+            'ID'            : ID          , 
+
+                'age_min'   : age_min 
         }
     )
 #endregion
