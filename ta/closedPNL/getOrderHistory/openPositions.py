@@ -9,16 +9,17 @@ from fns_ccxt import *
 import pandas as pd
 # pd.options.display.float_format = '{:,.4f}'.format
 
-thisSymbol = fn_phemexSymbolFromTVsymbol('ftm')                     #|||||
-print('thisSymbol:::', thisSymbol)
+# thisSymbol = fn_phemexSymbolFromTVsymbol('ftm')                     #|||||   not used here
+# print('thisSymbol:::', thisSymbol)                                         # not used here
 params_fetchedPositions = {'settle': 'USDT'} 
 tuples_tpSlSubaccts =[
-    ('10, 1.5', 'eins' ),
-    ('10, 2  ', 'zwei' ),
-    ('10, 3  ', 'drei' ),
-    ('5 , 1.5', 'fier' ),
-    ('5 , 2  ', 'five' ),
-    ('5 , 3  ', 'sechs')
+    ('10, 1.5', 'eins' )
+    # ,
+    # ('10, 2  ', 'zwei' ),
+    # ('10, 3  ', 'drei' ),
+    # ('5 , 1.5', 'fier' ),
+    # ('5 , 2  ', 'five' ),
+    # ('5 , 3  ', 'sechs')
     ]
 
 list_openPositions = []

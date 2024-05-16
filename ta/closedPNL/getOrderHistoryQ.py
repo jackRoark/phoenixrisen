@@ -9,12 +9,12 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs')) # fn_getExchangeForThisSubAcct in fns_ccxt
 from fns_ccxt import *
 
-thisSubAcct = 'zwei'                                                #|||||
+thisSubAcct = 'eins'                                                #|||||
 # ********************************************************
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 # ********************************************************   
 
-thisSymbol = fn_phemexSymbolFromTVsymbol('mav')                     #|||||
+thisSymbol = fn_phemexSymbolFromTVsymbol('ctsi')                     #|||||
 print('thisSymbol:::', thisSymbol)
 
 params_fetchedOpenOrders       = {'symbol': thisSymbol} # symbol has to be first argumanet in function, instead of in params
@@ -29,17 +29,17 @@ params_fetchedPositions_one    = {'symbol': thisSymbol, 'settle':   'USDT'} # sy
 # list_fetchedClosedOrders = exchange.fetchClosedOrders(symbol=thisSymbol, params=params_fetchedClosedOrders    )
 # list_fetchedClosedOrders = exchange.fetchClosedOrders(                   params=params_fetchedClosedOrders_all) # omit symbol from BOTH
 # list_fetchedMyTrades     = exchange.fetchMyTrades(    symbol=thisSymbol, params=params_fetchedMyTrades        )
-list_fetchedMyTrades     = exchange.fetchMyTrades(     params=params_fetchedMyTrades_all        )
+# list_fetchedMyTrades     = exchange.fetchMyTrades(     params=params_fetchedMyTrades_all        )
 # list_fetchedPositions    = exchange.fetchPositions(                      params=params_fetchedPositions       ) 
-# list_fetchedPositions    = exchange.fetchPositions(                        params=params_fetchedPositions_one   ) # symbol has t o be in params instead, for this function only
+list_fetchedPositions    = exchange.fetchPositions(                        params=params_fetchedPositions_one   ) # symbol has t o be in params instead, for this function only
 # list_fetchTicker    = exchange.fetchTicker( symbol=thisSymbol)
 
 # fn_jsonResultsToFile('fetchOpenOrders',   list_fetchedOpenOrders  , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 # fn_jsonResultsToFile('fetchClosedOrders', list_fetchedClosedOrders, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-fn_jsonResultsToFile('fetchMyTrades',     list_fetchedMyTrades    , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
-# fn_jsonResultsToFile('fetchPositions',    list_fetchedPositions   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
+# fn_jsonResultsToFile('fetchMyTrades',     list_fetchedMyTrades    , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
+printed2 = fn_jsonResultsToFile('fetchPositions',    list_fetchedPositions   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 # fn_jsonResultsToFile('fetchTicker',    list_fetchTicker   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=True)
 
 # jsonText = exchange.fetchMyTrades(symbol=thisSymbol)
 # printed2 = fn_jsonResultsToFile("fetchMyTrades", jsonText, sort_keys=False)
-# print("open this file for json returned: ", printed2)
+print("open this file for json returned: ", printed2)

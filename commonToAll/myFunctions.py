@@ -121,6 +121,7 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # like this: 1705074013260 [13], 1704284194646048267 [19]
 # force it to stay in UTC with ', tz=timezone.utc' 
 # epoch returns milli
+# added: return now in epoch (later return now in iso?)
 def fn_epochIso(spacetime):
     # convert to str for len tests
     str_spacetime = str(spacetime)
@@ -134,6 +135,9 @@ def fn_epochIso(spacetime):
             return 'error in iso'
         # return int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
         return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp() * 1e3)
+    # now in epoch
+    elif str_spacetime == 'now_epoch':
+        return int(datetime.datetime.now(timezone.utc).timestamp())
     # epoch10 to iso
     elif len(str_spacetime) == 10:
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e0, tz=timezone.utc)
@@ -160,8 +164,14 @@ def fn_epochIso(spacetime):
 # print('list', fn_epochIso(1706041200)) # 1706041200,600 ASC
 # print('last', fn_epochIso(1706340900)) # 1706340900,600 DESC
 # print('1711434900', fn_epochIso(1711434900))
-# print('1711435500', fn_epochIso(1711435500))
-# print('1711435800', fn_epochIso(1711435800))
+# print('transactTimeNs   ', fn_epochIso(1715760000010094271))
+# print('lastTermEndTimeNs', '0')
+# print('lastFundingTimeNs', fn_epochIso(1715760000000000000))
+# print()
+# print('transactTimeNs   ', fn_epochIso(1715760000010094271))
+# print('lastTermEndTimeNs', fn_epochIso(1715122938203531180))
+# print('lastFundingTimeNs', fn_epochIso(1715760000000000000))
+# print('now in epoch', fn_epochIso('now_epoch'))
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
