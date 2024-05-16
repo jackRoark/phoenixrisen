@@ -36,7 +36,7 @@ for tup in tuples_tpSlSubaccts:
     cumsumSub = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
-        if position['contracts'] != 0:
+        if position['contracts'] != 0: # or position['info'].get('size')
             symbol              = position['info'].get('symbol')
             size                = float(position['info'].get('size'))
             side                = position['info'].get('side')
