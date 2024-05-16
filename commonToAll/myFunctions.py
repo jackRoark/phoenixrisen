@@ -135,7 +135,7 @@ def fn_epochIso(spacetime):
             return 'error in iso'
         # return int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
         return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp() * 1e3)
-    # now in epoch
+    # 'now' in epochMilli 
     elif str_spacetime == 'now_epoch':
         return int(datetime.datetime.now(timezone.utc).timestamp())
     # epoch10 to iso
