@@ -170,7 +170,7 @@ def fn_epochIso(spacetime):
 # print()
 # print('transactTimeNs   ', fn_epochIso(1715760000010094271))
 # print('lastTermEndTimeNs', fn_epochIso(1715122938203531180))
-# print('lastFundingTimeNs', fn_epochIso(1715760000000000000))
+# print('lastFundingTimeNs', fn_epochIso(1715862607874))
 # print('now in epoch', fn_epochIso('now_epoch'))
 
 # atr and close for manual order to main.py

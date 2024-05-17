@@ -18,14 +18,14 @@ import json
 thisSubAcct = 'eins' #|||||||||||||||||||||||||||||||| 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'ctsi' #||||||||||||||||||||||||||||||||
+coin          = 'eth' #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-04-01 10:00:00'), 
+                              'start': fn_epochIso('2024-05-16 10:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*

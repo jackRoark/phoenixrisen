@@ -14,30 +14,70 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'eins'
+thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-params_editOrder  =  {
-'symbol'  : symbol ,
-'orderID'  : orderID ,
-'origClOrdID'  : origClOrdID ,
-'clOrdID'  : clOrdID ,
-'price'  : price ,
-'priceRp'  : priceRp ,
-'orderQtyRq'  : orderQtyRq ,
-'stopPxRp'  : stopPxRp ,
-'takeProfitRp'  : takeProfitRp ,
-'stopLossRp'  : stopLossRp ,
-'pegOffsetValueRp'  : pegOffsetValueRp ,
-'pegPriceType'  : pegPriceType ,
-'triggerType'  : triggerType ,
-'posSide'  : posSide
+symbol = 'BTCUSDT'
+orderQtyRq = 0.002
+posSide = 'Long'
+# entry -----------------
+orderID = 'aaaaaaaaaaaaaaaaaaaaaaaaaaa' 
+stopPxRp = 29941
+# TP --------------------
+orderID_tp = '1f370b0f-29d8-4872-875d-57af2aa6a25f' 
+stopPxRp_current = 66621.2
+stopPxRp_new_tp  = 66200
+# SL --------------------
+orderId_sl = "fe97645e-81f2-455f-99e9-6914504383ae",
+stopPxRp_current = 64632.2
+stopPxRp_new_sl  = 64000
 
+params_editOrder  =  {
+    'symbol'          : symbol ,           # *    
+    'orderID'         : orderID_tp ,          # *
+    # 'origClOrdID'     : origClOrdID ,      #         
+    # 'clOrdID'         : 'trying to keep Size="PositionSize"' ,#   this was giving "API Signature verification failed.""  
+    # 'price'           : price ,            #   
+    # 'priceRp'         : priceRp ,          #     
+    # 'orderQtyRq'      : orderQtyRq ,       # * DON'T need to keep 'PositionSize' as Size
+    'stopPxRp'        : stopPxRp_new_tp ,         # *
+    # 'takeProfitRp'    : takeProfitRp ,     # *
+    # 'stopLossRp'      : stopLossRp ,       # *
+    # 'pegOffsetValueRp': pegOffsetValueRp , #              
+    # 'pegPriceType'    : pegPriceType ,     # * LastPeg, MidPricePeg, MarketPeg, PrimaryPeg, TrailingStopPeg, TrailingTakeProfitPeg
+    # 'triggerType'     : triggerType ,      # * ByMarkPrice, ByIndexPrice, ByLastPrice, ByAskPrice, ByBidPrice, ByMarkPriceLimit, ByLastPriceLimit
+    'posSide'         : posSide            # * "Long" / "Short" for hedge mode
 } 
 
-list_closedOrders = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
-                                                params=params_fetchedClosedOrders)
-if len(list_closedOrders) == 0:print('empty');quit()
-printed = fn_jsonResultsToFile('fetchClosedOrders',    list_closedOrders   , inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+id	   = orderID_tp # * 
+symbol = symbol     # *                                                                         TURNS out you don't need 
+type   = 'market'   # * 'market' or 'limit'                                                     TURNS out you don't need         
+side   = 'sell'     # * 'buy' or 'sell'                                                         TURNS out you don't need     
+amount = orderQtyRq # * how much of currency you want to trade in units of base currency (size) TURNS out you don't need                                                             
+# price  = ignored in market orders
+
+#                  phemex.editOrder(id, symbol, type, side, amount[, price, params])
+list_editOrder = exchange.editOrder(id, symbol,                             params=params_editOrder)
+# list_editOrder = exchange.editOrder(id, symbol, type, side, amount, params=params_editOrder)
+if len(list_editOrder) == 0:print('empty');quit()
+printed = fn_jsonResultsToFile('editOrder', list_editOrder, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print("open this file for json returned: ", printed)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

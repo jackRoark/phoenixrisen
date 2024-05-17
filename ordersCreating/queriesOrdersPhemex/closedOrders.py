@@ -24,7 +24,7 @@ import json
 thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'ctsi' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'btc' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -41,7 +41,7 @@ params_fetchedClosedOrders = {
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-07 10:00:00'), 
+                              'start': fn_epochIso('2024-05-17 06:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*

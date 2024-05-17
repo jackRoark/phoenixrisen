@@ -47,9 +47,10 @@ list_openPositions = []
 ## quit()
 #endregion
 for position in list_positions:
-    if position['info'].get('size') != '0':
+    size = position['info'].get('size')
+    if size != '0':
         symbol              =             position['info'].get('symbol')
-        size                =       float(position['info'].get('size'))
+        size                =             size
         side                =             position['info'].get('side')
         posSide             =             position['info'].get('posSide')
         posMode             =             position['info'].get('posMode')
@@ -97,7 +98,7 @@ for position in list_positions:
             }
         )
     else:
-        pass
+        print('error size::', size)
 #endregion
 
 if len(list_openPositions) == 0:print('empty');quit()
