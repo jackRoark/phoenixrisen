@@ -89,7 +89,7 @@ sr_size = grouped_multiple.columns[2]
 print(type(sr_size))
 print(sr_size)
 
-quit()
+# quit()
 
 df_gm_sort_inplaceNo = grouped_multiple.sort_values(['TP', 'SL'], ascending=[True, False], inplace=False)
 print('\n\df_gm_sort_inplaceNo, but assiged to new var:::')
