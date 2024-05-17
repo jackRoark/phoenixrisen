@@ -70,15 +70,15 @@ price           = None # None if market, see stopPxEp below
 activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
 activationPrice = mark + 50        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
 trailValue      = -float_atr       # offset (if position long: negative)
-trailValue      = -15      # offset (if position long: negative)
-noItsTheSl = mark + 1000
+trailValue      = -108      # offset (if position long: negative)
+noItsTheSl = 65790
 
 params = {
     'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
-    "stopPxRp": noItsTheSl,
+    "stopPxRp": noItsTheSl,  #required for even for peg only, but it was ignored and the existing sl was there
     'closeOnTrigger': True,  
-    "pegPriceType": "TrailingTakeProfitPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
+    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
     "pegOffsetValueRp": trailValue,
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
