@@ -48,17 +48,17 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 #endregion
 
 # 3.) the long------------------------------------------------------------------
-type   = "Market"
-side   =  "Buy"
-amount = int_amountContracts
-price  = None
-params = {
-    'posSide': 'Long',    
-    # 'stopLoss': {'triggerPrice': mark - float_atr}
-    "clOrdID": "a market buy",
-}
-thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_afterCreOrd", datetime.datetime.utcnow())
+## type   = "Market"
+## side   =  "Buy"
+## amount = int_amountContracts
+## price  = None
+## params = {
+##     'posSide': 'Long',    
+##     # 'stopLoss': {'triggerPrice': mark - float_atr}
+##     "clOrdID": "a market buy",
+## }
+## thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+## print("time_afterCreOrd", datetime.datetime.utcnow())
 
 # 3.5) the trailing stop --------------------------------------------------------
 type            = "Stop" 
@@ -68,10 +68,10 @@ price           = None # None if market, see stopPxEp below
 
 # params (*Rp for hedge)
 activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
-activationPrice = mark + 10        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
+activationPrice = mark + 50        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
 trailValue      = -float_atr       # offset (if position long: negative)
 trailValue      = -15      # offset (if position long: negative)
-noItsTheSl = mark - 10
+noItsTheSl = mark + 1000
 
 params = {
     'posSide': 'Long',    
@@ -83,7 +83,7 @@ params = {
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }
 thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_____afterTS", datetime.datetime.utcnow())
+print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', )
 
 # # 4.) the short-----------------------------------------------------------------
 # type   = "Stop"
