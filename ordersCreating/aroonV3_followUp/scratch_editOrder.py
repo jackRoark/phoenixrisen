@@ -34,17 +34,17 @@ stopPxRp_new_sl  = 64000
 
 params_editOrder  =  {
     'symbol'          : symbol ,           # *    
-    'orderID'         : orderID_tp ,          # *
+    'orderID'         : 'ecf8f566-4191-4f06-ad65-dd14ad2fafb3' ,          # *
     # 'origClOrdID'     : origClOrdID ,      #         
     # 'clOrdID'         : 'trying to keep Size="PositionSize"' ,#   this was giving "API Signature verification failed.""  
     # 'price'           : price ,            #   
     # 'priceRp'         : priceRp ,          #     
     # 'orderQtyRq'      : orderQtyRq ,       # * DON'T need to keep 'PositionSize' as Size
-    'stopPxRp'        : stopPxRp_new_tp ,         # *
+    'stopPxRp'        : 66666 ,         # *
     # 'takeProfitRp'    : takeProfitRp ,     # *
     # 'stopLossRp'      : stopLossRp ,       # *
-    # 'pegOffsetValueRp': pegOffsetValueRp , #              
-    # 'pegPriceType'    : pegPriceType ,     # * LastPeg, MidPricePeg, MarketPeg, PrimaryPeg, TrailingStopPeg, TrailingTakeProfitPeg
+    'pegOffsetValueRp': -100 , #              
+    'pegPriceType'    : 'TrailingStopPeg' ,     # * LastPeg, MidPricePeg, MarketPeg, PrimaryPeg, TrailingStopPeg, TrailingTakeProfitPeg
     # 'triggerType'     : triggerType ,      # * ByMarkPrice, ByIndexPrice, ByLastPrice, ByAskPrice, ByBidPrice, ByMarkPriceLimit, ByLastPriceLimit
     'posSide'         : posSide            # * "Long" / "Short" for hedge mode
 } 
