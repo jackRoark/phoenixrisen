@@ -7,9 +7,9 @@
 "triggerType": "ByLastPrice",
 
 "stopPxEp": 340000000, // activation price of this 
-// trailing order, this value should be larger than 
-// last-price
-
+// trailing order, this value should be LARGER THAN 
+// LAST-PRICE
+                                                               *** see \ordersCreating\aroonV3_followUp\no_activation_price.rb ***          
 "timeInForce": "ImmediateOrCancel",
 "closeOnTrigger": true,
 
@@ -17,7 +17,7 @@
 
 "pegOffsetValueEp": -10000000,//retraces by $1000.0 from the 
 // optimal price, sign is opposite to position side, 
-// i.e. Long Position => negative sign; Shot 
+// i.e. Long Position => negative sign; Short 
 // Position => positive sign  
 "clOrdID": "cl-order-id"
 }

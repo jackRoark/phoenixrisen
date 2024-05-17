@@ -175,7 +175,7 @@ def fn_epochIso(spacetime):
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
-def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
+def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod=14):
     print('coincoin', coin)
     # symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
     symbolPhemex = coin # it's already coming in as symbolPhemex
@@ -200,7 +200,7 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600'):
     low       = df_ohlc['low']
     close     = df_ohlc['close']
     timestamp = df_ohlc['timestamp']
-    real = talib.ATR(high, low, close, timeperiod=14)
+    real = talib.ATR(high, low, close, timeperiod=timeperiod)
     atr   = real.iloc[-1]
     close = close.iloc[-1]
     timestamp = timestamp.iloc[-1]

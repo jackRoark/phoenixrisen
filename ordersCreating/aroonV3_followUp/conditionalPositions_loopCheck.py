@@ -14,7 +14,7 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'eins'
+thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchedClosedOrders = {
@@ -49,8 +49,8 @@ for order in list_closedOrders:
     orderQtyRq_int   = float(order['info'].get('orderQtyRq'))
     if (ordStatus_number == '1' # 'Untriggered' -->no longer needed with condition below?
         and
-        orderQtyRq_int > 0      # qty of coin to order
-        ):
+        orderQtyRq_int > 0      # qty of coin to order, meaning it's not an open position yet, otherwise it would be
+        ):                      # replaced by SL and TP with each size=0 ('PositionSize')
         symbol        = order['info'].get("symbol")
         Time          = fn_epochIso(order['info'].get('createdAt'))
         updatedAt     = fn_epochIso(order['info'].get('updatedAt'))
@@ -110,6 +110,7 @@ for order in list_closedOrders:
                     'error_orderStatus') 
 #endregion
         
+        # cancel teh order if not hit by bar2-----------------------------------
         # get age
         createdAt_milli = float(order['info'].get('createdAt'))
         createdAt_sec   = int(createdAt_milli / 1e3)
@@ -117,12 +118,13 @@ for order in list_closedOrders:
         age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
         canceledQ = 'no'
-        if age_min > 201:
+        if age_min > 21:
             # Deactivate/Cancel
             params = {'posSide': posSide_cancel}
             response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
             # print('response_cancelOrder::', response_cancelOrder)
             canceledQ = 'yes'
+
         list_conditionalOrders.append(
             {
                 'symbol'        : symbol        ,

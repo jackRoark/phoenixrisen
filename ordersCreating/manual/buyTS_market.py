@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import datetime
 timeStart = datetime.datetime.utcnow()
@@ -17,19 +17,19 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin = 'edU' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'btc' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 # atr for TS--------------------------------------------------------------------
-json_atrClose = fn_atrClose(symbol_phemex)
+json_atrClose = fn_atrClose(symbol_phemex, timeperiod=3)
 float_atr     = round(json_atrClose['atr'], 6)
-print("time____afterAtr", datetime.datetime.utcnow())
+print("time____afterAtr", datetime.datetime.utcnow(), "atr waa:", float_atr)
 
 # mark for contractQty and price entry validation-------------------------------
 mark_spacetime      = fn_markPrice(symbol_phemex)
 mark                = mark_spacetime['markPrice']
-print("time___afterMark", datetime.datetime.utcnow())
+print("time___afterMark", datetime.datetime.utcnow(), "mark waa:", mark)
 int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 print("time_afterCntrct", datetime.datetime.utcnow())
 
@@ -55,6 +55,7 @@ price  = None
 params = {
     'posSide': 'Long',    
     # 'stopLoss': {'triggerPrice': mark - float_atr}
+    "clOrdID": "a market buy",
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 print("time_afterCreOrd", datetime.datetime.utcnow())
@@ -66,15 +67,18 @@ amount          = 0 # had as amountContracts which didn't anchor the ts to the o
 price           = None # None if market, see stopPxEp below
 
 # params (*Rp for hedge)
-activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger
-trailValue      = -float_atr        # offset (if position long: negative)
+activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
+activationPrice = mark + 10        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
+trailValue      = -float_atr       # offset (if position long: negative)
+trailValue      = -15      # offset (if position long: negative)
+noItsTheSl = mark - 10
 
 params = {
     'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
-    "stopPxRp": activationPrice,
+    "stopPxRp": noItsTheSl,
     'closeOnTrigger': True,  
-    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg or TrailingTakeProfitPeg
+    "pegPriceType": "TrailingTakeProfitPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
     "pegOffsetValueRp": trailValue,
     "clOrdID": "a trailing stop (TrailingStopPeg)",
 }

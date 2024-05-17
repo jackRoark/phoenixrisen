@@ -61,23 +61,20 @@ for position in list_positions:
         mark_float          = float(mark_spacetime['markPrice'])
         mark_formatted      = f'{mark_float:.4f}'
         mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
-#endregion
         
-    # if mark > entry-----------------------------------------------------
-    edited_slQ = 'no'
-    canceledQ = 'no'
+        # set SL=0, close at market, etc---------------------------------------
+        edited_slQ = 'no'
+        canceledQ = 'no'
 
-    if mark_float > entry:
-        exchange.editOrder()
+        if mark_float > entry:
+            exchange.editOrder()
+            edited_slQ = 'yes'
 
-    # canceledQ = 'no'
-    # if mark > entry:
-        # # Deactivate/Cancel
-        # params = {'posSide': posSide_cancel}
-        # response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
-        # # print('response_cancelOrder::', response_cancelOrder)
-        # canceledQ = 'yes'
-        
+        if mark_float < entry:
+            # here you gotta find the closed order with 
+            # status=filled but also date and triggerPrice to be unique
+            canceledQ = 'yes'
+            
         list_openPositions.append(
             {
                 'symbol'         :  symbol         ,
@@ -90,8 +87,8 @@ for position in list_positions:
                 'mark_float'     :  mark_float     ,
                 # 'mark_formatted' :  mark_formatted ,
 
-                'timePosition'  :  transactTimeNs ,
-                'timeMark'      :  mark_time      ,
+                # 'timePosition'  :  transactTimeNs ,
+                # 'timeMark'      :  mark_time      ,
                 
                 'edited_slQ' : edited_slQ , 
                 'canceledQ'  : canceledQ

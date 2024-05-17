@@ -6,16 +6,16 @@
 "priceEp": 0,
 "triggerType": "ByLastPrice",
 
-"stopPxEp": 315000, // "if position is long, this value 
-// should be less than last-price; if position is short, 
+"stopPxEp": 315000, // "if position is long, this value                    # this is just an SL
+// should be LESS THAN LAST-PRICE; if position is short, 
 // this value is larger than last-price",
 
 "timeInForce": "ImmediateOrCancel",
-"closeOnTrigger": true, 
+"closeOnTrigger": true,                                             *** see \ordersCreating\aroonV3_followUp\no_activation_price.rb ***          
 
 "pegPriceType": "TrailingStopPeg",
 
-"pegOffsetValueEp": -10000000, // retraces by $1000.0 from the 
+"pegOffsetValueEp": -10000000, // retraces by $1000.0 from the           # this is a trailing stop
 // optimal price, sign is opposite to position side, 
 // i.e. Long Position => negative sign; Shot 
 // Position => positive sign
