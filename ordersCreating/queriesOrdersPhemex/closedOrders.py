@@ -41,7 +41,7 @@ params_fetchedClosedOrders = {
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-17 06:00:00'), 
+                              'start': fn_epochIso('2024-05-17 13:40:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
@@ -120,31 +120,33 @@ for order in json_orderHistory:
     nowEpoch_sec    = fn_epochIso('now_epoch')
     age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
-    list_orderHistoryVars.append(
-        {
-            'symbol'        : symbol        ,
-            'Time'          : Time          ,
-            'updatedAt'     : updatedAt     ,
-            'Size'          : Size          ,
+    if (ordStatus == 'Untriggered' or
+        ordStatus == 'Filled'):
+        list_orderHistoryVars.append(
+            {
+                'symbol'        : symbol        , 
+                'Time'          : Time          ,
+                'updatedAt'     : updatedAt     , 
+                'Size'          : Size          ,
 
-            'side'          : side          ,
-            'posSide'       : posSide       ,
+                'side'          : side          ,
+                'posSide'       : posSide       ,
 
-            'Order_Price'   : Order_Price   ,
-            'execPriceRp'   : execPriceRp   ,
-            'Value'         : Value         ,
-            'Trigger_Price' : Trigger_Price ,
+                'Order_Price'   : Order_Price   , 
+                'execPriceRp'   : execPriceRp   ,
+                'Value'         : Value         ,
+                'Trigger_Price' : Trigger_Price ,
 
-            'Type'          : ordType       ,
+                'Type'          : ordType       ,
 
-            'Status'        : ordStatus     ,
-            'execStatus '   : execStatus    ,
+                'Status'        : ordStatus     ,
+                'execStatus '   : execStatus    ,
 
-            'ID'            : ID          , 
+                'ID'            : ID          , 
 
-                'age_min'   : age_min 
-        }
-    )
+                    'age_min'   : age_min 
+            }
+        )
 #endregion
 ## if len(list_orderHistoryVars) > 10:
 ##     df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
