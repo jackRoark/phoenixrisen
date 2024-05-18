@@ -5,9 +5,14 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
 thisFolderPath = str(Path(__file__).resolve().parents[0]) 
-thisFilePath   = thisFolderPath + '\\' + 'log_26.txt'
 
-while 1 == 1:
+thisSubAcct   = 'sieben'
+thisStartDate = '2024-05-16 00:00:00'
+
+thisFileName = 'log26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
+thisFilePath = thisFolderPath + '\\' + thisFileName
+
+while 1 == 2:
     now_utc_iso =  fn_epochIso('now_iso')
     print("checked", now_utc_iso)
     # time.sleep(60*11)
@@ -17,3 +22,5 @@ while 1 == 1:
     with open(thisFilePath, 'a') as f_log26:
         f_log26.write(blurb)
     time.sleep(4)
+
+print('it\'s turned off, mate.')
