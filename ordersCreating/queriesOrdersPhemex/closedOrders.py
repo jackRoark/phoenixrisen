@@ -21,10 +21,10 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'sieben'
+thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'btc' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'sUi' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -37,11 +37,11 @@ if coin == 'all':
     allOrOne2 = ''
 
 params_fetchedClosedOrders = {
-                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-17 13:40:00'), 
+                              'start': fn_epochIso('2024-05-06 00:40:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
@@ -56,7 +56,7 @@ params_fetchedClosedOrders = {
 # quit()
 #endregion
 json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                                                symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
 print('len:::', len(json_orderHistory))
 counter = 1

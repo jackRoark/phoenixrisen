@@ -1,0 +1,310 @@
+
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:23:49.062304+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:23:53.064701+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:23:57.071242+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:01.080286+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:05.095375+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:09.103954+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:13.110517+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:17.122324+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:21.133298+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:25.146770+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:24:29.148912+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:28:54.254738+00:00
+deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:28:58.269441+00:00
+2024-05-18 16:01:04.777919+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:01:04.778917+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:01:04.779919+00:00 canceledQ::no because age_min was 2
+2024-05-18 16:01:04.780921+00:00 canceledQ::no because age_min was 2
+2024-05-18 16:01:04.781919+00:00 canceledQ::no because age_min was 1
+2024-05-18 16:02:10.768057+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:02:10.768592+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:02:10.769578+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:02:10.770583+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:02:10.771579+00:00 canceledQ::no because age_min was 2
+2024-05-18 16:02:57.349868+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:02:57.350870+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:02:57.351874+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:02:57.352869+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:02:57.353869+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:01.699842+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:01.700841+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:01.701841+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:01.702843+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:01.702843+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:06.470732+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:06.471732+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:06.472736+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:06.473745+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:06.474737+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:11.516039+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:11.517105+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:11.518059+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:11.519055+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:11.520051+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:16.283535+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:16.284535+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:16.284535+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:16.286534+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:16.287536+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:21.281122+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:21.282125+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:21.283123+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:21.283123+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:21.284124+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:26.026228+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:03:26.027327+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:03:26.027795+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:26.029246+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:26.029246+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:03:31.845406+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:03:31.846405+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:03:31.847453+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:03:31.848441+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:03:31.849446+00:00 canceledQ::no because age_min was 3
+2024-05-18 16:04:03.637224+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:04:03.638224+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:04:03.639224+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:04:03.640227+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:04:03.641225+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:04:35.383528+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:04:35.384526+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:04:35.385530+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:04:35.386528+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:04:35.387536+00:00 canceledQ::no because age_min was 4
+2024-05-18 16:05:06.934014+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:05:06.935023+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:05:06.936024+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:05:06.937012+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:05:06.938010+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:05:38.714729+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:05:38.715723+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:05:38.715723+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:05:38.716725+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:05:38.717992+00:00 canceledQ::no because age_min was 5
+2024-05-18 16:06:10.470951+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:06:10.471960+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:06:10.472953+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:06:10.473959+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:06:10.474966+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:06:42.254067+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:06:42.255067+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:06:42.256067+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:06:42.256842+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:06:42.256842+00:00 canceledQ::no because age_min was 6
+2024-05-18 16:06:55.052726+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:06:55.053726+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:06:55.054728+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:06:55.055726+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:06:55.056725+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:07:26.832041+00:00 canceledQ::no because age_min was 10
+2024-05-18 16:07:26.833041+00:00 canceledQ::no because age_min was 10
+2024-05-18 16:07:26.834046+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:07:26.834046+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:07:26.835041+00:00 canceledQ::no because age_min was 7
+2024-05-18 16:07:58.585981+00:00 canceledQ::no because age_min was 10
+2024-05-18 16:07:58.587573+00:00 canceledQ::no because age_min was 10
+2024-05-18 16:07:58.588006+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:07:58.589014+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:07:58.590004+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:08:30.414833+00:00 canceledQ::no because age_min was 11
+2024-05-18 16:08:30.415830+00:00 canceledQ::no because age_min was 11
+2024-05-18 16:08:30.415830+00:00 canceledQ::no because age_min was 10
+2024-05-18 16:08:30.417831+00:00 canceledQ::no because age_min was 9
+2024-05-18 16:08:30.418828+00:00 canceledQ::no because age_min was 8
+2024-05-18 16:10:23.860 canceledQ::no  because age_min was 13
+2024-05-18 16:10:23.861 canceledQ::no  because age_min was 12
+2024-05-18 16:10:23.862 canceledQ::no  because age_min was 12
+2024-05-18 16:10:23.863 canceledQ::no  because age_min was 11
+2024-05-18 16:10:23.863 canceledQ::no  because age_min was 10
+2024-05-18 16:10:55.410 canceledQ::no  because age_min was 13
+2024-05-18 16:10:55.411 canceledQ::no  because age_min was 13
+2024-05-18 16:10:55.412 canceledQ::no  because age_min was 12
+2024-05-18 16:10:55.413 canceledQ::no  because age_min was 11
+2024-05-18 16:10:55.414 canceledQ::no  because age_min was 11
+2024-05-18 16:11:26.943 canceledQ::no  because age_min was 14
+2024-05-18 16:11:26.944 canceledQ::no  because age_min was 14
+2024-05-18 16:11:26.945 canceledQ::no  because age_min was 13
+2024-05-18 16:11:26.946 canceledQ::no  because age_min was 12
+2024-05-18 16:11:26.946 canceledQ::no  because age_min was 11
+2024-05-18 16:12:29.841 canceledQ::no  because age_min was 15
+2024-05-18 16:12:52.819 canceledQ::no  because age_min was 15
+2024-05-18 16:12:52.819 canceledQ::no  because age_min was 15
+2024-05-18 16:12:52.820 canceledQ::no  because age_min was 14
+2024-05-18 16:12:52.821 canceledQ::no  because age_min was 13
+2024-05-18 16:12:52.822 canceledQ::no  because age_min was 13
+2024-05-18 16:13:24.583 canceledQ::no  because age_min was 16
+2024-05-18 16:13:24.584 canceledQ::no  because age_min was 15
+2024-05-18 16:13:24.585 canceledQ::no  because age_min was 15
+2024-05-18 16:13:24.586 canceledQ::no  because age_min was 14
+2024-05-18 16:13:24.587 canceledQ::no  because age_min was 13
+2024-05-18 16:13:48.744 canceledQ::no  because age_min was 16
+2024-05-18 16:13:48.745 canceledQ::no  because age_min was 16
+2024-05-18 16:13:48.746 canceledQ::no  because age_min was 15
+2024-05-18 16:13:48.747 canceledQ::no  because age_min was 14
+2024-05-18 16:13:48.748 canceledQ::no  because age_min was 14
+2024-05-18 16:14:20.538 canceledQ::no  because age_min was 16
+2024-05-18 16:14:20.539 canceledQ::no  because age_min was 16
+2024-05-18 16:14:20.540 canceledQ::no  because age_min was 15
+2024-05-18 16:14:20.540 canceledQ::no  because age_min was 15
+2024-05-18 16:14:20.541 canceledQ::no  because age_min was 14
+2024-05-18 16:14:27.743 canceledQ::no  because age_min was 17
+2024-05-18 16:14:27.744 canceledQ::no  because age_min was 17
+2024-05-18 16:14:27.745 canceledQ::no  because age_min was 16
+2024-05-18 16:14:27.746 canceledQ::no  because age_min was 15
+2024-05-18 16:14:27.747 canceledQ::no  because age_min was 14
+2024-05-18 16:14:59.592 canceledQ::no  because age_min was 17
+2024-05-18 16:14:59.593 canceledQ::no  because age_min was 17
+2024-05-18 16:14:59.594 canceledQ::no  because age_min was 16
+2024-05-18 16:14:59.595 canceledQ::no  because age_min was 15
+2024-05-18 16:14:59.596 canceledQ::no  because age_min was 15
+2024-05-18 16:15:08.639 canceledQ::no  because age_min was 17
+2024-05-18 16:15:08.639 canceledQ::no  because age_min was 17
+2024-05-18 16:15:08.640 canceledQ::no  because age_min was 16
+2024-05-18 16:15:08.641 canceledQ::no  because age_min was 16
+2024-05-18 16:15:08.642 canceledQ::no  because age_min was 15
+2024-05-18 16:15:40.424 canceledQ::no  because age_min was 18
+2024-05-18 16:15:40.425 canceledQ::no  because age_min was 18
+2024-05-18 16:15:40.426 canceledQ::no  because age_min was 17
+2024-05-18 16:15:40.427 canceledQ::no  because age_min was 16
+2024-05-18 16:15:40.428 canceledQ::no  because age_min was 15
+2024-05-18 16:16:12.163 canceledQ::no  because age_min was 18
+2024-05-18 16:16:12.164 canceledQ::no  because age_min was 18
+2024-05-18 16:16:12.165 canceledQ::no  because age_min was 17
+2024-05-18 16:16:12.166 canceledQ::no  because age_min was 17
+2024-05-18 16:16:12.166 canceledQ::no  because age_min was 16
+2024-05-18 16:16:43.945 canceledQ::no  because age_min was 19
+2024-05-18 16:16:43.946 canceledQ::no  because age_min was 19
+2024-05-18 16:16:43.947 canceledQ::no  because age_min was 18
+2024-05-18 16:16:43.948 canceledQ::no  because age_min was 17
+2024-05-18 16:16:43.950 canceledQ::no  because age_min was 16
+2024-05-18 16:17:15.698 canceledQ::no  because age_min was 19
+2024-05-18 16:17:15.699 canceledQ::no  because age_min was 19
+2024-05-18 16:17:15.700 canceledQ::no  because age_min was 18
+2024-05-18 16:17:15.701 canceledQ::no  because age_min was 18
+2024-05-18 16:17:15.702 canceledQ::no  because age_min was 17
+2024-05-18 16:17:47.488 canceledQ::no  because age_min was 20
+2024-05-18 16:17:47.489 canceledQ::no  because age_min was 20
+2024-05-18 16:17:47.491 canceledQ::no  because age_min was 19
+2024-05-18 16:17:47.492 canceledQ::no  because age_min was 18
+2024-05-18 16:17:47.492 canceledQ::no  because age_min was 18
+2024-05-18 16:18:19.047 canceledQ::no  because age_min was 20
+2024-05-18 16:18:19.048 canceledQ::no  because age_min was 20
+2024-05-18 16:18:19.049 canceledQ::no  because age_min was 19
+2024-05-18 16:18:19.050 canceledQ::no  because age_min was 19
+2024-05-18 16:18:19.051 canceledQ::no  because age_min was 18
+2024-05-18 16:18:50.568 canceledQ::no  because age_min was 21
+2024-05-18 16:18:50.569 canceledQ::no  because age_min was 21
+2024-05-18 16:18:50.570 canceledQ::no  because age_min was 20
+2024-05-18 16:18:50.571 canceledQ::no  because age_min was 19
+2024-05-18 16:18:50.572 canceledQ::no  because age_min was 19
+2024-05-18 16:19:22.349 canceledQ::no  because age_min was 21
+2024-05-18 16:19:22.349 canceledQ::no  because age_min was 21
+2024-05-18 16:19:22.350 canceledQ::no  because age_min was 21
+2024-05-18 16:19:22.351 canceledQ::no  because age_min was 20
+2024-05-18 16:19:22.352 canceledQ::no  because age_min was 19
+2024-05-18 16:19:54.130 canceledQ::no  because age_min was 22
+2024-05-18 16:19:54.131 canceledQ::no  because age_min was 22
+2024-05-18 16:19:54.132 canceledQ::no  because age_min was 21
+2024-05-18 16:19:54.133 canceledQ::no  because age_min was 20
+2024-05-18 16:19:54.133 canceledQ::no  because age_min was 20
+2024-05-18 16:20:25.699 canceledQ::no  because age_min was 23
+2024-05-18 16:20:25.700 canceledQ::no  because age_min was 22
+2024-05-18 16:20:25.701 canceledQ::no  because age_min was 22
+2024-05-18 16:20:25.702 canceledQ::no  because age_min was 21
+2024-05-18 16:20:25.704 canceledQ::no  because age_min was 20
+2024-05-18 16:20:59.422 canceledQ::no  because age_min was 23
+2024-05-18 16:20:59.423 canceledQ::no  because age_min was 23
+2024-05-18 16:20:59.424 canceledQ::no  because age_min was 22
+2024-05-18 16:20:59.425 canceledQ::no  because age_min was 21
+2024-05-18 16:20:59.426 canceledQ::no  because age_min was 21
+2024-05-18 16:21:31.189 canceledQ::no  because age_min was 24
+2024-05-18 16:21:31.190 canceledQ::no  because age_min was 24
+2024-05-18 16:21:31.191 canceledQ::no  because age_min was 23
+2024-05-18 16:21:31.192 canceledQ::no  because age_min was 22
+2024-05-18 16:21:31.193 canceledQ::no  because age_min was 21
+2024-05-18 16:22:02.483 canceledQ::no  because age_min was 24
+2024-05-18 16:22:02.484 canceledQ::no  because age_min was 24
+2024-05-18 16:22:02.485 canceledQ::no  because age_min was 23
+2024-05-18 16:22:02.485 canceledQ::no  because age_min was 23
+2024-05-18 16:22:02.486 canceledQ::no  because age_min was 22
+2024-05-18 16:22:34.282 canceledQ::no  because age_min was 25
+2024-05-18 16:22:34.283 canceledQ::no  because age_min was 25
+2024-05-18 16:22:34.283 canceledQ::no  because age_min was 24
+2024-05-18 16:22:34.284 canceledQ::no  because age_min was 23
+2024-05-18 16:22:34.285 canceledQ::no  because age_min was 22
+2024-05-18 16:23:05.595 canceledQ::no  because age_min was 25
+2024-05-18 16:23:05.596 canceledQ::no  because age_min was 25
+2024-05-18 16:23:05.597 canceledQ::no  because age_min was 24
+2024-05-18 16:23:05.598 canceledQ::no  because age_min was 24
+2024-05-18 16:23:05.599 canceledQ::no  because age_min was 23
+2024-05-18 16:23:37.386 canceledQ::no  because age_min was 26
+2024-05-18 16:23:37.387 canceledQ::no  because age_min was 26
+2024-05-18 16:23:37.387 canceledQ::no  because age_min was 25
+2024-05-18 16:23:37.389 canceledQ::no  because age_min was 24
+2024-05-18 16:23:37.389 canceledQ::no  because age_min was 23
+2024-05-18 16:24:09.183 canceledQ::no  because age_min was 26
+2024-05-18 16:24:09.184 canceledQ::no  because age_min was 26
+2024-05-18 16:24:09.185 canceledQ::no  because age_min was 25
+2024-05-18 16:24:09.186 canceledQ::no  because age_min was 25
+2024-05-18 16:24:09.187 canceledQ::no  because age_min was 24
+2024-05-18 16:24:40.928 canceledQ::no  because age_min was 27
+2024-05-18 16:24:40.929 canceledQ::no  because age_min was 27
+2024-05-18 16:24:40.930 canceledQ::no  because age_min was 26
+2024-05-18 16:24:40.930 canceledQ::no  because age_min was 25
+2024-05-18 16:24:40.931 canceledQ::no  because age_min was 24
+2024-05-18 16:25:12.717 canceledQ::no  because age_min was 27
+2024-05-18 16:25:12.718 canceledQ::no  because age_min was 27
+2024-05-18 16:25:12.719 canceledQ::no  because age_min was 26
+2024-05-18 16:25:12.720 canceledQ::no  because age_min was 26
+2024-05-18 16:25:12.721 canceledQ::no  because age_min was 25
+2024-05-18 16:25:44.704 canceledQ::no  because age_min was 28
+2024-05-18 16:25:44.705 canceledQ::no  because age_min was 28
+2024-05-18 16:25:44.705 canceledQ::no  because age_min was 27
+2024-05-18 16:25:44.706 canceledQ::no  because age_min was 26
+2024-05-18 16:25:44.707 canceledQ::no  because age_min was 26
+2024-05-18 16:26:07.391 canceledQ::no  because age_min was 28
+2024-05-18 16:26:07.392 canceledQ::no  because age_min was 28
+2024-05-18 16:26:07.392 canceledQ::no  because age_min was 27
+2024-05-18 16:26:07.393 canceledQ::no  because age_min was 27
+2024-05-18 16:26:07.394 canceledQ::no  because age_min was 26
+2024-05-18 16:26:39.184 canceledQ::no  because age_min was 29
+2024-05-18 16:26:39.185 canceledQ::no  because age_min was 29
+2024-05-18 16:26:39.186 canceledQ::no  because age_min was 28
+2024-05-18 16:26:39.186 canceledQ::no  because age_min was 27
+2024-05-18 16:26:39.188 canceledQ::no  because age_min was 26
+2024-05-18 16:26:56.715 canceledQ::no  because age_min was 29
+2024-05-18 16:26:56.717 canceledQ::no  because age_min was 29
+2024-05-18 16:26:56.718 canceledQ::no  because age_min was 28
+2024-05-18 16:26:56.719 canceledQ::no  because age_min was 27
+2024-05-18 16:26:56.719 canceledQ::no  because age_min was 27
+2024-05-18 16:29:31.594 IMXUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:29:31.595 HOTUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:29:31.596 BBUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:29:31.598 CAKEUSDT canceledQ::no  because age_min was 30
+2024-05-18 16:29:31.598 DARUSDT canceledQ::no  because age_min was 29
+2024-05-18 16:30:03.629 IMXUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:30:03.631 HOTUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:30:03.631 BBUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:30:03.632 CAKEUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:30:03.633 DARUSDT canceledQ::no  because age_min was 30
+2024-05-18 16:30:35.198 IMXUSDT canceledQ::no  because age_min was 33
+2024-05-18 16:30:35.199 HOTUSDT canceledQ::no  because age_min was 33
+2024-05-18 16:30:35.200 BBUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:30:35.201 CAKEUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:30:35.201 DARUSDT canceledQ::no  because age_min was 30
+2024-05-18 16:31:07.218 IMXUSDT canceledQ::no  because age_min was 33
+2024-05-18 16:31:07.220 HOTUSDT canceledQ::no  because age_min was 33
+2024-05-18 16:31:07.220 BBUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:31:07.221 CAKEUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:31:07.222 DARUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:31:38.996 IMXUSDT canceledQ::no  because age_min was 34
+2024-05-18 16:31:38.996 HOTUSDT canceledQ::no  because age_min was 34
+2024-05-18 16:31:38.997 BBUSDT canceledQ::no  because age_min was 33
+2024-05-18 16:31:38.998 CAKEUSDT canceledQ::no  because age_min was 32
+2024-05-18 16:31:38.999 DARUSDT canceledQ::no  because age_min was 31
+2024-05-18 16:34:34.895 canceledQ::no  ageMin_now::37 ageMin_max::2100 IMXUSDT 
+2024-05-18 16:34:34.896 canceledQ::no  ageMin_now::37 ageMin_max::2100 HOTUSDT 
+2024-05-18 16:34:34.897 canceledQ::no  ageMin_now::36 ageMin_max::2100 BBUSDT 
+2024-05-18 16:34:34.898 canceledQ::no  ageMin_now::35 ageMin_max::2100 CAKEUSDT 
+2024-05-18 16:34:34.899 canceledQ::no  ageMin_now::34 ageMin_max::2100 DARUSDT 

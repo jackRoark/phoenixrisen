@@ -18,14 +18,14 @@ import json
 thisSubAcct = 'eins' #|||||||||||||||||||||||||||||||| 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'eth' #||||||||||||||||||||||||||||||||
+coin          = 'dot' #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-16 10:00:00'), 
+                              'start': fn_epochIso('2024-05-06 10:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
@@ -63,5 +63,5 @@ df_trades['posSide'] = df_trades['posSide'].apply(lambda posSide: 'Long (merged)
                                                             'Merged (onewway)' if posSide == '3' else 'error_posSide')
 
 df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
-df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp']]
+# df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp']]
 print(df_trades)
