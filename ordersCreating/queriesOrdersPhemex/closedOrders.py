@@ -24,7 +24,7 @@ import json
 thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'sUi' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'ctsi' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -41,7 +41,7 @@ params_fetchedClosedOrders = {
                               'currency': 'USDT', 
                               'ordStatus': '', # see below for number  
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-06 00:40:00'), 
+                              'start': fn_epochIso('2024-05-02 00:40:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
@@ -120,8 +120,13 @@ for order in json_orderHistory:
     nowEpoch_sec    = fn_epochIso('now_epoch')
     age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
-    if (ordStatus == 'Untriggered' or
-        ordStatus == 'Filled'):
+    if (1==1
+        #  and  ordStatus == 'Untriggered' # still conditional
+        #  and  ordStatus == 'Filled'      # a position now
+        #  and  Size == '0'                # PositionSize (the sl and tp)
+        #  and  Type == 'MarketIfTouched'  # tp
+        #  and  Type == 'Stop'             # sl
+        ):
         list_orderHistoryVars.append(
             {
                 'symbol'        : symbol        , 
@@ -163,5 +168,8 @@ for order in json_orderHistory:
 
 
 
-df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
-print(df_orderHistory)
+if len(list_orderHistoryVars) != 0:
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='updatedAt', ascending=[True])
+    print(df_orderHistory)
+else:
+    print('empty')#;quit()
