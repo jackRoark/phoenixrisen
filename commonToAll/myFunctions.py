@@ -138,6 +138,9 @@ def fn_epochIso(spacetime):
     # 'now' in epochMilli 
     elif str_spacetime == 'now_epoch':
         return int(datetime.datetime.now(timezone.utc).timestamp())
+    # 'now' in iso 
+    elif str_spacetime == 'now_iso':
+        return datetime.datetime.now(timezone.utc)
     # epoch10 to iso
     elif len(str_spacetime) == 10:
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e0, tz=timezone.utc)
@@ -172,6 +175,8 @@ def fn_epochIso(spacetime):
 # print('lastTermEndTimeNs', fn_epochIso(1715122938203531180))
 # print('lastFundingTimeNs', fn_epochIso(1715862607874))
 # print('now in epoch', fn_epochIso('now_epoch'))
+# print('now in iso', fn_epochIso('now_iso'))
+# thisStartDate = '2024-05-16';fn_epochIso(thisStartDate)
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
