@@ -30,4 +30,4 @@ and
 for the first one, stopPxEp is the stop price for when the price goes against. got it.
 for the second example, stopPxEp is the activation price that triggers
     the trail-->OHHHHHhhhhh, THAT is the stop price as WELL!
-    (so it doesn't get activated until there's a tail's-worth separation?)
+    (so it doesn't get activated until there's a tail's-worth separation ABOVE IT)

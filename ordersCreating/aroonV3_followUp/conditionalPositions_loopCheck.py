@@ -17,9 +17,9 @@ import time
 
 
 #endregion
-thisSubAcct   = 'sieben'
+thisSubAcct   = 'eins'
 thisStartDate = '2024-05-16 00:00:00'
-ageMin_max    = 2100
+ageMin_max    = 235
 
 thisFileName = 'log26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
 thisFilePath = thisFolderPath + '\\' + thisFileName

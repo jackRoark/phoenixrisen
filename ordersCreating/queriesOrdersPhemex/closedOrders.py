@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
 pd.set_option('display.max_rows', 1001)
@@ -25,7 +25,6 @@ thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 coin          = 'ctsi' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-#region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 
@@ -37,10 +36,11 @@ if coin == 'all':
     allOrOne2 = ''
 
 params_fetchedClosedOrders = {
-                              'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
-                              'ordStatus': '', # see below for number  
-                              'ordType'  : '', # see below for number
+                              'ordStatus': '1', # see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                              'ordType'  : '', # see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                                                                       # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
                               'start': fn_epochIso('2024-05-02 00:40:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
@@ -56,9 +56,9 @@ params_fetchedClosedOrders = {
 # quit()
 #endregion
 json_orderHistory = exchange.fetchClosedOrders(
-                                                symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
-print('len:::', len(json_orderHistory))
+print('len all from server before loop filter::', len(json_orderHistory))
 counter = 1
 list_orderHistoryVars = []
 for order in json_orderHistory:
@@ -80,14 +80,15 @@ for order in json_orderHistory:
     ordStatus     = order['info'].get('ordStatus')
     execStatus    = order['info'].get('execStatus')
     ID            = order['info'].get('orderId')
+#region: number representations
 
     side = ('Buy the'  if side == '1' else 
             'Sell the' if side == '2' else 
-            'error_side')    
-    posSide = ('Long (merged)'    if posSide == '1' else 
-               'Short (merged)'   if posSide == '2' else 
-               'Merged (onewway)' if posSide == '3' else 
-               'error_posSide')
+            'error_side')
+    posSide_blurb = ('Long (merged)'    if posSide == '1' else 
+                     'Short (merged)'   if posSide == '2' else 
+                     'Merged (onewway)' if posSide == '3' else 
+                     'error_posSide')
     ordType = ('Market'          if ordType =='1' else
               'Limit'           if ordType =='2' else
               'Stop'            if ordType =='3' else
@@ -115,17 +116,26 @@ for order in json_orderHistory:
                  'Canceled'        if ordStatus == '8' else
                  'error_orderStatus') 
     
+#endregion
     createdAt_milli = float(order['info'].get('createdAt'))
     createdAt_sec   = int(createdAt_milli / 1e3)
     nowEpoch_sec    = fn_epochIso('now_epoch')
     age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
+    tpOrSl   = 'sl'
+    thisType = 'nuthinYet'
+    if tpOrSl == 'tp':
+        thisType = '5' # 'MarketIfTouched'
+    elif tpOrSl == 'sl':
+        thisType = '3' # 'Stop'
+    else:
+        thisType = 'error_type'
+
     if (1==1
         #  and  ordStatus == 'Untriggered' # still conditional
-        #  and  ordStatus == 'Filled'      # a position now
+       # and  ordStatus == 'Filled'      # a position now
         #  and  Size == '0'                # PositionSize (the sl and tp)
-        #  and  Type == 'MarketIfTouched'  # tp
-        #  and  Type == 'Stop'             # sl
+        #  and  Type == thisType
         ):
         list_orderHistoryVars.append(
             {
@@ -135,7 +145,7 @@ for order in json_orderHistory:
                 'Size'          : Size          ,
 
                 'side'          : side          ,
-                'posSide'       : posSide       ,
+                'posSide_blurb' : posSide_blurb ,
 
                 'Order_Price'   : Order_Price   , 
                 'execPriceRp'   : execPriceRp   ,
@@ -147,12 +157,11 @@ for order in json_orderHistory:
                 'Status'        : ordStatus     ,
                 'execStatus '   : execStatus    ,
 
-                'ID'            : ID          , 
-
-                    'age_min'   : age_min 
+                'ID'      : ID     , 
+                'age_min' : age_min, # for ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
+                'posSide' : posSide  # for ordersCreating\aroonV3_followUp\scratch_fn_updateSL.py
             }
         )
-#endregion
 ## if len(list_orderHistoryVars) > 10:
 ##     df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='Time', ascending=[True])
 ##     print(df_orderHistory.head(5))

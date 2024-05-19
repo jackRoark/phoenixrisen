@@ -3,63 +3,65 @@
 # 3435f358032cbef0978ed009c7af1eb079a459f7
 #$ git cat-file -p 3435f358032cbef0978ed009c7af1eb079a459f7:ordersCreating/aroonV3_followUp/scratch_editOrder.py 
 # > ordersCreating/aroonV3_followUp/scratch_fn_updateSL.py
+# and \ordersCreating\queriesOrdersPhemex\closedOrders.py
 
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
-import pandas as pd
-pd.set_option('display.max_rows', 1001)
-pd.set_option('display.max_columns', 1002)
-pd.set_option('display.width', 1003)
-pd.set_option('display.max_colwidth', 150)
-import json
-
 #endregion
-thisSubAcct = 'sieben'
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-symbol = 'BTCUSDT'
-orderQtyRq = 0.002
-posSide = 'Long'
-# entry -----------------
-orderID = 'aaaaaaaaaaaaaaaaaaaaaaaaaaa' 
-stopPxRp = 29941
-# TP --------------------
-orderID_tp = '1f370b0f-29d8-4872-875d-57af2aa6a25f' 
-stopPxRp_current = 66621.2
-stopPxRp_new_tp  = 66200
-# SL --------------------
-orderId_sl = "fe97645e-81f2-455f-99e9-6914504383ae",
-stopPxRp_current = 64632.2
-stopPxRp_new_sl  = 64000
-
-def fn_updateSL(thisSubAcct, symbol, orderID_tp, stopPxRp_new_sl, posSide):
+def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, stopPxRp_new_slTp):
     
-    thisSubAcct = 'sieben'
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
+    # get id of this conditional sl/tp order ---------------------------------------------------------------------------
+    dateStart = '2024-05-02 00:40:00' # make this dynamic later
+    
+    thisOrderType = 'nuthinYet'
+    if tpOrSl == 'tp':
+        thisOrderType = '5' # 'MarketIfTouched'
+    elif tpOrSl == 'sl':
+        thisOrderType = '3' # 'Stop'
+    else:
+        thisOrderType = 'error_type'
+
+    params_fetchedClosedOrders = {
+                              'symbol'   : symbol,  
+                              'currency' : 'USDT', 
+                              'ordStatus': '1', # Untriggered
+                              'ordType'  : thisOrderType, # Stop(3)/MarketIfTouched(5)
+                              'start'    : fn_epochIso(dateStart), 
+                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'offset': 0, 'limit': 200, 'withCount':'true'
+                              } 
+
+    json_orderHistory = exchange.fetchClosedOrders(symbol, params=params_fetchedClosedOrders)
+    for order in json_orderHistory:
+        symbol        = order['info'].get("symbol")
+        Size          = order['info'].get("orderQtyRq")
+        posSide_num   = order['info'].get("posSide")
+        ID            = order['info'].get('orderId')
+
+        posSide = 'Long' if posSide_num == '1' else 'Short' if posSide_num == '2' else 'error'
+
+        print(f'symbol::{symbol}, Size::{Size}, posSide::{posSide}, ID::{ID}')
+
+
+    # now you can update this conditional sl/tp order ------------------------------------------------------------------
+    # if Size == '0': # means it's 'PositionSize' (the sl and tp)):
+
+    id	   = ID
+    symbol = symbol
     params_editOrder  =  {
-        'symbol'          : symbol ,           # *    
-        'orderID'         : orderID_tp ,          # *
-        # 'origClOrdID'     : origClOrdID ,      #         
-        # 'clOrdID'         : 'trying to keep Size="PositionSize"' ,#   this was giving "API Signature verification failed.""  
-        # 'price'           : price ,            #   
-        # 'priceRp'         : priceRp ,          #     
-        # 'orderQtyRq'      : orderQtyRq ,       # * DON'T need to keep 'PositionSize' as Size
-        'stopPxRp'        : stopPxRp_new_sl ,         # *
-        # 'takeProfitRp'    : takeProfitRp ,     # *
-        # 'stopLossRp'      : stopLossRp ,       # *
-        # 'pegOffsetValueRp': pegOffsetValueRp , #              
-        # 'pegPriceType'    : pegPriceType ,     # * LastPeg, MidPricePeg, MarketPeg, PrimaryPeg, TrailingStopPeg, TrailingTakeProfitPeg
-        # 'triggerType'     : triggerType ,      # * ByMarkPrice, ByIndexPrice, ByLastPrice, ByAskPrice, ByBidPrice, ByMarkPriceLimit, ByLastPriceLimit
-        'posSide'         : posSide            # * "Long" / "Short" for hedge mode
+        'symbol'          : symbol ,            # *    
+        'orderID'         : id,                 # *
+        'stopPxRp'        : stopPxRp_new_slTp,  # *
+        'posSide'         : posSide             # * "Long" / "Short" for hedge mode
     } 
     
-    id	   = orderID_tp 
-
     try:
         list_editOrder = exchange.editOrder(id, symbol, params=params_editOrder)
         return list_editOrder
@@ -68,7 +70,10 @@ def fn_updateSL(thisSubAcct, symbol, orderID_tp, stopPxRp_new_sl, posSide):
         return thisErrorMessage
 
 
-print(fn_updateSL('sieben', 'BBUSDT', 'orderID_tp', stopPxRp_new_sl, 'posSide'))
+print(fn_updateSlTp('eins', 'CTSIUSDT', 'tp', 0.3600))
+print(fn_updateSlTp('eins', 'CTSIUSDT', 'sl', 0.1500))
+# print(fn_updateSlTp('eins', 'KAVAUSDT', 'sl', 0.7650))        
+# print(fn_updateSlTp('eins', 'KAVAUSDT', 'tp', 0.5900))
 
 
 

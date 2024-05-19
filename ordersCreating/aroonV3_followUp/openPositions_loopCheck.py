@@ -19,19 +19,11 @@ pd.set_option('display.max_colwidth', 150)
 thisSubAcct = 'eins'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-params_fetchedPositions = {
-                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
-                              'settle': 'USDT' # per docs, only param accepted (and note it's 'settle', not 'currency')
-                            #   , 
-                            #   'ordStatus': '', # see below for number  
-                            #   'ordType'  : '', # see below for number
-                            #   'start': fn_epochIso('2024-05-16 00:00:00'), 
-                            # #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
-                            #   'offset': 0, 'limit': 200, 'withCount':'true'
-                              } # currency*, start*, end*, offset*, limit*
-list_positions = exchange.fetchPositions(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
-                                                params=params_fetchedPositions)
+params_fetchedPositions = {'settle': 'USDT' # per docs, only param accepted (and 
+                                            # note it's 'settle', not 'currency')
+                          }
+list_positions = exchange.fetchPositions(params=params_fetchedPositions)
+print('len all from server before loop filter::', len(list_positions))
 if len(list_positions) == 0:print('empty');quit()
 printed = fn_jsonResultsToFile('fetchPositions', list_positions, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print("open this file for json returned: ", printed)
@@ -48,7 +40,7 @@ list_openPositions = []
 #endregion
 for position in list_positions:
     size = position['info'].get('size')
-    if size != '0':
+    if size != '0': # '0' means it's closed
         symbol              =             position['info'].get('symbol')
         size                =             size
         side                =             position['info'].get('side')
@@ -73,7 +65,7 @@ for position in list_positions:
         if mark_float < entry:
             # here you gotta find the closed order with 
             # status=filled but also date and triggerPrice to be unique
-            canceledQ = 'yes'
+            canceledQ = 'no'
             
         list_openPositions.append(
             {
@@ -87,15 +79,16 @@ for position in list_positions:
                 'mark_float'     :  mark_float     ,
                 # 'mark_formatted' :  mark_formatted ,
 
-                # 'timePosition'  :  transactTimeNs ,
-                # 'timeMark'      :  mark_time      ,
+                # 'timePosition'  :  transactTimeNs , # useless, not original time
+                # 'timeMark'      :  mark_time      , # not needed
                 
                 'edited_slQ' : edited_slQ , 
                 'canceledQ'  : canceledQ
             }
         )
     else:
-        print('error size::', size)
+        # print('error size::', size)
+        pass
 #endregion
 
 if len(list_openPositions) == 0:print('empty');quit()

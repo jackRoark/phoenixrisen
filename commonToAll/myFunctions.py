@@ -176,7 +176,7 @@ def fn_epochIso(spacetime):
 # print('lastFundingTimeNs', fn_epochIso(1715862607874))
 # print('now in epoch', fn_epochIso('now_epoch'))
 # print('now in iso', fn_epochIso('now_iso'))
-# thisStartDate = '2024-05-16';fn_epochIso(thisStartDate)
+
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
