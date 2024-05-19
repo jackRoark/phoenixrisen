@@ -23,10 +23,11 @@ params_fetchedPositions = {'settle': 'USDT' # per docs, only param accepted (and
                                             # note it's 'settle', not 'currency')
                           }
 list_positions = exchange.fetchPositions(params=params_fetchedPositions)
+# these are positions and then there are the OPEN positions in filter loop below
 print('len all from server before loop filter::', len(list_positions))
 if len(list_positions) == 0:print('empty');quit()
-printed = fn_jsonResultsToFile('fetchPositions', list_positions, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-print("open this file for json returned: ", printed)
+# printed = fn_jsonResultsToFile('fetchPositions', list_positions, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+# print("open this file for json returned: ", printed)
 
 list_openPositions = []
 #region: all, for debug
@@ -38,6 +39,7 @@ list_openPositions = []
 ## print(df_conditionalOrders)
 ## quit()
 #endregion
+# these are the OPEN positions by filtering; then there are ALL the positions above
 for position in list_positions:
     size = position['info'].get('size')
     if size != '0': # '0' means it's closed
@@ -58,15 +60,17 @@ for position in list_positions:
         edited_slQ = 'no'
         canceledQ = 'no'
 
-        if mark_float > entry:
-            exchange.editOrder()
-            edited_slQ = 'yes'
+        # if
+        # if mark_float > entry AND this is a LONG:
+        #     exchange.editOrder()
+        #     edited_slQ = 'yes'
+        #     print(fn_updateSlTp('eins', 'CTSIUSDT', 'tp', 0.3600))
+        # if mark_float < entry:
+        #     # here you gotta find the closed order with 
+        #     # status=filled but also date and triggerPrice to be unique
+        #     canceledQ = 'no'
 
-        if mark_float < entry:
-            # here you gotta find the closed order with 
-            # status=filled but also date and triggerPrice to be unique
-            canceledQ = 'no'
-            
+        # display a df of what was changed/not changed--------------------------    
         list_openPositions.append(
             {
                 'symbol'         :  symbol         ,
@@ -76,8 +80,8 @@ for position in list_positions:
                 'posMode'        :  posMode        ,
                 'entry'          :  entry          ,
 
-                'mark_float'     :  mark_float     ,
-                # 'mark_formatted' :  mark_formatted ,
+                # 'mark_float'     :  mark_float     ,
+                'mark_formatted' :  mark_formatted ,
 
                 # 'timePosition'  :  transactTimeNs , # useless, not original time
                 # 'timeMark'      :  mark_time      , # not needed
