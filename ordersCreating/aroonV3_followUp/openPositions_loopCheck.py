@@ -7,13 +7,10 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+from scratch_fn_updateSL import * # includes fn_updateSlTp (tmep lcoation)
 import pandas as pd
-pd.set_option('display.max_rows', 1001)
-pd.set_option('display.max_columns', 1002)
-pd.set_option('display.width', 1003)
-pd.set_option('display.max_colwidth', 150)
 
 #endregion
 thisSubAcct = 'eins'
@@ -48,7 +45,7 @@ for position in list_positions:
         side                =             position['info'].get('side')
         posSide             =             position['info'].get('posSide')
         posMode             =             position['info'].get('posMode')
-        entry               =       float(position['info'].get('avgEntryPrice'))
+        entry_float         =       float(position['info'].get('avgEntryPrice'))
         transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
 
         mark_spacetime      = fn_markPrice(symbol)
@@ -56,46 +53,46 @@ for position in list_positions:
         mark_formatted      = f'{mark_float:.4f}'
         mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
         
-        # set SL=0, close at market, etc---------------------------------------
+        # get this open position's sub-acct, entry, mark so you can ====================================================
+        # go check the its conditional SL and make sure it's above its entry
+        entry      = entry_float
+        mark       = mark_float
         edited_slQ = 'no'
-        canceledQ = 'no'
+        canceledQ  = 'no'
 
-        # if
-        # if mark_float > entry AND this is a LONG:
-        #     exchange.editOrder()
-        #     edited_slQ = 'yes'
-        #     print(fn_updateSlTp('eins', 'CTSIUSDT', 'tp', 0.3600))
-        # if mark_float < entry:
-        #     # here you gotta find the closed order with 
-        #     # status=filled but also date and triggerPrice to be unique
-        #     canceledQ = 'no'
+        result_updateSlTp = fn_updateSlTp(thisSubAcct, symbol, 'sl', entry, mark)
+        if result_updateSlTp[:3] == 'gut':
+            edited_slQ = 'yes'
+        elif result_updateSlTp[:4] == 'nein':
+            edited_slQ = 'no'
+        else:
+            edited_slQ = 'error'
 
-        # display a df of what was changed/not changed--------------------------    
+        
+        
+        # display a df of what was changed/not changed==================================================================    
         list_openPositions.append(
             {
-                'symbol'         :  symbol         ,
-                'size'           :  size           ,
-                'side'           :  side           ,
-                'posSide'        :  posSide        ,
-                'posMode'        :  posMode        ,
-                'entry'          :  entry          ,
+                'symbol'     :  symbol         ,
+                'size'       :  size           ,
+                'side'       :  side           ,
+                'posSide'    :  posSide        ,
+                'posMode'    :  posMode        ,
+                'entry'      :  entry          ,
+                'mark'       :  mark_formatted ,
 
-                # 'mark_float'     :  mark_float     ,
-                'mark_formatted' :  mark_formatted ,
-
-                # 'timePosition'  :  transactTimeNs , # useless, not original time
+                # 'timePos    :  transactTimeNs , # useless, not original time
                 # 'timeMark'      :  mark_time      , # not needed
                 
                 'edited_slQ' : edited_slQ , 
-                'canceledQ'  : canceledQ
+                'canceledQ'  : canceledQ, 
+                'returnMessage'  : result_updateSlTp
             }
         )
     else:
         # print('error size::', size)
         pass
 #endregion
-
-if len(list_openPositions) == 0:print('empty');quit()
 
 df_openPositions = pd.DataFrame(list_openPositions).sort_values(by='symbol', ascending=[True])
 print(df_openPositions)
