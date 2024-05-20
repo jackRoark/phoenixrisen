@@ -2,7 +2,7 @@
 # do not keep pending if it stalled after 5 crossed 200 and never made it past 
 # 26 no more than two bars (21 min)
 
-ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
+# ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
 
 
 
@@ -13,48 +13,53 @@ ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
 #       try with tp
 #       try with ts
 #       try with both? --> no
+LONG = True
+SHORT = True
+mark  = 2222
+entry = 3333
+slOld = 1111
+slNew = 4444
+message = 'nuthing yet'
+age = 24
 
 if LONG:
     # set sl=0 asap, if not already -----------------------------------------------------------------
     if (mark > entry 
         and 
-        sl   < entry):
+        slOld   < entry):
 
         # set it
-        set sl = 0
+        slNew = 4444
+        message = f'1::sl was {slOld} and now it\'s {slNew}'
 
 
-    # already been set--------------------------------------------------------------
+    # had already been set--------------------------------------------------------------
     elif (#mark > entry  # redundant
         #and             # redundant
-        sl   > entry):
+        slOld   > entry):
 
-        do nothing
+        message = '2::do nothing from now on'
 
 
     # keep wait if still young------------------------------------------------------
     elif (#mark < entry    # redundant
         #and               # redundant
-        sl   < entry
-        and
+        # slOld   < entry  # redundant
+        # and              # redundant
         age < 21):
 
-        do nothing--keep waiting
+        message = '3::do nothing--keep waiting for it to pass entry or get too old (or set TS)'
 
 
     else:
 
-        delete
-
-
+        message = '4::delete--too old'
 
 elif SHORT:
-
-
-
-else
-    error
-
+    pass
+else:
+    message = '5::error'
+print(message)
 
 
 
