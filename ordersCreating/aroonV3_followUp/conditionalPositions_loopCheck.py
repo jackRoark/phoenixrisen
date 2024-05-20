@@ -17,9 +17,9 @@ import time
 
 
 #endregion
-thisSubAcct   = 'eins'
+thisSubAcct   = 'sieben'
 thisStartDate = '2024-05-16 00:00:00'
-ageMin_max    = 235
+ageMin_max    = 21
 
 thisFileName = 'log26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
 thisFilePath = thisFolderPath + '\\' + thisFileName
@@ -173,6 +173,6 @@ while 1 == 1:
         df_conditionalOrders = df_conditionalOrders[['Time', 'symbol', 'Size', 'side', 'posSide', 'Trigger_Price', 'Type', 'Status','ageMin_now', 'canceledQ']]
         print(df_conditionalOrders)
     else:
-        print('empty')#;quit()
+        print(nowEpoch_sec, 'empty')#;quit()
 
-    time.sleep(31)
+    time.sleep(11*60)
