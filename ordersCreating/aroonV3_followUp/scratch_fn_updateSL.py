@@ -14,11 +14,14 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion
 
 def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
-    
+
+    # get id, current sl/tp, of this conditional sl/tp order ---------------------------------------------------------------------------
+    thisStartDate = '2024-05-16 00:00:00' # make this dynamic later
+    ageMin_max    = 21
+
+
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-    # get id, current sl/tp,  of this conditional sl/tp order ---------------------------------------------------------------------------
-    dateStart = '2024-05-02 00:40:00' # make this dynamic later
     
     thisOrderType = 'nuthinYet'
     if tpOrSl == 'tp':
@@ -33,13 +36,13 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                               'currency' : 'USDT', 
                               'ordStatus': '1', # Untriggered
                               'ordType'  : thisOrderType, # Stop(3)/MarketIfTouched(5)
-                              'start'    : fn_epochIso(dateStart), 
+                              'start'    : fn_epochIso(thisStartDate), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } 
-
     json_orderHistory = exchange.fetchClosedOrders(symbol, params=params_fetchedClosedOrders)
     print('len of json_orderHistory response::', len(json_orderHistory))
+
     for order in json_orderHistory:
         symbol        = order['info'].get("symbol")
         Size          = order['info'].get("orderQtyRq")
@@ -49,22 +52,38 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 
         posSide = 'Long' if posSide_num == '1' else 'Short' if posSide_num == '2' else 'error'
 
+        # get age```````````````````````````````````````````````````````````````
+        createdAt_milli = float(order['info'].get('createdAt'))
+        createdAt_sec   = int(createdAt_milli / 1e3)
+        nowEpoch_sec    = fn_epochIso('now_epoch')
+        ageMin_now = int((nowEpoch_sec - createdAt_sec) / 60)
+
+        # log message prefix (suffix, actually)`````````````````````````````````
+        now_utc_iso =  str(fn_epochIso('now_iso'))[:23]
+        message = (f'{now_utc_iso} {thisSubAcct} {symbol} {tpOrSl} {posSide} '
+                   f'entry::{entry} mark::{mark} currentSlTp::{currentSlTp}'
+                   f'ageMin_now::{ageMin_now} ageMin_max::{ageMin_max}'
+                  )
+
         if posSide == 'Long':
+            # 1::set sl=0 asap, if not already ----------------------------------------------------------------------------
             if (mark > entry 
                 and 
-                currentSlTp < entry):
+                currentSlTp < entry
+                and 
+                ageMin_now > 11):
 
-                # now you can update this conditional sl/tp order ------------------------------------------------------------------
-                # if Size == '0': # means it's 'PositionSize' (the sl and tp)):
                 id	   = ID
                 symbol = symbol
-                stopPxRp_new_slTp = entry * 1.002
+                # stopPxRp_new_slTp = entry * 1.002 nevermind for now
                 params_editOrder  =  {
-                    'symbol'          : symbol ,            # *    
-                    'orderID'         : id,                 # *
-                    'stopPxRp'        : stopPxRp_new_slTp,  # *
-                    'posSide'         : posSide             # * "Long" / "Short" for hedge mode
+                    'symbol'          : symbol ,  # *    
+                    'orderID'         : id,       # *
+                    'stopPxRp'        : entry,    # *
+                    'posSide'         : posSide   # * "Long" / "Short" for hedge mode
                 } 
+
+                # (replace this with log entry)
                 print(
                         f'THIS IS A LONG $$$$$$$\n'
                         f'symbol::{symbol}\n'
@@ -79,13 +98,23 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                 try:
                     list_editOrder = exchange.editOrder(id, symbol, params=params_editOrder)
                     print(list_editOrder)
-                    return f'gut_{posSide}_mark::{mark}>entry::{entry}_currentSlTp::{currentSlTp}<entry::{entry}_stopPxRp_new_slTp::{stopPxRp_new_slTp}'
+                    return f'\n{message}_gut'
                 except Exception as e:
                     thisErrorMessage = str(e)
                     print('thisErrorMessage_long:::', thisErrorMessage)
                     return thisErrorMessage
+            
+            # 2::had already been set--------------------------------------------------------------------------------------
+            elif currentSlTp >= entry:
+                return f'\n{message} already set(currentSlTp>=entry)_2nein'
+            
+            # 3::keep wait if still young----------------------------------------------------------------------------------
+            elif ageMin_now < ageMin_max:
+                return f'\n{message} keep waiting if young(ageMin_now>ageMin_max)_3nein'
+            
+            # 4::delete--too old----------------------------------------------------------------------------------------
             else:
-                return 'nein_long'
+                return f'\n{message} delete--too old_4nein'
         elif posSide == 'Short':
             if (mark < entry 
                 and 
@@ -95,11 +124,11 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                 # if Size == '0': # means it's 'PositionSize' (the sl and tp)):
                 id	   = ID
                 symbol = symbol
-                stopPxRp_new_slTp = entry * 0.998
+                # stopPxRp_new_slTp = entry * 0.998 nevermind for now
                 params_editOrder  =  {
                     'symbol'          : symbol ,            # *    
                     'orderID'         : id,                 # *
-                    'stopPxRp'        : stopPxRp_new_slTp,  # *
+                    'stopPxRp'        : entry,  # *
                     'posSide'         : posSide             # * "Long" / "Short" for hedge mode
                 } 
                 print(
