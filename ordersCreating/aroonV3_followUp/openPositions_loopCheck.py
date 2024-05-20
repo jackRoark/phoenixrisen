@@ -8,12 +8,21 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+thisFolderPath = str(Path(__file__).resolve().parents[0]) 
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from scratch_fn_updateSL import * # includes fn_updateSlTp (tmep lcoation)
 import pandas as pd
+pd.set_option('display.max_rows', 1001)
+pd.set_option('display.max_columns', 1002)
+pd.set_option('display.width', 1003)
+pd.set_option('display.max_colwidth', 150)
 
 #endregion
-thisSubAcct = 'eins'
+thisSubAcct = 'sieben'
+thisStartDate = '2024-05-16 00:00:00'
+
+thisFileName = 'sl_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
+thisFilePath = thisFolderPath + '\\' + thisFileName
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchedPositions = {'settle': 'USDT' # per docs, only param accepted (and 
@@ -53,21 +62,27 @@ for position in list_positions:
         mark_formatted      = f'{mark_float:.4f}'
         mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
         
-        # get this open position's sub-acct, entry, mark so you can ====================================================
-        # go check the its conditional SL and make sure it's above its entry
+        # ==============================================================================================================
+        # here is an open position, get its sub-acct, entry and  mark and send it over to conditionalOrders, saying you 
+        # want to update its 'sl' if it needs it (we'remake sure it's above its entry)
         entry      = entry_float
         mark       = mark_float
         edited_slQ = 'no'
         canceledQ  = 'no'
-
+        
+        # come back with outcome message for log========================================================================
         result_updateSlTp = fn_updateSlTp(thisSubAcct, symbol, 'sl', entry, mark)
-        if result_updateSlTp[:3] == 'gut':
+        if result_updateSlTp[-3:] == 'gut':
             edited_slQ = 'yes'
-        elif result_updateSlTp[:4] == 'nein':
+        elif result_updateSlTp[-4:] == 'nein':
             edited_slQ = 'no'
         else:
+            print('result_updateSlTp[-4:]::',result_updateSlTp[-4:])
             edited_slQ = 'error'
 
+        # log ``````````````````````````````````
+        with open(thisFilePath, 'a') as f_sl:
+            f_sl.write(result_updateSlTp)        
         
         
         # display a df of what was changed/not changed==================================================================    
@@ -85,8 +100,7 @@ for position in list_positions:
                 # 'timeMark'      :  mark_time      , # not needed
                 
                 'edited_slQ' : edited_slQ , 
-                'canceledQ'  : canceledQ, 
-                'returnMessage'  : result_updateSlTp
+                'canceledQ'  : canceledQ
             }
         )
     else:
