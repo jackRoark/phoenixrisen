@@ -1,7 +1,7 @@
 # now this is main.py from ordersCreating\manual\buyStop_6vars.py
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'eins'
+thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 def fn_orderCreate_response(request):
@@ -20,7 +20,7 @@ def fn_orderCreate_response(request):
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
     thisTP = 3 # if tv_side == 'long' else 2 --> no! the tp stays the same, 
-    thisSL = 2 # if tv_side == 'long' else 3 --> whether long or short. see fn.
+    thisSL = 1 # if tv_side == 'long' else 3 --> whether long or short. see fn.
     bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
     bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
     
