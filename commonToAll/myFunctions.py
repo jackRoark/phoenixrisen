@@ -2,7 +2,8 @@
 
 # in file calling this, insert:
 # import sys
-# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')
+# sys.path.append('D:/_/gitRepos/phoenixRisen/commonToAll')-->no, use new, 
+# better Path
 # from myFunctions import *
 
 # might also want to add this to the bottom so you can ctrl+clcik to open the 
@@ -21,7 +22,7 @@ import talib
 phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
 def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
@@ -209,6 +210,8 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod
     atr   = real.iloc[-1]
     close = close.iloc[-1]
     timestamp = timestamp.iloc[-1]
-    json_atrClose = {'atr': atr, 'close': float(close), 'timestamp': timestamp}
+    high = high.iloc[-1]
+    low  = low.iloc[-1]
+    json_atrClose = {'atr': atr, 'close': float(close), 'timestamp': timestamp, 'high': high, 'low': low}
     return json_atrClose
 # print(fn_atrClose('dUsk'))--->has to come it as phemex symbol
