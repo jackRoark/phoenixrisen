@@ -12,6 +12,8 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'aroonV3_followUp/'))
+from scratch_fn_upsertTS import * 
 #endregion
 
 def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
@@ -187,7 +189,8 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 #                 thisSubAcct, symbol, tpOrSl, entry, mark
 # print(fn_updateSlTp('eins', 'CTSIUSDT', 'sl', 0.2427, 0.1923))
 # print(fn_updateSlTp('eins', 'KAVAUSDT', 'sl', 0.6696, 0.6623))
-
+#     fn_updateSlTp(thisSubAcct, symbol, trailValue_abs)
+print(fn_upsertTS('sieben', 'OCEANUSDT', 2))
 
 
 
