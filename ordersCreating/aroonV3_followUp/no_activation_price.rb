@@ -18,7 +18,7 @@ no activation price ---------------------------------------------
           |
           |
           |
-640000    + pegOffsetValueEp  -1000
+64000     + pegOffsetValueEp  -1000
           |
           |
           |
