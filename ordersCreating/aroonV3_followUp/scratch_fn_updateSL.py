@@ -19,9 +19,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
     thisStartDate = '2024-05-16 00:00:00' # make this dynamic later
     ageMin_max    = 11
 
-
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-
     
     thisOrderType = 'nuthinYet'
     if tpOrSl == 'tp':
@@ -66,7 +64,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                   )
 
         if posSide == 'Long':
-            # 1::set sl=0 asap, if not already ----------------------------------------------------------------------------
+            # 1::set sl=0 asap, if not already -------------------------------------------------------------------------
             if (mark > entry 
                 and 
                 currentSlTp < entry
@@ -106,11 +104,11 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                     print('thisErrorMessage_long:::', thisErrorMessage)
                     return f'\n{message}_{thisErrorMessage}'
             
-            # 2::had already been set--------------------------------------------------------------------------------------
+            # 2::had already been set-----------------------------------------------------------------------------------
             elif currentSlTp >= entry:
                 return f'\n{message} already set(currentSlTp>=entry)_2nein'
             
-            # 3::keep wait if still young----------------------------------------------------------------------------------
+            # 3::keep waiting if still young----------------------------------------------------------------------------
             elif ageMin_now < ageMin_max:
                 return f'\n{message} keep waiting if young(ageMin_now>ageMin_max)_3nein'
             
