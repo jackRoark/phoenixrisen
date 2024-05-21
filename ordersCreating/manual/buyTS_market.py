@@ -48,17 +48,17 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 #endregion
 
 # 3.) the long------------------------------------------------------------------
-## type   = "Market"
-## side   =  "Buy"
-## amount = int_amountContracts
-## price  = None
-## params = {
-##     'posSide': 'Long',    
-##     # 'stopLoss': {'triggerPrice': mark - float_atr}
-##     "clOrdID": "a market buy",
-## }
-## thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-## print("time_afterCreOrd", datetime.datetime.utcnow())
+type   = "Market"
+side   =  "Buy"
+amount = int_amountContracts
+price  = None
+params = {
+    'posSide': 'Long',    
+    # 'stopLoss': {'triggerPrice': mark - float_atr}
+    "clOrdID": "a market buy",
+}
+thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+print("time_afterCreOrd", datetime.datetime.utcnow())
 
 # 3.5) the trailing stop --------------------------------------------------------
 type            = "Stop" 
@@ -67,8 +67,8 @@ amount          = 0 # had as amountContracts which didn't anchor the ts to the o
 price           = None # None if market, see stopPxEp below
 
 # params (*Rp for hedge)
-activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
-activationPrice = mark + 50        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
+# activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
+# activationPrice = mark + 50        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
 trailValue      = -float_atr * 2 # 0.5 # offset (if position long: negative)
 # trailValue      = -108      # offset (if position long: negative)
 noItsTheSl = 0.011800
@@ -101,10 +101,10 @@ print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', )
 
 # written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 # print('success!, ctrl-click: ', written)
-written = fn_jsonResultsToFile('thisTrailResponse', thisTrailResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-print('success!, ctrl-click: ', written)
+# written = fn_jsonResultsToFile('thisTrailResponse', thisTrailResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+# print('success!, ctrl-click: ', written)
 # written = fn_jsonResultsToFile('thisSellResponse', thisSellResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 # print('success!, ctrl-click: ', written)
 
 
-print("time__End", datetime.datetime.utcnow())
+# print("time__End", datetime.datetime.utcnow())
