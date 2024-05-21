@@ -1,0 +1,80 @@
+gut_2024-05-20 17:25:57.888 sieben STGUSDT sl Longentry::0.4469 mark::0.4496 currentSlTp::0.4435ageMin_now::10 ageMin_max::21
+
+nein_3::keep wait if still young(ageMin_now>ageMin_max)_2024-05-20 17:48:21.289 sieben ALTUSDT sl Longentry::0.3031 mark::0.3029 currentSlTp::0.2997ageMin_now::2 ageMin_max::21
+
+nein_4::delete--too old_2024-05-20 17:48:25.564 sieben STGUSDT sl Longentry::0.4469 mark::0.4507 currentSlTp::0.4469ageMin_now::22 ageMin_max::21_nein_3::keep wait if still young(ageMin_now>ageMin_max)_2024-05-20 17:51:49.813 sieben ALTUSDT sl Long entry::0.3031 mark::0.302689467 currentSlTp::0.2997ageMin_now::5 ageMin_max::21
+
+nein_4::delete--too old_2024-05-20 17:51:54.541 sieben STGUSDT sl Long entry::0.4469 mark::0.45176478 currentSlTp::0.4469ageMin_now::25 ageMin_max::21_
+
+2024-05-20 17:59:23.460 sieben ALTUSDT sl Long entry::0.3031 mark::0.302357467 currentSlTp::0.2997ageMin_now::13 ageMin_max::21 keep wait if still young(ageMin_now>ageMin_max)_3
+
+nein
+
+2024-05-20 17:59:27.942 sieben STGUSDT sl Long entry::0.4469 mark::0.4508 currentSlTp::0.4469ageMin_now::33 ageMin_max::21 
+
+delete--too old_
+
+2024-05-20 17:59:27.942 sieben STGUSDT sl Long entry::0.4469 mark::0.4508 currentSlTp::0.4469ageMin_now::33 ageMin_max::21_4nein
+
+unhashable type: 'slice'
+
+2024-05-20 18:30:55.510 sieben ALTUSDT sl Long entry::0.3031 mark::0.3041302 currentSlTp::0.3031ageMin_now::13 ageMin_max::21 had already been set(currentSlTp>entry)_2nein
+2024-05-20 18:34:04.023 sieben ALTUSDT sl Long entry::0.3031 mark::0.304355667 currentSlTp::0.3031ageMin_now::17 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 18:38:37.896 sieben ALTUSDT sl Long entry::0.3031 mark::0.305809 currentSlTp::0.3031ageMin_now::21 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 18:44:24.291 sieben ALTUSDT sl Long entry::0.3031 mark::0.306 currentSlTp::0.3031ageMin_now::27 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 18:45:06.353 sieben PORTALUSDT sl Long entry::0.7497 mark::0.7492 currentSlTp::0.7413ageMin_now::0 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 18:45:10.596 sieben ALTUSDT sl Long entry::0.3031 mark::0.3061 currentSlTp::0.3031ageMin_now::28 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 19:48:40.734 sieben SSVUSDT sl Long entry::45.36 mark::44.97887755 currentSlTp::41.9ageMin_now::17 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:48:45.241 sieben MEWUSDT sl Long entry::0.003125 mark::0.003143 currentSlTp::0.003044ageMin_now::4 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:48:49.717 sieben LINKUSDT sl Long entry::16.934 mark::17.114587401 currentSlTp::16.112ageMin_now::18 ageMin_max::21_gut
+2024-05-20 19:48:54.703 sieben API3USDT sl Long entry::2.5634 mark::2.5808 currentSlTp::2.4262ageMin_now::18 ageMin_max::21_gut
+2024-05-20 19:50:22.872 sieben SSVUSDT sl Long entry::45.36 mark::45.044625851 currentSlTp::41.9ageMin_now::19 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:50:27.379 sieben MEWUSDT sl Long entry::0.003125 mark::0.003147 currentSlTp::0.003044ageMin_now::6 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:50:32.016 sieben LINKUSDT sl Long entry::16.934 mark::17.111 currentSlTp::16.934ageMin_now::1 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 19:50:36.593 sieben API3USDT sl Long entry::2.5634 mark::2.5809 currentSlTp::2.5634ageMin_now::1 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 19:56:12.263 sieben SSVUSDT sl Long entry::45.36 mark::45.8 currentSlTp::41.9ageMin_now::25 ageMin_max::21_gut
+2024-05-20 19:56:17.035 sieben MEWUSDT sl Long entry::0.003125 mark::0.003166 currentSlTp::0.003044ageMin_now::11 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:56:21.294 sieben LINKUSDT sl Long entry::16.934 mark::17.112 currentSlTp::16.934ageMin_now::7 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 19:56:25.546 sieben LSKUSDT sl Long entry::1.799 mark::1.802818333 currentSlTp::1.769ageMin_now::1 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 19:56:30.154 sieben API3USDT sl Long entry::2.5634 mark::2.599155119 currentSlTp::2.5634ageMin_now::7 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:01:00.443 sieben SSVUSDT sl Long entry::45.36 mark::45.73285714 currentSlTp::45.36ageMin_now::4 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:01:04.825 sieben ZRXUSDT sl Long entry::0.5627 mark::0.562960927 currentSlTp::0.5509ageMin_now::0 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:01:09.327 sieben MEWUSDT sl Long entry::0.003125 mark::0.003151 currentSlTp::0.003044ageMin_now::16 ageMin_max::21_gut
+2024-05-20 20:01:14.624 sieben LINKUSDT sl Long entry::16.934 mark::17.06413447 currentSlTp::16.934ageMin_now::12 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:01:19.065 sieben LSKUSDT sl Long entry::1.799 mark::1.805735 currentSlTp::1.769ageMin_now::6 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:01:23.600 sieben API3USDT sl Long entry::2.5634 mark::2.606025907 currentSlTp::2.5634ageMin_now::12 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:15:17.078 sieben COREUSDT sl Long entry::1.8199 mark::1.7947 currentSlTp::1.7732ageMin_now::14 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:15:21.777 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5577 currentSlTp::0.5509ageMin_now::14 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:15:26.269 sieben LINKUSDT sl Long entry::16.934 mark::16.99293123 currentSlTp::16.934ageMin_now::26 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:15:30.524 sieben LSKUSDT sl Long entry::1.799 mark::1.80685 currentSlTp::1.769ageMin_now::20 ageMin_max::21_gut
+2024-05-20 20:15:35.265 sieben API3USDT sl Long entry::2.5634 mark::2.5739 currentSlTp::2.5634ageMin_now::26 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:17:15.190 sieben COREUSDT sl Long entry::1.8199 mark::1.799858333 currentSlTp::1.7732ageMin_now::16 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:17:19.735 sieben ZRXUSDT sl Long entry::0.5627 mark::0.557 currentSlTp::0.5509ageMin_now::16 ageMin_max::21 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:17:24.280 sieben LSKUSDT sl Long entry::1.799 mark::1.806256667 currentSlTp::1.799ageMin_now::1 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:17:28.773 sieben API3USDT sl Long entry::2.5634 mark::2.574470501 currentSlTp::2.5634ageMin_now::28 ageMin_max::21 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:24:14.974 sieben COREUSDT sl Long entry::1.8199 mark::1.806625 currentSlTp::1.7732ageMin_now::23 ageMin_max::11 delete--too old_4nein
+2024-05-20 20:24:19.825 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5549 currentSlTp::0.5509ageMin_now::23 ageMin_max::11 delete--too old_4nein
+2024-05-20 20:24:24.310 sieben LSKUSDT sl Long entry::1.799 mark::1.802043333 currentSlTp::1.799ageMin_now::8 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:35:30.109 sieben COREUSDT sl Long entry::1.8199 mark::1.832175 currentSlTp::1.7732ageMin_now::34 ageMin_max::11_gut
+2024-05-20 20:35:34.881 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5625414 currentSlTp::0.5509ageMin_now::35 ageMin_max::11 delete--too old_4nein
+2024-05-20 20:35:39.352 sieben LSKUSDT sl Long entry::1.799 mark::1.816 currentSlTp::1.799ageMin_now::20 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:43:36.911 sieben COREUSDT sl Long entry::1.8199 mark::1.835125 currentSlTp::1.8199ageMin_now::8 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:44:37.703 sieben COREUSDT sl Long entry::1.8199 mark::1.831325 currentSlTp::1.8199ageMin_now::9 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 20:44:41.926 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5618165 currentSlTp::0.5509ageMin_now::44 ageMin_max::11_delete--too old_4canc
+2024-05-20 20:44:46.922 sieben PEOPLEUSDT sl Long entry::0.04469 mark::0.04458404 currentSlTp::0.0437ageMin_now::4 ageMin_max::11 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:44:51.418 sieben BLZUSDT sl Long entry::0.29259 mark::0.292202795 currentSlTp::0.28732ageMin_now::3 ageMin_max::11 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 20:44:55.644 sieben LSKUSDT sl Long entry::1.799 mark::1.815 currentSlTp::1.799ageMin_now::29 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 22:15:38.291 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571628285 currentSlTp::0.5512ageMin_now::0 ageMin_max::11 keep waiting if young(ageMin_now>ageMin_max)_3nein
+2024-05-20 22:15:42.748 sieben PEOPLEUSDT sl Long entry::0.04469 mark::0.044756061 currentSlTp::0.0437ageMin_now::95 ageMin_max::11_gut
+2024-05-20 22:15:47.715 sieben BLZUSDT sl Long entry::0.29259 mark::0.295022766 currentSlTp::0.28732ageMin_now::94 ageMin_max::11_gut
+2024-05-20 22:26:54.011 sieben ZRXUSDT sl Long entry::0.5627 mark::0.570646407 currentSlTp::0.5512ageMin_now::11 ageMin_max::11 set a TS with just 1 atr
+2024-05-20 22:26:58.560 sieben BLZUSDT sl Long entry::0.29259 mark::0.294354333 currentSlTp::0.29259ageMin_now::11 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 22:38:04.526 sieben ZRXUSDT sl Long entry::0.5627 mark::0.569776035 currentSlTp::0.5512ageMin_now::22 ageMin_max::11_gut
+2024-05-20 22:38:09.265 sieben BLZUSDT sl Long entry::0.29259 mark::0.29492 currentSlTp::0.29259ageMin_now::22 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 22:49:15.266 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5737 currentSlTp::0.5627ageMin_now::11 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 22:49:20.008 sieben BLZUSDT sl Long entry::0.29259 mark::0.29545 currentSlTp::0.29259ageMin_now::33 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 23:00:26.037 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571204222 currentSlTp::0.5627ageMin_now::22 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 23:00:51.131 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571363772 currentSlTp::0.5627ageMin_now::22 ageMin_max::11_delete--too old, close with TS_4canc
+2024-05-20 23:03:49.964 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571144991 currentSlTp::0.5627ageMin_now::25 ageMin_max::11_phemex {"code":11095,"msg":"TE_TRAILING_ORDER_DUPLICATED","data":null}
+2024-05-20 23:05:04.262 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571946258 currentSlTp::0.5627ageMin_now::26 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+2024-05-20 23:16:10.096 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5755 currentSlTp::0.5627ageMin_now::38 ageMin_max::11 already set(currentSlTp>=entry)_2nein
