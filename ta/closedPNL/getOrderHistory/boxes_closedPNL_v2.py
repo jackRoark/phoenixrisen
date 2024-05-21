@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[3] / 'gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[3] / 'gcf_aroon_v3'))
 from fns_ccxt import *
 import pandas as pd
 
