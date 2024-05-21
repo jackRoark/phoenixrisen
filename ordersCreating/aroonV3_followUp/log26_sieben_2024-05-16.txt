@@ -356,3 +356,5 @@ deleted because entry was 7432 and mark was 7411 and age was 2024-05-18 15:28:58
 2024-05-21 00:42:53.164 canceledQ::no  ageMin_now::12 ageMin_max::21 HIGHUSDT 
 2024-05-21 00:53:54.725 canceledQ::yes ageMin_now::23 ageMin_max::21 HIGHUSDT 
 2024-05-21 00:53:54.726 canceledQ::no  ageMin_now::3 ageMin_max::21 ARUSDT 
+2024-05-21 13:21:49.578 canceledQ::yes ageMin_now::41 ageMin_max::21 LINKUSDT 
+2024-05-21 13:21:49.578 canceledQ::no  ageMin_now::1 ageMin_max::21 TRUUSDT 
