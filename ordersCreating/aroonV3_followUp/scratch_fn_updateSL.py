@@ -190,7 +190,9 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 # print(fn_updateSlTp('eins', 'CTSIUSDT', 'sl', 0.2427, 0.1923))
 # print(fn_updateSlTp('eins', 'KAVAUSDT', 'sl', 0.6696, 0.6623))
 #     fn_updateSlTp(thisSubAcct, symbol, trailValue_abs)
-print(fn_upsertTS('sieben', 'OCEANUSDT', 2))
+# print(fn_upsertTS('sieben', 'OCEANUSDT', 2))
+# print(fn_upsertTS('sieben', 'PIXELUSDT', 0.25))
+print(fn_upsertTS('sieben', 'JTOUSDT', 0.25))
 
 
 
