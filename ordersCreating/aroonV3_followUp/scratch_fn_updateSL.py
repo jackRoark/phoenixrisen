@@ -17,7 +17,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 
     # get id, current sl/tp, of this conditional sl/tp order ---------------------------------------------------------------------------
     thisStartDate = '2024-05-16 00:00:00' # make this dynamic later
-    ageMin_max    = 21
+    ageMin_max    = 11
 
 
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -82,19 +82,21 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                     'stopPxRp'        : entry,    # *
                     'posSide'         : posSide   # * "Long" / "Short" for hedge mode
                 } 
+#region: print out vars
 
                 # (replace this with log entry)
-                print(
-                        f'THIS IS A LONG $$$$$$$\n'
-                        f'symbol::{symbol}\n'
-                        f'Size::{Size}\n'
-                        f'posSide::{posSide}\n'
-                        f'ID::{ID},\n'
-                        f'mark::{mark}\n'
-                        f'entry::{entry}\n'
-                        f'currentSlTp::{currentSlTp}\n'
-                        f'params::{params_editOrder}\n'
-                      )
+                # print(
+                #         f'THIS IS A LONG $$$$$$$\n'
+                #         f'symbol::{symbol}\n'
+                #         f'Size::{Size}\n'
+                #         f'posSide::{posSide}\n'
+                #         f'ID::{ID},\n'
+                #         f'mark::{mark}\n'
+                #         f'entry::{entry}\n'
+                #         f'currentSlTp::{currentSlTp}\n'
+                #         f'params::{params_editOrder}\n'
+                #       )
+#endregion
                 try:
                     list_editOrder = exchange.editOrder(id, symbol, params=params_editOrder)
                     print(list_editOrder)
@@ -102,7 +104,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                 except Exception as e:
                     thisErrorMessage = str(e)
                     print('thisErrorMessage_long:::', thisErrorMessage)
-                    return thisErrorMessage
+                    return f'\n{message}_{thisErrorMessage}'
             
             # 2::had already been set--------------------------------------------------------------------------------------
             elif currentSlTp >= entry:
@@ -114,7 +116,38 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
             
             # 4::delete--too old----------------------------------------------------------------------------------------
             else:
-                return f'\n{message} delete--too old_4nein'
+                # for close/delete filled order (instead of cancel conditional order), get id of FILLED order
+                # ---------->no, set a TS with just 1 atr
+
+                # 3.5) the trailing stop --------------------------------------------------------
+                # atr for TS--------------------------------------------------------------------
+                json_atrClose = fn_atrClose(symbol, timeperiod=3)
+                float_atr     = round(json_atrClose['atr'], 6)
+                type            = "Stop" 
+                side            = "Sell"
+                amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
+                price           = None # None if market, see stopPxEp below
+                trailValue      = -float_atr       # offset (if position long: negative)
+                noItsTheSl      = currentSlTp
+
+                params = {
+                    'posSide': 'Long',    
+                    "triggerType": 'ByMarkPrice', 
+                    "stopPxRp": noItsTheSl,  #required for even for peg only, but it was ignored and the existing sl was there
+                    'closeOnTrigger': True,  
+                    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
+                    "pegOffsetValueRp": trailValue,
+                    "clOrdID": "a trailing stop (TrailingStopPeg)",
+                }                
+                try:
+                    thisTrailResponse = exchange.createOrder(symbol, type, side, amount, price, params)
+                    print(thisTrailResponse)
+                    return f'\n{message}_delete--too old, close with TS_4canc'
+                except Exception as e:
+                    thisErrorMessage = str(e)
+                    print('thisErrorMessage_longDelete:::', thisErrorMessage)
+                    return f'\n{message}_{thisErrorMessage}'
+                           
         elif posSide == 'Short':
             if (mark < entry 
                 and 
