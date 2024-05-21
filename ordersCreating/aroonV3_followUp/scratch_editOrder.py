@@ -17,7 +17,7 @@ import json
 thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-symbol = 'BTCUSDT'
+symbol = 'BOMEUSDT'
 orderQtyRq = 0.002
 posSide = 'Long'
 # entry -----------------
@@ -34,16 +34,16 @@ stopPxRp_new_sl  = 64000
 
 params_editOrder  =  {
     'symbol'          : symbol ,           # *    
-    'orderID'         : 'ecf8f566-4191-4f06-ad65-dd14ad2fafb3' ,          # *
+    'orderID'         : '45e557e4-81ec-4dbc-8b24-d3c2ca1c380b' ,          # *
     # 'origClOrdID'     : origClOrdID ,      #         
     # 'clOrdID'         : 'trying to keep Size="PositionSize"' ,#   this was giving "API Signature verification failed.""  
     # 'price'           : price ,            #   
     # 'priceRp'         : priceRp ,          #     
     # 'orderQtyRq'      : orderQtyRq ,       # * DON'T need to keep 'PositionSize' as Size
-    'stopPxRp'        : 66666 ,         # *
+    'stopPxRp'        : 0.011750 ,         # *
     # 'takeProfitRp'    : takeProfitRp ,     # *
     # 'stopLossRp'      : stopLossRp ,       # *
-    'pegOffsetValueRp': -100 , #              
+    'pegOffsetValueRp': -0.00025, #              
     'pegPriceType'    : 'TrailingStopPeg' ,     # * LastPeg, MidPricePeg, MarketPeg, PrimaryPeg, TrailingStopPeg, TrailingTakeProfitPeg
     # 'triggerType'     : triggerType ,      # * ByMarkPrice, ByIndexPrice, ByLastPrice, ByAskPrice, ByBidPrice, ByMarkPriceLimit, ByLastPriceLimit
     'posSide'         : posSide            # * "Long" / "Short" for hedge mode

@@ -4,6 +4,7 @@
 #$ git cat-file -p 3435f358032cbef0978ed009c7af1eb079a459f7:ordersCreating/aroonV3_followUp/scratch_editOrder.py 
 # > ordersCreating/aroonV3_followUp/scratch_fn_updateSL.py
 # and \ordersCreating\queriesOrdersPhemex\closedOrders.py
+# logic: ordersCreating\aroonV3_followUp\notes_finalize3strats.py
 
 from pathlib import Path
 import sys
@@ -56,10 +57,10 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
         nowEpoch_sec    = fn_epochIso('now_epoch')
         ageMin_now = int((nowEpoch_sec - createdAt_sec) / 60)
 
-        # log message prefix (suffix, actually)`````````````````````````````````
+        # log-message prefix````````````````````````````````````````````````````
         now_utc_iso =  str(fn_epochIso('now_iso'))[:23]
         message = (f'{now_utc_iso} {thisSubAcct} {symbol} {tpOrSl} {posSide} '
-                   f'entry::{entry} mark::{mark} currentSlTp::{currentSlTp}'
+                   f'entry::{entry} mark::{mark} currentSlTp::{currentSlTp} '
                    f'ageMin_now::{ageMin_now} ageMin_max::{ageMin_max}'
                   )
 
@@ -110,15 +111,11 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
             
             # 3::keep waiting if still young----------------------------------------------------------------------------
             elif ageMin_now < ageMin_max:
-                return f'\n{message} keep waiting if young(ageMin_now>ageMin_max)_3nein'
+                return f'\n{message} keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein'
             
             # 4::delete--too old----------------------------------------------------------------------------------------
             else:
-                # for close/delete filled order (instead of cancel conditional order), get id of FILLED order
-                # ---------->no, set a TS with just 1 atr
-
-                # 3.5) the trailing stop --------------------------------------------------------
-                # atr for TS--------------------------------------------------------------------
+                # close via small TS, to give chance to recover (from buyTS_market.py)
                 json_atrClose = fn_atrClose(symbol, timeperiod=3)
                 float_atr     = round(json_atrClose['atr'], 6)
                 type            = "Stop" 

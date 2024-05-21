@@ -24,7 +24,7 @@ import json
 thisSubAcct = 'sieben'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'ZRX' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin          = 'bome' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 
@@ -38,8 +38,8 @@ if coin == 'all':
 params_fetchedClosedOrders = {
                               'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
-                              'ordStatus': '', # see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
-                              'ordType'  : '', # see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                              'ordStatus': '1', # see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                              'ordType'  : '3', # see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                        # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
                               'start': fn_epochIso('2024-05-20 00:40:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
@@ -173,7 +173,7 @@ for order in json_orderHistory:
 ##     df_orderHistory.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/orderHistory240401.csv')
 ## else:
 ##     print('zero')
-## fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 
 
 

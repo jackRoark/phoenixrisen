@@ -17,7 +17,7 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin = 'blz' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'bome' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -69,9 +69,9 @@ price           = None # None if market, see stopPxEp below
 # params (*Rp for hedge)
 activationPrice = mark - float_atr # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
 activationPrice = mark + 50        # base when no trigger, otherwise: the trigger-->'base'?, wtf is 'base'?
-trailValue      = -float_atr       # offset (if position long: negative)
+trailValue      = -float_atr * 2 # 0.5 # offset (if position long: negative)
 # trailValue      = -108      # offset (if position long: negative)
-noItsTheSl = 0.2932
+noItsTheSl = 0.011800
 
 params = {
     'posSide': 'Long',    
@@ -97,7 +97,7 @@ print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', )
 # }
 # thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
-print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
+# print(f'activationPrice::{activationPrice} trailValue::{trailValue} int_amountContracts::{int_amountContracts}')
 
 # written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 # print('success!, ctrl-click: ', written)
