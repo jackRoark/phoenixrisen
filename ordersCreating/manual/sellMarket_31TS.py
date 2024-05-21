@@ -13,7 +13,7 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick SHORT-------------------------------------------------------------------
-coin = 'ocean' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'jto' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -72,8 +72,8 @@ side            = "Buy"
 amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
 price           = None # None if market, see stopPxEp below
 
-trailValue = float_atr * 2 # 0.5 # offset (if position long: negative)
-noItsTheSl = mark + float_atr * 2 # sell should be greater than base
+trailValue = float_atr * 2 # 0.5 # offset (if position short: positive)
+noItsTheSl = priceSell_sl # mark + float_atr * 2 # sell should be greater than base (mark)
 
 params = {
     'posSide': 'Short',    
@@ -82,8 +82,8 @@ params = {
                              #does it need to be higher or lower exsiting sl? or just lower than mark?--the latter
     'closeOnTrigger': True,  
     "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
-    "pegOffsetValueRp": trailValue,
-    "clOrdID": "a trailing stop (TrailingStopPeg)",
+    "pegOffsetValueRp": trailValue, # offset (if position short: positive)
+    "clOrdID": "a trailing stop (TrailingStopPeg) on a SHORT",
 }
 thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', )
+print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', noItsTheSl)

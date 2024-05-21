@@ -12,8 +12,8 @@ thisSubAcct = 'sieben' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
-# quick SHORT-------------------------------------------------------------------
-coin = 'ocean' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+# quick LONG-------------------------------------------------------------------
+coin = 'pixel' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -34,9 +34,9 @@ print("time___afterMark", datetime.datetime.utcnow(), "mark waa:", mark)
 int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # put this back !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 print("time_afterCntrct", datetime.datetime.utcnow())
 
-priceSell_sl   = mark + float_atr * 1
-priceSell_trig = 'market' #not used
-priceSell_tp   = mark - float_atr * 3
+priceBuy_tp   = mark + float_atr * 3
+priceBuy_trig = 'market' #not used
+priceBuy_sl   = mark - float_atr * 1
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
@@ -52,38 +52,38 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 # print(messages)
 #endregion
 
-# 3.) the short-----------------------------------------------------------------
+# 3.) the long-----------------------------------------------------------------
 type   = "Market"
-side   =  "Sell"
+side   =  "Buy"
 amount = int_amountContracts
 price  = None
 params = {
-    'posSide': 'Short',    
-    'takeProfit': {'triggerPrice': priceSell_tp},
-    'stopLoss': {'triggerPrice': priceSell_sl},
-    "clOrdID": "a market sell mit 3:1, TS",
+    'posSide': 'Long',    
+    'takeProfit': {'triggerPrice': priceBuy_tp},
+    'stopLoss': {'triggerPrice': priceBuy_sl},
+    "clOrdID": "a market buy mit 3:1, TS",
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 print("time_afterCreOrd", datetime.datetime.utcnow())
 
 # 3.5) the trailing stop -------------------------------------------------------
 type            = "Stop" 
-side            = "Buy"
+side            = "Sell"
 amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
 price           = None # None if market, see stopPxEp below
 
-trailValue = float_atr * 2 # 0.5 # offset (if position long: negative)
-noItsTheSl = mark + float_atr * 2 # sell should be greater than base
+trailValue = float_atr * 2 # 0.5 # offset (if position long: negative (fixed below))
+noItsTheSl = priceBuy_sl # mark - float_atr * 2 # buy should be less than base (mark)
 
 params = {
-    'posSide': 'Short',    
+    'posSide': 'Long',    
     "triggerType": 'ByMarkPrice', 
     "stopPxRp": noItsTheSl,  #required even for peg only, but it was ignored and the existing sl was there
                              #does it need to be higher or lower exsiting sl? or just lower than mark?--the latter
     'closeOnTrigger': True,  
     "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
-    "pegOffsetValueRp": trailValue,
-    "clOrdID": "a trailing stop (TrailingStopPeg)",
+    "pegOffsetValueRp": -trailValue, # offset (if position long: negative)
+    "clOrdID": "a trailing stop (TrailingStopPeg) on a LONG",
 }
 thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', )
+print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', noItsTheSl)
