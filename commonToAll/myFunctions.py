@@ -182,7 +182,7 @@ def fn_epochIso(spacetime):
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
 def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod=14):
-    print('coincoin', coin)
+    print('coin for atr::', coin)
     # symbolPhemex = fn_phemexSymbolFromTVsymbol(coin)
     symbolPhemex = coin # it's already coming in as symbolPhemex
     # print('symbolPhemex:::', symbolPhemex)

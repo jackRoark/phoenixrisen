@@ -18,9 +18,10 @@ from scratch_fn_upsertTS import *
 
 def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 
-    # get id, current sl/tp, of this conditional sl/tp order ---------------------------------------------------------------------------
+    # get id, current sl/tp, of this conditional sl/tp order -----------------------------------------------------------
     thisStartDate = '2024-05-16 00:00:00' # make this dynamic later
     ageMin_max    = 11
+    atrMultiplier = 0.25
 
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
     
@@ -67,12 +68,13 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                   )
 
         if posSide == 'Long':
-            # 1::set sl=0 asap, if not already -------------------------------------------------------------------------
+            # 1::set sl=0 asap*, if not already -------------------------------------------------------------------------
             if (mark > entry 
                 and 
                 currentSlTp < entry
                 and 
-                ageMin_now > 11):
+                ageMin_now > 11 # *well, we're waiting for the bar to close, allowing for pullbacks
+                ):
 
                 id	   = ID
                 symbol = symbol
@@ -100,88 +102,72 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 #endregion
                 try:
                     list_editOrder = exchange.editOrder(id, symbol, params=params_editOrder)
-                    print(list_editOrder)
-                    return f'\n{message}_gut'
+                    # print(list_editOrder)
+                    print(f'**1 {symbol} long sl udpated')
+                    return f'\n{message}**1 sl updated (long)_gut'
                 except Exception as e:
                     thisErrorMessage = str(e)
                     print('thisErrorMessage_long:::', thisErrorMessage)
-                    return f'\n{message}_{thisErrorMessage}'
+                    return f'\n{message}_{thisErrorMessage}_1long'
             
             # 2::had already been set-----------------------------------------------------------------------------------
             elif currentSlTp >= entry:
-                return f'\n{message} already set(currentSlTp>=entry)_2nein'
+                return f'\n{message}**2 already set(currentSlTp>=entry)_2nein'
             
             # 3::keep waiting if still young----------------------------------------------------------------------------
             elif ageMin_now < ageMin_max:
-                return f'\n{message} keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein'
+                return f'\n{message}**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein'
             
             # 4::delete--too old----------------------------------------------------------------------------------------
             else:
-                # close via small TS, to give chance to recover (from buyTS_market.py)
-                json_atrClose = fn_atrClose(symbol, timeperiod=3)
-                float_atr     = round(json_atrClose['atr'], 6)
-                type            = "Stop" 
-                side            = "Sell"
-                amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
-                price           = None # None if market, see stopPxEp below
-                trailValue      = -float_atr       # offset (if position long: negative)
-                noItsTheSl      = currentSlTp
+                # close via small TS, to give chance to recover (from buyTS_market.py, etc, see onenote)
+                return_upsertTS = fn_upsertTS(thisSubAcct, symbol, atrMultiplier)
+                return f'\n###4###long{message}-4l-{return_upsertTS}' # closed via small TS
 
-                params = {
-                    'posSide': 'Long',    
-                    "triggerType": 'ByMarkPrice', 
-                    "stopPxRp": noItsTheSl,  #required for even for peg only, but it was ignored and the existing sl was there
-                    'closeOnTrigger': True,  
-                    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
-                    "pegOffsetValueRp": trailValue,
-                    "clOrdID": "a trailing stop (TrailingStopPeg)",
-                }                
-                try:
-                    thisTrailResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                    print(thisTrailResponse)
-                    return f'\n{message}_delete--too old, close with TS_4canc'
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    print('thisErrorMessage_longDelete:::', thisErrorMessage)
-                    return f'\n{message}_{thisErrorMessage}'
                            
         elif posSide == 'Short':
+            # 1::set sl=0 asap*, if not already -------------------------------------------------------------------------
             if (mark < entry 
                 and 
-                currentSlTp > entry):
+                currentSlTp > entry
+                and 
+                ageMin_now > 11 # *well, we're waiting for the bar to close, allowing for pullbacks
+                ):
 
-                # now you can update this conditional sl/tp order ------------------------------------------------------------------
-                # if Size == '0': # means it's 'PositionSize' (the sl and tp)):
                 id	   = ID
                 symbol = symbol
-                # stopPxRp_new_slTp = entry * 0.998 nevermind for now
+                # stopPxRp_new_slTp = entry * 1.002 nevermind for now
                 params_editOrder  =  {
-                    'symbol'          : symbol ,            # *    
-                    'orderID'         : id,                 # *
-                    'stopPxRp'        : entry,  # *
-                    'posSide'         : posSide             # * "Long" / "Short" for hedge mode
+                    'symbol'          : symbol ,  # *    
+                    'orderID'         : id,       # *
+                    'stopPxRp'        : entry,    # *
+                    'posSide'         : posSide   # * "Long" / "Short" for hedge mode
                 } 
-                print(
-                        f'THIS IS A SHORT $$$$$$$\n'
-                        f'symbol::{symbol}\n'
-                        f'Size::{Size}\n'
-                        f'posSide::{posSide}\n'
-                        f'ID::{ID},\n'
-                        f'mark::{mark}\n'
-                        f'entry::{entry}\n'
-                        f'currentSlTp::{currentSlTp}\n'
-                        f'params::{params_editOrder}\n'
-                      )
+
                 try:
                     list_editOrder = exchange.editOrder(id, symbol, params=params_editOrder)
-                    print(list_editOrder)
-                    return f'gut_{posSide}_mark::{mark}>entry::{entry}_currentSlTp::{currentSlTp}<entry::{entry}_stopPxRp_new_slTp::{stopPxRp_new_slTp}'
+                    # print(list_editOrder)
+                    print(f'**1 {symbol} short sl udpated')
+                    return f'\n{message}**1 sl updated (short)_gut'
                 except Exception as e:
                     thisErrorMessage = str(e)
-                    print('thisErrorMessage_short:::', thisErrorMessage)
-                    return thisErrorMessage
+                    print('thisErrorMessage_long:::', thisErrorMessage)
+                    return f'\n{message}_{thisErrorMessage}_1short'
+            
+            # 2::had already been set-----------------------------------------------------------------------------------
+            elif currentSlTp <= entry:
+                return f'\n{message}**2 already set(currentSlTp>=entry)_2nein'
+            
+            # 3::keep waiting if still young----------------------------------------------------------------------------
+            elif ageMin_now < ageMin_max:
+                return f'\n{message}**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein'
+            
+            # 4::delete--too old----------------------------------------------------------------------------------------
             else:
-                return 'nein_short'
+                # close via small TS, to give chance to recover (from buyTS_market.py, etc, see onenote)
+                return_upsertTS = fn_upsertTS(thisSubAcct, symbol, atrMultiplier)
+                return f'\n###4###short{message}-4s-{return_upsertTS}' # closed via small TS
+                
         else:
             return 'nein2'
                 
@@ -192,8 +178,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 #     fn_updateSlTp(thisSubAcct, symbol, trailValue_abs)
 # print(fn_upsertTS('sieben', 'OCEANUSDT', 2))
 # print(fn_upsertTS('sieben', 'PIXELUSDT', 0.25))
-print(fn_upsertTS('sieben', 'JTOUSDT', 0.25))
-
+# print(fn_upsertTS('sieben', 'TRXUSDT', 0.25))
 
 
 

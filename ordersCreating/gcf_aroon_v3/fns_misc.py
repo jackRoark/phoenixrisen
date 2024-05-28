@@ -54,7 +54,8 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
 # print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 # print('dusk'  , fn_phemexSymbolFromTVsymbol('dUsk'))
-# print('btc'  , fn_phemexSymbolFromTVsymbol('btc'))
+# print('PYTHUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT.P'))
+# print('PYTHUSDT'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
 
 
 #endregion

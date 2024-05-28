@@ -1,39 +1,24 @@
-dict_editOrder = {
-    "info": {
-        "bizError": "0",
-        "orderID": "",
-        "clOrdID": "",
-        "symbol": "UNSPECIFIED",
-        "side": "None",
-        "actionTimeNs": "0",
-        "transactTimeNs": "0",
-        "orderType": "UNSPECIFIED",
-        "priceRp": "",
-        "orderQtyRq": "",
-        "displayQtyRq": "",
-        "timeInForce": "UNSPECIFIED",
-        "closedPnlRv": "",
-        "closedSizeRq": "",
-        "cumQtyRq": "",
-        "cumValueRv": "",
-        "leavesQtyRq": "",
-        "leavesValueRv": "",
-        "stopDirection": "UNSPECIFIED",
-        "stopPxRp": "",
-        "trigger": "UNSPECIFIED",
-        "pegOffsetValueRp": "",
-        "pegOffsetProportionRr": "",
-        "execStatus": "Init",
-        "pegPriceType": "UNSPECIFIED",
-        "ordStatus": "Created",
-        "execInst": "None",
-        "takeProfitRp": "",
-        "stopLossRp": "",
-        "slPxRp": "",
-        "tpPxRp": ""
-    },
+'''
+conditionalPositions_loopCheck.py
+cancelOrder
+openPositions_loopCheck.py
+scratch_fn_updateSL.py
+1::set sl=0 asap*, if not already
+editOrder
+2::had already been set
+do nothing
+3::keep waiting if still young
+do nothing
+4::delete--too old
+scratch_fn_upsertTS.py
+createOrder
+editOrder
 
-    
-}
 
-print(dict_editOrder['info'].get('bizError'))
+
+
+
+
+
+
+'''

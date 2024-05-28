@@ -78,3 +78,461 @@ unhashable type: 'slice'
 2024-05-20 23:03:49.964 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571144991 currentSlTp::0.5627ageMin_now::25 ageMin_max::11_phemex {"code":11095,"msg":"TE_TRAILING_ORDER_DUPLICATED","data":null}
 2024-05-20 23:05:04.262 sieben ZRXUSDT sl Long entry::0.5627 mark::0.571946258 currentSlTp::0.5627ageMin_now::26 ageMin_max::11 already set(currentSlTp>=entry)_2nein
 2024-05-20 23:16:10.096 sieben ZRXUSDT sl Long entry::0.5627 mark::0.5755 currentSlTp::0.5627ageMin_now::38 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+
+2024-05-22 07:39:18.947 sieben AGLDUSDT sl Short entry::1.141 mark::1.14037108 currentSlTp::1.1472 ageMin_now::1 ageMin_max::11 already set(currentSlTp>=entry)_2nein
+
+2024-05-22 07:39:23.212 sieben PYTHUSDT sl Long entry::0.4707 mark::0.469968638 currentSlTp::0.4673 ageMin_now::2 ageMin_max::11 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 07:48:16.091 sieben AGLDUSDT sl Short entry::1.141 mark::1.139853393 currentSlTp::1.1472 ageMin_now::10 ageMin_max::11 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+
+2024-05-22 07:48:22.909 side::Sell posSide::Long currentSlTp::0.4672_TS already exists--doing nothing for now: 8ecf0b96-432d-4a6e-a7a9-d7228f25dea9
+
+2024-05-22 07:56:47.009 side::Buy posSide::Short currentSlTp::1.1471_TS already exists--doing nothing for now: 1914c7c7-3d1a-4f41-bf69-d0d7a0a9bdec_4nein
+2024-05-22 07:56:51.741 sieben PYTHUSDT sl Long entry::0.4707 mark::0.4702 currentSlTp::0.4673 ageMin_now::19 ageMin_max::11 
+2024-05-22 07:56:53.853 side::Sell posSide::Long currentSlTp::0.4672_TS already exists--doing nothing for now: 8ecf0b96-432d-4a6e-a7a9-d7228f25dea9_4nein
+
+2024-05-22 07:58:27.892 side::Buy posSide::Short currentSlTp::1.1472_delete--too old, may close with TS_4canc
+2024-05-22 07:58:34.219 sieben PYTHUSDT sl Long entry::0.4707 mark::0.47 currentSlTp::0.4673 ageMin_now::21 ageMin_max::11 
+2024-05-22 07:58:36.558 side::Sell posSide::Long currentSlTp::0.4673_delete--too old, may close with TS_4canc
+test
+
+2024-05-22 08:25:21.116 sieben BADGERUSDT sl Long entry::4.485 mark::4.483 currentSlTp::4.463 ageMin_now::3 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 08:25:25.597 sieben PERPUSDT sl Short entry::1.1035 mark::1.101931141 currentSlTp::1.1074 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+test
+
+2024-05-22 08:36:31.630 sieben BADGERUSDT sl Long entry::4.485 mark::4.513 currentSlTp::4.463 ageMin_now::14 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 08:36:36.622 sieben PERPUSDT sl Short entry::1.1081 mark::1.1075 currentSlTp::1.1132 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 08:47:42.340 sieben BADGERUSDT sl Long entry::4.485 mark::4.51 currentSlTp::4.485 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 08:47:46.784 sieben PERPUSDT sl Short entry::1.1081 mark::1.110547261 currentSlTp::1.1132 ageMin_now::12 ageMin_max::11--
+2024-05-22 08:47:49.104 side::Buy posSide::Short currentSlTp::1.1132**4_delete--too old, may close with TS_4canc
+2024-05-22 08:58:56.371 sieben BADGERUSDT sl Long entry::4.485 mark::4.497589558 currentSlTp::4.485 ageMin_now::22 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 09:12:37.867 sieben BADGERUSDT sl Long entry::4.476 mark::4.47492537 currentSlTp::4.455 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:12:42.105 sieben PERPUSDT sl Short entry::1.0988 mark::1.09902283 currentSlTp::1.1052 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+test
+2024-05-22 09:23:48.100 sieben TRXUSDT sl Short entry::0.1221 mark::0.12224392 currentSlTp::0.12394 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:23:52.346 sieben BADGERUSDT sl Long entry::4.476 mark::4.482 currentSlTp::4.455 ageMin_now::12 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 09:23:57.519 sieben PERPUSDT sl Short entry::1.0988 mark::1.103292438 currentSlTp::1.1052 ageMin_now::12 ageMin_max::11--
+2024-05-22 09:23:59.885 side::Buy posSide::Short currentSlTp::1.1052**4_delete--too old, may close with TS_4canc
+
+2024-05-22 09:34:18.033 sieben LOOMUSDT sl Short entry::0.089 mark::0.0892 currentSlTp::0.0896 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:34:22.482 sieben ARPAUSDT sl Short entry::0.0727 mark::0.07286 currentSlTp::0.0733 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:34:26.980 sieben TRXUSDT sl Short entry::0.1221 mark::0.12224 currentSlTp::0.12394 ageMin_now::19 ageMin_max::11--
+2024-05-22 09:34:29.327 side::Buy posSide::Short currentSlTp::0.12394**4_delete--too old,!!!TRXUSDT!!! may close with TS_4canc
+2024-05-22 09:34:35.088 sieben MATICUSDT sl Short entry::0.7231 mark::0.7244 currentSlTp::0.7316 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:34:39.759 sieben AGLDUSDT sl Short entry::1.1328 mark::1.1359 currentSlTp::1.1442 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+
+2024-05-22 09:41:41.116 sieben LOOMUSDT sl Short entry::0.089 mark::0.089 currentSlTp::0.0896 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:41:45.770 sieben ARPAUSDT sl Short entry::0.0727 mark::0.07272 currentSlTp::0.0733 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:41:50.480 sieben TRXUSDT sl Short entry::0.1221 mark::0.122187475 currentSlTp::0.12394 ageMin_now::26 ageMin_max::11--
+2024-05-22 09:41:52.820 side::Buy posSide::Short currentSlTp::0.12226**4_TS already exists--doing nothing for now: cbe8bf43-7a3a-4d1e-8e81-150fa6132ef1_4nein
+2024-05-22 09:41:57.260 sieben MATICUSDT sl Short entry::0.7231 mark::0.7228092 currentSlTp::0.7316 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:42:01.796 sieben SUIUSDT sl Short entry::1.1213 mark::1.122144891 currentSlTp::1.1384 ageMin_now::5 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:42:06.267 sieben AGLDUSDT sl Short entry::1.1328 mark::1.133302783 currentSlTp::1.1442 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+test
+2024-05-22 09:51:42.942 sieben LOOMUSDT sl Short entry::0.089 mark::0.0891797 currentSlTp::0.0896 ageMin_now::19 ageMin_max::11--
+2024-05-22 09:51:45.269 side::Buy posSide::Short currentSlTp::0.0896_phemex {"msg":"Tick size check failed, price: 0.000074000, tick size: 0.0001","code":39102}**4
+2024-05-22 09:51:51.072 sieben ARPAUSDT sl Short entry::0.0727 mark::0.072648041 currentSlTp::0.0733 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 09:51:55.987 sieben TRXUSDT sl Short entry::0.1221 mark::0.122218353 currentSlTp::0.12394 ageMin_now::36 ageMin_max::11--
+2024-05-22 09:51:58.335 side::Buy posSide::Short currentSlTp::0.12224**4_TS already exists--doing nothing ???TRXUSDT??? for now: cbe8bf43-7a3a-4d1e-8e81-150fa6132ef1_4nein
+2024-05-22 09:52:02.634 sieben MATICUSDT sl Short entry::0.7231 mark::0.72221724 currentSlTp::0.7316 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 09:52:07.542 sieben SUIUSDT sl Short entry::1.1213 mark::1.121 currentSlTp::1.1384 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 09:52:12.519 sieben AGLDUSDT sl Short entry::1.1328 mark::1.13633133 currentSlTp::1.1442 ageMin_now::19 ageMin_max::11--
+2024-05-22 09:52:14.858 side::Buy posSide::Short currentSlTp::1.1442**4_delete--too old,!!!AGLDUSDT!!! may close with TS_4canc
+2024-05-22 09:52:20.415 sieben DASHUSDT sl Short entry::30.68 mark::30.682400002 currentSlTp::30.9 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 09:52:24.867 sieben IMXUSDT sl Short entry::2.473673077 mark::2.47750244 currentSlTp::2.4923 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+asdf
+###4###short2024-05-22 09:55:15.487 sieben LOOMUSDT sl Short entry::0.089 mark::0.089064263 currentSlTp::0.0896 ageMin_now::23 ageMin_max::11-4s-
+2024-05-22 09:55:17.851 side::Buy posSide::Short currentSlTp::0.0896_phemex {"msg":"Tick size check failed, price: 0.000074000, tick size: 0.0001","code":39102}**4
+###4###short2024-05-22 09:55:23.623 sieben TRXUSDT sl Short entry::0.1221 mark::0.12222 currentSlTp::0.12394 ageMin_now::40 ageMin_max::11-4s-
+2024-05-22 09:55:25.725 side::Buy posSide::Short currentSlTp::0.12224**4_TS already exists--doing nothing ???TRXUSDT??? for now: cbe8bf43-7a3a-4d1e-8e81-150fa6132ef1_4nein
+2024-05-22 09:55:29.966 sieben MATICUSDT sl Short entry::0.7231 mark::0.72221149 currentSlTp::0.7231 ageMin_now::3 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 09:55:34.682 sieben DASHUSDT sl Short entry::30.68 mark::30.69 currentSlTp::30.9 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 09:55:39.196 sieben IMXUSDT sl Short entry::2.473673077 mark::2.477515934 currentSlTp::2.4923 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 09:55:41.539 side::Buy posSide::Short currentSlTp::2.4923**4_delete--too old,!!!IMXUSDT!!! may close with TS_4canc
+can't let orders come it when loops are off!
+
+###4###short2024-05-22 12:27:54.132 sieben VETUSDT sl Short entry::0.03608 mark::0.03619973 currentSlTp::0.0364 ageMin_now::34 ageMin_max::11-4s-
+2024-05-22 12:27:56.241 side::Buy posSide::Short currentSlTp::0.0364**4_delete--too old,!!!VETUSDT!!! may close with TS_4canc
+2024-05-22 12:28:02.672 sieben QNTUSDT sl Short entry::98.13 mark::97.89821932 currentSlTp::99.03 ageMin_now::34 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:28:07.626 sieben METISUSDT sl Short entry::75.52 mark::74.88 currentSlTp::76.2 ageMin_now::65 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:28:12.638 sieben u1000RATSUSDT sl Short entry::0.14196 mark::0.140008 currentSlTp::0.14393 ageMin_now::133 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 12:28:17.612 sieben FRONTUSDT sl Short entry::1.3098 mark::1.3162 currentSlTp::1.337 ageMin_now::46 ageMin_max::11-4s-
+2024-05-22 12:28:19.992 side::Buy posSide::Short currentSlTp::1.337**4_delete--too old,!!!FRONTUSDT!!! may close with TS_4canc
+###4###short2024-05-22 12:28:25.855 sieben PYTHUSDT sl Short entry::0.4577 mark::0.46143827 currentSlTp::0.4664 ageMin_now::22 ageMin_max::11-4s-
+2024-05-22 12:28:27.944 side::Buy posSide::Short currentSlTp::0.4664**4_delete--too old,!!!PYTHUSDT!!! may close with TS_4canc
+2024-05-22 12:28:34.498 sieben NEOUSDT sl Short entry::15.813 mark::15.751393564 currentSlTp::15.92 ageMin_now::47 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:28:39.398 sieben AAVEUSDT sl Short entry::95.53 mark::95.29 currentSlTp::96.32 ageMin_now::47 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:28:44.393 sieben HBARUSDT sl Short entry::0.11439 mark::0.11437517 currentSlTp::0.11549 ageMin_now::35 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 12:28:49.207 sieben RVNUSDT sl Short entry::0.03109 mark::0.031278191 currentSlTp::0.03136 ageMin_now::35 ageMin_max::11-4s-
+2024-05-22 12:28:51.303 side::Buy posSide::Short currentSlTp::0.03136**4_delete--too old,!!!RVNUSDT!!! may close with TS_4canc
+2024-05-22 12:28:57.375 sieben TLMUSDT sl Short entry::0.01775 mark::0.017732863 currentSlTp::0.01808 ageMin_now::18 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:29:02.059 sieben CHZUSDT sl Short entry::0.12315 mark::0.12267 currentSlTp::0.1244 ageMin_now::46 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:29:07.288 sieben LINKUSDT sl Short entry::16.637 mark::16.566636327 currentSlTp::16.804 ageMin_now::35 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:29:12.280 sieben GRTUSDT sl Long entry::0.33954 mark::0.34123034 currentSlTp::0.33352 ageMin_now::102 ageMin_max::11**1 sl updated (long)_gut
+###4###short2024-05-22 12:29:17.385 sieben BELUSDT sl Short entry::0.8772 mark::0.881998659 currentSlTp::0.8882 ageMin_now::28 ageMin_max::11-4s-
+2024-05-22 12:29:19.840 side::Buy posSide::Short currentSlTp::0.8882**4_delete--too old,!!!BELUSDT!!! may close with TS_4canc
+###4###short2024-05-22 12:29:26.135 sieben FLMUSDT sl Short entry::0.0948 mark::0.094912963 currentSlTp::0.0958 ageMin_now::35 ageMin_max::11-4s-
+2024-05-22 12:29:28.224 side::Buy posSide::Short currentSlTp::0.0958**4_delete--too old,!!!FLMUSDT!!! may close with TS_4canc
+2024-05-22 12:29:34.098 sieben TNSRUSDT sl Short entry::0.881 mark::0.88214 currentSlTp::0.897 ageMin_now::5 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:29:38.510 sieben WUSDT sl Short entry::0.563 mark::0.56008 currentSlTp::0.57 ageMin_now::149 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 12:29:43.783 sieben TIAUSDT sl Short entry::9.486 mark::9.580915496 currentSlTp::9.594 ageMin_now::29 ageMin_max::11-4s-
+2024-05-22 12:29:46.121 side::Buy posSide::Short currentSlTp::9.594**4_delete--too old,!!!TIAUSDT!!! may close with TS_4canc
+###4###short2024-05-22 12:29:51.820 sieben PORTALUSDT sl Short entry::0.8026 mark::0.805556667 currentSlTp::0.8108 ageMin_now::47 ageMin_max::11-4s-
+2024-05-22 12:29:54.174 side::Buy posSide::Short currentSlTp::0.8108**4_delete--too old,!!!PORTALUSDT!!! may close with TS_4canc
+2024-05-22 12:41:01.875 sieben BANDUSDT sl Short entry::1.603 mark::1.5963 currentSlTp::1.6218 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:06.353 sieben ZILUSDT sl Short entry::0.02436 mark::0.02414 currentSlTp::0.02467 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:10.852 sieben GTCUSDT sl Short entry::1.291 mark::1.281 currentSlTp::1.314 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:15.319 sieben BLURUSDT sl Short entry::0.4071 mark::0.403796024 currentSlTp::0.4123 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:19.562 sieben SOLUSDT sl Short entry::177.816 mark::177.640583887 currentSlTp::180.043 ageMin_now::4 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:24.067 sieben IOSTUSDT sl Short entry::0.009478 mark::0.009412 currentSlTp::0.009585 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:28.518 sieben SXPUSDT sl Short entry::0.3464 mark::0.3443 currentSlTp::0.3503 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:32.888 sieben DOGEUSDT sl Short entry::0.16533 mark::0.16379 currentSlTp::0.16751 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:37.169 sieben CTSIUSDT sl Short entry::0.2094 mark::0.20792856 currentSlTp::0.2126 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:41.886 sieben FILUSDT sl Short entry::6.1 mark::6.044202479 currentSlTp::6.166 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:41:46.597 sieben TNSRUSDT sl Short entry::0.881 mark::0.871 currentSlTp::0.897 ageMin_now::18 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:41:51.560 sieben CFXUSDT sl Short entry::0.2355 mark::0.2339 currentSlTp::0.2389 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 12:52:57.292 sieben BANDUSDT sl Short entry::1.603 mark::1.58563388 currentSlTp::1.6218 ageMin_now::18 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:53:02.408 sieben GTCUSDT sl Short entry::1.291 mark::1.27 currentSlTp::1.314 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:53:07.521 sieben SOLUSDT sl Short entry::177.816 mark::176.329658247 currentSlTp::180.043 ageMin_now::16 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:53:12.765 sieben IOSTUSDT sl Short entry::0.009478 mark::0.009343 currentSlTp::0.009585 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:53:17.695 sieben SXPUSDT sl Short entry::0.3464 mark::0.3421 currentSlTp::0.3503 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 12:53:22.685 sieben CTSIUSDT sl Short entry::0.2094 mark::0.2062 currentSlTp::0.2126 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 13:04:29.516 sieben BANDUSDT sl Short entry::1.603 mark::1.590364867 currentSlTp::1.603 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:04:34.248 sieben GTCUSDT sl Short entry::1.291 mark::1.27 currentSlTp::1.291 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:04:38.959 sieben SOLUSDT sl Short entry::177.816 mark::177.32 currentSlTp::177.816 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:04:43.202 sieben SXPUSDT sl Short entry::0.3464 mark::0.3439 currentSlTp::0.3464 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:04:47.935 sieben CTSIUSDT sl Short entry::0.2094 mark::0.2077 currentSlTp::0.2094 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:15:54.077 sieben BANDUSDT sl Short entry::1.603 mark::1.591367275 currentSlTp::1.603 ageMin_now::22 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:15:58.787 sieben SXPUSDT sl Short entry::0.3464 mark::0.344940702 currentSlTp::0.3464 ageMin_now::22 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:16:03.308 sieben CTSIUSDT sl Short entry::0.2094 mark::0.208188952 currentSlTp::0.2094 ageMin_now::22 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:27:09.128 sieben BANDUSDT sl Short entry::1.603 mark::1.59839633 currentSlTp::1.603 ageMin_now::34 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:27:13.628 sieben SXPUSDT sl Short entry::0.3464 mark::0.345166843 currentSlTp::0.3464 ageMin_now::33 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:27:18.391 sieben CTSIUSDT sl Short entry::0.2094 mark::0.20833862 currentSlTp::0.2094 ageMin_now::33 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:38:24.602 sieben CTSIUSDT sl Short entry::0.2094 mark::0.20838596 currentSlTp::0.2094 ageMin_now::45 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 13:49:30.820 sieben CTSIUSDT sl Short entry::0.2094 mark::0.2085 currentSlTp::0.2094 ageMin_now::56 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 15:17:50.234 sieben u1000FLOKIUSDT sl Long entry::0.22765 mark::0.227608663 currentSlTp::0.22229 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:28:56.245 sieben RLCUSDT sl Long entry::3.3348 mark::3.34387217 currentSlTp::3.2737 ageMin_now::3 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 15:29:00.730 sieben u1000FLOKIUSDT sl Long entry::0.22765 mark::0.22657918 currentSlTp::0.22229 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:29:02.825 side::Sell posSide::Long currentSlTp::0.22229**4_delete--too old,!!!u1000FLOKIUSDT!!! may close with TS_4canc
+2024-05-22 15:29:09.106 sieben ARKMUSDT sl Long entry::2.5748 mark::2.583123333 currentSlTp::2.5094 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:29:13.347 sieben NFPUSDT sl Long entry::0.499304861 mark::0.4991 currentSlTp::0.4911 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:29:18.101 sieben WUSDT sl Long entry::0.574 mark::0.572 currentSlTp::0.567 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:23.867 sieben NTRNUSDT sl Long entry::0.7305 mark::0.729730051 currentSlTp::0.7067 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:28.361 sieben RLCUSDT sl Long entry::3.3348 mark::3.38648667 currentSlTp::3.2737 ageMin_now::14 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:40:33.102 sieben ARKMUSDT sl Long entry::2.5748 mark::2.593406667 currentSlTp::2.5094 ageMin_now::22 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:40:38.411 sieben POPCATUSDT sl Long entry::0.4208 mark::0.42469 currentSlTp::0.3826 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:42.914 sieben JASMYUSDT sl Long entry::0.020777 mark::0.020813838 currentSlTp::0.020344 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:47.381 sieben WLDUSDT sl Long entry::5.101483333 mark::5.135375551 currentSlTp::5.0466 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:52.083 sieben LRCUSDT sl Long entry::0.2891 mark::0.28896444 currentSlTp::0.2849 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:40:56.664 sieben BELUSDT sl Long entry::0.8938 mark::0.892140137 currentSlTp::0.8802 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:41:09.581 sieben NFPUSDT sl Long entry::0.499304861 mark::0.50244 currentSlTp::0.4911 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+###4###long2024-05-22 15:41:14.548 sieben WUSDT sl Long entry::0.574 mark::0.57248 currentSlTp::0.567 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 15:41:16.911 side::Sell posSide::Long currentSlTp::0.567_phemex {"msg":"Tick size check failed, price: -0.000764000, tick size: 0.001","code":39102}**4
+2024-05-22 15:52:24.394 sieben SUSHIUSDT sl Long entry::1.2036 mark::1.1994 currentSlTp::1.1917 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 15:52:28.876 sieben NTRNUSDT sl Long entry::0.7305 mark::0.730137367 currentSlTp::0.7067 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 15:52:30.976 side::Sell posSide::Long currentSlTp::0.7067**4_delete--too old,!!!NTRNUSDT!!! may close with TS_4canc
+2024-05-22 15:52:36.403 sieben APTUSDT sl Long entry::9.23 mark::9.253677421 currentSlTp::9.06 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:52:40.845 sieben RLCUSDT sl Long entry::3.3348 mark::3.37695381 currentSlTp::3.3348 ageMin_now::12 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 15:52:45.672 sieben BLURUSDT sl Long entry::0.4139 mark::0.41316412 currentSlTp::0.405 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:52:50.378 sieben BATUSDT sl Long entry::0.2546 mark::0.2542 currentSlTp::0.2516 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:52:54.908 sieben STEEMUSDT sl Long entry::0.282 mark::0.2819 currentSlTp::0.2787 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:52:59.417 sieben STRKUSDT sl Long entry::1.2342 mark::1.242484442 currentSlTp::1.2083 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:53:03.922 sieben ARKMUSDT sl Long entry::2.5748 mark::2.5962 currentSlTp::2.5748 ageMin_now::12 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 15:53:08.615 sieben MANAUSDT sl Long entry::0.4673 mark::0.465095124 currentSlTp::0.4611 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 15:53:12.886 sieben BADGERUSDT sl Long entry::4.53 mark::4.535 currentSlTp::4.454 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:53:15.235 side::Sell posSide::Long currentSlTp::4.454**4_delete--too old,!!!BADGERUSDT!!! may close with TS_4canc
+2024-05-22 15:53:20.566 sieben POPCATUSDT sl Long entry::0.4208 mark::0.438586667 currentSlTp::0.3826 ageMin_now::19 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:53:25.538 sieben JASMYUSDT sl Long entry::0.020777 mark::0.020841 currentSlTp::0.020344 ageMin_now::15 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:53:30.312 sieben WLDUSDT sl Long entry::5.101483333 mark::5.137099997 currentSlTp::5.0466 ageMin_now::21 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:53:35.277 sieben PERPUSDT sl Long entry::1.1163 mark::1.118291159 currentSlTp::1.0956 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:53:39.745 sieben QTUMUSDT sl Long entry::3.874 mark::3.875394945 currentSlTp::3.837 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 15:53:44.450 sieben SUPERUSDT sl Long entry::1.129 mark::1.129268073 currentSlTp::1.1137 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:53:46.800 side::Sell posSide::Long currentSlTp::1.1137**4_delete--too old,!!!SUPERUSDT!!! may close with TS_4canc
+###4###long2024-05-22 15:53:52.856 sieben RVNUSDT sl Long entry::0.03145 mark::0.03154076 currentSlTp::0.03119 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:53:54.956 side::Sell posSide::Long currentSlTp::0.03119**4_delete--too old,!!!RVNUSDT!!! may close with TS_4canc
+2024-05-22 15:54:01.011 sieben DOGEUSDT sl Long entry::0.170537045 mark::0.170464562 currentSlTp::0.16455 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 15:54:05.269 sieben LRCUSDT sl Long entry::0.2891 mark::0.28997872 currentSlTp::0.2849 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:54:10.256 sieben HFTUSDT sl Long entry::0.3099 mark::0.310807711 currentSlTp::0.3048 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+###4###long2024-05-22 15:54:15.495 sieben CTSIUSDT sl Long entry::0.2121 mark::0.21258084 currentSlTp::0.2095 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:54:17.607 side::Sell posSide::Long currentSlTp::0.2095**4_delete--too old,!!!CTSIUSDT!!! may close with TS_4canc
+2024-05-22 15:54:24.046 sieben ONDOUSDT sl Long entry::0.938918182 mark::0.9364 currentSlTp::0.9232 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 15:54:28.787 sieben DASHUSDT sl Long entry::30.96 mark::30.934097871 currentSlTp::30.68 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 15:54:31.151 side::Sell posSide::Long currentSlTp::30.68**4_delete--too old,!!!DASHUSDT!!! may close with TS_4canc
+###4###long2024-05-22 15:54:37.025 sieben BELUSDT sl Long entry::0.8938 mark::0.892734465 currentSlTp::0.8802 ageMin_now::16 ageMin_max::11-4l-
+2024-05-22 15:54:39.160 side::Sell posSide::Long currentSlTp::0.8802**4_delete--too old,!!!BELUSDT!!! may close with TS_4canc
+2024-05-22 15:54:45.236 sieben NFPUSDT sl Long entry::0.499304861 mark::0.504202441 currentSlTp::0.4993 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:54:50.187 sieben WUSDT sl Long entry::0.574 mark::0.574365333 currentSlTp::0.567 ageMin_now::34 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:54:55.404 sieben OGNUSDT sl Long entry::0.1438 mark::0.144352955 currentSlTp::0.1414 ageMin_now::12 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 15:55:00.379 sieben CFXUSDT sl Long entry::0.2401 mark::0.2404 currentSlTp::0.2361 ageMin_now::12 ageMin_max::11**1 sl updated (long)_gut
+###4###long2024-05-22 16:06:06.757 sieben MANTAUSDT sl Long entry::1.6701 mark::1.655 currentSlTp::1.6016 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 16:06:09.129 side::Sell posSide::Long currentSlTp::1.6016**4_delete--too old,!!!MANTAUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:06:14.998 sieben APTUSDT sl Long entry::9.23 mark::9.193 currentSlTp::9.06 ageMin_now::23 ageMin_max::11-4l-
+2024-05-22 16:06:17.367 side::Sell posSide::Long currentSlTp::9.06**4_delete--too old,!!!APTUSDT!!! may close with TS_4canc
+2024-05-22 16:06:23.279 sieben RLCUSDT sl Long entry::3.3348 mark::3.3549389 currentSlTp::3.3348 ageMin_now::25 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:06:28.029 sieben BLURUSDT sl Long entry::0.4139 mark::0.41007625 currentSlTp::0.405 ageMin_now::23 ageMin_max::11-4l-
+2024-05-22 16:06:30.144 side::Sell posSide::Long currentSlTp::0.405**4_delete--too old,!!!BLURUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:06:36.505 sieben BATUSDT sl Long entry::0.2546 mark::0.2537 currentSlTp::0.2516 ageMin_now::23 ageMin_max::11-4l-
+2024-05-22 16:06:38.836 side::Sell posSide::Long currentSlTp::0.2516**4_delete--too old,!!!BATUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:06:44.724 sieben STEEMUSDT sl Long entry::0.282 mark::0.2805 currentSlTp::0.2787 ageMin_now::22 ageMin_max::11-4l-
+2024-05-22 16:06:47.065 side::Sell posSide::Long currentSlTp::0.2787**4_delete--too old,!!!STEEMUSDT!!! may close with TS_4canc
+2024-05-22 16:06:52.639 sieben u1000RATSUSDT sl Long entry::0.14551 mark::0.142804333 currentSlTp::0.14192 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 16:06:57.097 sieben STRKUSDT sl Long entry::1.2342 mark::1.229607781 currentSlTp::1.2083 ageMin_now::24 ageMin_max::11-4l-
+2024-05-22 16:06:59.219 side::Sell posSide::Long currentSlTp::1.2083**4_delete--too old,!!!STRKUSDT!!! may close with TS_4canc
+2024-05-22 16:07:05.357 sieben ARKMUSDT sl Long entry::2.5748 mark::2.59286 currentSlTp::2.5748 ageMin_now::26 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:07:09.836 sieben MANAUSDT sl Long entry::0.4673 mark::0.463305911 currentSlTp::0.4611 ageMin_now::22 ageMin_max::11-4l-
+2024-05-22 16:07:12.194 side::Sell posSide::Long currentSlTp::0.4611**4_delete--too old,!!!MANAUSDT!!! may close with TS_4canc
+2024-05-22 16:07:17.503 sieben AGLDUSDT sl Long entry::1.1478 mark::1.13902909 currentSlTp::1.1324 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 16:07:21.975 sieben PERPUSDT sl Long entry::1.1163 mark::1.11402558 currentSlTp::1.0956 ageMin_now::24 ageMin_max::11-4l-
+2024-05-22 16:07:24.327 side::Sell posSide::Long currentSlTp::1.0956**4_delete--too old,!!!PERPUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:07:29.900 sieben QTUMUSDT sl Long entry::3.874 mark::3.85712121 currentSlTp::3.837 ageMin_now::23 ageMin_max::11-4l-
+2024-05-22 16:07:32.014 side::Sell posSide::Long currentSlTp::3.837**4_delete--too old,!!!QTUMUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:07:38.039 sieben DOGEUSDT sl Long entry::0.170537045 mark::0.16811 currentSlTp::0.16455 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 16:07:40.403 side::Sell posSide::Long currentSlTp::0.16455**4_delete--too old,!!!DOGEUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:07:46.502 sieben ONDOUSDT sl Long entry::0.938918182 mark::0.9297 currentSlTp::0.9232 ageMin_now::24 ageMin_max::11-4l-
+2024-05-22 16:07:48.878 side::Sell posSide::Long currentSlTp::0.9232**4_delete--too old,!!!ONDOUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:07:54.923 sieben XVGUSDT sl Long entry::0.006039 mark::0.005991725 currentSlTp::0.005915 ageMin_now::12 ageMin_max::11-4l-
+2024-05-22 16:07:57.270 side::Sell posSide::Long currentSlTp::0.005915**4_delete--too old,!!!XVGUSDT!!! may close with TS_4canc
+2024-05-22 16:08:03.120 sieben NFPUSDT sl Long entry::0.499304861 mark::0.5031 currentSlTp::0.4993 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 16:19:09.625 sieben VANRYUSDT sl Long entry::0.19068 mark::0.19115 currentSlTp::0.18756 ageMin_now::4 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:19:14.418 sieben CELRUSDT sl Long entry::0.02792 mark::0.02783 currentSlTp::0.0275 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:19:19.194 sieben LTCUSDT sl Long entry::87.69 mark::87.44 currentSlTp::86.98 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:19:23.455 sieben RLCUSDT sl Long entry::3.3348 mark::3.375828293 currentSlTp::3.3348 ageMin_now::38 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:19:27.718 sieben u1000RATSUSDT sl Long entry::0.14551 mark::0.14371 currentSlTp::0.14192 ageMin_now::18 ageMin_max::11-4l-
+2024-05-22 16:19:30.060 side::Sell posSide::Long currentSlTp::0.14192**4_delete--too old,!!!u1000RATSUSDT!!! may close with TS_4canc
+2024-05-22 16:19:36.235 sieben ARKMUSDT sl Long entry::2.5748 mark::2.60614 currentSlTp::2.5748 ageMin_now::39 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:19:40.745 sieben AGLDUSDT sl Long entry::1.1478 mark::1.14330602 currentSlTp::1.1324 ageMin_now::18 ageMin_max::11-4l-
+2024-05-22 16:19:43.112 side::Sell posSide::Long currentSlTp::1.1324**4_delete--too old,!!!AGLDUSDT!!! may close with TS_4canc
+2024-05-22 16:19:48.481 sieben PYTHUSDT sl Long entry::0.4739 mark::0.4717 currentSlTp::0.4589 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:19:52.799 sieben PIXELUSDT sl Long entry::0.3835 mark::0.3834 currentSlTp::0.3765 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:19:57.246 sieben STGUSDT sl Long entry::0.4657 mark::0.47645567 currentSlTp::0.4466 ageMin_now::13 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 16:20:02.261 sieben ATAUSDT sl Long entry::0.1704 mark::0.170011332 currentSlTp::0.167 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:06.778 sieben DARUSDT sl Long entry::0.1551 mark::0.1538 currentSlTp::0.1531 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:11.550 sieben XEMUSDT sl Long entry::0.0397 mark::0.039568454 currentSlTp::0.039 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:16.084 sieben WAXPUSDT sl Long entry::0.0668 mark::0.06662 currentSlTp::0.06596 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:20.638 sieben BEAMUSDT sl Long entry::0.028339 mark::0.02844661 currentSlTp::0.027888 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:25.435 sieben NFPUSDT sl Long entry::0.499304861 mark::0.504082442 currentSlTp::0.4993 ageMin_now::12 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 16:20:30.382 sieben BONDUSDT sl Long entry::3.178 mark::3.17010588 currentSlTp::3.127 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:34.908 sieben DYMUSDT sl Long entry::2.836 mark::2.838075 currentSlTp::2.772 ageMin_now::4 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:20:39.400 sieben FORTHUSDT sl Long entry::4.342 mark::4.33033333 currentSlTp::4.301 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 16:31:45.506 sieben VANRYUSDT sl Long entry::0.19068 mark::0.189809667 currentSlTp::0.18756 ageMin_now::16 ageMin_max::11-4l-
+2024-05-22 16:31:47.838 side::Sell posSide::Long currentSlTp::0.18756**4_delete--too old,!!!VANRYUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:31:53.853 sieben CELRUSDT sl Long entry::0.02792 mark::0.027728464 currentSlTp::0.0275 ageMin_now::20 ageMin_max::11-4l-
+2024-05-22 16:31:56.232 side::Sell posSide::Long currentSlTp::0.0275**4_delete--too old,!!!CELRUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:32:02.574 sieben LTCUSDT sl Long entry::87.69 mark::87.1 currentSlTp::86.98 ageMin_now::19 ageMin_max::11-4l-
+2024-05-22 16:32:04.678 side::Sell posSide::Long currentSlTp::86.98**4_delete--too old,!!!LTCUSDT!!! may close with TS_4canc
+2024-05-22 16:32:10.636 sieben RLCUSDT sl Long entry::3.3348 mark::3.354884365 currentSlTp::3.3348 ageMin_now::51 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 16:32:15.074 sieben ARKMUSDT sl Long entry::2.5748 mark::2.5831 currentSlTp::2.5748 ageMin_now::51 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:32:19.275 sieben PYTHUSDT sl Long entry::0.4739 mark::0.4648 currentSlTp::0.4589 ageMin_now::22 ageMin_max::11-4l-
+2024-05-22 16:32:21.620 side::Sell posSide::Long currentSlTp::0.4589**4_delete--too old,!!!PYTHUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:32:27.644 sieben PIXELUSDT sl Long entry::0.3835 mark::0.3799 currentSlTp::0.3765 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 16:32:30.006 side::Sell posSide::Long currentSlTp::0.3765**4_delete--too old,!!!PIXELUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:32:35.640 sieben ATAUSDT sl Long entry::0.1704 mark::0.1696 currentSlTp::0.167 ageMin_now::22 ageMin_max::11-4l-
+2024-05-22 16:32:37.989 side::Sell posSide::Long currentSlTp::0.167**4_delete--too old,!!!ATAUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:32:43.782 sieben DARUSDT sl Long entry::0.1551 mark::0.153452259 currentSlTp::0.1531 ageMin_now::20 ageMin_max::11-4l-
+2024-05-22 16:32:45.899 side::Sell posSide::Long currentSlTp::0.1531**4_delete--too old,!!!DARUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:32:51.772 sieben XEMUSDT sl Long entry::0.0397 mark::0.0394 currentSlTp::0.039 ageMin_now::19 ageMin_max::11-4l-
+2024-05-22 16:32:53.867 side::Sell posSide::Long currentSlTp::0.039_phemex {"msg":"Tick size check failed, price: -0.000076000, tick size: 0.0001","code":39102}**4
+###4###long2024-05-22 16:32:59.647 sieben WAXPUSDT sl Long entry::0.0668 mark::0.06641 currentSlTp::0.06596 ageMin_now::19 ageMin_max::11-4l-
+2024-05-22 16:33:01.768 side::Sell posSide::Long currentSlTp::0.06596**4_delete--too old,!!!WAXPUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:33:07.768 sieben BEAMUSDT sl Long entry::0.028339 mark::0.028183 currentSlTp::0.027888 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 16:33:10.117 side::Sell posSide::Long currentSlTp::0.027888**4_delete--too old,!!!BEAMUSDT!!! may close with TS_4canc
+2024-05-22 16:33:15.397 sieben NFPUSDT sl Long entry::0.499304861 mark::0.5015 currentSlTp::0.4993 ageMin_now::12 ageMin_max::11**1 sl updated (long)_gut
+###4###long2024-05-22 16:33:20.524 sieben BONDUSDT sl Long entry::3.178 mark::3.166754702 currentSlTp::3.127 ageMin_now::22 ageMin_max::11-4l-
+2024-05-22 16:33:22.855 side::Sell posSide::Long currentSlTp::3.127**4_delete--too old,!!!BONDUSDT!!! may close with TS_4canc
+2024-05-22 16:33:28.624 sieben POLYXUSDT sl Long entry::0.4355 mark::0.433147774 currentSlTp::0.4311 ageMin_now::3 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 16:33:33.333 sieben DYMUSDT sl Long entry::2.836 mark::2.813986685 currentSlTp::2.772 ageMin_now::17 ageMin_max::11-4l-
+2024-05-22 16:33:35.688 side::Sell posSide::Long currentSlTp::2.772**4_delete--too old,!!!DYMUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:33:40.750 sieben FORTHUSDT sl Long entry::4.342 mark::4.32126393 currentSlTp::4.301 ageMin_now::20 ageMin_max::11-4l-
+2024-05-22 16:33:43.095 side::Sell posSide::Long currentSlTp::4.301**4_delete--too old,!!!FORTHUSDT!!! may close with TS_4canc
+2024-05-22 16:44:50.278 sieben RLCUSDT sl Long entry::3.3348 mark::3.366559011 currentSlTp::3.3348 ageMin_now::64 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 16:44:54.960 sieben INJUSDT sl Long entry::27.535 mark::27.511025829 currentSlTp::27.27 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 16:44:59.429 sieben XEMUSDT sl Long entry::0.0397 mark::0.039490977 currentSlTp::0.039 ageMin_now::31 ageMin_max::11-4l-
+2024-05-22 16:45:01.750 side::Sell posSide::Long currentSlTp::0.039_phemex {"msg":"Tick size check failed, price: -0.000092000, tick size: 0.0001","code":39102}**4
+2024-05-22 16:56:09.321 sieben TOKENUSDT sl Long entry::0.11226 mark::0.11218 currentSlTp::0.11072 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 16:56:13.797 sieben RLCUSDT sl Long entry::3.3348 mark::3.3576 currentSlTp::3.3348 ageMin_now::75 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 16:56:18.308 sieben INJUSDT sl Long entry::27.535 mark::27.496296857 currentSlTp::27.27 ageMin_now::13 ageMin_max::11-4l-
+2024-05-22 16:56:20.660 side::Sell posSide::Long currentSlTp::27.27**4_delete--too old,!!!INJUSDT!!! may close with TS_4canc
+###4###long2024-05-22 16:56:26.472 sieben XEMUSDT sl Long entry::0.0397 mark::0.0395 currentSlTp::0.039 ageMin_now::43 ageMin_max::11-4l-
+2024-05-22 16:56:28.575 side::Sell posSide::Long currentSlTp::0.039**4_delete--too old,!!!XEMUSDT!!! may close with TS_4canc
+2024-05-22 17:07:35.971 sieben TOKENUSDT sl Long entry::0.11226 mark::0.11281 currentSlTp::0.11072 ageMin_now::22 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 17:07:40.964 sieben RLCUSDT sl Long entry::3.3348 mark::3.350637847 currentSlTp::3.3348 ageMin_now::87 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:07:45.497 sieben XVSUSDT sl Long entry::9.853 mark::9.843472727 currentSlTp::9.73 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:18:51.760 sieben TUSDT sl Long entry::0.03905 mark::0.039269117 currentSlTp::0.03862 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:18:56.260 sieben TOKENUSDT sl Long entry::0.11226 mark::0.11341 currentSlTp::0.11226 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###long2024-05-22 17:19:00.755 sieben SUSHIUSDT sl Long entry::1.2042 mark::1.211206167 currentSlTp::1.1852 ageMin_now::11 ageMin_max::11-4l-
+2024-05-22 17:19:02.865 side::Sell posSide::Long currentSlTp::1.1852**4_delete--too old,!!!SUSHIUSDT!!! may close with TS_4canc
+2024-05-22 17:19:08.303 sieben RLCUSDT sl Long entry::3.3348 mark::3.38895602 currentSlTp::3.3348 ageMin_now::98 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:19:12.817 sieben XVSUSDT sl Long entry::9.853 mark::9.907 currentSlTp::9.73 ageMin_now::21 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 17:30:19.366 sieben UMAUSDT sl Long entry::3.67 mark::3.651 currentSlTp::3.622 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:30:24.142 sieben TUSDT sl Long entry::0.03905 mark::0.03915111 currentSlTp::0.03862 ageMin_now::17 ageMin_max::11**1 sl updated (long)_gut
+2024-05-22 17:30:29.104 sieben TOKENUSDT sl Long entry::0.11226 mark::0.11258 currentSlTp::0.11226 ageMin_now::22 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:30:33.342 sieben RLCUSDT sl Long entry::3.3348 mark::3.3631 currentSlTp::3.3348 ageMin_now::110 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:30:37.640 sieben XVSUSDT sl Long entry::9.853 mark::9.878769693 currentSlTp::9.853 ageMin_now::11 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:30:42.099 sieben SAGAUSDT sl Long entry::2.3156 mark::2.3254 currentSlTp::2.2505 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:30:46.563 sieben EOSUSDT sl Long entry::0.859 mark::0.85509663 currentSlTp::0.85 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:30:51.265 sieben ETHFIUSDT sl Long entry::4.029 mark::4.035805333 currentSlTp::3.916 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 17:41:57.108 sieben RLCUSDT sl Long entry::3.3348 mark::3.345509534 currentSlTp::3.3348 ageMin_now::121 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 17:42:01.590 sieben NEOUSDT sl Long entry::15.987 mark::15.863 currentSlTp::15.787 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###long2024-05-22 17:42:06.093 sieben SAGAUSDT sl Long entry::2.3156 mark::2.2784 currentSlTp::2.2505 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 17:42:10.106 side::Sell posSide::Long currentSlTp::2.2505**4_delete--too old,!!!SAGAUSDT!!! may close with TS_4canc
+###4###long2024-05-22 17:42:15.260 sieben ETHFIUSDT sl Long entry::4.029 mark::4.011 currentSlTp::3.916 ageMin_now::17 ageMin_max::11-4l-
+2024-05-22 17:42:17.623 side::Sell posSide::Long currentSlTp::3.916**4_delete--too old,!!!ETHFIUSDT!!! may close with TS_4canc
+###4###long2024-05-22 17:53:25.280 sieben NEOUSDT sl Long entry::15.987 mark::15.862 currentSlTp::15.787 ageMin_now::21 ageMin_max::11-4l-
+2024-05-22 17:53:27.387 side::Sell posSide::Long currentSlTp::15.787**4_delete--too old,!!!NEOUSDT!!! may close with TS_4canc
+2024-05-22 18:04:35.326 sieben CELRUSDT sl Short entry::0.02754 mark::0.027417341 currentSlTp::0.02784 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:04:39.322 sieben XRPUSDT sl Short entry::0.5307 mark::0.52998902 currentSlTp::0.5372 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:04:43.667 sieben ZILUSDT sl Short entry::0.02424 mark::0.02428138 currentSlTp::0.02452 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:04:48.149 sieben ASTRUSDT sl Short entry::0.09293 mark::0.092952291 currentSlTp::0.09383 ageMin_now::4 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:04:52.886 sieben XLMUSDT sl Short entry::0.11084 mark::0.1109 currentSlTp::0.1117 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:04:57.368 sieben AGLDUSDT sl Short entry::1.1286 mark::1.13000729 currentSlTp::1.1404 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:02.114 sieben XEMUSDT sl Short entry::0.039 mark::0.039181639 currentSlTp::0.0398 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:06.839 sieben FLOWUSDT sl Short entry::0.939 mark::0.94019647 currentSlTp::0.95 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:11.356 sieben BEAMUSDT sl Short entry::0.027944 mark::0.027982859 currentSlTp::0.028356 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:15.662 sieben u1000SHIBUSDT sl Short entry::0.025452 mark::0.02545 currentSlTp::0.025721 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:20.118 sieben KAVAUSDT sl Short entry::0.6878 mark::0.68995588 currentSlTp::0.695 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:05:24.663 sieben FORTHUSDT sl Short entry::4.274 mark::4.286993119 currentSlTp::4.33 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:16:30.421 sieben TOKENUSDT sl Short entry::0.1092 mark::0.109434333 currentSlTp::0.11236 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:16:35.140 sieben RPLUSDT sl Short entry::21.43 mark::21.39 currentSlTp::21.77 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:16:39.353 sieben CELRUSDT sl Short entry::0.02754 mark::0.02735052 currentSlTp::0.02784 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:16:44.384 sieben XRPUSDT sl Short entry::0.5307 mark::0.5297 currentSlTp::0.5372 ageMin_now::14 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:16:49.095 sieben APTUSDT sl Short entry::9.049 mark::9.062 currentSlTp::9.187 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 18:16:53.721 sieben ZILUSDT sl Short entry::0.02424 mark::0.02427 currentSlTp::0.02452 ageMin_now::13 ageMin_max::11-4s-
+2024-05-22 18:16:56.037 side::Buy posSide::Short currentSlTp::0.02452**4_delete--too old,!!!ZILUSDT!!! may close with TS_4canc
+2024-05-22 18:17:01.872 sieben ASTRUSDT sl Short entry::0.09293 mark::0.09287 currentSlTp::0.09383 ageMin_now::16 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:17:06.666 sieben LOOMUSDT sl Short entry::0.0885 mark::0.0887 currentSlTp::0.0899 ageMin_now::0 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:17:11.114 sieben XLMUSDT sl Short entry::0.11084 mark::0.11061 currentSlTp::0.1117 ageMin_now::14 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:17:16.078 sieben ARPAUSDT sl Short entry::0.07229 mark::0.072273924 currentSlTp::0.07348 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:17:20.530 sieben MANAUSDT sl Short entry::0.4606 mark::0.46076711 currentSlTp::0.4672 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:17:25.006 sieben BADGERUSDT sl Short entry::4.442 mark::4.44589706 currentSlTp::4.518 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:17:29.619 sieben AGLDUSDT sl Short entry::1.1286 mark::1.1252241 currentSlTp::1.1404 ageMin_now::14 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:17:34.607 sieben PIXELUSDT sl Short entry::0.3753 mark::0.374966667 currentSlTp::0.3826 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:17:39.125 sieben NEOUSDT sl Short entry::15.684 mark::15.68935802 currentSlTp::15.948 ageMin_now::1 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 18:17:43.634 sieben XEMUSDT sl Short entry::0.039 mark::0.03906581 currentSlTp::0.0398 ageMin_now::14 ageMin_max::11-4s-
+2024-05-22 18:17:45.976 side::Buy posSide::Short currentSlTp::0.0398**4_delete--too old,!!!XEMUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:17:51.821 sieben FLOWUSDT sl Short entry::0.939 mark::0.940224923 currentSlTp::0.95 ageMin_now::15 ageMin_max::11-4s-
+2024-05-22 18:17:53.928 side::Buy posSide::Short currentSlTp::0.95**4_delete--too old,!!!FLOWUSDT!!! may close with TS_4canc
+2024-05-22 18:17:59.760 sieben BEAMUSDT sl Short entry::0.027944 mark::0.027905964 currentSlTp::0.028356 ageMin_now::19 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:18:04.493 sieben u1000SHIBUSDT sl Short entry::0.025452 mark::0.02533 currentSlTp::0.025721 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:18:09.308 sieben KAVAUSDT sl Short entry::0.6878 mark::0.68684048 currentSlTp::0.695 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:18:14.278 sieben FORTHUSDT sl Short entry::4.274 mark::4.271530042 currentSlTp::4.33 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:18:18.982 sieben DOTUSDT sl Short entry::7.486 mark::7.487 currentSlTp::7.599 ageMin_now::2 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:29:25.085 sieben BNBUSDT sl Short entry::610.92 mark::611.86760806 currentSlTp::615.44 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:29:29.550 sieben LITUSDT sl Short entry::1.081 mark::1.079628647 currentSlTp::1.096 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:29:34.040 sieben CRVUSDT sl Short entry::0.468 mark::0.468 currentSlTp::0.477 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:29:38.817 sieben BNTUSDT sl Short entry::0.7799 mark::0.778432319 currentSlTp::0.7928 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 18:29:43.286 sieben TUSDT sl Short entry::0.038500256 mark::0.03838 currentSlTp::0.03913 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:29:45.677 side::Buy posSide::Short currentSlTp::0.03913**4_delete--too old,!!!TUSDT!!! may close with TS_4canc
+2024-05-22 18:29:51.470 sieben TOKENUSDT sl Short entry::0.1092 mark::0.10881 currentSlTp::0.11236 ageMin_now::13 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:29:56.665 sieben RPLUSDT sl Short entry::21.43 mark::21.22224 currentSlTp::21.77 ageMin_now::24 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:30:01.626 sieben CELRUSDT sl Short entry::0.02754 mark::0.02717 currentSlTp::0.02754 ageMin_now::13 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:30:05.919 sieben STORJUSDT sl Short entry::0.558 mark::0.55712917 currentSlTp::0.5655 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:10.372 sieben FOXYUSDT sl Short entry::0.014611 mark::0.014583 currentSlTp::0.014908 ageMin_now::7 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:15.094 sieben ROSEUSDT sl Short entry::0.09212 mark::0.09196935 currentSlTp::0.09397 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:19.568 sieben XRPUSDT sl Short entry::0.5307 mark::0.528666384 currentSlTp::0.5307 ageMin_now::13 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:30:24.071 sieben SUSHIUSDT sl Short entry::1.1858 mark::1.184050465 currentSlTp::1.1985 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:28.539 sieben NTRNUSDT sl Short entry::0.7092 mark::0.707785621 currentSlTp::0.7219 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:33.052 sieben APTUSDT sl Short entry::9.049 mark::9.031 currentSlTp::9.187 ageMin_now::14 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:30:38.051 sieben BATUSDT sl Short entry::0.2504 mark::0.250153369 currentSlTp::0.2544 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:42.540 sieben KNCUSDT sl Short entry::0.6089 mark::0.608765686 currentSlTp::0.6162 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:47.015 sieben ONGUSDT sl Short entry::0.4894 mark::0.4893 currentSlTp::0.4951 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:30:51.491 sieben STEEMUSDT sl Short entry::0.2784 mark::0.2779 currentSlTp::0.2826 ageMin_now::13 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:30:56.216 sieben IOSTUSDT sl Short entry::0.00943 mark::0.009410422 currentSlTp::0.009566 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:31:00.492 sieben INJUSDT sl Short entry::27.069 mark::27.03 currentSlTp::27.542 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:31:04.734 sieben ASTRUSDT sl Short entry::0.09293 mark::0.092493791 currentSlTp::0.09293 ageMin_now::14 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:31:09.215 sieben LOOMUSDT sl Short entry::0.0885 mark::0.088368096 currentSlTp::0.0899 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:13.972 sieben XLMUSDT sl Short entry::0.11084 mark::0.11018 currentSlTp::0.11084 ageMin_now::14 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:31:18.513 sieben ARPAUSDT sl Short entry::0.07229 mark::0.07204 currentSlTp::0.07348 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:23.440 sieben MANAUSDT sl Short entry::0.4606 mark::0.4597 currentSlTp::0.4672 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:28.397 sieben BADGERUSDT sl Short entry::4.442 mark::4.430028433 currentSlTp::4.518 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:33.086 sieben AGLDUSDT sl Short entry::1.1286 mark::1.12167349 currentSlTp::1.1286 ageMin_now::14 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:31:37.576 sieben SXPUSDT sl Short entry::0.3453 mark::0.3454 currentSlTp::0.3505 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:31:42.058 sieben PIXELUSDT sl Short entry::0.3753 mark::0.373276667 currentSlTp::0.3826 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:47.054 sieben MAVUSDT sl Short entry::0.3963 mark::0.395403333 currentSlTp::0.4006 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:31:51.528 sieben NEOUSDT sl Short entry::15.684 mark::15.61838272 currentSlTp::15.948 ageMin_now::15 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:31:56.516 sieben QTUMUSDT sl Short entry::3.814 mark::3.817839396 currentSlTp::3.853 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:32:00.757 sieben SUPERUSDT sl Short entry::1.1076 mark::1.106854103 currentSlTp::1.1225 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:32:05.258 sieben RVNUSDT sl Short entry::0.03095 mark::0.03091 currentSlTp::0.03129 ageMin_now::10 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:32:09.756 sieben DOGEUSDT sl Short entry::0.16461 mark::0.164452771 currentSlTp::0.16767 ageMin_now::13 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 18:32:14.473 sieben XVSUSDT sl Short entry::9.682 mark::9.687942423 currentSlTp::9.865 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:32:16.821 side::Buy posSide::Short currentSlTp::9.865**4_delete--too old,!!!XVSUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:32:22.132 sieben CTSIUSDT sl Short entry::0.2087 mark::0.2087 currentSlTp::0.2129 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:32:24.488 side::Buy posSide::Short currentSlTp::0.2129**4_delete--too old,!!!CTSIUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:32:30.311 sieben DASHUSDT sl Short entry::30.521392405 mark::30.63 currentSlTp::30.88 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:32:32.648 side::Buy posSide::Short currentSlTp::30.88**4_delete--too old,!!!DASHUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:32:38.523 sieben XVGUSDT sl Short entry::0.005889 mark::0.005890167 currentSlTp::0.005976 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:32:40.628 side::Buy posSide::Short currentSlTp::0.005976**4_delete--too old,!!!XVGUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:32:46.920 sieben THETAUSDT sl Short entry::2.4481 mark::2.45874938 currentSlTp::2.4755 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:32:49.283 side::Buy posSide::Short currentSlTp::2.4755**4_delete--too old,!!!THETAUSDT!!! may close with TS_4canc
+2024-05-22 18:32:55.078 sieben BEAMUSDT sl Short entry::0.027944 mark::0.027709 currentSlTp::0.027944 ageMin_now::14 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###short2024-05-22 18:32:59.091 sieben ALGOUSDT sl Short entry::0.185329901 mark::0.18560086 currentSlTp::0.1873 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:33:01.450 side::Buy posSide::Short currentSlTp::0.1873**4_delete--too old,!!!ALGOUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:33:07.286 sieben BONDUSDT sl Short entry::3.113 mark::3.114344707 currentSlTp::3.182 ageMin_now::11 ageMin_max::11-4s-
+2024-05-22 18:33:09.662 side::Buy posSide::Short currentSlTp::3.182**4_delete--too old,!!!BONDUSDT!!! may close with TS_4canc
+2024-05-22 18:33:14.960 sieben u1000SHIBUSDT sl Short entry::0.025452 mark::0.025326267 currentSlTp::0.025452 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###short2024-05-22 18:33:19.419 sieben GASUSDT sl Short entry::5.209 mark::5.213864305 currentSlTp::5.286 ageMin_now::12 ageMin_max::11-4s-
+2024-05-22 18:33:21.801 side::Buy posSide::Short currentSlTp::5.286**4_delete--too old,!!!GASUSDT!!! may close with TS_4canc
+2024-05-22 18:33:27.753 sieben FORTHUSDT sl Short entry::4.274 mark::4.26225 currentSlTp::4.274 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###short2024-05-22 18:33:32.475 sieben DOTUSDT sl Short entry::7.486 mark::7.487310042 currentSlTp::7.599 ageMin_now::17 ageMin_max::11-4s-
+2024-05-22 18:33:34.800 side::Buy posSide::Short currentSlTp::7.599**4_delete--too old,!!!DOTUSDT!!! may close with TS_4canc
+2024-05-22 18:33:40.884 sieben IMXUSDT sl Short entry::2.460418182 mark::2.458824881 currentSlTp::2.4856 ageMin_now::12 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 18:44:47.791 sieben BNBUSDT sl Short entry::610.92 mark::612.2967033 currentSlTp::615.44 ageMin_now::23 ageMin_max::11-4s-
+2024-05-22 18:44:50.132 side::Buy posSide::Short currentSlTp::615.44**4_delete--too old,!!!BNBUSDT!!! may close with TS_4canc
+2024-05-22 18:44:55.746 sieben LITUSDT sl Short entry::1.081 mark::1.077761249 currentSlTp::1.096 ageMin_now::23 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:45:00.706 sieben CRVUSDT sl Short entry::0.468 mark::0.46701379 currentSlTp::0.477 ageMin_now::23 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 18:45:05.219 sieben BNTUSDT sl Short entry::0.7799 mark::0.781018269 currentSlTp::0.7928 ageMin_now::24 ageMin_max::11-4s-
+2024-05-22 18:45:07.560 side::Buy posSide::Short currentSlTp::0.7928**4_delete--too old,!!!BNTUSDT!!! may close with TS_4canc
+2024-05-22 18:45:13.618 sieben TOKENUSDT sl Short entry::0.1092 mark::0.108533 currentSlTp::0.1092 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:45:18.094 sieben RPLUSDT sl Short entry::21.43 mark::21.24283165 currentSlTp::21.43 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:45:22.347 sieben CELRUSDT sl Short entry::0.02754 mark::0.02713862 currentSlTp::0.02754 ageMin_now::28 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:45:26.619 sieben STORJUSDT sl Short entry::0.558 mark::0.555882456 currentSlTp::0.5655 ageMin_now::24 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:45:31.384 sieben FOXYUSDT sl Short entry::0.014611 mark::0.014583924 currentSlTp::0.014908 ageMin_now::23 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:45:36.552 sieben GMTUSDT sl Short entry::0.2268 mark::0.22721494 currentSlTp::0.23 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:45:40.870 sieben ROSEUSDT sl Short entry::0.09212 mark::0.09210913 currentSlTp::0.09397 ageMin_now::24 ageMin_max::11_phemex {"code":11043,"msg":"TE_RISING_TRIGGER_DIRECTLY","data":null}_1short
+2024-05-22 18:45:45.603 sieben XRPUSDT sl Short entry::0.5307 mark::0.528663463 currentSlTp::0.5307 ageMin_now::29 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###short2024-05-22 18:45:50.074 sieben SUSHIUSDT sl Short entry::1.1858 mark::1.186746853 currentSlTp::1.1985 ageMin_now::24 ageMin_max::11-4s-
+2024-05-22 18:45:52.411 side::Buy posSide::Short currentSlTp::1.1985**4_delete--too old,!!!SUSHIUSDT!!! may close with TS_4canc
+2024-05-22 18:45:57.770 sieben NTRNUSDT sl Short entry::0.7092 mark::0.707656911 currentSlTp::0.7219 ageMin_now::24 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:46:02.737 sieben SOLUSDT sl Short entry::177.65 mark::178.71116626 currentSlTp::179.921 ageMin_now::8 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 18:46:07.457 sieben BATUSDT sl Short entry::0.2504 mark::0.250907386 currentSlTp::0.2544 ageMin_now::24 ageMin_max::11-4s-
+2024-05-22 18:46:09.811 side::Buy posSide::Short currentSlTp::0.2544**4_delete--too old,!!!BATUSDT!!! may close with TS_4canc
+###4###short2024-05-22 18:46:14.973 sieben KNCUSDT sl Short entry::0.6089 mark::0.609965059 currentSlTp::0.6162 ageMin_now::25 ageMin_max::11-4s-
+2024-05-22 18:46:17.314 side::Buy posSide::Short currentSlTp::0.6162**4_delete--too old,!!!KNCUSDT!!! may close with TS_4canc
+2024-05-22 18:46:23.344 sieben AMBUSDT sl Short entry::0.009468 mark::0.009522233 currentSlTp::0.009618 ageMin_now::4 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:46:27.837 sieben JUPUSDT sl Short entry::1.1951 mark::1.202486107 currentSlTp::1.2171 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+###4###short2024-05-22 18:46:32.314 sieben ONGUSDT sl Short entry::0.4894 mark::0.490023988 currentSlTp::0.4951 ageMin_now::25 ageMin_max::11-4s-
+2024-05-22 18:46:34.416 side::Buy posSide::Short currentSlTp::0.4951**4_delete--too old,!!!ONGUSDT!!! may close with TS_4canc
+2024-05-22 18:46:40.017 sieben VETUSDT sl Short entry::0.03584 mark::0.03605075 currentSlTp::0.03634 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:46:44.509 sieben STEEMUSDT sl Short entry::0.2784 mark::0.27799326 currentSlTp::0.2784 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+###4###short2024-05-22 18:46:49.267 sieben IOSTUSDT sl Short entry::0.00943 mark::0.009436892 currentSlTp::0.009566 ageMin_now::25 ageMin_max::11-4s-
+2024-05-22 18:46:51.398 side::Buy posSide::Short currentSlTp::0.009566**4_delete--too old,!!!IOSTUSDT!!! may close with TS_4canc
+2024-05-22 18:46:57.764 sieben INJUSDT sl Short entry::27.069 mark::27.015152487 currentSlTp::27.542 ageMin_now::25 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 18:47:02.514 sieben ASTRUSDT sl Short entry::0.09293 mark::0.09250138 currentSlTp::0.09293 ageMin_now::30 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:47:07.263 sieben STRKUSDT sl Short entry::1.1968 mark::1.2013 currentSlTp::1.2177 ageMin_now::9 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
+2024-05-22 18:47:11.586 sieben LOOMUSDT sl Short entry::0.0885 mark::0.08840673 currentSlTp::0.0885 ageMin_now::16 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 18:47:16.097 sieben ARPAUSDT sl Short entry::0.07229 mark::0.07201383 currentSlTp::0.07229 ageMin_now::15 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+error here: len of json_orderHistory response:: 0    if result_updateSlTp[-3:] == 'gut':
+
+
+2024-05-22 21:15:14.862 sieben ROSEUSDT sl Short entry::0.09212 mark::0.091075275 currentSlTp::0.09397 ageMin_now::174 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 21:15:19.622 sieben XRPUSDT sl Short entry::0.5307 mark::0.52409123 currentSlTp::0.5307 ageMin_now::178 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-22 21:15:24.061 sieben SOLUSDT sl Short entry::177.65 mark::177.17099217 currentSlTp::179.921 ageMin_now::158 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 21:15:28.920 sieben JUPUSDT sl Short entry::1.1951 mark::1.195144246 currentSlTp::1.2171 ageMin_now::158 ageMin_max::11-4s-
+2024-05-22 21:15:31.270 side::Buy posSide::Short currentSlTp::1.2171**4_delete--too old,!!!JUPUSDT!!! may close with TS_4canc
+2024-05-22 21:15:37.444 sieben VETUSDT sl Short entry::0.03584 mark::0.035776921 currentSlTp::0.03634 ageMin_now::158 ageMin_max::11**1 sl updated (short)_gut
+2024-05-22 21:15:42.427 sieben SXPUSDT sl Short entry::0.3453 mark::0.344556137 currentSlTp::0.3505 ageMin_now::174 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 21:15:47.197 sieben TLMUSDT sl Short entry::0.0177 mark::0.01774 currentSlTp::0.01805 ageMin_now::158 ageMin_max::11-4s-
+2024-05-22 21:15:49.552 side::Buy posSide::Short currentSlTp::0.01805**4_delete--too old,!!!TLMUSDT!!! may close with TS_4canc
+###4###short2024-05-22 21:15:55.600 sieben WAXPUSDT sl Short entry::0.06562 mark::0.065869001 currentSlTp::0.06671 ageMin_now::158 ageMin_max::11-4s-
+2024-05-22 21:15:57.954 side::Buy posSide::Short currentSlTp::0.06671**4_delete--too old,!!!WAXPUSDT!!! may close with TS_4canc
+###4###short2024-05-22 21:16:04.039 sieben BELUSDT sl Short entry::0.8771 mark::0.877217217 currentSlTp::0.8901 ageMin_now::158 ageMin_max::11-4s-
+2024-05-22 21:16:06.167 side::Buy posSide::Short currentSlTp::0.8901**4_delete--too old,!!!BELUSDT!!! may close with TS_4canc
+2024-05-22 21:16:12.111 sieben ZRXUSDT sl Short entry::0.5613 mark::0.558405024 currentSlTp::0.5702 ageMin_now::159 ageMin_max::11**1 sl updated (short)_gut
+###4###short2024-05-22 21:16:16.841 sieben OGNUSDT sl Short entry::0.1408 mark::0.141141699 currentSlTp::0.1434 ageMin_now::159 ageMin_max::11-4s-
+2024-05-22 21:16:18.971 side::Buy posSide::Short currentSlTp::0.1434**4_delete--too old,!!!OGNUSDT!!! may close with TS_4canc
+###4###short2024-05-22 21:16:25.077 sieben CFXUSDT sl Short entry::0.2343 mark::0.2343 currentSlTp::0.2381 ageMin_now::159 ageMin_max::11-4s-
+2024-05-22 21:16:27.170 side::Buy posSide::Short currentSlTp::0.2381**4_delete--too old,!!!CFXUSDT!!! may close with TS_4canc
+2024-05-22 21:27:34.825 sieben XRPUSDT sl Short entry::0.5307 mark::0.52579519 currentSlTp::0.5307 ageMin_now::190 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-23 07:40:07.225 sieben XRPUSDT sl Short entry::0.5307 mark::0.5295 currentSlTp::0.5307 ageMin_now::803 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-23 07:51:12.787 sieben XRPUSDT sl Short entry::0.5307 mark::0.529 currentSlTp::0.5307 ageMin_now::814 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-23 08:02:18.326 sieben XRPUSDT sl Short entry::0.5307 mark::0.52878089 currentSlTp::0.5307 ageMin_now::825 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-23 08:13:24.435 sieben XRPUSDT sl Short entry::0.5307 mark::0.529683097 currentSlTp::0.5307 ageMin_now::836 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein
+2024-05-23 08:24:30.051 sieben XRPUSDT sl Short entry::0.5307 mark::0.53005858 currentSlTp::0.5307 ageMin_now::847 ageMin_max::11**2 already set(currentSlTp>=entry)_2nein

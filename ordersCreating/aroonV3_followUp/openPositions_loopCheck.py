@@ -61,12 +61,12 @@ while 1 == 1:
             mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
             
             # ==============================================================================================================
-            # here is an open position, get its sub-acct, entry and  mark and send it over to conditionalOrders, saying you 
-            # want to update its 'sl' if it needs it (we'remake sure it's above its entry)
+            # here is an open position, get its sub-acct, entry and  mark and send it over to conditionalOrders
+            # (fn_updateSlTp), saying you want to update its 'sl' if it needs it (we're making sure it's above its entry)
             entry      = entry_float
             mark       = mark_float
             edited_slQ = 'no'
-            closedQ  = 'no'
+            closedQ    = 'no'
             
             # come back with outcome message for log========================================================================
             result_updateSlTp = fn_updateSlTp(thisSubAcct, symbol, 'sl', entry, mark)
@@ -82,7 +82,7 @@ while 1 == 1:
                 edited_slQ = 'error'
 
             # log ``````````````````````````````````
-            with open(thisFilePath, 'a') as f_dsl:
+            with open(thisFilePath, 'a') as f_sl:
                 f_sl.write(result_updateSlTp)        
             
             

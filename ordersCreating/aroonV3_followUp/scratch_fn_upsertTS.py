@@ -15,7 +15,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion
     
 def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
-    # start get-closedOrder-info-first ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    # start 'get-closedOrder-info-first' ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     thisStartDate = '2024-05-21 00:00:00' # make this dynamic later
 
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -62,7 +62,7 @@ def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
     # start do-TS vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # if ts not found
     if not TSexists:
-        # createOrder---------------
+        # createOrder-----------------------------------------------------------
             json_atrClose = fn_atrClose(symbol, timeperiod=3)
             float_atrXm    = round(json_atrClose['atr'] * atrMultiplier, 6)
             type          = "Stop" 
@@ -83,16 +83,17 @@ def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
             }                
             try:
                 thisTrailResponse = exchange.createOrder(symbol, type, side, amount, price, params)
-                print(thisTrailResponse)
-                return f'\n{message}_delete--too old, close with TS_4canc'
+                # print(thisTrailResponse)
+                print(f'{symbol} TS created')
+                return f'\n{message}**4_delete--too old,!!!{symbol}!!! may close with TS_4canc'
             except Exception as e:
                 thisErrorMessage = str(e)
                 print('thisErrorMessage_longDelete:::', thisErrorMessage)
-                return f'\n{message}_{thisErrorMessage}'
+                return f'\n{message}_{thisErrorMessage}**4'
             
     # if TS found        
     else:
-        # editOrder-----------------
-        return f'\n{message}_TS already exists--doing nothing for now: {TS_id}'
+        # editOrder-------------------------------------------------------------
+        return f'\n{message}**4_TS already exists--doing nothing ???{symbol}??? for now: {TS_id}_4nein'
 
     # end do-TS ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

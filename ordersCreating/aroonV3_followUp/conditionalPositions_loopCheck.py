@@ -173,7 +173,6 @@ while 1 == 1:
         df_conditionalOrders = df_conditionalOrders[['Time', 'symbol', 'Size', 'side', 'posSide', 'Trigger_Price', 'Type', 'Status','ageMin_now', 'canceledQ']]
         print(df_conditionalOrders)
     else:
-        import datetime
-        print(str(datetime.datetime.now())[:23], 'empty')#;quit()
+        print(str(fn_epochIso('now_iso'))[:23], 'empty')#;quit()
 
     time.sleep(11*60)
