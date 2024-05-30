@@ -17,11 +17,11 @@ import time
 
 
 #endregion
-thisSubAcct   = 'sieben'
-thisStartDate = '2024-05-16 00:00:00'
-ageMin_max    = 21
+thisSubAcct   = 'five'
+thisStartDate = '2024-05-28 00:00:00'
+ageMin_max    = 11
 
-thisFileName = 'log26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
+thisFileName = 'log_26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
 thisFilePath = thisFolderPath + '\\' + thisFileName
 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -29,7 +29,7 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 params_fetchedClosedOrders = {
                             #   'symbol': symbol_phemex, # comment out for all 1of2 #|||
                               'currency': 'USDT', 
-                              'ordStatus': '', # see below for number  
+                              'ordStatus': '1', # see below for number  
                               'ordType'  : '', # see below for number
                               'start': fn_epochIso(thisStartDate), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
@@ -40,7 +40,7 @@ while 1 == 1:
     list_closedOrders = exchange.fetchClosedOrders(
                                                     # symbol_phemex,  # comment out for all 2of2 #|||
                                                     params=params_fetchedClosedOrders)
-    if len(list_closedOrders) == 0:print('empty');quit()
+    # if len(list_closedOrders) == 0:print('empty');quit()
     # printed = fn_jsonResultsToFile('fetchClosedOrders', list_closedOrders, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
     # print("open this file for json returned: ", printed)
 
@@ -57,7 +57,7 @@ while 1 == 1:
     for order in list_closedOrders:
         ordStatus_number =       order['info'].get('ordStatus') # this can be filtered in the params, client-side
         orderQtyRq_int   = float(order['info'].get('orderQtyRq'))
-        if (ordStatus_number == '1' # 'Untriggered' -->no longer needed with condition below?
+        if (ordStatus_number == '1' # 'Untriggered' -->no longer needed with condition below?--->move to params
             and
             orderQtyRq_int > 0      # qty of coin to order, meaning it's not an open position yet, otherwise it would be
             ):                      # replaced by SL and TP with each size=0 ('PositionSize')
@@ -175,4 +175,4 @@ while 1 == 1:
     else:
         print(str(fn_epochIso('now_iso'))[:23], 'empty')#;quit()
 
-    time.sleep(11*60)
+    time.sleep(5.5*60)

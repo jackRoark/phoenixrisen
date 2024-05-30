@@ -50,7 +50,9 @@ def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
 
         # log-message prefix````````````````````````````````````````````````````
         now_utc_iso =  str(fn_epochIso('now_iso'))[:23]
-        message = f'{now_utc_iso} side::{side} posSide::{posSide} currentSlTp::{currentSlTp}'
+        message = (f'{now_utc_iso} {thisSubAcct} {symbol} '
+                   f'side::{side} posSide::{posSide}'
+        )
 
         if actionBy == "1":
              TSexists = True
@@ -85,7 +87,7 @@ def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
                 thisTrailResponse = exchange.createOrder(symbol, type, side, amount, price, params)
                 # print(thisTrailResponse)
                 print(f'{symbol} TS created')
-                return f'\n{message}**4_delete--too old,!!!{symbol}!!! may close with TS_4canc'
+                return f'\n{message}**created TS_4canc'
             except Exception as e:
                 thisErrorMessage = str(e)
                 print('thisErrorMessage_longDelete:::', thisErrorMessage)
@@ -94,6 +96,6 @@ def fn_upsertTS(thisSubAcct, symbol, atrMultiplier):
     # if TS found        
     else:
         # editOrder-------------------------------------------------------------
-        return f'\n{message}**4_TS already exists--doing nothing ???{symbol}??? for now: {TS_id}_4nein'
+        return f'\n{message}**4_TS already exists--doing nothing for now. future update: {TS_id}_4nein'
 
     # end do-TS ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

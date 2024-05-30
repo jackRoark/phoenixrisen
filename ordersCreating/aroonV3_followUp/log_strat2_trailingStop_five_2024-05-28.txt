@@ -1,0 +1,448 @@
+
+2024-05-28 21:19:46.287 side::Buy posSide::Short currentSlTp::7.742**4_TS already exists--doing nothing ???NEARUSDT??? for now: dee30472-f33f-4d96-8f00-564196833e7d_4nein
+2024-05-28 21:20:29.009 side::Buy posSide::Short currentSlTp::7.743**4_delete--too old,!!!NEARUSDT!!! may close with TS_4canc
+2024-05-28 21:31:33.292 side::Buy posSide::Short currentSlTp::7.743**4_TS already exists--doing nothing ???NEARUSDT??? for now: a5c17c8d-3135-4e3c-88d6-959b0a686c06_4nein
+2024-05-28 21:31:53.488 five NEARUSDT side::Buy posSide::Short **4_TS already exists--doing nothing for now. future update: a5c17c8d-3135-4e3c-88d6-959b0a686c06_4nein
+2024-05-28 21:33:58.774 five NEARUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 21:35:25.899 five NEARUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 21:36:20.851 five NEARUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 285da84f-09ef-4821-8189-4b224d9c8d93_4nein
+5/28/24 5:45P Tuesday: live
+2024-05-28 22:07:17.408 five PUNDUUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-28 22:07:21.108 five OGNUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 22:18:25.608 five PUNDUUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 615a26c9-7782-4b99-848a-4f258ae1da83_4nein
+2024-05-28 22:18:27.949 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 22:29:31.301 five PUNDUUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 615a26c9-7782-4b99-848a-4f258ae1da83_4nein
+2024-05-28 22:29:33.396 five WLDUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-28 22:29:36.392 five KNCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 22:29:40.268 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 22:40:43.644 five PUNDUUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 615a26c9-7782-4b99-848a-4f258ae1da83_4nein
+2024-05-28 22:40:45.963 five WLDUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 0b5b24b1-b3d7-4abb-a77d-410578e4493d_4nein
+2024-05-28 22:40:48.318 five KNCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 4869ea34-42c3-41dc-ae6c-4d0c8c4648c3_4nein
+2024-05-28 22:40:50.436 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 22:51:53.816 five MERLUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-28 22:51:57.254 five PUNDUUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 615a26c9-7782-4b99-848a-4f258ae1da83_4nein
+2024-05-28 22:51:59.571 five WLDUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 0b5b24b1-b3d7-4abb-a77d-410578e4493d_4nein
+2024-05-28 22:52:01.881 five KNCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 4869ea34-42c3-41dc-ae6c-4d0c8c4648c3_4nein
+2024-05-28 22:52:03.976 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 23:03:07.100 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 23:03:09.430 five CELOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:03:12.880 five ALICEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:03:16.589 five KNCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 4869ea34-42c3-41dc-ae6c-4d0c8c4648c3_4nein
+2024-05-28 23:03:18.908 five MERLUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 5c702270-2e4c-4d25-9cc6-ffb7b97b8722_4nein
+2024-05-28 23:14:22.243 five ZKUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:25.910 five PYTHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:29.549 five MATICUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:33.477 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 23:14:35.594 five FLOWUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:38.573 five OMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:42.495 five CELOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 7ce266c3-16df-475d-8efb-510d498638fb_4nein
+2024-05-28 23:14:44.832 five KAVAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:14:48.528 five LPTUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-28 23:25:53.408 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 9397f222-bed8-4525-8baa-c6b1be718182_4nein
+2024-05-28 23:25:55.739 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2e6c2fe8-59ad-4bb3-a90a-8914489bbd84_4nein
+2024-05-28 23:25:57.866 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-28 23:26:00.188 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 04d08a3f-46e3-41da-a213-569571f8b5f0_4nein
+2024-05-28 23:26:02.293 five FLOWUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ec4e377f-f30e-4731-bc38-3a33889331d4_4nein
+2024-05-28 23:26:04.672 five OMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2a95973d-0c35-49d9-b71a-88099cd8974c_4nein
+2024-05-28 23:26:07.003 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-28 23:26:09.131 five LPTUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 591f71c0-9cb5-4466-ab8e-18de2cf14309_4nein
+2024-05-28 23:37:12.722 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 9397f222-bed8-4525-8baa-c6b1be718182_4nein
+2024-05-28 23:37:14.917 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2e6c2fe8-59ad-4bb3-a90a-8914489bbd84_4nein
+2024-05-28 23:37:17.249 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-28 23:37:19.369 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-28 23:48:22.970 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 9397f222-bed8-4525-8baa-c6b1be718182_4nein
+2024-05-28 23:48:25.071 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2e6c2fe8-59ad-4bb3-a90a-8914489bbd84_4nein
+2024-05-28 23:48:27.399 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-28 23:48:29.518 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-28 23:59:33.111 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 9397f222-bed8-4525-8baa-c6b1be718182_4nein
+2024-05-28 23:59:35.212 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2e6c2fe8-59ad-4bb3-a90a-8914489bbd84_4nein
+2024-05-28 23:59:37.316 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-28 23:59:39.651 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-29 00:10:45.647 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2e6c2fe8-59ad-4bb3-a90a-8914489bbd84_4nein
+2024-05-29 00:10:47.981 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 00:10:50.309 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-29 00:21:53.939 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 00:21:56.060 five KAVAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 86e7e59a-d622-4487-9d9a-e668441c4c0f_4nein
+2024-05-29 00:32:59.659 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 00:44:03.311 five CHRUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 00:44:06.800 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 00:55:10.388 five CHRUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: cadd071f-d488-49bc-884d-763ae2c3a62c_4nein
+2024-05-29 00:55:12.498 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 01:06:15.849 five DOGEUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 01:06:19.846 five CHRUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: cadd071f-d488-49bc-884d-763ae2c3a62c_4nein
+2024-05-29 01:06:22.163 five JASMYUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 01:06:25.837 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 487407aa-3a56-4d59-8b3f-183a3e2641b8_4nein
+2024-05-29 01:17:29.436 five DOGEUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: bb3fa9b0-db06-4a36-b3cd-dd9e7951bda7_4nein
+2024-05-29 01:17:31.774 five JASMYUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: c55042d4-21f6-4b04-8345-8fa2d641f7f8_4nein
+2024-05-29 01:17:34.096 five ILVUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 01:28:38.812 five AEVOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 01:28:42.256 five APEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 01:39:46.896 five MAGICUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 01:39:50.311 five OMNIUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 01:39:53.966 five XAIUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 01:39:56.904 five SPELLUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 01:40:00.777 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 01:40:03.122 five AEVOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 4fce7189-1a44-431e-b5de-6034fb1e5eae_4nein
+2024-05-29 01:51:06.733 five MAGICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 99715501-90a8-4dce-8edd-e3b1cf27d62d_4nein
+2024-05-29 01:51:08.862 five OMNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 56460c68-2b29-44f2-a3f1-659d3420d7ff_4nein
+2024-05-29 01:51:10.985 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 01:51:13.096 five ZKUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 01:51:16.431 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2c485cc4-350a-4b69-bf40-fb21d461d2a0_4nein
+2024-05-29 01:51:18.743 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:02:22.455 five LQTYUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 02:02:25.907 five MAGICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 99715501-90a8-4dce-8edd-e3b1cf27d62d_4nein
+2024-05-29 02:02:28.234 five OMNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 56460c68-2b29-44f2-a3f1-659d3420d7ff_4nein
+2024-05-29 02:02:30.576 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:02:32.691 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2c485cc4-350a-4b69-bf40-fb21d461d2a0_4nein
+2024-05-29 02:02:35.027 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:13:38.509 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 02:13:40.905 five MAGICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 99715501-90a8-4dce-8edd-e3b1cf27d62d_4nein
+2024-05-29 02:13:43.038 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:13:45.393 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2c485cc4-350a-4b69-bf40-fb21d461d2a0_4nein
+2024-05-29 02:13:47.510 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:24:51.224 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 02:24:53.335 five MAGICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 99715501-90a8-4dce-8edd-e3b1cf27d62d_4nein
+2024-05-29 02:24:55.659 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:24:57.785 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2c485cc4-350a-4b69-bf40-fb21d461d2a0_4nein
+2024-05-29 02:25:00.122 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:36:04.503 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 02:36:06.618 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:36:08.931 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:47:12.310 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 02:47:14.659 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:47:17.062 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 02:58:20.514 five OCEANUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 02:58:24.136 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 02:58:26.234 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 02:58:28.559 five OMUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 02:58:32.204 five APEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b18b85f2-45ef-48ee-ad08-677daf023daf_4nein
+2024-05-29 03:09:35.782 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 03:09:38.129 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 03:09:40.228 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 03:09:42.336 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 03:09:44.659 five JUPUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:20:49.356 five STXUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:20:53.299 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 03:20:55.641 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 03:20:57.977 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 03:21:00.096 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 03:21:02.425 five JUPUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: afb1de41-e3bf-4c48-97a5-cacd6ffa49c5_4nein
+2024-05-29 03:32:06.032 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 03:32:08.372 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 03:32:10.509 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 03:32:12.834 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 03:32:15.161 five GRTUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:32:18.817 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 03:32:21.151 five JUPUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: afb1de41-e3bf-4c48-97a5-cacd6ffa49c5_4nein
+2024-05-29 03:32:23.271 five UNIUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:43:28.121 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 03:43:30.473 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 03:43:32.790 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 03:43:34.971 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 03:43:37.305 five PORTALUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:43:40.941 five GRTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 7f7a5823-924c-40c6-8ed7-b037e8d1795b_4nein
+2024-05-29 03:43:43.287 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 03:43:45.440 five IOTXUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:43:49.117 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 03:54:52.701 five POLYXUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:54:56.387 five AGIXUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 03:55:00.087 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 03:55:02.204 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 03:55:04.541 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 03:55:06.679 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 03:55:08.784 five GRTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 7f7a5823-924c-40c6-8ed7-b037e8d1795b_4nein
+2024-05-29 03:55:11.119 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 03:55:13.243 five IOTXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 6226625f-04b7-486c-bb14-9d3351750a40_4nein
+2024-05-29 03:55:15.568 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 04:06:18.720 five POLYXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 09826e6f-794b-47ba-b383-6ca70bc6d626_4nein
+2024-05-29 04:06:21.048 five AGIXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: e1978b10-f96f-452c-8096-97b28ff97113_4nein
+2024-05-29 04:06:23.149 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 04:06:25.478 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 04:06:27.587 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 04:06:29.772 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ac67894f-d95d-487d-abe1-dfb1c550645c_4nein
+2024-05-29 04:06:31.934 five AXSUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:06:35.356 five GRTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 7f7a5823-924c-40c6-8ed7-b037e8d1795b_4nein
+2024-05-29 04:06:37.680 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 04:06:39.794 five IOTXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 6226625f-04b7-486c-bb14-9d3351750a40_4nein
+2024-05-29 04:06:42.296 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 04:17:45.907 five RLCUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:17:49.746 five POLYXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 09826e6f-794b-47ba-b383-6ca70bc6d626_4nein
+2024-05-29 04:17:52.077 five AGIXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: e1978b10-f96f-452c-8096-97b28ff97113_4nein
+2024-05-29 04:17:54.199 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 04:17:56.542 five OCEANUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59dccc0b-da07-4b9e-8018-9d6b3abc5e4f_4nein
+2024-05-29 04:17:58.876 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 04:18:01.221 five AXSUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: ff31985e-35e4-4cf8-a1be-1d321cddc517_4nein
+2024-05-29 04:18:03.328 five GRTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 7f7a5823-924c-40c6-8ed7-b037e8d1795b_4nein
+2024-05-29 04:18:05.430 five QTUMUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:18:09.079 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 04:18:11.410 five IOTXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 6226625f-04b7-486c-bb14-9d3351750a40_4nein
+2024-05-29 04:18:13.529 five COTIUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:18:16.906 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 04:29:20.773 five RLCUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 8c84f4ec-4a2c-42c0-8390-57b8efd6548e_4nein
+2024-05-29 04:29:22.891 five POLYXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 09826e6f-794b-47ba-b383-6ca70bc6d626_4nein
+2024-05-29 04:29:25.004 five AGIXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: e1978b10-f96f-452c-8096-97b28ff97113_4nein
+2024-05-29 04:29:27.327 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 04:29:29.431 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 04:29:31.775 five AXSUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: ff31985e-35e4-4cf8-a1be-1d321cddc517_4nein
+2024-05-29 04:29:34.109 five QTUMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 53460388-9c80-41b0-bc42-19d22e036da9_4nein
+2024-05-29 04:29:36.449 five KSMUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:29:40.027 five ETCUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:29:43.421 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 04:29:45.549 five IOTXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 6226625f-04b7-486c-bb14-9d3351750a40_4nein
+2024-05-29 04:29:47.696 five COTIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: c3b33d2d-2454-4f01-ad1a-5c3eca409da5_4nein
+2024-05-29 04:29:50.042 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 04:40:53.669 five BNTUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:40:57.474 five POLYXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 09826e6f-794b-47ba-b383-6ca70bc6d626_4nein
+2024-05-29 04:40:59.595 five AGIXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: e1978b10-f96f-452c-8096-97b28ff97113_4nein
+2024-05-29 04:41:01.916 five STXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 12e64930-f145-4238-9936-fb4aa923dffe_4nein
+2024-05-29 04:41:04.251 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5386fc3e-d47a-47df-8bc9-c2b2250ff0ff_4nein
+2024-05-29 04:41:06.573 five ZECUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:41:10.170 five THETAUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 04:41:13.733 five QTUMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 53460388-9c80-41b0-bc42-19d22e036da9_4nein
+2024-05-29 04:41:15.835 five KSMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 83ce9bef-a032-4e27-9e2d-bab2a581b388_4nein
+2024-05-29 04:41:18.155 five ETCUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: e3f93230-13e8-4198-b101-7901a8b54d55_4nein
+2024-05-29 04:41:20.475 five OMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 36374a3a-7596-4e61-87c9-d53beb36fcfa_4nein
+2024-05-29 04:41:22.815 five IOTXUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 6226625f-04b7-486c-bb14-9d3351750a40_4nein
+2024-05-29 04:41:24.927 five COTIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: c3b33d2d-2454-4f01-ad1a-5c3eca409da5_4nein
+2024-05-29 04:41:27.272 five UNIUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2f0fbf52-8211-430a-a04d-8ca2178e2e05_4nein
+2024-05-29 08:36:13.354 five u10000000AIDOGEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:16.740 five XRPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:20.600 five LTCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:24.242 five SKLUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:28.173 five SNXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:31.792 five IDUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:34.953 five TUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:38.828 five CKBUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:42.221 five ENJUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:46.236 five DASHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:49.655 five IOSTUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:53.271 five RLCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:36:56.903 five AGIXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:00.510 five STORJUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:03.928 five STMXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:07.547 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: c62f6aa5-8102-4a31-8363-9a0a8611ef30_4nein
+2024-05-29 08:37:09.867 five DYDXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:13.489 five XAIUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:17.103 five TNSRUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:20.920 five CELOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:24.274 five FILUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:27.643 five SUIUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:31.415 five ILVUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:35.207 five WOOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:38.838 five ZRXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:42.173 five ACHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:45.784 five FLOWUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:49.353 five MINAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:53.230 five WAXPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:37:56.873 five GRTUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:00.501 five MATICUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:03.688 five ANKRUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:07.537 five PROMUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 08:38:10.740 five PIXELUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:14.221 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: bdda6bd9-66c9-4071-95d0-d823b864e1e1_4nein
+2024-05-29 08:38:16.394 five ONGUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:19.882 five ZKUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:23.500 five FTMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:27.153 five VETUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:30.797 five OMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:34.637 five COMPUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 10bf6086-749f-4a01-9de4-dabf72edd201_4nein
+2024-05-29 08:38:36.747 five OGNUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:40.564 five IOTXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:43.494 five SPELLUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:47.097 five SUPERUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: f68b4da5-090d-4c0f-a994-151a8019be15_4nein
+2024-05-29 08:38:49.438 five GTCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:53.260 five TLMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:38:57.128 five QNTUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:50:02.106 five u10000000AIDOGEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: dd993180-70f4-4373-96b2-834cf02ba70d_4nein
+2024-05-29 08:50:04.254 five XRPUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 62f947de-9a31-48af-b609-1a1af403eb7d_4nein
+2024-05-29 08:50:06.592 five LTCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 85d3db9e-02d7-48c0-a624-8d5c964c4cda_4nein
+2024-05-29 08:50:08.936 five SKLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 8adb8c94-2f23-48ab-84cb-09a22d0e1e6e_4nein
+2024-05-29 08:50:11.057 five SNXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 7d8aa008-7bcc-417e-9e10-1f5e6ea80daa_4nein
+2024-05-29 08:50:13.178 five IDUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: c5312783-65ab-4482-9278-bf73295214fc_4nein
+2024-05-29 08:50:15.532 five TUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: e8ef169b-7691-4b97-9e98-9a0e94e47079_4nein
+2024-05-29 08:50:17.880 five CKBUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b48707da-3e3d-41d8-a645-5e31ed8ebb05_4nein
+2024-05-29 08:50:20.100 five ENJUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 8da7c644-431a-42cf-b82f-5006fe55cff5_4nein
+2024-05-29 08:50:22.424 five DASHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: aded917c-ba83-4ae0-aae5-2514327c491e_4nein
+2024-05-29 08:50:24.528 five IOSTUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: d924e34b-0dbc-47c5-a7a3-50c41915eb0d_4nein
+2024-05-29 08:50:26.654 five RLCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b6fd9979-b8ec-4c6e-9bdf-2e35e0ce2036_4nein
+2024-05-29 08:50:29.127 five STORJUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: cb6b9f64-3382-4b22-bbfb-c012aad4b0a1_4nein
+2024-05-29 08:50:31.451 five STMXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 22a63dbd-cd19-42f2-b59d-62e6d03265d1_4nein
+2024-05-29 08:50:33.776 five LQTYUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:50:37.622 five DYDXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 70c91821-04b4-47f5-bf7a-aadd2ba1b7a3_4nein
+2024-05-29 08:50:39.958 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5a401219-00b0-4eba-8b58-a840661403dd_4nein
+2024-05-29 08:50:42.063 five CELOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b7c2f421-fb5d-4640-b030-d6d7a4e89a36_4nein
+2024-05-29 08:50:44.202 five FILUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: e9f97ada-ced5-42ca-aa4b-68c68bf4694e_4nein
+2024-05-29 08:50:46.312 five SUIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: f7b3a7ed-c60a-4975-9bcc-0d715e8342dc_4nein
+2024-05-29 08:50:48.449 five ILVUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 3ef7d585-dbf7-4f20-8e2f-c35f10e97cdd_4nein
+2024-05-29 08:50:50.758 five WOOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b80fa2c9-1aa6-4851-a07e-849f671cd5f2_4nein
+2024-05-29 08:50:52.874 five ZRXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 118b9ed8-dea4-4649-ba3a-2fdff18dfdce_4nein
+2024-05-29 08:50:55.236 five ACHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 2c0508c3-1e33-4211-a150-91cf5c42967e_4nein
+2024-05-29 08:50:57.574 five FLOWUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5c8990d1-a17a-4ed7-ad04-ff72aa68cd33_4nein
+2024-05-29 08:50:59.695 five MINAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: bc2fd889-a1a0-48fc-a848-0846e933d929_4nein
+2024-05-29 08:51:02.046 five WAXPUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: f00af7e6-c6e5-4379-97cb-c8b8290e7f9a_4nein
+2024-05-29 08:51:04.371 five GRTUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 9e7394ee-e7db-4d38-b137-a125e30439e3_4nein
+2024-05-29 08:51:06.498 five MATICUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ebf3bbcd-cc2f-45e6-add3-e113d867c749_4nein
+2024-05-29 08:51:08.821 five ANKRUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 06de689f-4889-4ed2-848f-5e1a544e525a_4nein
+2024-05-29 08:51:10.946 five PROMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59905df4-dfc9-4106-bf55-da2f6e5f7842_4nein
+2024-05-29 08:51:13.303 five PIXELUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: d8c8e05d-0049-4906-bc85-7159cd444cb4_4nein
+2024-05-29 08:51:15.629 five PYTHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:51:19.224 five ONGUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 24abdd27-a783-45f7-90a3-777c4b652a10_4nein
+2024-05-29 08:51:21.561 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 77e90914-86b7-496a-8008-e673a8a4a920_4nein
+2024-05-29 08:51:23.681 five FTMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 73ac97e7-f913-48c8-8bba-f0f9349adb10_4nein
+2024-05-29 08:51:26.016 five VETUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: da5c8a90-d2a5-44b7-9d45-87350ae68fb9_4nein
+2024-05-29 08:51:28.152 five OMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 06efd36f-2896-46af-90c1-d6c8d1ad1f4a_4nein
+2024-05-29 08:51:30.258 five COMPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:51:33.472 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ef4eab8d-07b2-4d28-b84a-0c4246071201_4nein
+2024-05-29 08:51:35.829 five IOTXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 6132dcf0-fa29-4546-bcef-cc9e40dc5264_4nein
+2024-05-29 08:51:38.222 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b266a8a9-0ba2-4f34-b8bf-5bf4698d81c9_4nein
+2024-05-29 08:51:40.559 five SUPERUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 08:51:44.236 five GTCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 288ab969-1921-4493-8d8c-abfe16db0d02_4nein
+2024-05-29 08:51:46.562 five TLMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 246a2b78-112a-49d5-972d-5711c37fedcb_4nein
+2024-05-29 08:51:48.896 five QNTUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 61db7e85-e332-4329-b56e-1e0c22f4dc62_4nein
+2024-05-29 09:28:25.454 five ACEUSDT side::Sell posSide::Long_phemex {"code":11092,"msg":"TE_SELL_REVERT_VALUE_SHOULD_GT_ZERO","data":null}**4
+2024-05-29 09:28:29.071 five u10000000AIDOGEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: dd993180-70f4-4373-96b2-834cf02ba70d_4nein
+2024-05-29 09:28:31.522 five LTCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 85d3db9e-02d7-48c0-a624-8d5c964c4cda_4nein
+2024-05-29 09:28:33.634 five SNXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 7d8aa008-7bcc-417e-9e10-1f5e6ea80daa_4nein
+2024-05-29 09:28:35.742 five IDUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: c5312783-65ab-4482-9278-bf73295214fc_4nein
+2024-05-29 09:28:38.134 five CKBUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b48707da-3e3d-41d8-a645-5e31ed8ebb05_4nein
+2024-05-29 09:28:40.259 five DASHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: aded917c-ba83-4ae0-aae5-2514327c491e_4nein
+2024-05-29 09:28:42.362 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b6ea9830-6c3d-4cfd-8dd0-2bc495b052ce_4nein
+2024-05-29 09:28:44.723 five DYDXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 70c91821-04b4-47f5-bf7a-aadd2ba1b7a3_4nein
+2024-05-29 09:28:47.110 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5a401219-00b0-4eba-8b58-a840661403dd_4nein
+2024-05-29 09:32:48.186 five ACEUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:32:51.370 five u10000000AIDOGEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: dd993180-70f4-4373-96b2-834cf02ba70d_4nein
+2024-05-29 09:32:53.697 five LTCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 85d3db9e-02d7-48c0-a624-8d5c964c4cda_4nein
+2024-05-29 09:32:56.054 five SNXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 7d8aa008-7bcc-417e-9e10-1f5e6ea80daa_4nein
+2024-05-29 09:32:58.384 five IDUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: c5312783-65ab-4482-9278-bf73295214fc_4nein
+2024-05-29 09:33:00.523 five CKBUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b48707da-3e3d-41d8-a645-5e31ed8ebb05_4nein
+2024-05-29 09:33:02.631 five DASHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: aded917c-ba83-4ae0-aae5-2514327c491e_4nein
+2024-05-29 09:33:04.953 five LQTYUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b6ea9830-6c3d-4cfd-8dd0-2bc495b052ce_4nein
+2024-05-29 09:33:07.341 five DYDXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 70c91821-04b4-47f5-bf7a-aadd2ba1b7a3_4nein
+2024-05-29 09:33:09.683 five XAIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 5a401219-00b0-4eba-8b58-a840661403dd_4nein
+2024-05-29 09:33:11.791 five API3USDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:33:15.271 five FILUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: e9f97ada-ced5-42ca-aa4b-68c68bf4694e_4nein
+2024-05-29 09:33:17.599 five SUIUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: f7b3a7ed-c60a-4975-9bcc-0d715e8342dc_4nein
+2024-05-29 09:33:19.706 five ILVUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 3ef7d585-dbf7-4f20-8e2f-c35f10e97cdd_4nein
+2024-05-29 09:33:21.827 five WOOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b80fa2c9-1aa6-4851-a07e-849f671cd5f2_4nein
+2024-05-29 09:33:23.953 five ZRXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 118b9ed8-dea4-4649-ba3a-2fdff18dfdce_4nein
+2024-05-29 09:33:26.324 five MINAUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: bc2fd889-a1a0-48fc-a848-0846e933d929_4nein
+2024-05-29 09:33:28.444 five WAXPUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: f00af7e6-c6e5-4379-97cb-c8b8290e7f9a_4nein
+2024-05-29 09:33:30.553 five ANKRUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 06de689f-4889-4ed2-848f-5e1a544e525a_4nein
+2024-05-29 09:33:32.899 five PROMUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 59905df4-dfc9-4106-bf55-da2f6e5f7842_4nein
+2024-05-29 09:33:35.012 five PIXELUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: d8c8e05d-0049-4906-bc85-7159cd444cb4_4nein
+2024-05-29 09:33:37.411 five PYTHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b516c392-46cf-486a-a5ca-e19f6e123784_4nein
+2024-05-29 09:33:39.730 five ONGUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 24abdd27-a783-45f7-90a3-777c4b652a10_4nein
+2024-05-29 09:33:41.840 five ZKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 77e90914-86b7-496a-8008-e673a8a4a920_4nein
+2024-05-29 09:33:43.953 five FTMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 73ac97e7-f913-48c8-8bba-f0f9349adb10_4nein
+2024-05-29 09:33:46.287 five VETUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: da5c8a90-d2a5-44b7-9d45-87350ae68fb9_4nein
+2024-05-29 09:33:48.388 five OMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 06efd36f-2896-46af-90c1-d6c8d1ad1f4a_4nein
+2024-05-29 09:33:50.508 five OGNUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: ef4eab8d-07b2-4d28-b84a-0c4246071201_4nein
+2024-05-29 09:33:52.839 five IOTXUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 6132dcf0-fa29-4546-bcef-cc9e40dc5264_4nein
+2024-05-29 09:33:55.203 five SPELLUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b266a8a9-0ba2-4f34-b8bf-5bf4698d81c9_4nein
+2024-05-29 09:33:57.321 five SUPERUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 1f8c9637-37bf-47ca-ada2-5edc1dea7e41_4nein
+2024-05-29 09:33:59.468 five GTCUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 288ab969-1921-4493-8d8c-abfe16db0d02_4nein
+2024-05-29 09:34:01.599 five TLMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 246a2b78-112a-49d5-972d-5711c37fedcb_4nein
+2024-05-29 09:37:53.726 five ACEUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:37:57.170 five u10000000AIDOGEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:00.541 five LTCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:04.209 five SNXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:07.421 five IDUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:11.219 five CKBUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:14.833 five DASHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:18.673 five LQTYUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:22.637 five DYDXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:26.478 five XAIUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:30.102 five API3USDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:38:33.251 five FILUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:36.831 five SUIUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:40.499 five ILVUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:43.876 five WOOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:47.891 five ZRXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:51.307 five MINAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:55.144 five WAXPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:38:58.795 five ANKRUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:02.605 five PROMUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:39:06.397 five PIXELUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:09.992 five PYTHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:13.846 five ONGUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:17.444 five ZKUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:20.862 five FTMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:24.702 five VETUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:28.104 five OMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:31.756 five OGNUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:35.138 five IOTXUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:38.531 five SPELLUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:42.215 five SUPERUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:45.804 five GTCUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:39:49.468 five TLMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 09:50:39.195 five ACEUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: b32032d2-dcb2-412e-b6ee-58ae4df5b4ad_4nein
+2024-05-29 09:50:41.312 five DASHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 76571d5a-ee98-4081-937c-02b02d46b245_4nein
+2024-05-29 09:50:43.445 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2ded7967-b800-42bf-a135-1d9aea2307b1_4nein
+2024-05-29 09:56:17.275 five SUSHIUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 09:56:20.194 five ACEUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: b32032d2-dcb2-412e-b6ee-58ae4df5b4ad_4nein
+2024-05-29 09:56:22.542 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2ded7967-b800-42bf-a135-1d9aea2307b1_4nein
+2024-05-29 10:01:56.348 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2ded7967-b800-42bf-a135-1d9aea2307b1_4nein
+2024-05-29 10:07:30.257 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 2ded7967-b800-42bf-a135-1d9aea2307b1_4nein
+2024-05-29 10:07:32.596 five MINAUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 10:07:36.233 five HOOKUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 10:13:11.549 five MINAUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 94456dd3-6a70-48f1-b6d1-dffc5f006b31_4nein
+2024-05-29 10:13:13.896 five HOOKUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 5ba09a47-bce9-462d-b9d6-f9add1558a02_4nein
+2024-05-29 10:18:47.676 five CHRUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 10:24:22.551 five CHRUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: c2a67088-75e0-4c20-840e-2e95170a65a0_4nein
+2024-05-29 10:29:56.024 five LQTYUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 10:29:59.847 five CHRUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: c2a67088-75e0-4c20-840e-2e95170a65a0_4nein
+2024-05-29 10:35:33.701 five LQTYUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 567fa14d-d18d-4505-9ab7-4f7937ebc12b_4nein
+2024-05-29 10:41:07.612 five LQTYUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 567fa14d-d18d-4505-9ab7-4f7937ebc12b_4nein
+2024-05-29 10:46:41.171 five LQTYUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 567fa14d-d18d-4505-9ab7-4f7937ebc12b_4nein
+2024-05-29 10:52:15.039 five LQTYUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 567fa14d-d18d-4505-9ab7-4f7937ebc12b_4nein
+2024-05-29 11:14:23.187 five BNTUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 11:19:58.256 five BNTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: fb9fad85-a549-4613-abc3-746e6284a74a_4nein
+2024-05-29 11:25:32.152 five RPLUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 11:25:35.508 five BNTUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: fb9fad85-a549-4613-abc3-746e6284a74a_4nein
+2024-05-29 11:31:09.457 five RPLUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: cf711d52-bac2-4de4-b0a5-cc406274c81c_4nein
+2024-05-29 11:53:17.786 five CELOUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 11:53:21.531 five u1000BONKUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 11:53:25.596 five MERLUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 11:59:00.729 five CELOUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: de0e7730-0331-497d-bfa6-18ae2e5ac6d5_4nein
+2024-05-29 11:59:02.871 five u1000BONKUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 218a569d-47b4-44c8-9b73-a98188ecd1bd_4nein
+2024-05-29 12:04:36.826 five DARUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:04:40.010 five MEMEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:15:47.047 five PUNDUUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:15:50.726 five u10000LADYSUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 12:21:26.010 five u10000LADYSUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 0965adfa-8753-4c67-b6ad-e92e5440fb96_4nein
+2024-05-29 12:34:48.478 five ONEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:34:52.237 five FLMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:34:55.933 five QTUMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:40:30.452 five AAVEUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 12:40:34.116 five QTUMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 25582529-0e1c-45c7-acab-8dfe3fa57fbf_4nein
+2024-05-29 12:46:07.747 five AAVEUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: aa85ba92-8eb6-4b1d-a998-260cb5db0401_4nein
+2024-05-29 12:46:10.081 five QTUMUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 25582529-0e1c-45c7-acab-8dfe3fa57fbf_4nein
+2024-05-29 13:02:46.748 five VETUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 13:02:50.402 five BALUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 13:02:53.864 five TLMUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 13:08:29.319 five BALUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 87b8cfb6-6e2e-4d81-a5f2-ecb789e857eb_4nein
+2024-05-29 13:14:02.715 five OMNIUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 13:14:06.629 five API3USDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 13:19:41.676 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 423774d5-3572-4d1e-a919-2a7202d28617_4nein
+2024-05-29 13:25:15.522 five LDOUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 13:25:19.300 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 423774d5-3572-4d1e-a919-2a7202d28617_4nein
+2024-05-29 13:30:53.180 five API3USDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 423774d5-3572-4d1e-a919-2a7202d28617_4nein
+2024-05-29 13:36:26.793 five SSVUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 13:36:30.745 five MANTAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 13:36:34.357 five RVNUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 13:42:09.390 five QNTUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 15:11:58.604 five BONDUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 15:23:05.498 five u10000LADYSUSDT side::Sell posSide::Long**created TS_4canc
+2024-05-29 15:28:40.780 five u10000LADYSUSDT side::Sell posSide::Long**4_TS already exists--doing nothing for now. future update: 468d4f5b-fec4-4e5c-9df1-61a531d85cc3_4nein
+2024-05-29 15:34:14.398 five HOOKUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:01:55.251 five XRPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:01:58.680 five MOVRUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:02:04.041 five ACHUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:02:07.756 five DENTUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:02:11.425 five SXPUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:07:46.548 five ACHUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: b6523c48-0962-401e-a836-f59715446b1d_4nein
+2024-05-29 16:07:48.887 five DENTUSDT side::Buy posSide::Short**4_TS already exists--doing nothing for now. future update: 02db9355-e24b-47c3-af19-50bfb0ced955_4nein
+2024-05-29 16:13:22.564 five ARUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:13:26.010 five LINAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:19:01.355 five MANAUSDT side::Buy posSide::Short**created TS_4canc
+2024-05-29 16:19:04.771 five XEMUSDT side::Buy posSide::Short**created TS_4canc
