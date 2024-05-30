@@ -8,6 +8,7 @@ import math
 # exchange is now called each time to get the right api key
 def fn_getExchangeForThisSubAcct(subAcct):
     dict_subAccts = {
+        'apiKey_gift'   : '31ab9955-959d-432a-a9e0-2b11f08a924b',
         'apiKey_eins'   : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
         'apiKey_zwei'   : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
         'apiKey_drei'   : 'e3a3503c-84dd-4956-83cc-f255fdb52e4e',
@@ -16,6 +17,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
         'apiKey_sechs'  : '9d53b40f-ed02-4b22-836b-caaa73799a35',
         'apiKey_sieben' : 'a3bf3270-3987-4c1f-8f2b-14d9d8fab1d0',
         'apiKey_acht'   : '153a1c4c-03a3-45a5-8481-194835a19af4',
+        'secret_gift'   : '_6j015KLO0kHb2c3rY--RF7VfV1uUG68UjkbmDXnfckwMTM4MWQ4MC0yZDNkLTQ1MTAtOTY4MC1iN2RmOGY1Mjg1MGE',
         'secret_eins'   : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
         'secret_zwei'   : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY',
         'secret_drei'   : '4mgwiMQjjRsR0qOYge-XtD4CdjZsIfIy5rYfqfOtWYQyMDdjMGU5MS1kYWVhLTQ2NDEtOGEyYS0zZmYwYjdmYmVlMTY',
