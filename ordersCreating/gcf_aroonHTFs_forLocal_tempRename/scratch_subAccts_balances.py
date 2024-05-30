@@ -2,12 +2,13 @@
 
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroonHTFs_v2')) #sql includes
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroon_v3')) #sql includes
 
 from fns_ccxt import *
 import datetime
 
 tuples_tpSlSubaccts =[
+    (10, 1.5, 'gift' ),
     (10, 1.5, 'eins' ),
     (10, 2  , 'zwei' ),
     (10, 3  , 'drei' ),
