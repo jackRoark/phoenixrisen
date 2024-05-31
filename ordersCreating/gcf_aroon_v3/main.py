@@ -1,9 +1,6 @@
 # now this is main.py from ordersCreating\manual\buyStop_6vars.py
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'five'
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-
 def fn_orderCreate_response(request):
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````
@@ -19,99 +16,114 @@ def fn_orderCreate_response(request):
     coin = tv_ticker.replace("USDT.P", "")
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
-    thisTP = 1 # if tv_side == 'long' else 2 --> no! the tp stays the same, 
-    thisSL = 1 # if tv_side == 'long' else 3 --> whether long or short. see fn.
-    bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
-    bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
+    tuples_tpSlSubaccts = [
+        (1, 1, 'zwei'),
+        (2, 1, 'drei'),
+        (3, 1, 'fier')
+        ]
     
-    tv_strat = 'aroonV3'
-    signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-                thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "")
-    messages = (messages + f'signalID::::{signalID}<BR>\n'
-                            f'tv_side::::{tv_side}<BR>\n'
-                            f'thisTP:::::{thisTP}<BR>\n'
-                            f'thisSL:::::{thisSL}<BR>\n'
-                            f'bandUpper::{bandUpper}<BR>\n'
-                            f'tv_close:::{tv_close}<BR>\n'
-                            f'bandLower::{bandLower}<BR>\n'
-    )
-    int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
-    if int_amountContracts <= 0:
-        messages = messages + f'int_amountContracts::{int_amountContracts}<--L@@K!<BR>\n'
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    for tup in tuples_tpSlSubaccts:
+        print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+        thisTP      = tup[0]
+        thisSL      = tup[1]
+        thisSubAcct = tup[2]
+
+        bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
+        bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
+        
+        tv_strat = 'aroonV3'
+        signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
+                    thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "")
+        messages = (messages + f'signalID::::{signalID}<BR>\n'
+                                f'tv_side::::{tv_side}<BR>\n'
+                                f'thisTP:::::{thisTP}<BR>\n'
+                                f'thisSL:::::{thisSL}<BR>\n'
+                                f'bandUpper::{bandUpper}<BR>\n'
+                                f'tv_close:::{tv_close}<BR>\n'
+                                f'bandLower::{bandLower}<BR>\n'
+        )
+        int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
+        if int_amountContracts <= 0:
+            messages = messages + f'int_amountContracts::{int_amountContracts}<--L@@K!<BR>\n'
+            return messages
+
+        priceBuy_limTrig  = tv_close * 1.0026 # add 0.26%
+        priceBuy_tp       = bandUpper 
+        priceBuy_sl       = bandLower 
+        
+        priceSell_limTrig = tv_close * 0.9974 # subtract 0.26%
+        priceSell_tp      = bandLower 
+        priceSell_sl      = bandUpper 
+
+        # the gates---------------------------------------------------------------------
+        accepting_longs  = True
+        accepting_shorts = True
+        if not accepting_longs and tv_side == 'long':
+            tv_side = 'no_longs_today'
+        elif not accepting_shorts and tv_side == 'short':
+            tv_side = 'no_shorts_today '
+        messages = (messages + f'accepting_longs::::{accepting_longs}<BR>\n'
+                                f'accepting_shorts:::::{accepting_shorts}<BR>\n'
+                                f'tv_side::::{tv_side}<BR>\n'
+        )
+        
+        # for set_position_mode, set_leverage, createOrder below````````````````````````
+        exchange = fn_getExchangeForThisSubAcct(subAcct)
+
+        #region: hedge & lev
+        # 1.) oneway/hedged-------------------------------------------------------------
+        this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+        messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+        # print(messages)
+
+        # 2.) leverage (cross and max leverage)-----------------------------------------
+        # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
+        params = {'hedged': True}
+        setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+        this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+        messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+        # print(messages)
+        #endregion
+
+        # 3.) the long------------------------------------------------------------------
+        if tv_side == 'long':
+            type   = "Stop"
+            side   =  "Buy"
+            amount = int_amountContracts
+            price  = priceBuy_limTrig
+            params = {
+                'posSide': 'Long',
+                'takeProfit': {'triggerPrice': priceBuy_tp},
+                'stopPrice': priceBuy_limTrig,    
+                'stopLoss': {'triggerPrice': priceBuy_sl}
+            }
+            try:
+                thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                messages = messages + f'\nlong_response::{thisBuyResponse}<BR><BR>\n'
+            except Exception as e:
+                thisErrorMessage = str(e)
+                messages = messages + f'long_ERROR::{thisErrorMessage}<BR><BR>\n'
+        # 4.) the short-----------------------------------------------------------------
+        elif tv_side == 'short':
+            type   = "Stop"
+            side   =  "Sell"
+            amount = int_amountContracts
+            price  = priceSell_limTrig
+            params = {
+                'posSide': 'Short',
+                'takeProfit': {'triggerPrice': priceSell_tp},
+                'stopPrice': priceSell_limTrig,    
+                'stopLoss': {'triggerPrice': priceSell_sl}
+            }
+            try:
+                thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                messages = messages + f'\nshort_response::{thisSellResponse}<BR><BR>\n'
+            except Exception as e:
+                thisErrorMessage = str(e)
+                messages = messages + f'short_ERROR::{thisErrorMessage}<BR><BR>\n'
+        # no order creation-------------------------------------------------------------
+        else:
+            messages = messages + f'::no order creation::<BR><BR>\n'
         return messages
-
-    priceBuy_limTrig  = tv_close * 1.0026 # add 0.26%
-    priceBuy_tp       = bandUpper 
-    priceBuy_sl       = bandLower 
-    
-    priceSell_limTrig = tv_close * 0.9974 # subtract 0.26%
-    priceSell_tp      = bandLower 
-    priceSell_sl      = bandUpper 
-
-    # the gates---------------------------------------------------------------------
-    accepting_longs  = True
-    accepting_shorts = True
-    if not accepting_longs and tv_side == 'long':
-        tv_side = 'no_longs_today'
-    elif not accepting_shorts and tv_side == 'short':
-        tv_side = 'no_shorts_today '
-    messages = (messages + f'accepting_longs::::{accepting_longs}<BR>\n'
-                            f'accepting_shorts:::::{accepting_shorts}<BR>\n'
-                            f'tv_side::::{tv_side}<BR>\n'
-    )
-    
-    #region: hedge & lev
-    # 1.) oneway/hedged-------------------------------------------------------------
-    this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-    messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
-    # print(messages)
-
-    # 2.) leverage (cross and max leverage)-----------------------------------------
-    # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
-    params = {'hedged': True}
-    setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
-    this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-    messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
-    # print(messages)
-    #endregion
-
-    # 3.) the long------------------------------------------------------------------
-    if tv_side == 'long':
-        type   = "Stop"
-        side   =  "Buy"
-        amount = int_amountContracts
-        price  = priceBuy_limTrig
-        params = {
-            'posSide': 'Long',
-            'takeProfit': {'triggerPrice': priceBuy_tp},
-            'stopPrice': priceBuy_limTrig,    
-            'stopLoss': {'triggerPrice': priceBuy_sl}
-        }
-        try:
-            thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-            messages = messages + f'\nlong_response::{thisBuyResponse}<BR><BR>\n'
-        except Exception as e:
-            thisErrorMessage = str(e)
-            messages = messages + f'long_ERROR::{thisErrorMessage}<BR><BR>\n'
-    # 4.) the short-----------------------------------------------------------------
-    elif tv_side == 'short':
-        type   = "Stop"
-        side   =  "Sell"
-        amount = int_amountContracts
-        price  = priceSell_limTrig
-        params = {
-            'posSide': 'Short',
-            'takeProfit': {'triggerPrice': priceSell_tp},
-            'stopPrice': priceSell_limTrig,    
-            'stopLoss': {'triggerPrice': priceSell_sl}
-        }
-        try:
-            thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-            messages = messages + f'\nshort_response::{thisSellResponse}<BR><BR>\n'
-        except Exception as e:
-            thisErrorMessage = str(e)
-            messages = messages + f'short_ERROR::{thisErrorMessage}<BR><BR>\n'
-    # no order creation-------------------------------------------------------------
-    else:
-        messages = messages + f'::no order creation::<BR><BR>\n'
-    return messages
