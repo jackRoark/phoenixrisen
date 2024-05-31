@@ -70,7 +70,7 @@ def fn_orderCreate_response(request):
         )
         
         # for set_position_mode, set_leverage, createOrder below````````````````````````
-        exchange = fn_getExchangeForThisSubAcct(subAcct)
+        exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
         #region: hedge & lev
         # 1.) oneway/hedged-------------------------------------------------------------
@@ -97,7 +97,8 @@ def fn_orderCreate_response(request):
                 'posSide': 'Long',
                 'takeProfit': {'triggerPrice': priceBuy_tp},
                 'stopPrice': priceBuy_limTrig,    
-                'stopLoss': {'triggerPrice': priceBuy_sl}
+                'stopLoss': {'triggerPrice': priceBuy_sl},
+                'clOrdID': '3.) the long'
             }
             try:
                 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
@@ -115,7 +116,8 @@ def fn_orderCreate_response(request):
                 'posSide': 'Short',
                 'takeProfit': {'triggerPrice': priceSell_tp},
                 'stopPrice': priceSell_limTrig,    
-                'stopLoss': {'triggerPrice': priceSell_sl}
+                'stopLoss': {'triggerPrice': priceSell_sl},
+                'clOrdID': '4.) the short'
             }
             try:
                 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
@@ -126,4 +128,6 @@ def fn_orderCreate_response(request):
         # no order creation-------------------------------------------------------------
         else:
             messages = messages + f'::no order creation::<BR><BR>\n'
-        return messages
+    
+    # after tuple loop, end fn
+    return messages
