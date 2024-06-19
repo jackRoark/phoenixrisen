@@ -33,12 +33,12 @@ for tup in tuples_tpSlSubaccts:
     # ********************************************************
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
     # ********************************************************    
-    balanceUSD  = exchange.fetchBalance(paramsUSD )
+    # balanceUSD  = exchange.fetchBalance(paramsUSD )
     balanceUSDT = exchange.fetchBalance(paramsUSDT)
 
-    balanceFree_USD  = balanceUSD['USD'].get('free')
-    balanceUsed_USD  = balanceUSD['USD'].get('used')
-    balanceTotl_USD  = balanceUSD['USD'].get('total')
+    # balanceFree_USD  = balanceUSD['USD'].get('free')
+    # balanceUsed_USD  = balanceUSD['USD'].get('used')
+    # balanceTotl_USD  = balanceUSD['USD'].get('total')
     balanceFree_USDT = balanceUSDT['USDT'].get('free')
     balanceUsed_USDT = balanceUSDT['USDT'].get('used')
     balanceTotl_USDT = balanceUSDT['USDT'].get('total')

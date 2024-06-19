@@ -17,9 +17,9 @@ def fn_orderCreate_response(request):
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
     tuples_tpSlSubaccts = [
-        (1, 1, 'zwei'),
-        (2, 1, 'drei'),
-        (3, 1, 'fier')
+        (1  , 1, 'zwei'),
+        (0.8, 1, 'drei'),
+        (0.6, 1, 'fier')
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -58,7 +58,7 @@ def fn_orderCreate_response(request):
         priceSell_sl      = bandUpper 
 
         # the gates---------------------------------------------------------------------
-        accepting_longs  = True
+        accepting_longs  = False
         accepting_shorts = True
         if not accepting_longs and tv_side == 'long':
             tv_side = 'no_longs_today'
