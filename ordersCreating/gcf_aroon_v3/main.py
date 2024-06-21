@@ -1,5 +1,7 @@
 # now this is main.py from ordersCreating\manual\buyStop_6vars.py
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+import datetime
+from datetime import timezone
 
 def fn_orderCreate_response(request):
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
@@ -35,7 +37,8 @@ def fn_orderCreate_response(request):
         
         tv_strat = 'aroonV3'
         signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-                    thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "")
+                    thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "") + "_" + \
+                    str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
                                 f'tv_side::::{tv_side}<BR>\n'
                                 f'thisTP:::::{thisTP}<BR>\n'
@@ -51,12 +54,14 @@ def fn_orderCreate_response(request):
 
         # priceBuy_limTrig  = tv_close * 1.0026 # add 0.26%
         # priceBuy_tp       = bandUpper 
-        priceBuy_tp       = tv_close * 1.01
+        # priceBuy_tp       = tv_close * 1.01
+        price_tp_L          = tv_close * 1.01 # original nomenclature
         # priceBuy_sl       = bandLower 
         
         # priceSell_limTrig = tv_close * 0.9974 # subtract 0.26%
         # priceSell_tp      = bandLower 
-        priceSell_tp      = tv_close * 0.99
+        # priceSell_tp      = tv_close * 0.99
+        price_tp_S          = tv_close * 0.99
         # priceSell_sl      = bandUpper 
 
         # the gates---------------------------------------------------------------------
@@ -89,7 +94,7 @@ def fn_orderCreate_response(request):
         # print(messages)
         #endregion
 
-        # 3.) the long------------------------------------------------------------------
+        # 3.) the long-------------------------------------entry----------------------------------------------long entry
         if tv_side == 'long':
             type   = "Market"
             side   =  "Buy"
@@ -98,10 +103,10 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                'takeProfit': {'triggerPrice': priceBuy_tp},
-                # 'stopPrice': priceBuy_limTrig,    
-                # 'stopLoss': {'triggerPrice': priceBuy_sl},
-                'clOrdID': '3.) the long, no sl'
+                # 'takeProfit': {'triggerPrice': priceBuy_tp},-->now it's limit, see below
+                # 'stopPrice': priceBuy_limTrig,    -->no trigger (market)
+                # 'stopLoss': {'triggerPrice': priceBuy_sl}, -->no sl
+                'clOrdID': '3.) the long, no sl, for: ' + signalID
             }
             try:
                 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
@@ -109,7 +114,24 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 messages = messages + f'long_ERROR::{thisErrorMessage}<BR><BR>\n'
-        # 4.) the short-----------------------------------------------------------------
+            # ``````````````````````````````````````````````tp`````````````````````````````````````````````long tp limit
+            type   = "Limit"
+            side   =  "Sell"
+            amount = int_amountContracts
+            price  = price_tp_L
+            params = {
+                'posSide': 'Long',
+                'clOrdID': "a tp long for" + signalID,
+                "triggerType": "ByLastPrice", 
+                'closeOnTrigger': True
+            }
+            try:
+                thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                messages = messages + f'long_tp_response::{thisOrderResponse}<BR><BR>\n'
+            except Exception as e:
+                thisErrorMessage = str(e)
+                messages = messages + f'long_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
+        # 4.) the short------------------------------------entry---------------------------------------------short entry
         elif tv_side == 'short':
             type   = "Market"
             side   =  "Sell"
@@ -117,7 +139,6 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                'takeProfit': {'triggerPrice': priceSell_tp},
                 'clOrdID': '4.) the short, no sl'
             }
             try:
