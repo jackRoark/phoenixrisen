@@ -7,29 +7,27 @@ def fn_orderCreate_response(request):
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
-    tv_ticker        =       jsonFromTV.get("ticker")  
-    tv_side          =       jsonFromTV.get("side")  
-    tv_timeBarClose  =       jsonFromTV.get("thisTimeBarClose")
-    tv_close         = float(jsonFromTV.get("close"))      
-    tv_high          = float(jsonFromTV.get("high"))      
-    tv_low           = float(jsonFromTV.get("low"))      
-    # tv_atr3          = float(jsonFromTV.get("atr")) 
-     
-    coin = tv_ticker.replace("USDT.P", "")
+    tv_ticker       =       jsonFromTV.get("ticker")  
+    tv_side         =       jsonFromTV.get("side")  
+    tv_timeBarClose =       jsonFromTV.get("thisTimeBarClose")  
+    tv_close        = float(jsonFromTV.get("close")) 
+    tv_exit         = float(jsonFromTV.get("exit"))
+
+    coin = tv_ticker.replace("USDT.P", "").replace("PHEMEX:", "")
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
     tuples_tpSlSubaccts = [
         # (1  , 1, 'zwei'),
         # (0.8, 1, 'drei'),
-        (7, 7, 'sechs')
+        (7, 7, 'five')
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for tup in tuples_tpSlSubaccts:
         # print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
-        thisTP      = '1pL' # 1percentLimit
-        thisSL      = 'noSL'
+        thisTP      = 'noTP' # 1percentLimit
+        thisSL      = tv_exit
         thisSubAcct = tup[2]
 
         # bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
@@ -42,11 +40,11 @@ def fn_orderCreate_response(request):
         messages = (messages + f'signalID::::{signalID}<BR>\n'
                                 f'tv_side::::{tv_side}<BR>\n'
                                 f'thisTP:::::{thisTP}<BR>\n'
-                                f'thisSL:::::{thisSL}<BR>\n'
+                                f'thisSL:::::{thisSL} not used yet<BR>\n'
                                 # f'bandUpper::{bandUpper}<BR>\n'
                                 # f'bandLower::{bandLower}<BR>\n'
-                                f'tv_high::::{tv_high }<BR>\n'
-                                f'tv_low:::::{tv_low  }<BR>\n'
+                                # f'tv_high::::{tv_high }<BR>\n'
+                                # f'tv_low:::::{tv_low  }<BR>\n'
                                 f'tv_close:::{tv_close}<BR>\n'
         )
         int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
@@ -54,24 +52,26 @@ def fn_orderCreate_response(request):
             messages = messages + f'int_amountContracts::{int_amountContracts}<--L@@K!<BR>\n'
             return messages
 
+#region: tp,sl,not used
         # priceBuy_limTrig    = tv_high
         # priceBuy_tp       = bandUpper 
         # priceBuy_tp       = tv_close * 1.01
-        price_tp_L          = tv_high * 1.01 # original nomenclature
+        # price_tp_L          = tv_high * 1.01 # original nomenclature
         # price_tp_L_1        = price_tp_L + 1
         # priceBuy_sl       = bandLower 
         
         # priceSell_limTrig   = tv_low
         # priceSell_tp      = bandLower 
         # priceSell_tp      = tv_close * 0.99
-        price_tp_S          = tv_low * 0.99
+        # price_tp_S          = tv_low * 0.99
         # priceSell_sl      = bandUpper 
-        messages = (messages + #f'priceBuy_limTrig:::{priceBuy_limTrig}<BR>\n'
-                               f'price_tp_L:::::::::{price_tp_L}<BR>\n'
-                               #f'priceSell_limTrig::{priceSell_limTrig}<BR>\n'
-                               f'price_tp_S:::::::::{price_tp_S}<BR>\n'
-        )
+        # messages = (messages + #f'priceBuy_limTrig:::{priceBuy_limTrig}<BR>\n'
+        #                        f'price_tp_L:::::::::{price_tp_L}<BR>\n'
+        #                        #f'priceSell_limTrig::{priceSell_limTrig}<BR>\n'
+        #                        f'price_tp_S:::::::::{price_tp_S}<BR>\n'
+        # )
 
+#endregion
         # the gates---------------------------------------------------------------------
         accepting_longs  = True
         accepting_shorts = True
@@ -132,24 +132,24 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 messages = messages + f'long_ERROR_quit::{thisErrorMessage}<BR><BR>\n'
-            # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
-            type   = "Limit"
-            side   =  "Sell"
-            amount = int_amountContracts
-            price  = price_tp_L
-            params = {
-                'posSide': 'Long',
-                'clOrdID': "Lt " + signalID, # long tp
-                "triggerType": "ByLastPrice", 
-                'closeOnTrigger': True
-            }
-            if b_entrySuccessful == True:
-                try:
-                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    messages = messages + f'long_tp_response::{thisOrderResponse}<BR><BR>\n'
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    messages = messages + f'long_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
+            ### # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
+            ### type   = "Limit"
+            ### side   =  "Sell"
+            ### amount = int_amountContracts
+            ### price  = price_tp_L
+            ### params = {
+            ###     'posSide': 'Long',
+            ###     'clOrdID': "Lt " + signalID, # long tp
+            ###     "triggerType": "ByLastPrice", 
+            ###     'closeOnTrigger': True
+            ### }
+            ### if b_entrySuccessful == True:
+            ###     try:
+            ###         thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+            ###         messages = messages + f'long_tp_response::{thisOrderResponse}<BR><BR>\n'
+            ###     except Exception as e:
+            ###         thisErrorMessage = str(e)
+            ###         messages = messages + f'long_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
         # 4.) the short==============================entry short=============================================short entry
         elif tv_side == 'short':
             type   = "Market"
