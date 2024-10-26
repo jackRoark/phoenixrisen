@@ -4,7 +4,7 @@ import datetime
 from datetime import timezone
 
 def fn_orderCreate_response(request):
-    messages = '<style> body { background=color: #12110e; color:#6b520d; font=family:"Consolas"} </style>messages_none yet<BR>\n'
+    messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
     tv_ticker        =       jsonFromTV.get("ticker")  
@@ -27,16 +27,16 @@ def fn_orderCreate_response(request):
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for tup in tuples_tpSlSubaccts:
-        # print(f'tp::{tup[0]} sl::{tup[1]} sub=acct::{tup[2]}')
-        thisTP      = '1p'
-        thisSL      = 'none'
+        # print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
+        thisTP      = '1pL' # 1percentLimit
+        thisSL      = 'noSL'
         thisSubAcct = tup[2]
 
         # bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
         # bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
         
-        tv_strat = 'aroonV3'
-        signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "=").replace(":", "")[2:=2] + "_" + \
+        tv_strat = 'highest'
+        signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
                     thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "") + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
@@ -49,7 +49,7 @@ def fn_orderCreate_response(request):
         )
         int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
         if int_amountContracts <= 0:
-            messages = messages + f'int_amountContracts::{int_amountContracts}<==L@@K!<BR>\n'
+            messages = messages + f'int_amountContracts::{int_amountContracts}<--L@@K!<BR>\n'
             return messages
 
         # priceBuy_limTrig  = tv_close * 1.0026 # add 0.26%
@@ -64,7 +64,7 @@ def fn_orderCreate_response(request):
         price_tp_S          = tv_close * 0.99
         # priceSell_sl      = bandUpper 
 
-        # the gates=====================================================================
+        # the gates---------------------------------------------------------------------
         accepting_longs  = True
         accepting_shorts = True
         if not accepting_longs and tv_side == 'long':
@@ -80,15 +80,15 @@ def fn_orderCreate_response(request):
         exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
         #region: hedge & lev
-        # 1.) oneway/hedged=============================================================
+        # 1.) oneway/hedged-------------------------------------------------------------
         this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
         messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
         # print(messages)
 
-        # 2.) leverage (cross and max leverage)=========================================
+        # 2.) leverage (cross and max leverage)-----------------------------------------
         # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
         params = {'hedged': True}
-        setThisLev = fn_maxLeverage(symbol_phemex) * =1 #negative makes it cross
+        setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
         this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
         messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
         # print(messages)
@@ -103,10 +103,10 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                # 'takeProfit': {'triggerPrice': priceBuy_tp},==>now it's limit, see below
-                # 'stopPrice': priceBuy_limTrig,    ==>no trigger (market)
-                # 'stopLoss': {'triggerPrice': priceBuy_sl}, ==>no sl
-                'clOrdID': '3.) the long, no sl, for: ' + signalID
+                # 'takeProfit': {'triggerPrice': priceBuy_tp},-->now it's limit, see below
+                # 'stopPrice': priceBuy_limTrig,    -->no trigger (market)
+                # 'stopLoss': {'triggerPrice': priceBuy_sl}, -->no sl
+                'clOrdID': 'Le ' + signalID # long entry
             }
             try:
                 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
@@ -121,7 +121,7 @@ def fn_orderCreate_response(request):
             price  = price_tp_L
             params = {
                 'posSide': 'Long',
-                'clOrdID': "a tp long for" + signalID,
+                'clOrdID': "Lt " + signalID, # long tp
                 "triggerType": "ByLastPrice", 
                 'closeOnTrigger': True
             }
@@ -139,7 +139,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                'clOrdID': '4.) the short, no sl, for: ' + signalID
+                'clOrdID': 'Se ' + signalID # short entry
             }
             try:
                 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
@@ -154,7 +154,7 @@ def fn_orderCreate_response(request):
             price  = price_tp_S
             params = {
                 'posSide': 'Short',
-                'clOrdID': "a tp short for" + signalID,
+                'clOrdID': "St " + signalID, # short tp
                 "triggerType": "ByLastPrice", 
                 'closeOnTrigger': True
             }
@@ -164,7 +164,7 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 messages = messages + f'short_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
-        # no order creation=============================================================
+        # no order creation-------------------------------------------------------------
         else:
             messages = messages + f'::no order creation::<BR><BR>\n'
     

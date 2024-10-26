@@ -18,7 +18,7 @@
                                             "trigger": "1",
                                             "actionBy": "1",
                                             "execFeeRv": "0.01647014",
-                                            "ordType": "3",
+                                            "ordType": "3",Market (1),Limit (2),Stop(3),StopLimit (4),MarketIfTouched (5),LimitIfTouched (6)
                                             "ordStatus": "7",Created(0), Untriggered(1), Deactivated(2), Triggered(3), Rejected(4), New(5), PartiallyFilled(6), Filled(7), Canceled(8)
                                             "clOrdId": "6846a2d",
                                             "orderId": "6846a2da-dd07-40d3-9dc9-649dc21b36ea",
@@ -51,7 +51,7 @@
                                     "trigger": "1", UNSPECIFIED(0), ByMarkPrice(1), ByLastPrice(3)
                                     "actionBy": "4",
                                     "execFeeRv": "0",
-                                    "ordType": "3",
+                                    "ordType": "3",Market (1),Limit (2),Stop(3),StopLimit (4),MarketIfTouched (5),LimitIfTouched (6)
                                     "ordStatus": "1",Created(0), Untriggered(1), Deactivated(2), Triggered(3), Rejected(4), New(5), PartiallyFilled(6), Filled(7), Canceled(8)
                                     "clOrdId": "1ced9ce",
                                     "orderId": "1ced9cea-08e5-4c14-876f-4733ef93382d",
@@ -83,7 +83,7 @@
                                     "trigger": "3",  UNSPECIFIED(0), ByMarkPrice(1), ByLastPrice(3)
                                     "actionBy": "4",
                                     "execFeeRv": "0",
-                                    "ordType": "5",
+                                    "ordType": "5",Market (1),Limit (2),Stop(3),StopLimit (4),MarketIfTouched (5),LimitIfTouched (6)
                                     "ordStatus": "1",Created(0), Untriggered(1), Deactivated(2), Triggered(3), Rejected(4), New(5), PartiallyFilled(6), Filled(7), Canceled(8)
                                     "clOrdId": "2897e7d",
                                     "orderId": "2897e7d9-6116-4961-aba0-cbc1832fa538",

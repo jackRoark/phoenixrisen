@@ -8,12 +8,12 @@ import datetime
 timeStart = datetime.datetime.utcnow()
 print("time_______Start", timeStart)
 
-thisSubAcct = 'sieben' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'fier' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick LONG-------------------------------------------------------------------
-coin = 'badger' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'merl' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -59,31 +59,34 @@ amount = int_amountContracts
 price  = None
 params = {
     'posSide': 'Long',    
-    'takeProfit': {'triggerPrice': priceBuy_tp},
-    'stopLoss': {'triggerPrice': priceBuy_sl},
-    "clOrdID": "a market buy mit 3:1, TS",
+    # 'takeProfit': {'triggerPrice': priceBuy_tp},
+    # 'stopLoss': {'triggerPrice': priceBuy_sl},
+    "clOrdID": "a market buy mit nichts",
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_afterCreOrd", datetime.datetime.utcnow())
+# print("time_afterCreOrd", datetime.datetime.utcnow())
 
-# 3.5) the trailing stop -------------------------------------------------------
-type            = "Stop" 
-side            = "Sell"
-amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
-price           = None # None if market, see stopPxEp below
+## # 3.5) the trailing stop -------------------------------------------------------
+## type            = "Stop" 
+## side            = "Sell"
+## amount          = 0 # had as amountContracts which didn't anchor the ts to the open position 
+## price           = None # None if market, see stopPxEp below
+## 
+## trailValue = float_atr * 2 # 0.5 # offset (if position long: negative (fixed below))
+## noItsTheSl = priceBuy_sl # mark - float_atr * 2 # buy should be less than base (mark)
+## 
+## params = {
+##     'posSide': 'Long',    
+##     "triggerType": 'ByMarkPrice', 
+##     "stopPxRp": noItsTheSl,  #required even for peg only, but it was ignored and the existing sl was there
+##                              #does it need to be higher or lower exsiting sl? or just lower than mark?--the latter
+##     'closeOnTrigger': True,  
+##     "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
+##     "pegOffsetValueRp": -trailValue, # offset (if position long: negative)
+##     "clOrdID": "a trailing stop (TrailingStopPeg) on a LONG",
+## }
+## thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+## print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', noItsTheSl)
 
-trailValue = float_atr * 2 # 0.5 # offset (if position long: negative (fixed below))
-noItsTheSl = priceBuy_sl # mark - float_atr * 2 # buy should be less than base (mark)
-
-params = {
-    'posSide': 'Long',    
-    "triggerType": 'ByMarkPrice', 
-    "stopPxRp": noItsTheSl,  #required even for peg only, but it was ignored and the existing sl was there
-                             #does it need to be higher or lower exsiting sl? or just lower than mark?--the latter
-    'closeOnTrigger': True,  
-    "pegPriceType": "TrailingStopPeg", #TrailingStopPeg=just a trail, or TrailingTakeProfitPeg=has activation
-    "pegOffsetValueRp": -trailValue, # offset (if position long: negative)
-    "clOrdID": "a trailing stop (TrailingStopPeg) on a LONG",
-}
-thisTrailResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-print("time_____afterTS", datetime.datetime.utcnow(), 'stopPxRp was:', noItsTheSl)
+written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print('success!, ctrl-click: ', written)

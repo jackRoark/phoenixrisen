@@ -1,3 +1,4 @@
+# fetchMyTrades ****************************************************************
 #region: foo
 # instead of as in closedOrders.py, create df from json, after first creating new
 # json with only 'info' keys
@@ -15,17 +16,17 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'sieben' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'fier' #|||||||||||||||||||||||||||||||| 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'zrx' #||||||||||||||||||||||||||||||||
+coin          = 'prom' #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-05-20 10:00:00'), 
+                              'start': fn_epochIso('2024-06-22 12:50:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*

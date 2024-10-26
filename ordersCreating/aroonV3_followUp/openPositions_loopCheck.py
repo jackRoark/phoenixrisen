@@ -1,3 +1,4 @@
+# fetchPositions ***************************************************************
 #region
 # from
 # \ta\closedPNL\getOrderHistory\openPositions.py
@@ -59,6 +60,8 @@ while 1 == 1:
             mark_float          = float(mark_spacetime['markPrice'])
             mark_formatted      = f'{mark_float:.4f}'
             mark_time           = fn_epochIso(int(mark_spacetime['spacetime']))
+
+            nowUTC              = str(fn_epochIso('now_iso'))[:23]
             
             # ==============================================================================================================
             # here is an open position, get its sub-acct, entry and  mark and send it over to conditionalOrders
@@ -89,6 +92,7 @@ while 1 == 1:
             # display a df of what was changed/not changed==================================================================    
             list_openPositions.append(
                 {
+                    'nowUTC'     :  nowUTC         ,
                     'symbol'     :  symbol         ,
                     'size'       :  size           ,
                     'side'       :  side           ,

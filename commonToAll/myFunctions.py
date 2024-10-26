@@ -154,7 +154,7 @@ def fn_epochIso(spacetime):
     else:
         return f'errorrrr in epoch::{spacetime}::::'
      
-# print(fn_epochIso(1705288861523793481))
+# print('1718999672988706533', fn_epochIso(1718999672988706533))
 # print(fn_epochIso(1705525528289))
 print(fn_epochIso(1718974381))
 # print(fn_epochIso('2024-01-10 23:59:15'))
@@ -175,7 +175,7 @@ print(fn_epochIso(1718974381))
 # print('transactTimeNs   ', fn_epochIso(1715760000010094271))
 # print('lastTermEndTimeNs', fn_epochIso(1715122938203531180))
 # print('lastFundingTimeNs', fn_epochIso(1715862607874))
-print('now in epoch', fn_epochIso('now_epoch'))
+# print('now in epoch', fn_epochIso('now_epoch'))
 # print('now in iso', fn_epochIso('now_iso'))
 
 
