@@ -8,8 +8,8 @@ def fn_orderCreate_response(request):
     # tradingview vars `````````````````````````````````````````````````````````````````````````````````````````````````
     jsonFromTV = request.get_json()   
     tv_ticker       =       jsonFromTV.get("ticker")  
-    tv_side         =       jsonFromTV.get("side")  
     tv_timeBarClose =       jsonFromTV.get("thisTimeBarClose")  
+    tv_side         =       jsonFromTV.get("side")  
     tv_close        = float(jsonFromTV.get("close")) 
     tv_exit         = float(jsonFromTV.get("exit"))
 
@@ -19,7 +19,7 @@ def fn_orderCreate_response(request):
     tuples_tpSlSubaccts = [
         # (1  , 1, 'zwei'),
         # (0.8, 1, 'drei'),
-        (7, 7, 'five')
+        (7, 7, 'sechs')
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -173,24 +173,24 @@ def fn_orderCreate_response(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 messages = messages + f'short_ERROR::{thisErrorMessage}<BR><BR>\n'
-            # ```````````````````````````````````````tp short`````````````````````````````````````````````short tp limit
-            type   = "Limit"
-            side   =  "Buy"
-            amount = int_amountContracts
-            price  = price_tp_S
-            params = {
-                'posSide': 'Short',
-                'clOrdID': "St " + signalID, # short tp
-                "triggerType": "ByLastPrice", 
-                'closeOnTrigger': True
-            }
-            if b_entrySuccessful == True:
-                try:
-                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    messages = messages + f'short_tp_response::{thisOrderResponse}<BR><BR>\n'
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    messages = messages + f'short_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
+            ### # ```````````````````````````````````````tp short`````````````````````````````````````````````short tp limit
+            ### type   = "Limit"
+            ### side   =  "Buy"
+            ### amount = int_amountContracts
+            ### price  = price_tp_S
+            ### params = {
+            ###     'posSide': 'Short',
+            ###     'clOrdID': "St " + signalID, # short tp
+            ###     "triggerType": "ByLastPrice", 
+            ###     'closeOnTrigger': True
+            ### }
+            ### if b_entrySuccessful == True:
+            ###     try:
+            ###         thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+            ###         messages = messages + f'short_tp_response::{thisOrderResponse}<BR><BR>\n'
+            ###     except Exception as e:
+            ###         thisErrorMessage = str(e)
+            ###         messages = messages + f'short_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
         # no order creation-------------------------------------------------------------
         else:
             messages = messages + f'::no order creation::<BR><BR>\n'
