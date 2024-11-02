@@ -46,25 +46,10 @@ def fn_orderCreate_response(request):
                                 f'tv_tp  ::::{tv_tp   }<BR>\n'
                                 f'tv_sl  ::::{tv_sl   }<BR>\n'
         )
-        int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
-        if int_amountContracts <= 0:
-            messages = messages + f'int_amountContracts::{int_amountContracts}<--L@@K!<BR>\n'
-            return messages
 
-#region: tp,sl
-        # remember that the tp/sl are reversded because of how highest v1 was set up
-        priceSell_tp = tv_close - (tv_exit - tv_sl)
-        priceSell_sl = tv_exit
-        priceBuy_tp  = tv_close + tv_sl - tv_exit
-        priceBuy_sl  = tv_exit
-        messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
-                               f' priceSell_sl::{priceSell_sl}<BR>\n'
-                               f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
-                               f' priceBuy_sl:::{priceBuy_sl }<BR>\n'
-        )
-#endregion
-#region: the gates, hedge & lev, over-extended 
-        # the gates---------------------------------------------------------------------
+        # the gates (tv_side will determine if order goes through)======================================================
+
+        # not acception long or not acception shorts---------------------------------------
         accepting_longs  = True
         accepting_shorts = True
         if not accepting_longs and tv_side == 'long':
@@ -73,34 +58,57 @@ def fn_orderCreate_response(request):
             tv_side = 'no_shorts_today '
         messages = (messages + f'accepting_longs::::{accepting_longs}<BR>\n'
                                 f'accepting_shorts:::::{accepting_shorts}<BR>\n'
-                                f'tv_side::::{tv_side}<BR>\n'
-        )
-        
-        # for set_position_mode, set_leverage, createOrder below````````````````````````
-        exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+                                f'tv_side::::{tv_side}<BR>\n')
 
-        #region: hedge & lev
-        # 1.) oneway/hedged-------------------------------------------------------------
-        this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-        messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
-        # print(messages)
+        # don't open addition position if one already exists-------------------------------
+        if tv_side == 'long' or tv_side == 'short':
+            b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
+            if b_positionAlreadyOpen: 
+                tv_side = 'positionAlreadyOpen'
+            messages = (messages + f'b_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
+                                   f'tv_side:::::::::::::::::{tv_side}<BR>\n')
 
-        # 2.) leverage (cross and max leverage)-----------------------------------------
-        # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
-        params = {'hedged': True}
-        setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
-        this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-        messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
-        # print(messages)
-        #endregion
+        # can't open order without enough funds--------------------------------------------
+        if tv_side == 'long' or tv_side == 'short':
+            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
+            if int_amountContracts <= 0:
+                tv_side = 'amountContracts <= 0'
+            messages = (messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
+                                    f'tv_side::::::::::::::{tv_side}<BR>\n')
 
-        # first make sure this coin is not already over-extended------------------------
-        params_fetchedOpenOrders = {'symbol': symbol_phemex} # symbol has to be first argumanet in function, instead of in params
-        list_fetchedOpenOrders = exchange.fetchOpenOrders( symbol=symbol_phemex, params=params_fetchedOpenOrders    ) 
-        if len(list_fetchedOpenOrders) >= 3:
-            tv_side = 'overExtended'
-        messages = messages + f'tv_side_overExtended::{tv_side}<BR>\n'
-#endregion
+        # only if we're going through with the order do we you get/set the following--------
+        if tv_side == 'long' or tv_side == 'short':
+            #region: tp,sl
+            # remember that the tp/sl are reversded because of how highest v1 was set up
+            # priceSell_tp = tv_close - (tv_exit - tv_sl)
+            priceSell_tp = tv_close * 0.9874 
+            priceSell_sl = tv_exit
+            # priceBuy_tp  = tv_close + tv_sl - tv_exit
+            priceBuy_tp  = tv_close * 1.0126
+            priceBuy_sl  = tv_exit
+            messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
+                                f' priceSell_sl::{priceSell_sl}<BR>\n'
+                                f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
+                                f' priceBuy_sl:::{priceBuy_sl }<BR>\n'
+            )
+            #endregion
+            #region: exchange, hedge & lev 
+            exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+
+            # 1.) oneway/hedged-------------------------------------------------------------
+            this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+            messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+            # print(messages)
+
+            # 2.) leverage (cross and max leverage)-----------------------------------------
+            # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
+            params = {'hedged': True}
+            setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+            messages = messages + f'fn_maxLeverage::{setThisLev}<BR>\n'
+            this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+            messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+            # print(messages)
+            #endregion
 
         # 3.) the long================================entry long==============================================long entry
         if tv_side == 'long':
