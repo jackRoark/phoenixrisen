@@ -21,7 +21,7 @@ def fn_orderCreate_response(request):
     tuples_tpSlSubaccts = [
         # (1  , 1, 'zwei'),
         # (0.8, 1, 'drei'),
-        (7, 7, 'acht')
+        (7, 7, 'neun')
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -37,7 +37,7 @@ def fn_orderCreate_response(request):
         
         tv_strat = 'highest2'
         signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
-                    thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "") + "_" + \
+                    thisSubAcct + "_" + tv_strat + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
                                 f'tv_side::::{tv_side}<BR>\n'
@@ -70,7 +70,7 @@ def fn_orderCreate_response(request):
 
         # can't open order without enough funds--------------------------------------------
         if tv_side == 'long' or tv_side == 'short':
-            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.03, thisSubAcct)
+            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.01, thisSubAcct)
             if int_amountContracts <= 0:
                 tv_side = 'amountContracts <= 0'
             messages = (messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
@@ -81,10 +81,12 @@ def fn_orderCreate_response(request):
             #region: tp,sl
             # remember that the tp/sl are reversded because of how highest v1 was set up
             # priceSell_tp = tv_close - (tv_exit - tv_sl)
-            priceSell_tp = tv_close * 0.9874 
+            # priceSell_tp = tv_close * 0.9874
+            priceSell_tp = tv_close * 0.9500 
             priceSell_sl = tv_exit
             # priceBuy_tp  = tv_close + tv_sl - tv_exit
-            priceBuy_tp  = tv_close * 1.0126
+            # priceBuy_tp  = tv_close * 1.0126
+            priceBuy_tp  = tv_close * 1.0500
             priceBuy_sl  = tv_exit
             messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
                                 f' priceSell_sl::{priceSell_sl}<BR>\n'
@@ -118,7 +120,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                'stopLoss': {'triggerPrice': priceBuy_sl},
+                # 'stopLoss': {'triggerPrice': priceBuy_sl},
                 'clOrdID': 'Le ' + signalID # long entry
             }
             b_entrySuccessful = False
@@ -160,7 +162,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                'stopLoss': {'triggerPrice': priceSell_sl},
+                # 'stopLoss': {'triggerPrice': priceSell_sl},
                 'clOrdID': 'Se ' + signalID # short entry
             }
             b_entrySuccessful = False
