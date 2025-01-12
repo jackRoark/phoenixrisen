@@ -1,3 +1,4 @@
+# fetchClosedOrders ************************************************************
 #region
 # not to be confused with CLosed Positions which doesn't exist
 # gets 20 individual order responses with one of the following statuses:
@@ -21,10 +22,10 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'five' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-
-coin          = 'QTUMUSDT' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'one' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#region: foo
+exchange    = fn_getExchangeForThisSubAcct(thisSubAcct)
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 
@@ -35,13 +36,14 @@ if coin == 'all':
     allOrOne = ''
     allOrOne2 = ''
 
+#endregion
 params_fetchedClosedOrders = {
-                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
-                              'ordStatus': '1', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                              'ordStatus': '', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
                               'ordType'  : '', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                        # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
-                              'start': fn_epochIso('2024-05-21 00:40:00'), 
+                              'start': fn_epochIso('2024-11-16 09:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':'true'
                               } # currency*, start*, end*, offset*, limit*
@@ -56,7 +58,7 @@ params_fetchedClosedOrders = {
 # quit()
 #endregion
 json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                                                symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
 print('len all from server before loop filter::', len(json_orderHistory))
 counter = 1
@@ -92,14 +94,21 @@ for order in json_orderHistory:
                      'Short (merged)'   if posSide == '2' else 
                      'Merged (onewway)' if posSide == '3' else 
                      'error_posSide')
-    ordType = ('Market'          if ordType =='1' else
+    ordType = ('Market'         if ordType =='1' else
               'Limit'           if ordType =='2' else
               'Stop'            if ordType =='3' else
               'StopLimit'       if ordType =='4' else
               'MarketIfTouched' if ordType =='5' else
               'LimitIfTouched'  if ordType =='6' else
-              'error_ordType')
-    
+              'ProtectedMarket' if ordType =='7' else
+              'MarketAsLimit '  if ordType =='8' else
+              'StopAsLimit '    if ordType =='9' else
+              'MarketIfTouchedAsLimit' if ordType =='10' else
+              'Bracket'                if ordType =='11' else
+              'BoTpLimit'              if ordType =='12' else
+              'BoSlLimit'              if ordType =='13' else
+              'BoSlMarket'             if ordType =='14' else
+              'error_ordType::' + ordType)
     execStatus = ('Aborted'        if execStatus == '2' else
                   'MakerFill'      if execStatus == '6' else
                   'TakerFill'      if execStatus == '7' else
@@ -107,7 +116,6 @@ for order in json_orderHistory:
                   'Canceled'       if execStatus == '11' else
                   'CreateRejected' if execStatus == '19' else
                   'error_execStatus::' + execStatus) 
-    
     ordStatus = ('Created'         if ordStatus == '0' else
                  'Untriggered'     if ordStatus == '1' else
                  'Deactivated'     if ordStatus == '2' else
@@ -118,6 +126,16 @@ for order in json_orderHistory:
                  'Filled'          if ordStatus == '7' else
                  'Canceled'        if ordStatus == '8' else
                  'error_orderStatus') 
+    tradeType = ('(no trade)'         if tradeType == '0' else
+                 'Trade'     if tradeType == '1' else
+                #  'Deactivated'     if tradeType == '2' else
+                #  'Triggered'       if tradeType == '3' else
+                 'Funding'        if tradeType == '4' else
+                #  'New'             if tradeType == '5' else
+                 'LiqTrade' if tradeType == '6' else
+                 'AdlTrade'          if tradeType == '7' else
+                #  'Canceled'        if tradeType == '8' else
+                 'error_tradeType::' + tradeType) 
     
 #endregion
     createdAt_milli = float(order['info'].get('createdAt'))
@@ -184,7 +202,49 @@ fn_jsonResultsToFile('json_orderHistory', json_orderHistory, inboundIsJSON=True,
 
 
 if len(list_orderHistoryVars) != 0:
-    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by='updatedAt', ascending=[True])
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['symbol', 'Time', 'updatedAt'], ascending=[True, True, True])
+    # df_orderHistory = df_orderHistory.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
+
+    # shorten Time: convert to str, then slice
+    # 2024-11-27 20:39:05.226000+00:00
+    df_orderHistory['Time'] = df_orderHistory['Time'].astype(str).str[2:19:1]
+    df_orderHistory['updatedAt'] = df_orderHistory['updatedAt'].astype(str).str[2:19:1]
+
     print(df_orderHistory)
 else:
     print('empty')#;quit()
+
+for i in range(len(df_orderHistory)):
+    symbol    = df_orderHistory.iloc[i]['symbol'].replace('u10', '10')
+    type      = df_orderHistory.iloc[i]['Type']
+    time      = str(df_orderHistory.iloc[i]['Time'])
+    updatedAt = str(df_orderHistory.iloc[i]['updatedAt'])
+    
+    size        = df_orderHistory.iloc[i]['Size']
+    orderPrice  = df_orderHistory.iloc[i]['Order_Price']
+    execPriceRp = df_orderHistory.iloc[i]['execPriceRp']
+    status      = df_orderHistory.iloc[i]['Status']
+
+    side        = df_orderHistory.iloc[i]['side']
+    posSide     = df_orderHistory.iloc[i]['posSide']
+    
+    posSide_blurb = ('Long (merged)'    if posSide == '1' else 
+                     'Short (merged)'   if posSide == '2' else 
+                     'Merged (onewway)' if posSide == '3' else 
+                     'error_posSide')
+    
+    if (type == 'Market' or type == 'Stop') and status == 'Filled':
+        print(
+            f'\n{symbol}\n'
+            f'{     time[0:14:1]} {type} {execPriceRp} [{size}] {side} {posSide_blurb} ({status})'
+        )
+    elif type == 'Limit':
+        print(
+            f'{updatedAt[0:14:1]}  {type} {orderPrice} [{size}] {side} {posSide_blurb} ({status}) '
+        )
+    elif type == 'Stop':
+        print(
+            f'{updatedAt[0:14:1]}  {type} {orderPrice} [{size}] {side} {posSide_blurb} ({status}) '
+        )
+    else:
+        print('error Type trade::', type)
