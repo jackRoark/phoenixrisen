@@ -282,8 +282,7 @@ can't let orders come it when loops are off!
 2024-05-22 16:07:12.194 side::Sell posSide::Long currentSlTp::0.4611**4_delete--too old,!!!MANAUSDT!!! may close with TS_4canc
 2024-05-22 16:07:17.503 sieben AGLDUSDT sl Long entry::1.1478 mark::1.13902909 currentSlTp::1.1324 ageMin_now::6 ageMin_max::11**3 keep waiting if young(ageMin_now<ageMin_max)_allow for pullbacks_3nein
 ###4###long2024-05-22 16:07:21.975 sieben PERPUSDT sl Long entry::1.1163 mark::1.11402558 currentSlTp::1.0956 ageMin_now::24 ageMin_max::11-4l-
-2024-05-22 16:07:24.327 side::Sell posSide::Long currentSlTp::1.0956**4_delete--too old,!!!PERPUSDT!!! may close with TS_4canc
-###4###long2024-05-22 16:07:29.900 sieben QTUMUSDT sl Long entry::3.874 mark::3.85712121 currentSlTp::3.837 ageMin_now::23 ageMin_max::11-4l-
+2024-05-22 16:07:24.327 side::Sell posSide::Long currentSlTp::1.0956**4_delete--too old,!!!PERPUSDT!!! may close with TS_4canc0
 2024-05-22 16:07:32.014 side::Sell posSide::Long currentSlTp::3.837**4_delete--too old,!!!QTUMUSDT!!! may close with TS_4canc
 ###4###long2024-05-22 16:07:38.039 sieben DOGEUSDT sl Long entry::0.170537045 mark::0.16811 currentSlTp::0.16455 ageMin_now::21 ageMin_max::11-4l-
 2024-05-22 16:07:40.403 side::Sell posSide::Long currentSlTp::0.16455**4_delete--too old,!!!DOGEUSDT!!! may close with TS_4canc

@@ -70,7 +70,7 @@ def fn_orderCreate_response(request):
 
         # can't open order without enough funds--------------------------------------------
         if tv_side == 'long' or tv_side == 'short':
-            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.01, thisSubAcct)
+            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, 0.005, thisSubAcct)
             if int_amountContracts <= 0:
                 tv_side = 'amountContracts <= 0'
             messages = (messages + f'int_amountContracts::{int_amountContracts}<BR>\n'

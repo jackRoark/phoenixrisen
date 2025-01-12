@@ -12,12 +12,17 @@ import datetime
 timeStart = datetime.datetime.utcnow()
 print("time_______Start", timeStart)
 
-thisSubAcct = 'sieben' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'sechs' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 # quick entry-------------------------------------------------------------------
-coin = 'bome' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'ada' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
+
+this is opening the position but trailing stop is rejected
+ccxt.base.errors.InvalidOrder: phemex {"code":11046,"msg":"TE_TRIGGER_PRICE_TOO_SMALL","data":null}
+
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 

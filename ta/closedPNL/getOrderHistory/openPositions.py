@@ -1,5 +1,8 @@
-# from getOrderHistoryQ.py
+# fetchPositions ***************************************************************
+#   open or closed
+#   position['contracts'] [!= 0|== 0]:
 
+# from getOrderHistoryQ.py
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
@@ -12,14 +15,15 @@ import pandas as pd
 # thisSymbol = fn_phemexSymbolFromTVsymbol('ftm')                     #|||||   not used here
 # print('thisSymbol:::', thisSymbol)                                         # not used here
 params_fetchedPositions = {'settle': 'USDT'} 
+# params_fetchedPositions = {'settle': 'USDT', 'symbol': 'CRVUSDT'} 
 tuples_tpSlSubaccts =[
-    ('10, 1.5', 'eins' )
+    # ('10, 1.5', 'eins' )
     # ,
     # ('10, 2  ', 'zwei' ),
     # ('10, 3  ', 'drei' ),
     # ('5 , 1.5', 'fier' ),
     # ('5 , 2  ', 'five' ),
-    # ('5 , 3  ', 'sechs')
+    ('5 , 3  ', 'neun')
     ]
 
 list_openPositions = []
@@ -36,25 +40,33 @@ for tup in tuples_tpSlSubaccts:
     pnl_cumSum = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
-        if position['contracts'] != 0: # or position['info'].get('size')
-            symbol              = position['info'].get('symbol')
+        if position['contracts'] != 0: # or position['info'].get('size') #open
+        # if position['contracts'] == 0: # or position['info'].get('size')   #closed
+            symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
             size                = float(position['info'].get('size'))
             side                = position['info'].get('side')
             entry               = float(position['info'].get('avgEntryPrice'))
             mark_stale          = float(position['info'].get('markPriceRp'))
             # get live mark because the one in positions is stale
-            mark_spacetime      = fn_markPrice(symbol)
-            mark_float          = float(mark_spacetime['markPrice'])
+            # mark_spacetime      = fn_markPrice(symbol)
+            mark_spacetime      = 7432.0
+            # mark_float          = float(mark_spacetime['markPrice'])
+            mark_float          = mark_spacetime
             mark_formatted      = f'{mark_float:.4f}'
-            transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
+            # transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
+            # transactTimeNs      = 7432
+            transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
-            unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct
+            unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
+            # unrealizedPNL       = 'none (closed pos)'                                      #closed
             if side == 'Buy':
                 unrealizedPNL_mine = size * (mark_float - entry)
             elif side == 'Sell':
                 unrealizedPNL_mine = size * (entry - mark_float)
             else:
                 side == 'wtf'
+                # actually when it's closed it's None
+                unrealizedPNL_mine = 0
             pnl_lineSum        = unrealizedPNL_mine + realizedPNL
             pnl_cumSum         = pnl_cumSum + pnl_lineSum
 

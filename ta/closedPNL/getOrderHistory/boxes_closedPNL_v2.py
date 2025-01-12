@@ -1,5 +1,13 @@
 # from ta\boxes_closedPNL.py, which was using a pgsql table created with the cvs
-# exported/downloaded from phemex. # here we'll do with a dataframe
+# exported/downloaded from phemex: Contract History> PNL Details > Closed PNL > 
+# Generate Contract Trading Closed PNL Report
+# # here we'll do with a dataframe
+# 1.) update line 19 df_closedPNL = pd.read_csv(...
+# 2.) update line 26 thisCoin = ...
+# run
+# 3.) open existing "box" pine script in tv and turn off
+# 4.) replace that code with this output in /phoenixRisen/ta/boxFiles/
+# 5.) to view, adjust scale manually first, then turn on
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
@@ -8,20 +16,20 @@ sys.path.append(str(Path(__file__).resolve().parents[3] / 'gcf_aroon_v3'))
 from fns_ccxt import *
 import pandas as pd
 
-df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2024-06-27.csv')
+df_closedPNL = pd.read_csv('D:/_/gitRepos/phoenixRisen/ta/closedPNL/getOrderHistory/CONTRACT_PNL_2025-01-07.csv')
 df_closedPNL['Open Time (UTC)' ] = df_closedPNL['Open Time (UTC)' ].apply(fn_epochIso)
 df_closedPNL['Close Time (UTC)'] = df_closedPNL['Close Time (UTC)'].apply(fn_epochIso)
 # print(df_closedPNL);quit()
 
 # filenames and indicator top ==========================================================================================
 # thisCoin                  =  df_trades.iloc[0]['column'].replace('USD', '') see 'coin' below
-thisCoin                  =  'all_240627'
+thisCoin                  =  '250107_164937'
 thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + thisCoin + '_closedPNL.pine'
 thisIndicatorTitle_box_as = "box-cPNL-"   + thisCoin
 
 # create pine file======================================================================================================
 print(    
-    f'//@version=5\n'
+    f'//@version=6\n'
     f'indicator("{thisIndicatorTitle_box_as}", "{thisIndicatorTitle_box_as}", true, max_boxes_count=500)'
     , file=open(thisFileName_box_as, 'w')
 )
@@ -39,7 +47,9 @@ for i in range(0, len(df_closedPNL)):
     coin        = df_closedPNL.iloc[i]['Symbol'].replace('USDT USDT-Margin', '')
     coin        = coin.replace(' ', '_')
     roiP        = df_closedPNL.iloc[i]['ROI']
-    print('coin::', coin, 'outcomeWon::', outcomeWon, 'roi::', df_closedPNL.iloc[i]['ROI'][0])
+    pnl         = df_closedPNL.iloc[i]['Realised PNL']
+    print('coin::', coin, 'outcomeWon::', outcomeWon, 'roi::', df_closedPNL.iloc[i]['ROI'][0],
+          'pnl::', pnl)
 
     bLeft        = dateEntered
     bTop         = priceUpper
@@ -78,7 +88,8 @@ for i in range(0, len(df_closedPNL)):
         f'{bLeft},{bTop},{bRight},{bBottom},'
         f'border_color={bBorderColor},border_width=1,'
         f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),' 
-        f'text="{coin}\\n{roiP}"'
+        f'text_color=color.white,'
+        f'text="{coin}\\n{roiP}\\n{pnl}"'
         f')'
         , 
         file=open(thisFileName_box_as, 'a')

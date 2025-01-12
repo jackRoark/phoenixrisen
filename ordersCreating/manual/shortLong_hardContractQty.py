@@ -1,0 +1,82 @@
+#region: foo
+################################################  
+# enter sub-acct, side, coin, size
+################################################  
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
+from myFunctions import * 
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+#endregion  
+thisSubAcct = 'neun' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+side        = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+coin        = 'one' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+size        = 2000  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig   = 0.03088  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
+exchange       = fn_getExchangeForThisSubAcct(thisSubAcct)
+messages       = 'prefix' 
+symbol_phemex  = fn_phemexSymbolFromTVsymbol(coin)
+
+
+#region: hedge & lev
+# 1.) oneway/hedged-------------------------------------------------------------
+this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+# print(messages)
+
+# 2.) leverage (cross and max leverage)-----------------------------------------
+# params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
+params = {'hedged': True}
+setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+# print(messages)
+#endregion
+#region: foo
+
+if side == 'short':
+    # 4.) the short-----------------------------------------------------------------
+    type   = "Stop"
+    side   =  "Sell"
+    amount = size
+    price  = priceTrig
+    params = {
+        'posSide': 'Short',
+        # 'takeProfit': {'triggerPrice': priceSell_tp},
+        'stopPrice': priceTrig,    
+        # 'stopLoss': {'triggerPrice': priceSell_sl}
+    }
+elif side == 'long':
+    # 3.) the long------------------------------------------------------------------
+    type   = "Stop"
+    side   =  "Buy"
+    amount = size
+    price  = priceTrig
+    params = {
+        'posSide': 'Long',
+        # 'takeProfit': {'triggerPrice': priceBuy_tp},
+        'stopPrice': priceTrig,    
+        # 'stopLoss': {'triggerPrice': priceBuy_sl}
+    }
+else:
+    messages = messages + f'side error::{side}<BR>\n'
+
+thisbuyStopSellStopResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+
+written = fn_jsonResultsToFile('thisbuyStopSellStopResponse', thisbuyStopSellStopResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
+print('success!, ctrl-click: ', written)
+
+print(
+        f"""
+            thisSubAcct {thisSubAcct}
+            side        {side       }
+            coin        {coin       }
+            size        {size       }
+            priceTrig   {priceTrig  }
+        """
+
+)
+      
+#endregion
