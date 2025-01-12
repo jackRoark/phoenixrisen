@@ -15,13 +15,26 @@ def fn_orderCreate_response(request):
     tv_tp           = round(float(jsonFromTV.get("tp")), 6)
     tv_sl           = round(float(jsonFromTV.get("sl")), 6)
 
-    coin = tv_ticker.replace("USDT.P", "").replace("PHEMEX:", "")
-    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+    coin = tv_ticker.replace("USDT.P", "").replace("PHEMEX:", "") #why do you need this if fn_phemexSymbolFromTVsymbol does it
+    # symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) moved into loop
 
     tuples_tpSlSubaccts = [
         # (1  , 1, 'zwei'),
         # (0.8, 1, 'drei'),
-        (7, 7, 'sechs')
+        # ('gift', 'short', 'near'),
+        # ('gift', 'short', 'SUI'),
+('acht', 'short', contract, 'LINKUSDT'),
+('acht', 'short', contract, 'FTMUSDT'),
+('acht', 'short', contract, 'NFPUSDT'),
+('acht', 'short', contract, 'MINAUSDT'),
+('acht', 'short', contract, 'SUSHIUSDT'),
+('acht', 'short', contract, 'GLMUSDT'),
+('acht', 'short', contract, 'ONEUSDT'),
+('acht', 'short', contract, 'TRUUSDT'),
+('acht', 'short', contract, 'ORBSUSDT'),
+('neun', 'short', contract, 'hippo'),
+('neun', 'short', contract, 'act'),
+('neun', 'short', contract, 'swell')
         ]
     
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -30,7 +43,12 @@ def fn_orderCreate_response(request):
         # print(f'tp::{tup[0]} sl::{tup[1]} sub-acct::{tup[2]}')
         thisTP      = tup[0] # used only for signalID now
         thisSL      = tup[1] # used only for signalID now
-        thisSubAcct = tup[2]
+        # thisSubAcct = tup[2]
+        thisSubAcct = tup[0] 
+        tv_side     = tup[1] 
+        coin        = tup[2]
+        symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
+        tv_close      = fn_markPrice(symbol_phemex)['markPrice']
 
         # bandUpper = fn_bandUpperLower('upper', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
         # bandLower = fn_bandUpperLower('lower', tv_side, tv_close, tv_high, tv_low, tv_atr3, thisTP, thisSL)
@@ -40,7 +58,7 @@ def fn_orderCreate_response(request):
                     thisSubAcct + "_" + tv_strat + "_" + str(thisTP) + "_" + str(thisSL).replace(".", "") + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
-                                f'tv_side::::{tv_side}<BR>\n'
+                                f'tv_side::::{tv_side }<BR>\n'
                                 f'tv_close:::{tv_close}<BR>\n'
                                 f'tv_exit::::{tv_exit }<BR>\n'
                                 f'tv_tp  ::::{tv_tp   }<BR>\n'
@@ -60,13 +78,13 @@ def fn_orderCreate_response(request):
                                 f'accepting_shorts:::::{accepting_shorts}<BR>\n'
                                 f'tv_side::::{tv_side}<BR>\n')
 
-        # don't open addition position if one already exists-------------------------------
-        if tv_side == 'long' or tv_side == 'short':
-            b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
-            if b_positionAlreadyOpen: 
-                tv_side = 'positionAlreadyOpen'
-            messages = (messages + f'b_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
-                                   f'tv_side:::::::::::::::::{tv_side}<BR>\n')
+        # don't open additional position if one already exists-------------------------------
+        ### if tv_side == 'long' or tv_side == 'short':
+        ###     b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
+        ###     if b_positionAlreadyOpen: 
+        ###         tv_side = 'positionAlreadyOpen'
+        ###     messages = (messages + f'b_positionAlreadyOpen:::{b_positionAlreadyOpen}<BR>\n'
+        ###                            f'tv_side:::::::::::::::::{tv_side}<BR>\n')
 
         # can't open order without enough funds--------------------------------------------
         if tv_side == 'long' or tv_side == 'short':
@@ -81,11 +99,13 @@ def fn_orderCreate_response(request):
             #region: tp,sl
             # remember that the tp/sl are reversded because of how highest v1 was set up
             # priceSell_tp = tv_close - (tv_exit - tv_sl)
-            priceSell_tp = tv_close * 0.9874 
-            priceSell_sl = tv_exit
+            priceSell_tp = tv_close * 0.9500 
+            # priceSell_sl = tv_exit
+            priceSell_sl = tv_close * 1.0126
             # priceBuy_tp  = tv_close + tv_sl - tv_exit
-            priceBuy_tp  = tv_close * 1.0126
-            priceBuy_sl  = tv_exit
+            priceBuy_tp  = tv_close * 1.0500
+            # priceBuy_sl  = tv_exit
+            priceBuy_sl  = tv_close * 0.9874 
             messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
                                 f' priceSell_sl::{priceSell_sl}<BR>\n'
                                 f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
@@ -118,7 +138,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                'stopLoss': {'triggerPrice': priceBuy_sl},
+                # 'stopLoss': {'triggerPrice': priceBuy_sl},
                 'clOrdID': 'Le ' + signalID # long entry
             }
             b_entrySuccessful = False
@@ -160,7 +180,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                'stopLoss': {'triggerPrice': priceSell_sl},
+                # 'stopLoss': {'triggerPrice': priceSell_sl},
                 'clOrdID': 'Se ' + signalID # short entry
             }
             b_entrySuccessful = False
