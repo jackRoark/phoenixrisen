@@ -1,8 +1,7 @@
 #region
 # from ordersCreating\aroonV3_followUp\scratch_editOrder.py, version:
 # 3435f358032cbef0978ed009c7af1eb079a459f7
-#$ git cat-file -p 3435f358032cbef0978ed009c7af1eb079a459f7:ordersCreating/aroonV3_followUp/scratch_editOrder.py 
-# > ordersCreating/aroonV3_followUp/scratch_fn_updateSL.py
+#$ git cat-file -p 3435f358032cbef0978ed009c7af1eb079a459f7:ordersCreating/aroonV3_followUp/scratch_editOrder.py > ordersCreating/aroonV3_followUp/scratch_fn_updateSL.py
 # and \ordersCreating\queriesOrdersPhemex\closedOrders.py
 # logic: ordersCreating\aroonV3_followUp\notes_finalize3strats.py
 
@@ -72,8 +71,8 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
             if (mark > entry 
                 and 
                 currentSlTp < entry
-                and 
-                ageMin_now > 11 # *well, we're waiting for the bar to close, allowing for pullbacks
+                # and 
+                # ageMin_now > 11 # *well, we're waiting for the bar to close, allowing for pullbacks
                 ):
 
                 id	   = ID
@@ -179,6 +178,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
 # print(fn_upsertTS('sieben', 'OCEANUSDT', 2))
 # print(fn_upsertTS('sieben', 'PIXELUSDT', 0.25))
 # print(fn_upsertTS('sieben', 'TRXUSDT', 0.25))
+print(fn_updateSlTp('sechs', 'QTUMUSDT', 'sl', 2.341, 2.367))
 
 
 

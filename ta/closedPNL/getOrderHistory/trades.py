@@ -16,17 +16,21 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'fier' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'neun' #|||||||||||||||||||||||||||||||| 
+#region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-coin          = 'prom' #||||||||||||||||||||||||||||||||
+#endregion
+coin          = 'ondo' #||||||||||||||||||||||||||||||||
+#region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
+#endregion
 params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-06-22 12:50:00'), 
+                              'start': fn_epochIso('2024-11-20 09:00:00'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
@@ -34,6 +38,7 @@ params_fetchMyTrades = {
 list_fetchMyTrades = exchange.fetchMyTrades(
                                                 symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
                                                 params=params_fetchMyTrades)
+#region: foo
 if len(list_fetchMyTrades) == 0:print('empty');quit()
 
 list_justInfo = []
@@ -51,18 +56,19 @@ df_trades = pd.DataFrame(list_justInfo)
 # print(df_fixed.createdAt)
 # df_fixed.to_csv('data.txt')
 
+#endregion
 df_trades['createdAt'] = df_trades['createdAt'].apply(fn_epochIso)
 
 # side = ('Buy the'  if side == '1' else 
 #         'Sell the' if side == '2' else 
 #         'error_side')    
-
 df_trades['side'] = df_trades['side'].apply(lambda x: 'Buy the'  if x == '1' else
                                                       'Sell the' if x == '2' else 'error_side')
 df_trades['posSide'] = df_trades['posSide'].apply(lambda posSide: 'Long (merged)'    if posSide == '1' else 
-                                                            'Short (merged)'   if posSide == '2' else 
-                                                            'Merged (onewway)' if posSide == '3' else 'error_posSide')
+                                                                  'Short (merged)'   if posSide == '2' else 
+                                                                  'Merged (onewway)' if posSide == '3' else 'error_posSide')
 
-df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
-# df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp']]
+# df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
+df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp', 'execFeeRv', 'feeRateRr']]
 print(df_trades)
+# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_241123_141238.txt.csv')
