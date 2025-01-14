@@ -20,6 +20,8 @@ def fn_orderCreate_response(request):
     timeName        = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
     bucketName      = 'bn-counter-txt-files'
     fileNameCoins   = 'coins_' + timeName + '.txt'
+    import time
+    time.sleep(2)
     storageClient   = storage.Client()
     bucketObj       = storageClient.bucket(bucketName)
     blobObj_coins   = bucketObj.blob(fileNameCoins)
@@ -73,7 +75,7 @@ def fn_orderCreate_response(request):
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for coinSide in list_orders:
         tv_side, coin = coinSide
-        thisSubAcct      = 'gift'
+        thisSubAcct      = 'vier'
         percentOfAccount = 0.03
 
         coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
@@ -107,7 +109,7 @@ def fn_orderCreate_response(request):
         #endregion
 
         #region: don't open additional position if one already exists-------------------------------
-        # (moot with counterTxt)
+        # (moot with counterTxt--not if it's not closed by next immediate timeframe)
         ##if tv_side == 'long' or tv_side == 'short':
         ##    b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
         ##    if b_positionAlreadyOpen: 
