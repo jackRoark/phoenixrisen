@@ -12,7 +12,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
         'apiKey_eins'   : '6ffb8dea-4c57-43f4-9f62-e22279f0c465',
         'apiKey_zwei'   : 'e1dad321-e8c5-4acd-8d55-dce40bf789d5',
         'apiKey_drei'   : 'e3a3503c-84dd-4956-83cc-f255fdb52e4e',
-        'apiKey_fier'   : '4dbba846-3662-471e-b6ec-ecf485bb4d91',
+        'apiKey_vier'   : '4dbba846-3662-471e-b6ec-ecf485bb4d91',
         'apiKey_five'   : '1ded46c6-9f0e-4397-b3f8-458f60bfc789',
         'apiKey_sechs'  : '9d53b40f-ed02-4b22-836b-caaa73799a35',
         'apiKey_sieben' : 'a3bf3270-3987-4c1f-8f2b-14d9d8fab1d0',
@@ -22,7 +22,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
         'secret_eins'   : 'EcSG4rQzYqMEipxBggRxoZMlLmFglWS_0SZUxGszv6RjYzk4ZTFjNS0wZjc0LTRlMWUtOGEyZS1jOGI5ZjIyYTc4YWE',
         'secret_zwei'   : 'iNYTkYGUn-h9h-SXpPdudZZKt6Xw8EO7TomK5GXI-mI2ODYyNDZjMC1hYmIxLTRlYTItYmFmMS00NThhNGFmYzE2ZGY',
         'secret_drei'   : '4mgwiMQjjRsR0qOYge-XtD4CdjZsIfIy5rYfqfOtWYQyMDdjMGU5MS1kYWVhLTQ2NDEtOGEyYS0zZmYwYjdmYmVlMTY',
-        'secret_fier'   : 'VFaB-ro8wAt5Z-1vEbgYmBaRuysrk9bzkAqCISpjAHJiNGE3ZWQ5OC1iMTI1LTQ4NGItOGNkYi05OWM0M2RiZmViMWE',
+        'secret_vier'   : 'VFaB-ro8wAt5Z-1vEbgYmBaRuysrk9bzkAqCISpjAHJiNGE3ZWQ5OC1iMTI1LTQ4NGItOGNkYi05OWM0M2RiZmViMWE',
         'secret_five'   : 'U0x4UUILUIApyISw4n-PTOrH0_JJcQRnz03OQ_Sacwk2YjVkNzU0OS1jODkzLTQxMTMtODBjYy0yNDBkZTI1ZWQ5ZDQ',
         'secret_sechs'  : 'yGsymfbuLDgupuR7hNJ6saM483Gx10RrJU_CD8Svd0RkZTY5N2NmNC1iZjdiLTQ0ZjUtYmQxNi05NmViZWRhMWIyODQ',
         'secret_sieben' : 'KW5U2vllkNg3vVRlg9vHC0jZKkjPD5UGZPqu_iZyqMc1NmVlY2I5My0wNmJlLTQ1YjUtOWFhMi01NGUxZTRhNGIwMTM',
@@ -45,6 +45,8 @@ def fn_getExchangeForThisSubAcct(subAcct):
     })
     markets = exchange.load_markets()
     return exchange
+# test = fn_getExchangeForThisSubAcct('vier')
+# print(test)
 
 # apparently phemex doesn't have accountPosition (no 's') for ccxt to make a
 # fetch_position with, so do list way
