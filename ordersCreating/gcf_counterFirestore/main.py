@@ -1,56 +1,35 @@
 from google.cloud import firestore
 db = firestore.Client()
 
-def save_hourly_data(request):
-    # Parse the request to get name-value pair and timestamp
-    request_json = request.get_json()
-    if not request_json or 'name' not in request_json or 'value' not in request_json or 'timestamp' not in request_json:
-        return "Invalid input. Provide 'name', 'value', and 'timestamp' in the request body.", 400
+def fn_counterFirestore(request):
+    jsonFromTV = request.get_json()
 
-    name = request_json['name']
-    value = request_json['value']
-    timestamp = request_json['timestamp']  # Format: "YYYY-MM-DD HH"
+    tv_timeBarClose = jsonFromTV.get("thisTimeBarClose")  
+    timeName        = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
+    tv_side         = jsonFromTV.get("side")  
+    tv_ticker       = jsonFromTV.get("ticker")
 
-    # Extract the hour key from the timestamp
-    hour_key = timestamp.replace(" ", "-")  # Example: "2023-01-01-01"
+    # bucketName      = 'bn-counter-txt-files'
+    # fileNameCoins   = 'coins_' + timeName + '.txt'
 
-    # Reference to the Firestore document
-    doc_ref = db.collection('hourly_data').document(hour_key)
+    # storageClient   = storage.Client()
+    # bucketObj       = storageClient.bucket(bucketName)
+    # blobObj_coins   = bucketObj.blob(fileNameCoins)
 
-    # Use Firestore's array_union to append the new name-value pair
-    doc_ref.set({'data': firestore.ArrayUnion([{'name': name, 'value': value}])}, merge=True)
+    list_new = [tv_side, tv_ticker]
+    list_orders = []
+    preLen = 0
 
-    return f"Data for {name}:{value} added to hour {hour_key}.", 200
+    # counter + 1
+    counter_ref = db.collection('counters').document(timeName)
+    counter_ref.set({'count': firestore.Increment(1)}, merge=True)
+    # counter how many
+    doc = counter_ref.get()
+    count = doc.to_dict()['count']
 
-
-def get_hourly_data(request):
-    # Parse the request to get the hour for retrieval
-    request_json = request.get_json()
-    if not request_json or 'timestamp' not in request_json:
-        return "Invalid input. Provide 'timestamp' in the request body.", 400
-
-    timestamp = request_json['timestamp']  # Format: "YYYY-MM-DD HH"
-    hour_key = timestamp.replace(" ", "-")  # Example: "2023-01-01-01"
-
-    # Reference to the Firestore document
-    doc_ref = db.collection('hourly_data').document(hour_key)
-    doc = doc_ref.get()
-
-    if not doc.exists:
-        return f"No data found for hour {hour_key}.", 404
-
-    # Retrieve and return the data array
-    data = doc.to_dict().get('data', [])
-    return {"hour": hour_key, "data": data}, 200
+    # insert list_new
 
 
 
 
-
-
-
-
-
-
-# doc_ref = db.collection('hourly_data').document(hour_key)
-# doc_ref.set({'data': firestore.ArrayUnion([{'name': name, 'value': value}])}, merge=True)
+    return str(count)
