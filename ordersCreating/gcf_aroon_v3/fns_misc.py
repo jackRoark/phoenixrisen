@@ -55,7 +55,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 # print('dusk'  , fn_phemexSymbolFromTVsymbol('dUsk'))
 # print('PYTHUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT.P'))
-print('1000FLOKIUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
+# print('1000FLOKIUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
 
 
 #endregion
