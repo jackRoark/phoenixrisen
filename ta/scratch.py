@@ -1,4 +1,6 @@
-tvSymbol = "PHEMEX:ARBUSDT.P"
-print(tvSymbol)
-coin = tvSymbol.replace("USDT.P", "").replace("PHEMEX:", "")
-print(coin)
+
+import time
+time.sleep(1)
+print('waited1')
+time.sleep(2)
+print('waited2')
