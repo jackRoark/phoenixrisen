@@ -9,27 +9,18 @@ def fn_counterFirestore(request):
     tv_side         = jsonFromTV.get("side")  
     tv_ticker       = jsonFromTV.get("ticker")
 
-    # bucketName      = 'bn-counter-txt-files'
-    # fileNameCoins   = 'coins_' + timeName + '.txt'
-
-    # storageClient   = storage.Client()
-    # bucketObj       = storageClient.bucket(bucketName)
-    # blobObj_coins   = bucketObj.blob(fileNameCoins)
-
     list_new = [tv_side, tv_ticker]
-    list_orders = []
-    preLen = 0
 
-    # counter + 1
+    # counter increment for this list
     counter_ref = db.collection('counters').document(timeName)
     counter_ref.set({'count': firestore.Increment(1)}, merge=True)
-    # counter how many
+    # counter how many in this list
     doc = counter_ref.get()
     count = doc.to_dict()['count']
 
-    # insert list_new
+    # insert list_new (create if no exist, add either way, ignore if already there)
+    doc_ref = db.collection('orderDicts').document(timeName)
+    doc_ref.set({'data': firestore.ArrayUnion([{'side': tv_side, 'coin': tv_ticker}])}, merge=True)
 
 
-
-
-    return str(count)
+    return f'{str(count)} {tv_side} {tv_ticker}'
