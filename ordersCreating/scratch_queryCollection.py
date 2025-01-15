@@ -2,8 +2,13 @@ from google.cloud import firestore
 
 db = firestore.Client()
 
-orderDocuments = db.collection('hourly_data').list_documents()
+orderDocuments = db.collection('orderDicts').list_documents()
 print(orderDocuments)
 
 for orderDocument in orderDocuments:
     print(orderDocument.id)
+
+doc_ref = db.collection('orderDicts').document('250112_1100')
+this_ordersDict = doc_ref.get().to_dict()
+list_ordersDict = this_ordersDict['data']
+print(list_ordersDict)

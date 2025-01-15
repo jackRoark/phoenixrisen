@@ -20,8 +20,6 @@ def fn_orderCreate_response(request):
     timeName        = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
     bucketName      = 'bn-counter-txt-files'
     fileNameCoins   = 'coins_' + timeName + '.txt'
-    import time
-    time.sleep(2)
     storageClient   = storage.Client()
     bucketObj       = storageClient.bucket(bucketName)
     blobObj_coins   = bucketObj.blob(fileNameCoins)
@@ -76,7 +74,7 @@ def fn_orderCreate_response(request):
     for coinSide in list_orders:
         tv_side, coin = coinSide
         thisSubAcct      = 'vier'
-        percentOfAccount = 0.03
+        percentOfAccount = 0.02
 
         coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
         symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
