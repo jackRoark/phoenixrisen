@@ -1,32 +1,45 @@
 import random
 
-# Example dictionaries
-dict_prefered = {"apple": 5, "banana": 3}  # length is 2
-dict_15 = {"apple": 99, "orange": 2, "grape": 7, "mango": 4, "kiwi": 6, "pear": 1,
-          "peach": 3, "plum": 8, "cherry": 9, "lemon": 10, "lime": 11,
-          "papaya": 12, "melon": 13, "berry": 14, "apricot": 15, "fig": 16}
+# Your dictionaries (replace these with your actual ones)
+dict_prefered = {"apple": 5, "orange": 1, "banana": 2}
+dict_15 = {"apple": 5, "orange": 1, "peach": 8}
+dict_avoid = {"peach": 1, "kiwi": 2}
 
-# Ensure dict_prefered has length <= 4
-if len(dict_prefered) > 4:
-    raise ValueError("dict_prefered must have 4 or fewer key-value pairs")
+print("dict_prefered:", dict_prefered)
+print("dict_15:", dict_15)
+print("dict_avoid:", dict_avoid)
 
-# Calculate how many random pairs we need from dict_15
-n = 4 - len(dict_prefered)
+# Step 1: Filter dict_prefered to include only keys in dict_15 and not in dict_avoid
+filtered_dict_prefered = {k: v for k, v in dict_prefered.items() 
+                         if k in dict_15 and k not in dict_avoid}
+print("filtered_dict_prefered:", filtered_dict_prefered)
 
-# Create dict_orders with all pairs from dict_prefered
-dict_orders = dict_prefered.copy()
+# Step 2: Initialize dict_orders with filtered_dict_prefered
+dict_orders = filtered_dict_prefered.copy()
+print("initial dict_orders:", dict_orders)
 
-# Filter out keys from dict_15 that are already in dict_prefered
-available_pairs = [(k, v) for k, v in dict_15.items() if k not in dict_prefered]
+# Step 3: Calculate how many more pairs are needed
+current_len = len(dict_orders)
+n = 4 - current_len if current_len < 4 else 0
+print(f"Need {n} more pairs")
 
-# Check if we have enough unique pairs in dict_15
-if len(available_pairs) < n:
-    raise ValueError(f"dict_15 does not have enough unique keys. Need {n}, but only {len(available_pairs)} available.")
-
-# Add n random pairs from the filtered dict_15
+# Step 4: If n > 0, add n random pairs from dict_15
 if n > 0:
-    random_pairs = random.sample(available_pairs, n)
-    dict_orders.update(random_pairs)
+    # Filter dict_15 to exclude keys in dict_avoid and in dict_orders
+    available_pairs = [(k, v) for k, v in dict_15.items() 
+                      if k not in dict_avoid and k not in dict_orders]
+    print("available_pairs from dict_15:", available_pairs)
+    
+    # Check if there are enough available pairs
+    if len(available_pairs) < n:
+        print(f"Warning: Not enough unique keys in dict_15. Need {n}, but only {len(available_pairs)} available.")
+        # Take all available pairs instead of raising an error
+        dict_orders.update(available_pairs)
+    else:
+        # Select n random pairs
+        random_pairs = random.sample(available_pairs, n)
+        dict_orders.update(random_pairs)
 
-# Print the result
-print("dict_orders:", dict_orders)
+# Output the result
+print("final dict_orders:", dict_orders)
+print("length of dict_orders:", len(dict_orders))
