@@ -2,8 +2,9 @@
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import datetime
 from datetime import timezone
-from google.cloud import storage
-import json
+# from google.cloud import storage
+# import json
+from google.cloud import firestore
 
 def fn_orderCreate_response(request):
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
@@ -16,65 +17,56 @@ def fn_orderCreate_response(request):
     tv_exit         = round(float(jsonFromTV.get("exit")), 6)
     tv_tp           = round(float(jsonFromTV.get("tp")), 6)
     tv_sl           = round(float(jsonFromTV.get("sl")), 6)
-    # counterTxt (ordersCreating\gcf_counterTxtFile\main.py)
+    # counterFirestore (ordersCreating\gcf_counterFirestore\main.py)
     timeName        = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
-    bucketName      = 'bn-counter-txt-files'
-    fileNameCoins   = 'coins_' + timeName + '.txt'
-    storageClient   = storage.Client()
-    bucketObj       = storageClient.bucket(bucketName)
-    blobObj_coins   = bucketObj.blob(fileNameCoins)
-    list_new        = [tv_side, tv_ticker]
-    list_orders     = []
-    preLen = 0
-    if not blobObj_coins.exists():
-        list_of_lists = []
-        # add the new; convert to str; upload
-        list_of_lists.append(list_new)
-        jsonStr__list_of_lists = json.dumps(list_of_lists)
-        blobObj_coins.upload_from_string(jsonStr__list_of_lists)
-    else:
-        jsonStr__list_of_lists = blobObj_coins.download_as_text()
-        # string to list
-        list_of_lists = json.loads(jsonStr__list_of_lists) 
-        # check len of list_of_lists (before ammending)
-        preLen = len(list_of_lists)
-        if preLen < 6:
-            # add the new; convert to str; upload
-            list_of_lists.append(list_new)
-            jsonStr__list_of_lists = json.dumps(list_of_lists)
-            blobObj_coins.upload_from_string(jsonStr__list_of_lists)
-        elif preLen == 6:
-            # add the new; convert to str; upload
-            list_of_lists.append(list_new)
-            jsonStr__list_of_lists = json.dumps(list_of_lists)
-            blobObj_coins.upload_from_string(jsonStr__list_of_lists)
-            list_orders = list_of_lists
-        elif preLen > 6:
-            # it's just the new for ordering
-            list_of_one = []
-            list_of_one.append(list_new)
-            list_orders = list_of_one 
-            # add the new; convert to str; upload
-            # no need to keep adding now but gonna keep record for now
-            list_of_lists.append(list_new)
-            jsonStr__list_of_lists = json.dumps(list_of_lists)
-            blobObj_coins.upload_from_string(jsonStr__list_of_lists)
-    
-    messages = (messages + f'preLen::::::::::::{preLen}<BR>\n'
-                            f'list_of_lists::::{list_of_lists }<BR>\n'
-                            f'postLen::::::::::{len(list_of_lists)}<BR>\n'
-                            f'list_orders::::::{list_orders }<BR>\n'
-                            f'len(list_orders):{len(list_orders)}<BR>\n'
-                            f'timeName:::::::::{timeName}<BR>\n'
-    )
+    db = firestore.Client()
+    dict_new    = {'side': tv_side, 'coin': tv_ticker}
+    list_toSend = []
 
+    # counter increment for this list
+    counter_ref = db.collection('counters').document(timeName)
+    counter_ref.set({'count': firestore.Increment(1)}, merge=True)
+
+    # insert list_new (create if no exist, add either way, ignore if already there)
+    doc_ref = db.collection('orderDicts').document(timeName)
+    doc_ref.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
+
+    # counter how many in this list now
+    doc = counter_ref.get()
+    count = doc.to_dict()['count']
+
+    # only need to get() dict of orders if exactly 7----------------------------
+    if count < 7:
+        # send nothing, wait
+        pass
+    elif count == 7:
+        # send 7-order dict
+        dict_orders = doc_ref.get().to_dict()
+        list_toSend = dict_orders['data']
+    elif count > 7 and count <= 50:
+        # send additional single-order dict 
+        list_toSend = [dict_new]
+    else:
+        list_toSend = []
+        messages = (messages + f'over 50::{list_toSend}<BR>\n')
+    
+    messages = (messages + f'list_toSend::{list_toSend}<BR>\n')
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-    for coinSide in list_orders:
-        tv_side, coin = coinSide
+    for orderDict in list_toSend:
+        tv_side = orderDict["side"]
+        coin    = orderDict["coin"]        
         thisSubAcct      = 'vier'
         percentOfAccount = 0.02
+        # do opposite?
+        doOpposite = False
+        if doOpposite:
+            if tv_side == 'long':
+                tv_side = 'short'
+            else:
+                tv_side = 'long'
+
 
         coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
         symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
@@ -127,10 +119,10 @@ def fn_orderCreate_response(request):
         # only if we're going through with the order do we you get/set the following--------
         if tv_side == 'long' or tv_side == 'short':
             # remember that the tp/sl are reversded because of how highest v1 was set up
-            priceSell_tp = tv_close * 0.9500 
-            priceSell_sl = tv_close * 1.0126
-            priceBuy_tp  = tv_close * 1.0500
-            priceBuy_sl  = tv_close * 0.9874 
+            priceSell_tp = tv_close * 0.9915 
+            priceSell_sl = tv_close * 1.0085
+            priceBuy_tp  = tv_close * 1.0085
+            priceBuy_sl  = tv_close * 0.9915 
             messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
                                    f' priceSell_sl::{priceSell_sl}<BR>\n'
                                    f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
@@ -162,7 +154,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                'stopLoss': {'triggerPrice': priceBuy_sl},
+                # 'stopLoss': {'triggerPrice': priceBuy_sl},
                 'clOrdID': 'Le ' + signalID # long entry
             }
             b_entrySuccessful = False
@@ -204,7 +196,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                'stopLoss': {'triggerPrice': priceSell_sl},
+                # 'stopLoss': {'triggerPrice': priceSell_sl},
                 'clOrdID': 'Se ' + signalID # short entry
             }
             b_entrySuccessful = False
