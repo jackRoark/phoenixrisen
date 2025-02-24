@@ -17,8 +17,9 @@ def fn_orderCreate_response(request):
     tv_exit         = round(float(jsonFromTV.get("exit")), 6)
     tv_tp           = round(float(jsonFromTV.get("tp")), 6)
     tv_sl           = round(float(jsonFromTV.get("sl")), 6)
-    # counterFirestore (ordersCreating\gcf_counterFirestore\main.py)
-    timeName        = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
+
+    # counterFirestore (ordersCreating\gcf_counterFirestore\main.py)````````````````````````````````````````````````````
+    timeName = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
     db = firestore.Client()
     dict_new    = {'side': tv_side, 'coin': tv_ticker}
     list_toSend = []
@@ -35,7 +36,7 @@ def fn_orderCreate_response(request):
     doc = counter_ref.get()
     count = doc.to_dict()['count']
 
-    # only need to get() dict of orders if exactly 7----------------------------
+    # only need to get() dict of orders if exactly 7
     if count < 7:
         # send nothing, wait
         pass
