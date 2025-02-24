@@ -1,21 +1,21 @@
-list_of_lists = []
-new_list  = ["short", "btcUSDT.P"]
-new_list2 = ["long", "dotUSDT.P"]
-new_list2 = []
-list_of_lists.append(new_list)
-list_of_lists.append(new_list2)
-# list_of_lists = []
-print('list_of_lists::',list_of_lists)
+PHEMEX:u1000XECUSDT.P,PHEMEX:C98USDT.P,PHEMEX:HIPPOUSDT.P,PHEMEX:MKRUSDT.P,PHEMEX:NEARUSDT.P,PHEMEX:ONEUSDT.P,PHEMEX:ONGUSDT.P,PHEMEX:ONTUSDT.P,
+###WINNERS (AND 1 LOSER),
+PHEMEX:1000XUSDT.P,PHEMEX:AKTUSDT.P,PHEMEX:CETUSUSDT.P,PHEMEX:COWUSDT.P,PHEMEX:EIGENUSDT.P,PHEMEX:TROYUSDT.P,PHEMEX:MINAUSDT.P,PHEMEX:1000FLOKIUSDT.P,PHEMEX:AVAXUSDT.P,PHEMEX:LTCUSDT.P,PHEMEX:INJUSDT.P,PHEMEX:VETUSDT.P,PHEMEX:DOGEUSDT.P,PHEMEX:JOEUSDT.P,PHEMEX:THETAUSDT.P,PHEMEX:FLMUSDT.P,PHEMEX:TRXUSDT.P,PHEMEX:ROSEUSDT.P,PHEMEX:ACTUSDT.P,PHEMEX:MTLUSDT.P,PHEMEX:QNTUSDT.P,PHEMEX:ONDOUSDT.P,PHEMEX:NEOUSDT.P,
 
-for list_order in list_of_lists:
-    # if not list_order: # leverage Python's truthy/falsy evaluation
-    #     break
-    side, coin = list_order
-    print(side, coin)
+PHEMEX:GRTUSDT.P,
+PHEMEX:BNBUSDT.P,
+PHEMEX:JTOUSDT.P,
+PHEMEX:BELUSDT.P,
+PHEMEX:SWELLUSDT.P,
+PHEMEX:LSKUSDT.P,
 
-for list_order in list_of_lists:
-    print("what just happened")
-    side = list_order[0]
-    coin = list_order[1]
-    print(side, coin)
-    print("what just happened")
+PHEMEX:ARBUSDT.P,
+
+PHEMEX:ETHFIUSDT.P
+PHEMEX:TRXUSDT.P,
+PHEMEX:ROSEUSDT.P,
+PHEMEX:ACTUSDT.P,
+PHEMEX:MTLUSDT.P,
+PHEMEX:QNTUSDT.P,
+PHEMEX:ONDOUSDT.P,
+PHEMEX:NEOUSDT.P,
