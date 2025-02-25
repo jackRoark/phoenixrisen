@@ -6,35 +6,65 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_ar
 from fns_misc import fn_phemexSymbolFromTVsymbol
 
 prefered_ref = db.collection('preferedAvoid').document('prefered')
-avoid_ref    = db.collection('preferedAvoid').document('avoid')
+avoid_ref = db.collection('preferedAvoid').document('avoid')
 
-coin_prefered       = 'beam'   #||||||||||||||||||||||||||
-coin_avoid          = 'band'   #||||||||||||||||||||||||||
-coinRemove_prefered = 'beam'   #||||||||||||||||||||||||||
-coinRemove_avoid    = 'band'   #||||||||||||||||||||||||||
+# Define coins and their intended actions
+actions = {
+    'add_prefered': ['sol'],
+    'add_avoid': ['eth', 'btc', 'alice'],
+    'remove_prefered': ['beam'],
+    'remove_avoid': ['']       
+}
 
-if coin_prefered != '':
-    phemexPrefered = fn_phemexSymbolFromTVsymbol(coin_prefered)
-    if phemexPrefered[-4:] != 'USDT':
-        error message and quit here
-    else: 
-        prefered_ref.set({'coins_prefered': firestore.ArrayUnion([phemexPrefered])}, merge=True)
+# Process and validate coins
+def process_coin(coin):
+    if not coin:
+        return None
+    phemex_symbol = fn_phemexSymbolFromTVsymbol(coin)
+    if phemex_symbol and phemex_symbol[-4:] == 'USDT':
+        return phemex_symbol
+    print(f"Error: '{coin}' processed to '{phemex_symbol}' which isn't USDT-based. Skipping.")
+    return None
 
+# Reset flags
+reset_prefered = False  #|||||||||||||||||||||||||||||||||
+reset_avoid    = False  #|||||||||||||||||||||||||||||||||
 
+# Handle resets and filter actions
+if reset_prefered:
+    prefered_ref.set({'coins_prefered': []}, merge=False)
+if reset_avoid:
+    avoid_ref.set({'coins_avoid': []}, merge=False)
 
-phemexAvoid           = fn_phemexSymbolFromTVsymbol(coin_avoid)
-phemexRemove_Prefered = fn_phemexSymbolFromTVsymbol(coin_prefered)
-phemexRemove_Avoid    = fn_phemexSymbolFromTVsymbol(coin_avoid)
+# Only process if at least one category isn't reset
+if not (reset_prefered and reset_avoid):
+    actions_to_process = actions.copy()
+    if reset_prefered:
+        actions_to_process = {k: v for k, v in actions_to_process.items() if not k.startswith('prefered')}
+    if reset_avoid:
+        actions_to_process = {k: v for k, v in actions_to_process.items() if not k.endswith('avoid')}
 
-avoid_ref.set(      {'coins_avoid'   : firestore.ArrayUnion([phemexAvoid]   )}, merge=True)
-prefered_ref.update({'coins_prefered': firestore.ArrayRemove([phemexPrefered])}, merge=True)
-avoid_ref.update(   {'coins_avoid'   : firestore.ArrayRemove([phemexAvoid]   )}, merge=True)
+    # Process only relevant actions
+    processed = {
+        key: [symbol for symbol in map(process_coin, coins) if symbol]
+        for key, coins in actions_to_process.items()
+    }
 
-
-
-
-# Retrieve and print the 'prefered' list
-dict_prefered = prefered_ref.get().to_dict()
-dict_avoid    = avoid_ref.get().to_dict()
+    # Apply Firestore updates only for non-reset categories
+    if processed.get('add_prefered'):
+        prefered_ref.set({'coins_prefered': firestore.ArrayUnion(processed['add_prefered'])}, merge=True)
+    if processed.get('add_avoid'):
+        avoid_ref.set({'coins_avoid': firestore.ArrayUnion(processed['add_avoid'])}, merge=True)
+    # Split the condition for clarity
+    remove_prefered = processed.get('remove_prefered')
+    if remove_prefered and prefered_ref.get().exists:
+        prefered_ref.update({'coins_prefered': firestore.ArrayRemove(remove_prefered)})
+    remove_avoid = processed.get('remove_avoid')
+    if remove_avoid and avoid_ref.get().exists:
+        avoid_ref.update({'coins_avoid': firestore.ArrayRemove(remove_avoid)})
+        
+# Retrieve and print results
+dict_prefered = prefered_ref.get().to_dict() or {}
+dict_avoid = avoid_ref.get().to_dict() or {}
 print("Preferred coins:", dict_prefered.get('coins_prefered', []))
-print("Avoided coins:"  , dict_avoid.get('coins_avoid', []))
+print("Avoided coins:", dict_avoid.get('coins_avoid', []))
