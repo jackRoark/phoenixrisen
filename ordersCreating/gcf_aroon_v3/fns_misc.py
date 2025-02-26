@@ -9,7 +9,7 @@ phemexEndpointNewer     = "https://api.phemex.com/public/products"
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
     json_phemex = requests.get(phemexEndpoint).json()
     # capitalize "u" to keep it in name
-    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '')
+    symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '').replace("PHEMEX:", "")
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -49,13 +49,14 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print('omUSDT'  , fn_phemexSymbolFromTVsymbol('omUSDT'))
 # print('omU'     , fn_phemexSymbolFromTVsymbol('omU'))
 # print('omu'     , fn_phemexSymbolFromTVsymbol('omu'))
-# print('omg'     , fn_phemexSymbolFromTVsymbol('omg'))
+# print('GRTUSDT'     , fn_phemexSymbolFromTVsymbol('GRTUSDT'))
 # print('om'     , fn_phemexSymbolFromTVsymbol('om'))
 # print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
 # print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 # print('dusk'  , fn_phemexSymbolFromTVsymbol('dUsk'))
 # print('PYTHUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT.P'))
-# print('1000FLOKIUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
+# print('1000FLOKIUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
+# print('PHEMEX:GRTUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PHEMEX:GRTUSDT.P'))
 
 
 #endregion
