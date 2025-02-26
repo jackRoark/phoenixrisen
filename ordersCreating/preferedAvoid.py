@@ -10,10 +10,10 @@ avoid_ref = db.collection('preferedAvoid').document('avoid')
 
 # Define coins and their intended actions
 actions = {
-    'add_prefered': ['sol'],
-    'add_avoid': ['eth', 'btc', 'alice'],
-    'remove_prefered': ['beam'],
-    'remove_avoid': ['']       
+    'add_prefered'   : ['dot'],                           #|||||||||||||||||||||||||||||||||
+    'add_avoid'      : ['BNBUSDT', 'BELUSDT', 'BELUSDT'], #|||||||||||||||||||||||||||||||||
+    'remove_prefered': ['swell'],                         #|||||||||||||||||||||||||||||||||
+    'remove_avoid'   : ['dot']                            #|||||||||||||||||||||||||||||||||
 }
 
 # Process and validate coins
@@ -43,13 +43,11 @@ if not (reset_prefered and reset_avoid):
         actions_to_process = {k: v for k, v in actions_to_process.items() if not k.startswith('prefered')}
     if reset_avoid:
         actions_to_process = {k: v for k, v in actions_to_process.items() if not k.endswith('avoid')}
-
     # Process only relevant actions
     processed = {
         key: [symbol for symbol in map(process_coin, coins) if symbol]
         for key, coins in actions_to_process.items()
     }
-
     # Apply Firestore updates only for non-reset categories
     if processed.get('add_prefered'):
         prefered_ref.set({'coins_prefered': firestore.ArrayUnion(processed['add_prefered'])}, merge=True)

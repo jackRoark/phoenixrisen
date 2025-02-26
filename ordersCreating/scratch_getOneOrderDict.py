@@ -4,10 +4,10 @@ from google.cloud import firestore
 
 db = firestore.Client()
 
-document_id = '250119_0950'
-doc_ref = db.collection('orderDicts').document(document_id)
-orderDict = doc_ref.get().to_dict()['data']
-
+document_id = 'prefered'
+doc_ref = db.collection('preferedAvoid').document(document_id)
+list_orderDicts = doc_ref.get().to_dict()['coins_prefered']
+print(list_orderDicts);quit()
 counter = 0
 for order in orderDict:
     tv_side = order["side"]
