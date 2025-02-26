@@ -23,7 +23,7 @@ tuples_tpSlSubaccts =[
     # ('10, 3  ', 'drei' ),
     # ('5 , 1.5', 'fier' ),
     # ('5 , 2  ', 'five' ),
-    ('5 , 3  ', 'neun')
+    ('5 , 3  ', 'vier')
     ]
 
 list_openPositions = []
@@ -98,5 +98,7 @@ df_openPositions = pd.DataFrame(list_openPositions, columns=(
                 'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
                 'size', 'entry', 'mark', 'mark_stale',
                 'unrealizedPNL_mine', 'unrealizedPNL', 'realizedPNL', 
-                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs'))            
-print(df_openPositions)
+                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs'))   
+sr_openPositions_coins = df_openPositions['symbol']
+
+print(sr_openPositions_coins)

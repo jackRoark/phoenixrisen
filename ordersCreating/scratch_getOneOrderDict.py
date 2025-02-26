@@ -17,3 +17,5 @@ for order in orderDict:
     print(f'{counter},{coin},{tv_side}')
     counter += 1
     
+dict_prefered = {'coins_prefered': ['apple', 'banana', 'orange']}
+dict_avoid    = {'coins_avoid': ['kiwi', 'apricot']}
