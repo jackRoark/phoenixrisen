@@ -47,12 +47,62 @@ def fn_orderCreate_response(request):
         # send 7-order dict
         dict_orders = doc_ref.get().to_dict()
         list_toSend = dict_orders['data']
-    elif count > 7: # and count <= 50:
+        # inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````````
+        dict_15       = list_toSend
+        prefered_ref  = db.collection('preferedAvoid').document('prefered')
+        avoid_ref     = db.collection('preferedAvoid').document('avoid')
+        dict_prefered = prefered_ref.get().to_dict() or {}
+        dict_avoid    = avoid_ref.get().to_dict() or {}
+        # Extract coin lists
+        coins_prefered = set(dict_prefered['coins_prefered'])  # Set for O(1) lookup
+        coins_avoid    = set(dict_avoid['coins_avoid'])        # Set for O(1) lookup
+        coins_15       = {d['coin'] for d in dict_15}          # Set of coins in dict_15
+        print('$$$$----coins_prefered::', coins_prefered)
+        print('$$$$----coins_avoid:::::', coins_avoid)
+        print('$$$$----coins_15::::::::', coins_15)
+        messages = (messages +  f'$$$$----coins_prefered::{coins_prefered}<BR>\n'
+                                f'$$$$----coins_avoid:::::{coins_avoid}<BR>\n'
+                                f'$$$$----coins_15::::::::{coins_15}<BR>\n'
+        )
+        # Step 1: Filter dict_15 for preferred coins that are in coins_15 and not in coins_avoid
+        filtered_dict_prefered = [d for d in dict_15 if d['coin'] in coins_prefered and d['coin'] not in coins_avoid]
+        # Step 2: Initialize dict_orders
+        dict_orders = filtered_dict_prefered.copy()
+        # Step 3: Calculate how many more entries are needed
+        n = 4 - len(dict_orders) if len(dict_orders) < 4 else 0
+        # Step 4: Add n random entries from dict_15
+        if n > 0:
+            coins_orders = {d['coin'] for d in dict_orders}
+            available_entries = [d for d in dict_15 if d['coin'] not in coins_avoid and d['coin'] not in coins_orders]
+            if len(available_entries) < n:
+                print(f"Warning: Only {len(available_entries)} available, needed {n}")
+                dict_orders.extend(available_entries)
+            else:
+                dict_orders.extend(random.sample(available_entries, n))
+        list_toSend = dict_orders
+        # END inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````
+    elif count > 7: 
         # send additional single-order dict 
         list_toSend = [dict_new]
+        print('$$$$$$---list_toSend::::::::::::::', list_toSend)
+        messages = (messages +  f'$$$$$$---list_toSend::::::::::::::{list_toSend}<BR>\n')
+        # but first let's make sure it's not in avoid
+        # Filter list_toSend for coins that are not in coins_avoid
+        avoid_ref     = db.collection('preferedAvoid').document('avoid')
+        dict_avoid    = avoid_ref.get().to_dict() or {}
+        set_coins_avoid = set(dict_avoid['coins_avoid']) # Set for O(1) lookup
+        print('$$$$$$---set_coins_avoid::::::::::', set_coins_avoid)
+        list_toSend_noBadCoins = [d for d in list_toSend if d['coin'] not in set_coins_avoid]
+        print('$$$$$$---list_toSend_noBadCoins:::', list_toSend_noBadCoins)
+        list_toSend = list_toSend_noBadCoins.copy()
+        
+        messages = (messages +  f'$$$$$$---set_coins_avoid::::::::::{set_coins_avoid}<BR>\n'
+                                f'$$$$$$---list_toSend_noBadCoins:::{list_toSend_noBadCoins}<BR>\n'
+        )
+
     else:
         list_toSend = []
-        messages = (messages + f'over 50::{list_toSend}<BR>\n')
+        messages = (messages + f'something went wrong::{list_toSend}<BR>\n')
     
     messages = (messages + f'list_toSend::{list_toSend}<BR>\n')
 
@@ -63,13 +113,14 @@ def fn_orderCreate_response(request):
         processedCoin = orderDict["coin"]        
         thisSubAcct      = 'vier'
         percentOfAccount = 0.02
-        # do opposite?
+        #region: do opposite?
         doOpposite = False
         if doOpposite:
             if tv_side == 'long':
                 tv_side = 'short'
             else:
                 tv_side = 'long'
+        #endregion
 
         # coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
         # symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
@@ -78,7 +129,7 @@ def fn_orderCreate_response(request):
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
         
         tv_strat = 'counterTxt'
-        signalID = coin + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
+        signalID = symbol_phemex.replace('USDT', '') + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
                     thisSubAcct + "_" + tv_strat + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
