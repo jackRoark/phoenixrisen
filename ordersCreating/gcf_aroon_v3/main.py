@@ -5,6 +5,8 @@ from datetime import timezone
 # from google.cloud import storage
 # import json
 from google.cloud import firestore
+db = firestore.Client()
+import random
 
 def fn_orderCreate_response(request):
     messages = '<style> body { background-color: #12110e; color:#6b520d; font-family:"Consolas"} </style>messages_none yet<BR>\n'
@@ -20,8 +22,9 @@ def fn_orderCreate_response(request):
 
     # counterFirestore (ordersCreating\gcf_counterFirestore\main.py)````````````````````````````````````````````````````
     timeName = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
-    db = firestore.Client()
-    dict_new    = {'side': tv_side, 'coin': tv_ticker}
+    
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    dict_new    = {'side': tv_side, 'coin': symbol_phemex}
     list_toSend = []
 
     # counter increment for this list
@@ -44,7 +47,7 @@ def fn_orderCreate_response(request):
         # send 7-order dict
         dict_orders = doc_ref.get().to_dict()
         list_toSend = dict_orders['data']
-    elif count > 7 and count <= 50:
+    elif count > 7: # and count <= 50:
         # send additional single-order dict 
         list_toSend = [dict_new]
     else:
@@ -56,8 +59,8 @@ def fn_orderCreate_response(request):
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for orderDict in list_toSend:
-        tv_side = orderDict["side"]
-        coin    = orderDict["coin"]        
+        tv_side       = orderDict["side"]
+        processedCoin = orderDict["coin"]        
         thisSubAcct      = 'vier'
         percentOfAccount = 0.02
         # do opposite?
@@ -68,9 +71,10 @@ def fn_orderCreate_response(request):
             else:
                 tv_side = 'long'
 
-
-        coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
-        symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
+        # coin = coin.replace("USDT.P", "").replace("PHEMEX:", "")
+        # symbol_phemex = fn_phemexSymbolFromTVsymbol(coin) # moved into this loop-->why?-->so you can pass whatever in the tuple
+        # coin is coming in processed already from firestore
+        symbol_phemex = processedCoin
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
         
         tv_strat = 'counterTxt'
