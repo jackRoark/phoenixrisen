@@ -43,85 +43,79 @@ for trade in all_trades:
         positions[key]['sells'].append(trade)
 
 # Match positions and calculate PNL
-closed_positions = {}
+closed_positions = []
 for key, data in positions.items():
     symbol, pos_side = key
     buys = sorted(data['buys'], key=lambda x: x['timestamp'])
     sells = sorted(data['sells'], key=lambda x: x['timestamp'])
 
     buy_idx, sell_idx = 0, 0
-    buy_qty_sum, sell_qty_sum = 0, 0
+    buy_qty_acc, sell_qty_acc = 0, 0
     buy_trades, sell_trades = [], []
 
-    while buy_idx < len(buys) or sell_idx < len(sells):
-        # Accumulate opening trades
-        if pos_side == '1':  # Long: Accumulate buys first
-            while buy_idx < len(buys) and (sell_idx >= len(sells) or buys[buy_idx]['timestamp'] <= sells[sell_idx]['timestamp']):
+    while buy_idx < len(buys) and sell_idx < len(sells):
+        if pos_side == '1':  # Long
+            # Accumulate buys until enough to match a sell
+            while buy_idx < len(buys) and buy_qty_acc < sell_qty_acc + sells[sell_idx]['exec_qty']:
                 buy_trades.append(buys[buy_idx])
-                buy_qty_sum += buys[buy_idx]['exec_qty']
+                buy_qty_acc += buys[buy_idx]['exec_qty']
                 buy_idx += 1
-            if sell_idx < len(sells):
+            if buy_qty_acc >= sells[sell_idx]['exec_qty']:
                 sell_trades.append(sells[sell_idx])
-                sell_qty_sum += sells[sell_idx]['exec_qty']
-                sell_idx += 1
-        else:  # Short: Accumulate sells first
-            while sell_idx < len(sells) and (buy_idx >= len(buys) or sells[sell_idx]['timestamp'] <= buys[buy_idx]['timestamp']):
-                sell_trades.append(sells[sell_idx])
-                sell_qty_sum += sells[sell_idx]['exec_qty']
-                sell_idx += 1
-            if buy_idx < len(buys):
-                buy_trades.append(buys[buy_idx])
-                buy_qty_sum += buys[buy_idx]['exec_qty']
-                buy_idx += 1
-
-        # Match when both sides have accumulated
-        if buy_trades and sell_trades:
-            matched_qty = min(buy_qty_sum, sell_qty_sum)
-            if pos_side == '1':  # Long
-                buy_avg = sum(t['price'] * t['exec_qty'] for t in buy_trades) / buy_qty_sum
-                sell_avg = sum(t['price'] * t['exec_qty'] for t in sell_trades) / sell_qty_sum
-                total_fee = sum(t['fee'] for t in buy_trades) + sum(t['fee'] for t in sell_trades)
+                sell_qty_acc += sells[sell_idx]['exec_qty']
+                matched_qty = sells[sell_idx]['exec_qty']
+                buy_avg = sum(t['price'] * t['exec_qty'] for t in buy_trades) / buy_qty_acc
+                sell_avg = sells[sell_idx]['price']
+                total_fee = sum(t['fee'] for t in buy_trades) * (matched_qty / buy_qty_acc) + sells[sell_idx]['fee']
                 pnl = (sell_avg - buy_avg) * matched_qty - total_fee
-                open_time = min(t['timestamp'] for t in buy_trades)
-                close_time = max(t['timestamp'] for t in sell_trades)
-            else:  # Short
-                sell_avg = sum(t['price'] * t['exec_qty'] for t in sell_trades) / sell_qty_sum
-                buy_avg = sum(t['price'] * t['exec_qty'] for t in buy_trades) / buy_qty_sum
-                total_fee = sum(t['fee'] for t in sell_trades) + sum(t['fee'] for t in buy_trades)
-                pnl = (sell_avg - buy_avg) * matched_qty - total_fee
-                open_time = min(t['timestamp'] for t in sell_trades)
-                close_time = max(t['timestamp'] for t in buy_trades)
-
-            key = (symbol, pos_side)
-            if key not in closed_positions:
-                closed_positions[key] = {
+                closed_positions.append({
                     'symbol': symbol,
                     'pos_side': pos_side,
-                    'open_time': open_time,
-                    'close_time': close_time,
-                    'realized_pnl': 0
-                }
-            closed_positions[key]['realized_pnl'] += pnl
+                    'open_time': min(t['timestamp'] for t in buy_trades),
+                    'close_time': sells[sell_idx]['timestamp'],
+                    'realized_pnl': pnl
+                })
+                buy_qty_acc -= matched_qty
+                sell_idx += 1
+                buy_trades = [t for t in buy_trades if t['exec_qty'] > 0]
+                for t in buy_trades:
+                    t['exec_qty'] -= matched_qty * (t['exec_qty'] / sum(b['exec_qty'] for b in buy_trades if b['exec_qty'] > 0))
 
-            # Reset for next position
-            buy_qty_sum -= matched_qty
-            sell_qty_sum -= matched_qty
-            buy_trades = [t for t in buy_trades if t['exec_qty'] > 0]
-            sell_trades = [t for t in sell_trades if t['exec_qty'] > 0]
-            for t in buy_trades:
-                t['exec_qty'] = max(0, t['exec_qty'] - matched_qty)
-            for t in sell_trades:
-                t['exec_qty'] = max(0, t['exec_qty'] - matched_qty)
+        else:  # Short
+            # Accumulate sells until enough to match a buy
+            while sell_idx < len(sells) and sell_qty_acc < buy_qty_acc + buys[buy_idx]['exec_qty']:
+                sell_trades.append(sells[sell_idx])
+                sell_qty_acc += sells[sell_idx]['exec_qty']
+                sell_idx += 1
+            if sell_qty_acc >= buys[buy_idx]['exec_qty']:
+                buy_trades.append(buys[buy_idx])
+                buy_qty_acc += buys[buy_idx]['exec_qty']
+                matched_qty = buys[buy_idx]['exec_qty']
+                sell_avg = sum(t['price'] * t['exec_qty'] for t in sell_trades) / sell_qty_acc
+                buy_avg = buys[buy_idx]['price']
+                total_fee = sum(t['fee'] for t in sell_trades) * (matched_qty / sell_qty_acc) + buys[buy_idx]['fee']
+                pnl = (sell_avg - buy_avg) * matched_qty - total_fee
+                closed_positions.append({
+                    'symbol': symbol,
+                    'pos_side': pos_side,
+                    'open_time': min(t['timestamp'] for t in sell_trades),
+                    'close_time': buys[buy_idx]['timestamp'],
+                    'realized_pnl': pnl
+                })
+                sell_qty_acc -= matched_qty
+                buy_idx += 1
+                sell_trades = [t for t in sell_trades if t['exec_qty'] > 0]
+                for t in sell_trades:
+                    t['exec_qty'] -= matched_qty * (t['exec_qty'] / sum(s['exec_qty'] for s in sell_trades if s['exec_qty'] > 0))
 
-# Convert to list and format
-final_positions = list(closed_positions.values())
-for pos in final_positions:
+# Convert timestamps
+for pos in closed_positions:
     pos['open_time'] = datetime.utcfromtimestamp(pos['open_time'] / 1000).isoformat()
     pos['close_time'] = datetime.utcfromtimestamp(pos['close_time'] / 1000).isoformat()
 
 # Print results
 counter = 1
-for pos in sorted(final_positions, key=lambda x: x['open_time']):
+for pos in sorted(closed_positions, key=lambda x: x['open_time']):
     pos_type = 'Long' if pos['pos_side'] == '1' else 'Short'
     print(f"{counter}: {pos['symbol']} ({pos_type}), Open: {pos['open_time']}, Close: {pos['close_time']}, Realized PNL: {pos['realized_pnl']:.4f} USDT")
     counter += 1
