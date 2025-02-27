@@ -14,7 +14,7 @@ yesterday_start = int((now - timedelta(days=1)).replace(hour=0, minute=0, second
 yesterday_end = int((now - timedelta(days=1)).replace(hour=23, minute=59, second=59, microsecond=999999).timestamp() * 1000)
 
 trades = exchange.fetch_my_trades(symbol=None, since=yesterday_start, limit=1000)
-print("Trades response:", trades[:5])
+# print("Trades response:", trades[:5])
 
 positions = {}
 for trade in trades:
@@ -91,10 +91,26 @@ for symbol, data in closed_positions.items():
     data['close_time'] = datetime.utcfromtimestamp(data['close_time'] / 1000).isoformat()
 
 counter = 1
+import pandas as pd
+data_list = []
 for symbol, data in closed_positions.items():
     pos_type = 'Long' if data['pos_side'] == '1' else 'Short'
     print(f"{counter}: {symbol} ({pos_type}), Open: {data['open_time']}, Close: {data['close_time']}, Realized PNL: {data['realized_pnl']:.4f} USDT")
     counter += 1
+    data_list.append({
+        'Counter': counter,
+        'Symbol': symbol,
+        'Position Type': pos_type,
+        'Open Time': data['open_time'],
+        'Close Time': data['close_time'],
+        'Realized PNL (USDT)': round(data['realized_pnl'], 4)
+    })
+    
+df = pd.DataFrame(data_list)
+df['Running Total PNL (USDT)'] = df['Realized PNL (USDT)'].cumsum()
+
+print(df)
 
 if not closed_positions:
     print("No closed positions found for yesterday.")
+    
