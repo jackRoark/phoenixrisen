@@ -16,94 +16,86 @@ yesterday_end = int((now - timedelta(days=1)).replace(hour=23, minute=59, second
 trades = exchange.fetch_my_trades(symbol=None, since=yesterday_start, limit=1000)
 print("Trades response:", trades[:5])
 
-# Organize trades into individual positions
-positions = []
+# Group trades by timestamp and symbol to approximate orders
+orders = {}
 for trade in trades:
     if not (yesterday_start <= trade['timestamp'] <= yesterday_end):
         continue
     symbol = trade['symbol']
-    side = trade['side']
     pos_side = trade['info'].get('posSide', '1')
+    side = trade['side']
+    timestamp = trade['timestamp']
     qty = float(trade['info']['execQtyRq'])
     price = float(trade['info']['execPriceRp'])
     fee = float(trade['info']['execFeeRv'])
-    timestamp = trade['timestamp']
-    exec_id = trade['info']['execId']  # Unique identifier for each trade
 
-    positions.append({
-        'symbol': symbol,
-        'pos_side': pos_side,
-        'side': side,
-        'qty': qty,
-        'price': price,
-        'fee': fee,
-        'timestamp': timestamp,
-        'exec_id': exec_id
-    })
+    key = (symbol, pos_side, side, timestamp)
+    if key not in orders:
+        orders[key] = {'qty': 0, 'total_cost': 0, 'fee': 0, 'trades': []}
+    orders[key]['qty'] += qty
+    orders[key]['total_cost'] += price * qty  # For average price
+    orders[key]['fee'] += fee
+    orders[key]['trades'].append(trade)
 
-# Sort trades by timestamp to process in order
-positions.sort(key=lambda x: x['timestamp'])
+# Calculate average price for each order
+for key, data in orders.items():
+    data['avg_price'] = data['total_cost'] / data['qty'] if data['qty'] > 0 else 0
 
-# Match trades into closed positions
+# Match orders into positions
 closed_positions = []
-open_trades = {'1': {}, '2': {}}  # '1' for longs (buy opens), '2' for shorts (sell opens)
+open_orders = {'1': [], '2': []}  # '1' for longs, '2' for shorts
 
-for trade in positions:
-    symbol = trade['symbol']
-    pos_side = trade['pos_side']
-    side = trade['side']
+for key in sorted(orders.keys(), key=lambda k: k[3]):  # Sort by timestamp
+    symbol, pos_side, side, timestamp = key
+    order = orders[key]
 
-    if pos_side == '1':  # Long
+    if pos_side == '1':  # Long: Buy opens, Sell closes
         if side == 'buy':
-            open_trades[pos_side][trade['exec_id']] = trade
-        elif side == 'sell' and open_trades[pos_side]:
-            # Find the earliest buy to close
-            buy_id = min(open_trades[pos_side].keys(), key=lambda k: open_trades[pos_side][k]['timestamp'])
-            buy = open_trades[pos_side].pop(buy_id)
-            matched_qty = min(buy['qty'], trade['qty'])
-            base_pnl = (trade['price'] - buy['price']) * matched_qty
-            realized_pnl = base_pnl - (buy['fee'] + trade['fee'])
-            closed_positions.append({
-                'symbol': symbol,
-                'pos_side': pos_side,
-                'open_time': buy['timestamp'],
-                'close_time': trade['timestamp'],
-                'realized_pnl': realized_pnl
-            })
-            # Handle remaining qty if any
-            if trade['qty'] > matched_qty:
-                trade['qty'] -= matched_qty
-                positions.append(trade)  # Reprocess remaining sell
-            if buy['qty'] > matched_qty:
-                buy['qty'] -= matched_qty
-                open_trades[pos_side][buy['exec_id']] = buy
+            open_orders[pos_side].append(order)
+        elif side == 'sell' and open_orders[pos_side]:
+            for buy in sorted(open_orders[pos_side], key=lambda x: x['trades'][0]['timestamp']):
+                if buy['trades'][0]['symbol'] == symbol and buy['qty'] > 0:
+                    matched_qty = min(buy['qty'], order['qty'])
+                    base_pnl = (order['avg_price'] - buy['avg_price']) * matched_qty
+                    realized_pnl = base_pnl - (buy['fee'] + order['fee'])
+                    closed_positions.append({
+                        'symbol': symbol,
+                        'pos_side': pos_side,
+                        'open_time': buy['trades'][0]['timestamp'],
+                        'close_time': order['trades'][0]['timestamp'],
+                        'realized_pnl': realized_pnl
+                    })
+                    buy['qty'] -= matched_qty
+                    order['qty'] -= matched_qty
+                    if buy['qty'] <= 0:
+                        open_orders[pos_side].remove(buy)
+                    if order['qty'] <= 0:
+                        break
 
-    elif pos_side == '2':  # Short
+    elif pos_side == '2':  # Short: Sell opens, Buy closes
         if side == 'sell':
-            open_trades[pos_side][trade['exec_id']] = trade
-        elif side == 'buy' and open_trades[pos_side]:
-            # Find the earliest sell to close
-            sell_id = min(open_trades[pos_side].keys(), key=lambda k: open_trades[pos_side][k]['timestamp'])
-            sell = open_trades[pos_side].pop(sell_id)
-            matched_qty = min(sell['qty'], trade['qty'])
-            base_pnl = (sell['price'] - trade['price']) * matched_qty
-            realized_pnl = base_pnl - (sell['fee'] + trade['fee'])
-            closed_positions.append({
-                'symbol': symbol,
-                'pos_side': pos_side,
-                'open_time': sell['timestamp'],
-                'close_time': trade['timestamp'],
-                'realized_pnl': realized_pnl
-            })
-            # Handle remaining qty if any
-            if trade['qty'] > matched_qty:
-                trade['qty'] -= matched_qty
-                positions.append(trade)  # Reprocess remaining buy
-            if sell['qty'] > matched_qty:
-                sell['qty'] -= matched_qty
-                open_trades[pos_side][sell['exec_id']] = sell
+            open_orders[pos_side].append(order)
+        elif side == 'buy' and open_orders[pos_side]:
+            for sell in sorted(open_orders[pos_side], key=lambda x: x['trades'][0]['timestamp']):
+                if sell['trades'][0]['symbol'] == symbol and sell['qty'] > 0:
+                    matched_qty = min(sell['qty'], order['qty'])
+                    base_pnl = (sell['avg_price'] - order['avg_price']) * matched_qty
+                    realized_pnl = base_pnl - (sell['fee'] + order['fee'])
+                    closed_positions.append({
+                        'symbol': symbol,
+                        'pos_side': pos_side,
+                        'open_time': sell['trades'][0]['timestamp'],
+                        'close_time': order['trades'][0]['timestamp'],
+                        'realized_pnl': realized_pnl
+                    })
+                    sell['qty'] -= matched_qty
+                    order['qty'] -= matched_qty
+                    if sell['qty'] <= 0:
+                        open_orders[pos_side].remove(sell)
+                    if order['qty'] <= 0:
+                        break
 
-# Convert timestamps to readable format
+# Convert timestamps
 for pos in closed_positions:
     pos['open_time'] = datetime.utcfromtimestamp(pos['open_time'] / 1000).isoformat()
     pos['close_time'] = datetime.utcfromtimestamp(pos['close_time'] / 1000).isoformat()
@@ -115,10 +107,9 @@ for pos in closed_positions:
     print(f"{counter}: {pos['symbol']} ({pos_type}), Open: {pos['open_time']}, Close: {pos['close_time']}, Realized PNL: {pos['realized_pnl']:.4f} USDT")
     counter += 1
 
-if not closed_positions:
-    print("No closed positions found for yesterday.")
-else:
-    for pos_side, trades in open_trades.items():
-        for trade in trades.values():
+# Report open orders
+for pos_side, ords in open_orders.items():
+    for order in ords:
+        if order['qty'] > 0:
             pos_type = 'Long' if pos_side == '1' else 'Short'
-            print(f"Open {pos_type} {trade['symbol']}: {trade['qty']} units @ {trade['price']}, Timestamp: {datetime.utcfromtimestamp(trade['timestamp'] / 1000).isoformat()}")
+            print(f"Open {pos_type} {order['trades'][0]['symbol']}: {order['qty']} units @ {order['avg_price']:.8f}, Timestamp: {datetime.utcfromtimestamp(order['trades'][0]['timestamp'] / 1000).isoformat()}")
