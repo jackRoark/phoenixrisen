@@ -6,103 +6,95 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_ar
 from fns_ccxt import *
 from datetime import datetime, timedelta
 
-thisSubAcct = 'five'                                                #|||||
-# ********************************************************
+thisSubAcct = 'five'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-# ********************************************************   
 
-# Get timestamps for yesterday
 now = datetime.utcnow()
 yesterday_start = int((now - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000)
 yesterday_end = int((now - timedelta(days=1)).replace(hour=23, minute=59, second=59, microsecond=999999).timestamp() * 1000)
 
-# Fetch all trades from yesterday
 trades = exchange.fetch_my_trades(symbol=None, since=yesterday_start, limit=1000)
-print("Trades response:", trades[:5])  # Debug: first 5 entries
+print("Trades response:", trades[:5])
 
-# Organize trades by symbol and position side
 positions = {}
 for trade in trades:
     if not (yesterday_start <= trade['timestamp'] <= yesterday_end):
         continue
-
     symbol = trade['symbol']
-    side = trade['side']  # 'buy' or 'sell'
-    pos_side = trade['info'].get('posSide', '1')  # '1' for long, '2' for short
+    side = trade['side']
+    pos_side = trade['info'].get('posSide', '1')
     qty = float(trade['info']['execQtyRq'])
     price = float(trade['info']['execPriceRp'])
     fee = float(trade['info']['execFeeRv'])
     timestamp = trade['timestamp']
 
-    key = (symbol, pos_side)  # Unique key for long/short positions
+    key = (symbol, pos_side)
     if key not in positions:
-        positions[key] = {'buys': [], 'sells': [], 'closed_pnl': 0}
-
+        positions[key] = {'buys': [], 'sells': [], 'total_fee': 0}
+    positions[key]['total_fee'] += fee
     if side == 'buy':
-        positions[key]['buys'].append({'qty': qty, 'price': price, 'fee': fee, 'timestamp': timestamp})
+        positions[key]['buys'].append({'qty': qty, 'price': price, 'timestamp': timestamp})
     elif side == 'sell':
-        positions[key]['sells'].append({'qty': qty, 'price': price, 'fee': fee, 'timestamp': timestamp})
+        positions[key]['sells'].append({'qty': qty, 'price': price, 'timestamp': timestamp})
 
-# Calculate PNL for closed positions
 closed_positions = {}
 for (symbol, pos_side), data in positions.items():
     buys = sorted(data['buys'], key=lambda x: x['timestamp'])
     sells = sorted(data['sells'], key=lambda x: x['timestamp'])
+    total_fee = data['total_fee']
 
-    if pos_side == '1':  # Long: Buy opens, Sell closes
+    if pos_side == '1':  # Long
         if not sells:
-            print(f"{symbol} (Long): No sell trades to close. Open buys: {sum(b['qty'] for b in buys)} units.")
+            print(f"{symbol} (Long): No sells. Open buys: {sum(b['qty'] for b in buys)}")
             continue
-        opening_trades, closing_trades = buys, sells
-    elif pos_side == '2':  # Short: Sell opens, Buy closes
+        opening, closing = buys, sells
+    elif pos_side == '2':  # Short
         if not buys:
-            print(f"{symbol} (Short): No buy trades to close. Open sells: {sum(s['qty'] for s in sells)} units.")
+            print(f"{symbol} (Short): No buys. Open sells: {sum(s['qty'] for s in sells)}")
             continue
-        opening_trades, closing_trades = sells, buys
+        opening, closing = sells, buys
     else:
-        print(f"{symbol}: Unknown posSide {pos_side}, skipping.")
         continue
 
-    open_trades = opening_trades[:]
-    for close in closing_trades:
+    base_pnl = 0
+    open_trades = opening[:]
+    for close in closing:
         close_qty = close['qty']
         close_price = close['price']
-        close_fee = close['fee']
         close_time = close['timestamp']
 
         while close_qty > 0 and open_trades:
             open = open_trades[0]
             matched_qty = min(close_qty, open['qty'])
-
-            # PNL: (Sell Price - Buy Price) × Qty - Fees, works for both long and short
             sell_price = close_price if pos_side == '1' else open['price']
             buy_price = open['price'] if pos_side == '1' else close_price
-            pnl = (sell_price - buy_price) * matched_qty - (open['fee'] + close_fee)
+            base_pnl += (sell_price - buy_price) * matched_qty
 
-            key = f"{symbol} ({'Long' if pos_side == '1' else 'Short'})"
-            if key not in closed_positions:
-                closed_positions[key] = {
-                    'open_time': open['timestamp'],  # First opening trade
-                    'close_time': close_time,        # Closing trade
-                    'realized_pnl': 0
+            if not closed_positions.get(symbol):
+                closed_positions[symbol] = {
+                    'open_time': open['timestamp'],
+                    'close_time': close_time,
+                    'realized_pnl': 0,
+                    'pos_side': pos_side
                 }
-            closed_positions[key]['realized_pnl'] += pnl
 
             close_qty -= matched_qty
             open['qty'] -= matched_qty
             if open['qty'] <= 0:
                 open_trades.pop(0)
 
-# Convert timestamps to readable format
-for key, data in closed_positions.items():
+    if symbol in closed_positions:
+        closed_positions[symbol]['realized_pnl'] = base_pnl - total_fee
+
+for symbol, data in closed_positions.items():
     data['open_time'] = datetime.utcfromtimestamp(data['open_time'] / 1000).isoformat()
     data['close_time'] = datetime.utcfromtimestamp(data['close_time'] / 1000).isoformat()
 
-# Print results
 counter = 1
-for key, data in closed_positions.items():
-    print(f"{counter}: {key}, Open: {data['open_time']}, Close: {data['close_time']}, Realized PNL: {data['realized_pnl']:.4f} USDT")
+for symbol, data in closed_positions.items():
+    pos_type = 'Long' if data['pos_side'] == '1' else 'Short'
+    print(f"{counter}: {symbol} ({pos_type}), Open: {data['open_time']}, Close: {data['close_time']}, Realized PNL: {data['realized_pnl']:.4f} USDT")
     counter += 1
 
 if not closed_positions:
-    print("No closed positions with matching buy/sell trades found for yesterday.")
+    print("No closed positions found for yesterday.")
