@@ -28,11 +28,13 @@ for trade in trades:
         trade_copy = {
             'symbol': trade['symbol'],
             'pos_side': trade['info'].get('posSide', '1'),
-            'side': trade['side'],
+            'side': trade['side'],  # 1=Buy, 2=Sell
+            'ord_type': trade['info']['ordType'],  # 1=Market, 3=Stop/Limit
             'exec_qty': float(trade['info']['execQtyRq']),
             'price': float(trade['info']['execPriceRp']),
             'fee': float(trade['info']['execFeeRv']),
-            'timestamp': trade['timestamp']
+            'timestamp': trade['timestamp'],
+            'exec_id': trade['info']['execId']
         }
         all_trades.append(trade_copy)
 print("Collected trades:", len(all_trades), "trades")
@@ -43,77 +45,60 @@ positions = {}
 for trade in all_trades:
     key = (trade['symbol'], trade['pos_side'])
     if key not in positions:
-        positions[key] = {'buys': [], 'sells': []}
-    if trade['side'] == 'buy':
-        positions[key]['buys'].append(trade)
-    else:
-        positions[key]['sells'].append(trade)
+        positions[key] = {'opens': [], 'closes': []}
+    if (trade['pos_side'] == '1' and trade['ord_type'] == '1' and trade['side'] == '1') or \
+       (trade['pos_side'] == '2' and trade['ord_type'] == '1' and trade['side'] == '2'):
+        positions[key]['opens'].append(trade)  # Open Long (Buy), Open Short (Sell)
+    elif (trade['pos_side'] == '1' and trade['ord_type'] == '3' and trade['side'] == '2') or \
+         (trade['pos_side'] == '2' and trade['ord_type'] == '3' and trade['side'] == '1'):
+        positions[key]['closes'].append(trade)  # Close Long (Sell), Close Short (Buy)
 
 print("Positions grouped:", len(positions), "symbol/pos_side pairs")
 for key, data in positions.items():
-    print(f"{key}: {len(data['buys'])} buys, {len(data['sells'])} sells")
+    print(f"{key}: {len(data['opens'])} opens, {len(data['closes'])} closes")
 
 closed_positions = []
 for key, data in positions.items():
     symbol, pos_side = key
-    buys = sorted(data['buys'], key=lambda x: x['timestamp'])
-    sells = sorted(data['sells'], key=lambda x: x['timestamp'])
-    total_buy_qty = sum(t['exec_qty'] for t in buys)
-    total_sell_qty = sum(t['exec_qty'] for t in sells')
-    buy_idx, sell_idx = 0, 0
+    opens = sorted(data['opens'], key=lambda x: x['timestamp'])
+    closes = sorted(data['closes'], key=lambda x: x['timestamp'])
+    total_open_qty = sum(t['exec_qty'] for t in opens)
+    total_close_qty = sum(t['exec_qty'] for t in closes)
 
-    if total_buy_qty != total_sell_qty:
+    if total_open_qty != total_close_qty:
         continue  # Skip unmatched quantities
 
-    # Group opening trades by timestamp gaps (>1s) to detect multiple orders
-    open_trades = sells if pos_side == '2' else buys
-    close_trades = buys if pos_side == '2' else sells
-    open_groups = []
-    current_group = []
-    last_ts = open_trades[0]['timestamp'] if open_trades else 0
-    for trade in open_trades:
-        if trade['timestamp'] - last_ts > 1000:  # New order if gap > 1s
-            if current_group:
-                open_groups.append(current_group)
-            current_group = [trade]
-        else:
-            current_group.append(trade)
-        last_ts = trade['timestamp']
-    if current_group:
-        open_groups.append(current_group)
-
-    # Process each group as a separate position
-    for group in open_groups:
-        open_qty = sum(t['exec_qty'] for t in group)
+    open_idx, close_idx = 0, 0
+    open_qty_acc = 0
+    while open_idx < len(opens):
+        open_trades = [opens[open_idx]]
+        open_qty = open_trades[0]['exec_qty']
+        open_qty_acc += open_qty
+        close_trades = []
         close_qty_acc = 0
-        close_group = []
-        while buy_idx < len(close_trades) and close_qty_acc < open_qty:
-            close_group.append(close_trades[buy_idx].copy())
-            close_qty_acc += close_trades[buy_idx]['exec_qty']
-            buy_idx += 1 if pos_side == '2' else sell_idx + 1
-            if pos_side == '1':
-                sell_idx += 1
-            else:
-                buy_idx += 1
+
+        while close_idx < len(closes) and close_qty_acc < open_qty:
+            close_trades.append(closes[close_idx].copy())
+            close_qty_acc += closes[close_idx]['exec_qty']
+            close_idx += 1
 
         matched_qty = min(open_qty, close_qty_acc)
-        open_avg = sum(t['price'] * t['exec_qty'] for t in group) / open_qty
-        close_avg = sum(t['price'] * t['exec_qty'] for t in close_group) / close_qty_acc
-        total_fee = sum(t['fee'] * (matched_qty / open_qty) for t in group) + \
-                    sum(t['fee'] * (matched_qty / close_qty_acc) for t in close_group)
+        open_avg = sum(t['price'] * t['exec_qty'] for t in open_trades) / open_qty
+        close_avg = sum(t['price'] * t['exec_qty'] for t in close_trades) / close_qty_acc
+        total_fee = sum(t['fee'] for t in open_trades) + sum(t['fee'] * (matched_qty / close_qty_acc) for t in close_trades)
         if pos_side == '1':
-            pnl = (close_avg - open_avg) * matched_qty - total_fee
+            pnl = (close_avg - open_avg) * matched_qty - total_fee  # Long: Sell - Buy
         else:
-            pnl = (open_avg - close_avg) * matched_qty - total_fee
+            pnl = (open_avg - close_avg) * matched_qty - total_fee  # Short: Sell - Buy
+
         closed_positions.append({
             'symbol': symbol,
             'pos_side': pos_side,
-            'open_time': min(t['timestamp'] for t in group),
-            'close_time': max(t['timestamp'] for t in close_group),
+            'open_time': min(t['timestamp'] for t in open_trades),
+            'close_time': max(t['timestamp'] for t in close_trades),
             'realized_pnl': pnl
         })
-        total_buy_qty -= matched_qty if pos_side == '2' else 0
-        total_sell_qty -= matched_qty if pos_side == '1' else 0
+        open_idx += 1
 
 print("Closed positions:", len(closed_positions))
 if closed_positions:
@@ -131,11 +116,11 @@ for pos in sorted(closed_positions, key=lambda x: x['open_time']):
 
 for key, data in positions.items():
     symbol, pos_side = key
-    total_buy_qty = sum(t['exec_qty'] for t in data['buys'])
-    total_sell_qty = sum(t['exec_qty'] for t in data['sells'])
-    if pos_side == '1' and total_buy_qty > total_sell_qty:
-        remaining = total_buy_qty - total_sell_qty
-        print(f"Open Long {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['buys']) / 1000).isoformat()}")
-    elif pos_side == '2' and total_sell_qty > total_buy_qty:
-        remaining = total_sell_qty - total_buy_qty
-        print(f"Open Short {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['sells']) / 1000).isoformat()}")
+    total_open_qty = sum(t['exec_qty'] for t in data['opens'])
+    total_close_qty = sum(t['exec_qty'] for t in data['closes'])
+    if pos_side == '1' and total_open_qty > total_close_qty:
+        remaining = total_open_qty - total_close_qty
+        print(f"Open Long {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['opens']) / 1000).isoformat()}")
+    elif pos_side == '2' and total_close_qty > total_open_qty:
+        remaining = total_close_qty - total_open_qty
+        print(f"Open Short {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['closes']) / 1000).isoformat()}")
