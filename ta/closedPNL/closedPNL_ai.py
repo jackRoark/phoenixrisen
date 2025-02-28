@@ -9,138 +9,94 @@ from datetime import datetime, timedelta
 thisSubAcct = 'five'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-now = datetime.utcnow()  # Current UTC time: ~Feb 28, 2025, 23:59:59
-start_date = datetime(2025, 2, 25, 0, 0, 0, 0)  # Feb 25, 2025, 00:00:00 UTC
+now = datetime.utcnow()
+start_date = datetime(2025, 2, 25, 0, 0, 0, 0)
 start_timestamp = int(start_date.timestamp() * 1000)
 end_timestamp = int(now.timestamp() * 1000)
 
+# Fetch trades
 trades = exchange.fetch_my_trades(symbol=None, since=start_timestamp, limit=1000)
 print("Total trades fetched:", len(trades))
 print("Trades response (first 5):", trades[:5])
-if trades:
-    print("Earliest trade timestamp:", min(t['timestamp'] for t in trades))
-    print("Latest trade timestamp:", max(t['timestamp'] for t in trades))
 
-all_trades = []
-for trade in trades:
-    if start_timestamp <= trade['timestamp'] <= end_timestamp:
-        trade_copy = {
-            'symbol': trade['symbol'],
-            'pos_side': trade['info'].get('posSide', '1'),
-            'side': trade['info']['side'],  # '1' (Buy), '2' (Sell)
-            'ord_type': trade['info']['ordType'],  # '1' (Market), '2' (Limit), '3' (Stop)
-            'exec_qty': float(trade['info']['execQtyRq']),
-            'price': float(trade['info']['execPriceRp']),
-            'fee': float(trade['info']['execFeeRv']),
-            'timestamp': trade['timestamp'],
-            'exec_id': trade['info']['execId']
-        }
-        all_trades.append(trade_copy)
-print("Collected trades:", len(all_trades), "trades")
-if all_trades:
-    print("First few collected trades:", all_trades[:5])
+# Fetch closed orders
+closed_orders = exchange.fetchClosedOrders(symbol=None, since=start_timestamp, limit=1000)
+print("Total closed orders fetched:", len(closed_orders))
+print("Closed orders response (first 5):", closed_orders[:5])
 
-positions = {}
-for trade in all_trades:
-    key = (trade['symbol'], trade['pos_side'])
-    if key not in positions:
-        positions[key] = {'opens': [], 'closes': []}
-    # Categorize based on position intent
-    if trade['pos_side'] == '1':  # Long
-        if trade['side'] == '1' and trade['ord_type'] == '1':  # Open Long: Market Buy
-            positions[key]['opens'].append(trade)
-        elif trade['side'] == '2' and trade['ord_type'] in ['2', '3']:  # Close Long: Limit/Stop Sell
-            positions[key]['closes'].append(trade)
-    elif trade['pos_side'] == '2':  # Short
-        if trade['side'] == '2' and trade['ord_type'] == '1':  # Open Short: Market Sell
-            positions[key]['opens'].append(trade)
-        elif trade['side'] == '1' and trade['ord_type'] in ['2', '3']:  # Close Short: Limit/Stop Buy
-            positions[key]['closes'].append(trade)
+# Filter for OP and ZEC
+symbols = ['OP/USDT:USDT', 'ZEC/USDT:USDT']
+filtered_trades = [t for t in trades if t['symbol'] in symbols and start_timestamp <= t['timestamp'] <= end_timestamp]
+filtered_orders = [o for o in closed_orders if o['symbol'] in symbols and start_timestamp <= o['timestamp'] <= end_timestamp]
 
-print("Positions grouped:", len(positions), "symbol/pos_side pairs")
-for key, data in positions.items():
-    print(f"{key}: {len(data['opens'])} opens, {len(data['closes'])} closes")
+# Process trades
+trade_positions = {}
+for trade in filtered_trades:
+    symbol = trade['symbol'].split('/')[0]  # Strip "USDT:USDT"
+    pos_side = trade['info'].get('posSide', '1')
+    key = (symbol, pos_side)
+    if key not in trade_positions:
+        trade_positions[key] = {'opens': [], 'closes': []}
+    if pos_side == '2':  # Short
+        if trade['side'] == '2' and trade['ord_type'] == '1':  # Open Short
+            trade_positions[key]['opens'].append(trade)
+        elif trade['side'] == '1' and trade['ord_type'] in ['2', '3']:  # Close Short
+            trade_positions[key]['closes'].append(trade)
 
-closed_positions = []
-for key, data in positions.items():
+# Process orders
+order_positions = {}
+for order in filtered_orders:
+    symbol = order['symbol'].split('/')[0]
+    pos_side = order['info'].get('posSide', '1')
+    key = (symbol, pos_side)
+    if key not in order_positions:
+        order_positions[key] = {'opens': [], 'closes': []}
+    if pos_side == '2':  # Short
+        if order['side'] == 'sell' and order['type'] == 'market':  # Open Short
+            order_positions[key]['opens'].append(order)
+        elif order['side'] == 'buy' and order['type'] in ['limit', 'stop']:  # Close Short
+            order_positions[key]['closes'].append(order)
+
+# Calculate positions and PNL
+results = []
+for key in order_positions:
     symbol, pos_side = key
-    opens = sorted(data['opens'], key=lambda x: x['timestamp'])
-    closes = sorted(data['closes'], key=lambda x: x['timestamp'])
-    total_open_qty = sum(t['exec_qty'] for t in opens)
-    total_close_qty = sum(t['exec_qty'] for t in closes)
+    opens = sorted(order_positions[key]['opens'], key=lambda x: x['timestamp'])
+    closes = sorted(order_positions[key]['closes'], key=lambda x: x['timestamp'])
+    
+    if not opens or not closes:
+        continue
 
-    if total_open_qty != total_close_qty or total_open_qty == 0:
-        continue  # Skip unmatched or empty quantities
+    open_idx, close_idx = 0, 0
+    while open_idx < len(opens):
+        open_order = opens[open_idx]
+        order_size = float(open_order['amount'])  # Order size from fetchClosedOrders
+        close_order = closes[close_idx] if close_idx < len(closes) else None
+        
+        if not close_order or float(close_order['amount']) != order_size:
+            break  # Mismatch or no close
 
-    if symbol == 'OP/USDT:USDT' and pos_side == '2':
-        # OP/USDT: Process 3 positions
-        open_idx, close_idx = 0, 0
-        while open_idx < len(opens):
-            open_trades = [opens[open_idx]]
-            open_qty = open_trades[0]['exec_qty']
-            close_trades = []
-            close_qty_acc = 0
-
-            while close_idx < len(closes) and close_qty_acc < open_qty:
-                close_trades.append(closes[close_idx].copy())
-                close_qty_acc += closes[close_idx]['exec_qty']
-                close_idx += 1
-
-            if close_qty_acc > 0:  # Ensure closes exist
-                matched_qty = min(open_qty, close_qty_acc)
+        # Match with trade executions for PNL
+        open_trades = [t for t in trade_positions.get(key, {'opens': []})['opens'] if t['timestamp'] == open_order['timestamp']]
+        close_trades = [t for t in trade_positions.get(key, {'closes': []})['closes'] if t['timestamp'] == close_order['timestamp']]
+        
+        if open_trades and close_trades:
+            open_qty = sum(t['exec_qty'] for t in open_trades)
+            close_qty = sum(t['exec_qty'] for t in close_trades)
+            if open_qty == close_qty == order_size:
                 open_avg = sum(t['price'] * t['exec_qty'] for t in open_trades) / open_qty
-                close_avg = sum(t['price'] * t['exec_qty'] for t in close_trades) / close_qty_acc
-                total_fee = sum(t['fee'] for t in open_trades) + sum(t['fee'] * (matched_qty / close_qty_acc) for t in close_trades)
-                pnl = (open_avg - close_avg) * matched_qty - total_fee  # Short
-                closed_positions.append({
+                close_avg = sum(t['price'] * t['exec_qty'] for t in close_trades) / close_qty
+                total_fee = sum(t['fee'] for t in open_trades) + sum(t['fee'] for t in close_trades)
+                pnl = (open_avg - close_avg) * order_size - total_fee  # Short: Sell - Buy
+                results.append({
                     'symbol': symbol,
-                    'pos_side': pos_side,
-                    'open_time': min(t['timestamp'] for t in open_trades),
-                    'close_time': max(t['timestamp'] for t in close_trades),
-                    'realized_pnl': pnl
+                    'order_size': order_size,
+                    'pnl': pnl
                 })
-            open_idx += 1
-    else:
-        # Single position for others (e.g., BNT, ZEC)
-        open_trades = [t.copy() for t in opens]
-        close_trades = [t.copy() for t in closes]
-        matched_qty = total_open_qty
-        open_avg = sum(t['price'] * t['exec_qty'] for t in open_trades) / total_open_qty
-        close_avg = sum(t['price'] * t['exec_qty'] for t in close_trades) / total_close_qty
-        total_fee = sum(t['fee'] for t in open_trades) + sum(t['fee'] for t in close_trades)
-        if pos_side == '1':
-            pnl = (close_avg - open_avg) * matched_qty - total_fee  # Long
-        else:
-            pnl = (open_avg - close_avg) * matched_qty - total_fee  # Short
-        closed_positions.append({
-            'symbol': symbol,
-            'pos_side': pos_side,
-            'open_time': min(t['timestamp'] for t in open_trades),
-            'close_time': max(t['timestamp'] for t in close_trades),
-            'realized_pnl': pnl
-        })
+        open_idx += 1
+        close_idx += 1
 
-print("Closed positions:", len(closed_positions))
-if closed_positions:
-    print("First few closed positions:", closed_positions[:5])
-
-for pos in closed_positions:
-    pos['open_time'] = datetime.utcfromtimestamp(pos['open_time'] / 1000).isoformat()
-    pos['close_time'] = datetime.utcfromtimestamp(pos['close_time'] / 1000).isoformat()
-
-counter = 1
-for pos in sorted(closed_positions, key=lambda x: x['open_time']):
-    pos_type = 'Long' if pos['pos_side'] == '1' else 'Short'
-    print(f"{counter}: {pos['symbol']} ({pos_type}), Open: {pos['open_time']}, Close: {pos['close_time']}, Realized PNL: {pos['realized_pnl']:.4f} USDT")
-    counter += 1
-
-for key, data in positions.items():
-    symbol, pos_side = key
-    total_open_qty = sum(t['exec_qty'] for t in data['opens'])
-    total_close_qty = sum(t['exec_qty'] for t in data['closes'])
-    if pos_side == '1' and total_open_qty > total_close_qty:
-        remaining = total_open_qty - total_close_qty
-        print(f"Open Long {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['opens']) / 1000).isoformat()}")
-    elif pos_side == '2' and total_close_qty > total_open_qty:
-        remaining = total_close_qty - total_open_qty
-        print(f"Open Short {symbol}: {remaining:.8f} units, Timestamp: {datetime.utcfromtimestamp(min(t['timestamp'] for t in data['closes']) / 1000).isoformat()}")
+# Output results
+print("\nResults:")
+for result in results:
+    print(f"{result['symbol']}: Order Size: {result['order_size']}, PNL: {result['pnl']:.4f}")
