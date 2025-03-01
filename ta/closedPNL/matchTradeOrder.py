@@ -1,3 +1,5 @@
+import ccxt
+
 def match_trades_to_orders(closed_orders, trades):
     matches = {}
     used_trades = set()  # Track used trades to avoid double-matching
@@ -62,257 +64,18 @@ def get_side_string(side_num):
 def get_pos_side_string(pos_side):
     return {'1': 'Long', '2': 'Short'}.get(pos_side, 'Unknown')
 
-# Hardcoded closed_orders from fetchClosedOrders sample data
-closed_orders = [
-    {
-        'id': '174026f6-7b69-40bb-851e-42594dd44c66',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'info': {
-            'orderQtyRq': '87.4',
-            'ordType': '1',
-            'execQtyRq': '87.4',
-            'execPriceRp': '1.1308',
-            'execFeeRv': '0.05929915',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '2973859c-b32a-44ab-939c-a0f54bc5266e',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'info': {
-            'orderQtyRq': '87.4',
-            'ordType': '3',
-            'execQtyRq': '87.4',
-            'execPriceRp': '1.1374',
-            'execFeeRv': '0.05964526',
-            'posSide': '2',
-            'side': '1'
-        }
-    },
-    {
-        'id': '519f7f71-0c8e-4ecd-8a18-beaf574909be',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'info': {
-            'orderQtyRq': '84.1',
-            'ordType': '1',
-            'execQtyRq': '84.1',
-            'execPriceRp': '1.1373',
-            'execFeeRv': '0.05738816',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': 'd03d83ba-331d-4954-98b7-653eb3cef3de',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'info': {
-            'orderQtyRq': '84.1',
-            'ordType': '2',
-            'execQtyRq': '84.1',
-            'execPriceRp': '1.1356',
-            'execFeeRv': '0.0095504',
-            'posSide': '2',
-            'side': '1'
-        }
-    },
-    {
-        'id': '1df3bb13-a63e-4d6d-ac33-5dbfc83bae30',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'info': {
-            'orderQtyRq': '92.4',
-            'ordType': '1',
-            'execQtyRq': '92.4',
-            'execPriceRp': '1.1294',
-            'execFeeRv': '0.06261394',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '06ee5a7c-6aa7-4dd3-b955-4150625b5137',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'info': {
-            'orderQtyRq': '92.4',
-            'ordType': '1',
-            'execQtyRq': '92.4',
-            'execPriceRp': '1.1293',
-            'execFeeRv': '0.01002818',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': 'b8bf8138-ff2c-4782-b1fa-9987570eff20',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'info': {
-            'orderQtyRq': '184.8',
-            'ordType': '3',
-            'execQtyRq': '184.8',
-            'execPriceRp': '1.1474',
-            'execFeeRv': '0.01018891',
-            'posSide': '2',
-            'side': '1'
-        }
-    }
-]
+# Initialize Phemex exchange with API credentials
+exchange = ccxt.phemex({
+    'apiKey': 'YOUR_API_KEY',  # Replace with your actual API key
+    'secret': 'YOUR_SECRET'    # Replace with your actual secret
+})
+symbol = 'OP/USDT:USDT'
 
-# Hardcoded trades from fetchMyTrades sample data
-trades = [
-    {
-        'id': '7a5ed83',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'amount': 87.4,
-        'price': 1.1308,
-        'info': {
-            'orderQtyRq': '87.4',
-            'execQtyRq': '87.4',
-            'execPriceRp': '1.1308',
-            'ordType': '1',
-            'execFeeRv': '0.05929915',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': 'd8bf020',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'amount': 87.4,
-        'price': 1.1374,
-        'info': {
-            'orderQtyRq': '87.4',
-            'execQtyRq': '87.4',
-            'execPriceRp': '1.1374',
-            'ordType': '3',
-            'execFeeRv': '0.05964526',
-            'posSide': '2',
-            'side': '1'
-        }
-    },
-    {
-        'id': 'f2424db',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'amount': 84.1,
-        'price': 1.1373,
-        'info': {
-            'orderQtyRq': '84.1',
-            'execQtyRq': '84.1',
-            'execPriceRp': '1.1373',
-            'ordType': '1',
-            'execFeeRv': '0.05738816',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '203fbeb',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'amount': 84.1,
-        'price': 1.1356,
-        'info': {
-            'orderQtyRq': '84.1',
-            'execQtyRq': '84.1',
-            'execPriceRp': '1.1356',
-            'ordType': '2',
-            'execFeeRv': '0.0095504',
-            'posSide': '2',
-            'side': '1'
-        }
-    },
-    {
-        'id': '70f2183',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'amount': 92.4,
-        'price': 1.1294,
-        'info': {
-            'orderQtyRq': '92.4',
-            'execQtyRq': '92.4',
-            'execPriceRp': '1.1294',
-            'ordType': '1',
-            'execFeeRv': '0.06261394',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '1422a91',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'amount': 14.8,
-        'price': 1.1293,
-        'info': {
-            'orderQtyRq': '92.4',
-            'execQtyRq': '14.8',
-            'execPriceRp': '1.1293',
-            'ordType': '1',
-            'execFeeRv': '0.01002818',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '168b682',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'sell',
-        'amount': 77.6,
-        'price': 1.1294,
-        'info': {
-            'orderQtyRq': '92.4',
-            'execQtyRq': '77.6',
-            'execPriceRp': '1.1294',
-            'ordType': '1',
-            'execFeeRv': '0.05258486',
-            'posSide': '2',
-            'side': '2'
-        }
-    },
-    {
-        'id': '393d308',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'amount': 14.8,
-        'price': 1.1474,
-        'info': {
-            'orderQtyRq': '184.8',
-            'execQtyRq': '14.8',
-            'execPriceRp': '1.1474',
-            'ordType': '3',
-            'execFeeRv': '0.01018891',
-            'posSide': '2',
-            'side': '1'
-        }
-    },
-    {
-        'id': '3c16a81',
-        'symbol': 'OP/USDT:USDT',
-        'side': 'buy',
-        'amount': 170.0,
-        'price': 1.1473,
-        'info': {
-            'orderQtyRq': '184.8',
-            'execQtyRq': '170',
-            'execPriceRp': '1.1473',
-            'ordType': '3',
-            'execFeeRv': '0.1170246',
-            'posSide': '2',
-            'side': '1'
-        }
-    }
-]
+# Fetch trades and closed orders
+trades = exchange.fetchMyTrades(symbol)
+closed_orders = exchange.fetchClosedOrders(symbol)
 
-# Run the matching function
+# Run the MultiKeySumMatch method
 matches = match_trades_to_orders(closed_orders, trades)
 
 # Print results with additional details
@@ -328,7 +91,7 @@ for order_id, matched_trades in matches.items():
     print(f"  Side: {side_str}")
     print(f"  Position Side: {pos_side_str}")
     total_amount = sum(trade['amount'] for trade in matched_trades)
-    print(f"  Total matched amount: {total_amount}")
+    print(f"  Total matched amount: {round(total_amount, 2)}")  # Rounded to avoid float precision issues
     for trade in matched_trades:
         trade_info = trade['info']
         trade_ord_type_str = get_ord_type_string(trade_info['ordType'])
