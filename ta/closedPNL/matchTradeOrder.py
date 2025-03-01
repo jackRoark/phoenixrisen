@@ -1,4 +1,22 @@
-import ccxt
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
+from myFunctions import *
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+from fns_ccxt import *
+
+thisSubAcct = 'five'
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+
+# symbol = 'OP/USDT:USDT'
+coin          = 'ZEC' #||||||||||||||||||||||||||||||||
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+
+params_fetchMyTrades       = {'symbol': symbol_phemex, 'currency': 'USDT',                 'ordType':'', 'start': fn_epochIso('2025-02-25 09:00:00'), 'offset': 0, 'limit': 200, 'withCount':''}
+params_fetchedClosedOrders = {'symbol': symbol_phemex, 'currency': 'USDT','ordStatus': '7','ordType':'', 'start': fn_epochIso('2025-02-25 00:00:00'), 'offset': 0, 'limit': 200, 'withCount':'true'}
+trades                     = exchange.fetchMyTrades(    symbol_phemex, params=params_fetchMyTrades)
+closed_orders              = exchange.fetchClosedOrders(symbol_phemex, params=params_fetchedClosedOrders)
+
 
 def match_trades_to_orders(closed_orders, trades):
     matches = {}
@@ -57,23 +75,21 @@ def match_trades_to_orders(closed_orders, trades):
 # Helper functions for string representations
 def get_ord_type_string(ord_type):
     return {'1': 'Market', '2': 'Limit', '3': 'Stop'}.get(ord_type, 'Unknown')
-
 def get_side_string(side_num):
     return {'1': 'Buy the', '2': 'Sell the'}.get(side_num, 'Unknown')
-
 def get_pos_side_string(pos_side):
     return {'1': 'Long', '2': 'Short'}.get(pos_side, 'Unknown')
 
-# Initialize Phemex exchange with API credentials
-exchange = ccxt.phemex({
-    'apiKey': 'YOUR_API_KEY',  # Replace with your actual API key
-    'secret': 'YOUR_SECRET'    # Replace with your actual secret
-})
-symbol = 'OP/USDT:USDT'
-
-# Fetch trades and closed orders
-trades = exchange.fetchMyTrades(symbol)
-closed_orders = exchange.fetchClosedOrders(symbol)
+## # Initialize Phemex exchange with API credentials
+## exchange = ccxt.phemex({
+##     'apiKey': 'YOUR_API_KEY',  # Replace with your actual API key
+##     'secret': 'YOUR_SECRET'    # Replace with your actual secret
+## })
+## symbol = 'OP/USDT:USDT'
+## 
+## # Fetch trades and closed orders
+## trades = exchange.fetchMyTrades(symbol)
+## closed_orders = exchange.fetchClosedOrders(symbol)
 
 # Run the MultiKeySumMatch method
 matches = match_trades_to_orders(closed_orders, trades)
