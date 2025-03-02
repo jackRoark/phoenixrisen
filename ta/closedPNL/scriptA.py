@@ -57,22 +57,21 @@ position_count = 0  # Global counter for positions across all symbols
 print("\nProcessing orders for all symbols:")
 
 # Helper function to find trades matching a list of orders for a symbol
-def find_trades_for_orders(symbol, order_list, side):
+def find_trades_for_orders(symbol, order_list, side, used_trades):
     matched_trades = []
     for order in order_list:
         order_qty = float(order['info']['orderQtyRq'])
-        filled_qty = float(order['filled'])
-        accumulated_qty = 0.0
-        
+        accumulated_qty = 0
         for trade in all_trades:
             if (trade['symbol'] == symbol and
                 trade['side'] == side and
                 float(trade['info']['orderQtyRq']) == order_qty and
-                trade not in matched_trades):
-                trade_qty = float(trade['amount'])
+                trade not in used_trades):
                 matched_trades.append(trade)
-                accumulated_qty += trade_qty
-                if accumulated_qty >= filled_qty:
+                accumulated_qty += trade['amount']
+                used_trades.add(trade)  # Mark as used
+                print(f"Matched trade {trade['id']} for order {order['id']}, qty: {trade['amount']}, price: {trade['price']}")
+                if accumulated_qty >= order['filled']:
                     break
     return matched_trades
 
@@ -119,8 +118,8 @@ for symbol in symbols:
                     total_close_qty = sum(float(c['filled']) for c in pos['position_closes'])
                     
                     if total_open_qty == total_close_qty and total_open_qty > 0:
-                        open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'buy')
-                        close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'sell')
+                        open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'buy', used_trades)
+                        close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'sell', used_trades)
                         
                         if open_trades and close_trades:
                             open_avg = sum(float(t['price']) * float(t['amount']) for t in open_trades) / total_open_qty
