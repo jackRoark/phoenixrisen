@@ -1,28 +1,12 @@
 from datetime import datetime
+import json
 
-# Hardcoded OP orders
-op_orders = [
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 87.4, 'timestamp': 1740604848328},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '3'}, 'filled': 87.4, 'timestamp': 1740604870164},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 84.1, 'timestamp': 1740604877304},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '2'}, 'filled': 84.1, 'timestamp': 1740604891924},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 92.4, 'timestamp': 1740606631202},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 92.4, 'timestamp': 1740606632202},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '3'}, 'filled': 184.8, 'timestamp': 1740607165226}
-]
+# Read JSON from files
+with open('D:/_/gitRepos/phoenixRisen/ta/closedPNL/trades.json', 'r') as trades_file:
+    op_trades = json.loads(trades_file.read())
 
-# Hardcoded OP trades with execQtyRq
-op_trades = [
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604848333, 'amount': 87.4, 'side': 'sell', 'price': 1.1308, 'fee': {'cost': 0.05929915, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604870172, 'amount': 87.4, 'side': 'buy', 'price': 1.1374, 'fee': {'cost': 0.05964526, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604877308, 'amount': 84.1, 'side': 'sell', 'price': 1.1373, 'fee': {'cost': 0.05738816, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604891924, 'amount': 84.1, 'side': 'buy', 'price': 1.1356, 'fee': {'cost': 0.0095504, 'rate': 0.0001}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606631209, 'amount': 92.4, 'side': 'sell', 'price': 1.1294, 'fee': {'cost': 0.06261394, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606632208, 'amount': 14.8, 'side': 'sell', 'price': 1.1293, 'fee': {'cost': 0.01002818, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606632208, 'amount': 77.6, 'side': 'sell', 'price': 1.1294, 'fee': {'cost': 0.05258486, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740607165233, 'amount': 14.8, 'side': 'buy', 'price': 1.1474, 'fee': {'cost': 0.01018891, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740607165233, 'amount': 170.0, 'side': 'buy', 'price': 1.1473, 'fee': {'cost': 0.1170246, 'rate': 0.0006}}
-]
+with open('D:/_/gitRepos/phoenixRisen/ta/closedPNL/orders.json', 'r') as orders_file:
+    op_orders = json.loads(orders_file.read())
 
 # Process OP orders
 symbol = 'OP/USDT:USDT'
