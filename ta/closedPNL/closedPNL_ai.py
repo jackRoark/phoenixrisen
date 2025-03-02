@@ -86,7 +86,7 @@ for symbol in symbols:
                 pos['position_closes'].append(order)
                 pos['current_open_qty'] += qty
                 closed_qty_so_far = sum(float(c['filled']) for c in pos['position_closes'])
-                if pos['current_open_qty'] >= 0:
+                if abs(pos['current_open_qty']) < 0.0001:  # Handle floating-point precision
                     action = f"Closed short position for {symbol}"
                     status = "Closed"
                     total_open_qty = sum(float(o['filled']) for o in pos['position_opens'])
@@ -94,7 +94,7 @@ for symbol in symbols:
                     open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'sell', used_trades)
                     close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'buy', used_trades)
                     print(f"{symbol} closing: {len(open_trades)} open trades, {len(close_trades)} close trades")
-                    if open_trades and close_trades:
+                    if len(open_trades) > 0 and len(close_trades) > 0:
                         open_avg = sum(t['price'] * t['amount'] for t in open_trades) / sum(t['amount'] for t in open_trades)
                         close_avg = sum(t['price'] * t['amount'] for t in close_trades) / sum(t['amount'] for t in close_trades)
                         total_fee = sum(float(t['fee']['cost']) for t in open_trades + close_trades)
@@ -118,7 +118,7 @@ for symbol in symbols:
                     pos['position_type'] = None
                 else:
                     action = f"Partially closed short position for {symbol}"
-                    temp_used = set()
+                    temp_used = set(used_trades)
                     open_trades_so_far = find_trades_for_orders(symbol, pos['position_opens'], 'sell', temp_used, closed_qty_so_far)
                     close_trades_so_far = find_trades_for_orders(symbol, pos['position_closes'], 'buy', temp_used, closed_qty_so_far)
                     if open_trades_so_far and close_trades_so_far:
@@ -131,9 +131,9 @@ for symbol in symbols:
                         print(f"  PNL Total so far: {pos['realized_pnl']:.4f} USDT")
                         print(f"  Delta (sell - buy): {delta:.4f}")
 
-        if pos['current_open_qty'] == 0 and pos['position_type'] is not None:
+        if abs(pos['current_open_qty']) < 0.0001 and pos['position_type'] is not None:
             status = "Closed"
-        
+
         print(f"Order: {order['side']} {order['info'].get('ordType')} Qty: {qty}, Timestamp: {order['timestamp']}")
         print(f"  Size: {pos['current_open_qty']:.2f}")
         print(f"  Status: {status}")
@@ -148,4 +148,3 @@ for result in results:
     print(f"{counter}.) {result['symbol']} ({result['position_type']}), Open: {result['open_time']}, Close: {result['close_time']}, "
           f"Size: {result['order_size']}, Realized PNL: {result['pnl']:.4f} USDT")
     counter += 1
-
