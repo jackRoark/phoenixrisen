@@ -17,7 +17,7 @@ start_timestamp = int(start_date.timestamp() * 1000)
 end_timestamp = int(end_date.timestamp() * 1000)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
                               'start': start_timestamp, 
@@ -33,7 +33,7 @@ params_fetchedClosedOrders = {'currency': 'USDT',
                               'offset': 0,
                               'limit': 200}
 all_orders = exchange.fetchClosedOrders(
-                            symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                            # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                             params=params_fetchedClosedOrders)
 # api call ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 symbols = list(set(order['symbol'] for order in all_orders))
