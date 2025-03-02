@@ -1,97 +1,172 @@
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+from fns_ccxt import *
 from datetime import datetime
 
-# Hardcoded OP orders
-op_orders = [
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 87.4, 'timestamp': 1740604848328},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '3'}, 'filled': 87.4, 'timestamp': 1740604870164},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 84.1, 'timestamp': 1740604877304},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '2'}, 'filled': 84.1, 'timestamp': 1740604891924},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 92.4, 'timestamp': 1740606631202},
-    {'symbol': 'OP/USDT:USDT', 'side': 'sell', 'info': {'ordType': '1'}, 'filled': 92.4, 'timestamp': 1740606632202},
-    {'symbol': 'OP/USDT:USDT', 'side': 'buy', 'info': {'ordType': '3'}, 'filled': 184.8, 'timestamp': 1740607165226}
-]
+# Set up exchange
+thisSubAcct = 'five'
+coin        = 'ZEC' 
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-# Hardcoded OP trades from your fetch_my_trades
-op_trades = [
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604848333, 'amount': 87.4, 'side': 'sell', 'price': 1.1308, 'fee': {'cost': 0.05929915, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604870172, 'amount': 87.4, 'side': 'buy', 'price': 1.1374, 'fee': {'cost': 0.05964526, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604877308, 'amount': 84.1, 'side': 'sell', 'price': 1.1373, 'fee': {'cost': 0.05738816, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740604891924, 'amount': 84.1, 'side': 'buy', 'price': 1.1356, 'fee': {'cost': 0.0095504, 'rate': 0.0001}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606631209, 'amount': 92.4, 'side': 'sell', 'price': 1.1294, 'fee': {'cost': 0.06261394, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606632208, 'amount': 92.4, 'side': 'sell', 'price': 1.1293, 'fee': {'cost': 0.01002818, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740606632208, 'amount': 92.4, 'side': 'sell', 'price': 1.1294, 'fee': {'cost': 0.05258486, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740607165233, 'amount': 184.8, 'side': 'buy', 'price': 1.1474, 'fee': {'cost': 0.01018891, 'rate': 0.0006}},
-    {'symbol': 'OP/USDT:USDT', 'timestamp': 1740607165233, 'amount': 184.8, 'side': 'buy', 'price': 1.1473, 'fee': {'cost': 0.1170246, 'rate': 0.0006}}
-]
+# Define time range
+start_date = datetime(2025, 2, 25, 0, 0, 0, 0)
+end_date = datetime(2025, 2, 28, 23, 59, 59)
+start_timestamp = int(start_date.timestamp() * 1000)
+end_timestamp = int(end_date.timestamp() * 1000)
 
-# Process OP orders
-symbol = 'OP/USDT:USDT'
-sorted_orders = sorted(op_orders, key=lambda x: x['timestamp'])
+params_fetchMyTrades = {
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'currency': 'USDT', 
+                              'ordType'  : '', # see below for number
+                              'start': start_timestamp, 
+                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'offset': 0, 'limit': 200, 'withCount':''
+                              } # currency*, start*, end*, offset*, limit*
+all_trades = exchange.fetch_my_trades(params=params_fetchMyTrades)
 
-current_open_qty = 0
-position_opens = []
-position_closes = []
-position_count = 0
+params_fetchedClosedOrders = {'currency': 'USDT',
+                              'ordStatus': '7',
+                              'ordType': '',
+                              'start': start_timestamp,
+                              'offset': 0,
+                              'limit': 200}
+all_orders = exchange.fetchClosedOrders(
+                            symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                            params=params_fetchedClosedOrders)
+
+
+symbols = list(set(order['symbol'] for order in all_orders))
+position_data = {symbol: {'current_open_qty': 0, 'position_opens': [], 'position_closes': [], 'position_type': None} for symbol in symbols}
 results = []
+position_count = 0
 
-print("\nProcessing OP orders:")
-for order in sorted_orders:
-    qty = float(order['filled'])
-    action = ""
+def find_trades_for_orders(symbol, order_list, side, used_trades):
+    matched_trades = []
+    total_order_qty = sum(float(order['filled']) for order in order_list)
+    accumulated_qty = 0
+    for trade in all_trades:
+        if (trade['symbol'] == symbol and trade['side'] == side and trade['id'] not in used_trades):
+            matched_trades.append(trade)
+            accumulated_qty += trade['amount']
+            used_trades.add(trade['id'])
+            print(f"Matched trade {trade['id']} for {symbol}, qty: {trade['amount']}, price: {trade['price']}")
+            if accumulated_qty >= total_order_qty:
+                break
+    if accumulated_qty < total_order_qty:
+        print(f"Warning: Only {accumulated_qty} matched for {symbol} {side}, needed {total_order_qty}")
+    return matched_trades
+
+print("\nProcessing orders for all symbols:")
+for symbol in symbols:
+    used_trades = set()
+    print(f"\n--- Processing {symbol} ---")
+    symbol_orders = [order for order in all_orders if order['symbol'] == symbol]
+    sorted_orders = sorted(symbol_orders, key=lambda x: x['timestamp'])
+    pos = position_data[symbol]
     
-    if order['side'] == 'sell' and order['info'].get('ordType') == '1':  # Open Short
-        if current_open_qty == 0:
-            action = "Created new position"
-            position_count += 1
-        else:
-            action = "Added to existing position"
-        position_opens.append(order)
-        current_open_qty += qty
+    for order in sorted_orders:
+        qty = float(order['filled'])
+        action = ""
         status = "Open"
-    elif order['side'] == 'buy' and order['info'].get('ordType') in ['2', '3']:  # Close Short
-        position_closes.append(order)
-        current_open_qty -= qty
-        if current_open_qty <= 0:
-            action = "Closed position"
+        
+        if pos['position_type'] is None and order['info'].get('ordType') in ['1', '3']:
+            pos['position_type'] = 'Long' if order['side'] == 'buy' else 'Short'
+            action = f"Created new {'long' if pos['position_type'] == 'Long' else 'short'} position for {symbol}"
+            position_count += 1
+            pos['position_opens'].append(order)
+            pos['current_open_qty'] += qty if pos['position_type'] == 'Long' else -qty
+        
+        elif pos['position_type'] == 'Long':
+            if order['side'] == 'buy' and order['info'].get('ordType') in ['1', '3']:
+                action = f"Added to existing long position for {symbol}"
+                pos['position_opens'].append(order)
+                pos['current_open_qty'] += qty
+            elif order['side'] == 'sell' and order['info'].get('ordType') in ['2', '3']:
+                pos['position_closes'].append(order)
+                pos['current_open_qty'] -= qty
+                if pos['current_open_qty'] <= 0:
+                    action = f"Closed long position for {symbol}"
+                    status = "Closed"
+                    total_open_qty = sum(float(o['filled']) for o in pos['position_opens'])
+                    total_close_qty = sum(float(c['filled']) for c in pos['position_closes'])
+                    if total_open_qty == total_close_qty and total_open_qty > 0:
+                        open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'buy', used_trades)
+                        close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'sell', used_trades)
+                        print(f"{symbol} closing: {len(open_trades)} open trades, {len(close_trades)} close trades")
+                        if open_trades and close_trades:
+                            open_avg = sum(t['price'] * t['amount'] for t in open_trades) / total_open_qty
+                            close_avg = sum(t['price'] * t['amount'] for t in close_trades) / total_close_qty
+                            total_fee = sum(float(t['fee']['cost']) for t in open_trades + close_trades)
+                            gross_pnl = (close_avg - open_avg) * total_open_qty
+                            pnl = gross_pnl - total_fee
+                            results.append({
+                                'symbol': symbol,
+                                'order_size': total_open_qty,
+                                'pnl': pnl,
+                                'position_type': 'Long',
+                                'open_time': min(o['timestamp'] for o in pos['position_opens']),
+                                'close_time': max(c['timestamp'] for c in pos['position_closes'])
+                            })
+                    pos['position_opens'] = []
+                    pos['position_closes'] = []
+                    pos['current_open_qty'] = 0
+                    pos['position_type'] = None
+                else:
+                    action = f"Partially closed long position for {symbol}"
+        
+        elif pos['position_type'] == 'Short':
+            if order['side'] == 'sell' and order['info'].get('ordType') in ['1', '3']:
+                action = f"Added to existing short position for {symbol}"
+                pos['position_opens'].append(order)
+                pos['current_open_qty'] -= qty
+            elif order['side'] == 'buy' and order['info'].get('ordType') in ['2', '3']:
+                pos['position_closes'].append(order)
+                pos['current_open_qty'] += qty
+                if pos['current_open_qty'] >= 0:
+                    action = f"Closed short position for {symbol}"
+                    status = "Closed"
+                    total_open_qty = sum(float(o['filled']) for o in pos['position_opens'])
+                    total_close_qty = sum(float(c['filled']) for c in pos['position_closes'])
+                    open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'sell', used_trades)
+                    close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'buy', used_trades)
+                    print(f"{symbol} closing: {len(open_trades)} open trades, {len(close_trades)} close trades")
+                    if open_trades and close_trades:  # Proceed even with partial trades
+                        open_avg = sum(t['price'] * t['amount'] for t in open_trades) / sum(t['amount'] for t in open_trades)
+                        close_avg = sum(t['price'] * t['amount'] for t in close_trades) / sum(t['amount'] for t in close_trades)
+                        total_fee = sum(float(t['fee']['cost']) for t in open_trades + close_trades)
+                        gross_pnl = (open_avg - close_avg) * total_open_qty
+                        pnl = gross_pnl - total_fee
+                        results.append({
+                            'symbol': symbol,
+                            'order_size': total_open_qty,
+                            'pnl': pnl,
+                            'position_type': 'Short',
+                            'open_time': min(o['timestamp'] for o in pos['position_opens']),
+                            'close_time': max(c['timestamp'] for c in pos['position_closes'])
+                        })
+                    pos['position_opens'] = []
+                    pos['position_closes'] = []
+                    pos['current_open_qty'] = 0
+                    pos['position_type'] = None
+                else:
+                    action = f"Partially closed short position for {symbol}"
+        
+        if pos['current_open_qty'] == 0 and (pos['position_opens'] or pos['position_closes']):
             status = "Closed"
-            
-            # Calculate PNL
-            total_open_qty = sum(float(o['filled']) for o in position_opens)
-            total_close_qty = sum(float(c['filled']) for c in position_closes)
-            
-            if total_open_qty == total_close_qty and total_open_qty > 0:
-                open_trades = [t for o in position_opens for t in op_trades if t['symbol'] == symbol and t['side'] == 'sell' and abs(t['timestamp'] - o['timestamp']) < 1000]
-                close_trades = [t for c in position_closes for t in op_trades if t['symbol'] == symbol and t['side'] == 'buy' and abs(t['timestamp'] - c['timestamp']) < 1000]
-                
-                if open_trades and close_trades:
-                    open_avg = sum(float(t['price']) * float(t['amount']) for t in open_trades) / total_open_qty
-                    close_avg = sum(float(t['price']) * float(t['amount']) for t in close_trades) / total_close_qty
-                    total_fee = (sum(float(t['fee']['cost']) for t in open_trades) +
-                                 sum(float(t['fee']['cost']) for t in close_trades))
-                    pnl = (open_avg - close_avg) * total_open_qty - total_fee
-                    results.append({
-                        'order_size': total_open_qty,
-                        'pnl': pnl
-                    })
-            
-            # Reset for next position
-            position_opens = []
-            position_closes = []
-            current_open_qty = 0
-        else:
-            action = "Partially closed position"
-            status = "Open"
-    
-    print(f"Order: {order['side']} {order['info'].get('ordType')} Qty: {qty}, Timestamp: {order['timestamp']}")
-    print(f"  Size: {current_open_qty:.1f}")
-    print(f"  Status: {status}")
-    print(f"  Action: {action}")
-    print(f"  Position Count: {position_count}")
-    if status == "Closed":
-        print(f"  PNL: {pnl:.5f}")
-    print("---")
+        
+        print(f"Order: {order['side']} {order['info'].get('ordType')} Qty: {qty}, Timestamp: {order['timestamp']}")
+        print(f"  Size: {pos['current_open_qty']:.2f}")
+        print(f"  Status: {status}")
+        print(f"  Action: {action}")
+        print(f"  Position Type: {pos['position_type'] or 'Not Set'}")
+        print(f"  Position Count: {position_count}")
+        print("---")
 
-# Output final results
-print("\nResults:")
+print("\nTrades Results:")
+counter = 1
 for result in results:
-    print(f"OP: Order Size: {result['order_size']}, PNL: {result['pnl']:.5f}")
+    print(f"{counter}.) {result['symbol']} ({result['position_type']}), Open: {result['open_time']}, Close: {result['close_time']}, "
+          f"Size: {result['order_size']}, Realized PNL: {result['pnl']:.4f} USDT")
+    counter += 1
