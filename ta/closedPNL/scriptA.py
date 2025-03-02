@@ -1,12 +1,44 @@
-import json
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+from fns_ccxt import *
 from datetime import datetime
 
-# Load JSON data from files
-with open('trades.json', 'r') as trades_file:
-    all_trades = json.loads(trades_file.read())
-with open('orders.json', 'r') as orders_file:
-    all_orders = json.loads(orders_file.read())
+# Set up exchange
+thisSubAcct = 'five'
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
+# Define time range
+start_date = datetime(2025, 2, 25, 0, 0, 0, 0)
+end_date = datetime(2025, 2, 28, 23, 59, 59)
+start_timestamp = int(start_date.timestamp() * 1000)
+end_timestamp = int(end_date.timestamp() * 1000)
+
+# Fetch trades
+all_trades = exchange.fetch_my_trades(symbol=None, since=start_timestamp, limit=1000)
+print("Total trades fetched:", len(all_trades))
+
+# Fetch closed orders
+params_fetchedClosedOrders = {
+    'currency': 'USDT',
+    'ordStatus': '7',
+    'ordType': '',
+    'start': start_timestamp,
+    'offset': 0,
+    'limit': 200
+}
+all_orders = exchange.fetchClosedOrders(params=params_fetchedClosedOrders)
+print("Total closed orders fetched:", len(all_orders))
+# ==========================================================================
+# import json
+# from datetime import datetime
+
+# # Load JSON data from files
+# with open("D:\_\gitRepos\phoenixRisen\jsonReturned\combinedTrades.json", 'r') as trades_file:
+#     all_trades = json.loads(trades_file.read())
+# with open("D:\_\gitRepos\phoenixRisen\jsonReturned\combinedOrders.json", 'r') as orders_file:
+#     all_orders = json.loads(orders_file.read())
+# =====================================================================
 # Extract unique symbols from orders
 symbols = list(set(order['symbol'] for order in all_orders))
 
