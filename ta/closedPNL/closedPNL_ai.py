@@ -77,6 +77,61 @@ for symbol in symbols:
             pos['position_opens'].append(order)
             pos['current_open_qty'] += qty if pos['position_type'] == 'Long' else -qty
         
+        elif pos['position_type'] == 'Long':
+            if order['side'] == 'buy' and order['info'].get('ordType') in ['1', '3']:
+                action = f"Added to existing long position for {symbol}"
+                pos['position_opens'].append(order)
+                pos['current_open_qty'] += qty
+            elif order['side'] == 'sell' and order['info'].get('ordType') in ['2', '3']:
+                pos['position_closes'].append(order)
+                pos['current_open_qty'] -= qty
+                closed_qty_so_far = sum(float(c['filled']) for c in pos['position_closes'])
+                temp_used = set(used_trades)
+                open_trades_so_far = find_trades_for_orders(symbol, pos['position_opens'], 'buy', temp_used, closed_qty_so_far)
+                close_trades_so_far = find_trades_for_orders(symbol, pos['position_closes'], 'sell', temp_used, closed_qty_so_far)
+                if open_trades_so_far and close_trades_so_far:
+                    open_avg = sum(t['price'] * t['amount'] for t in open_trades_so_far) / sum(t['amount'] for t in open_trades_so_far)
+                    close_avg = sum(t['price'] * t['amount'] for t in close_trades_so_far) / sum(t['amount'] for t in close_trades_so_far)
+                    total_fee_so_far = sum(float(t['fee']['cost']) for t in open_trades_so_far + close_trades_so_far)
+                    delta = close_avg - open_avg  # Long: sell - buy
+                    gross_pnl = delta * closed_qty_so_far
+                    pos['realized_pnl'] = gross_pnl - total_fee_so_far
+                    print(f"  PNL Total so far: {pos['realized_pnl']:.4f} USDT")
+                    print(f"  Delta (sell - buy): {delta:.4f}")
+                if abs(pos['current_open_qty']) < 0.0001:  # Floating-point precision
+                    action = f"Closed long position for {symbol}"
+                    status = "Closed"
+                    total_open_qty = sum(float(o['filled']) for o in pos['position_opens'])
+                    total_close_qty = sum(float(c['filled']) for c in pos['position_closes'])
+                    temp_used = set()  # Reset for full match
+                    open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'buy', temp_used)
+                    close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'sell', temp_used)
+                    print(f"{symbol} closing: {len(open_trades)} open trades, {len(close_trades)} close trades")
+                    if open_trades and close_trades:
+                        open_avg = sum(t['price'] * t['amount'] for t in open_trades) / sum(t['amount'] for t in open_trades)
+                        close_avg = sum(t['price'] * t['amount'] for t in close_trades) / sum(t['amount'] for t in close_trades)
+                        total_fee = sum(float(t['fee']['cost']) for t in open_trades + close_trades)
+                        delta = close_avg - open_avg
+                        gross_pnl = delta * total_open_qty
+                        pnl = gross_pnl - total_fee
+                        pos['realized_pnl'] = pnl
+                        print(f"  Final PNL Total: {pos['realized_pnl']:.4f} USDT")
+                        print(f"  Final Delta (sell - buy): {delta:.4f}")
+                        results.append({
+                            'symbol': symbol,
+                            'order_size': total_open_qty,
+                            'pnl': pnl,
+                            'position_type': 'Long',
+                            'open_time': min(o['timestamp'] for o in pos['position_opens']),
+                            'close_time': max(c['timestamp'] for c in pos['position_closes'])
+                        })
+                    pos['position_opens'] = []
+                    pos['position_closes'] = []
+                    pos['current_open_qty'] = 0
+                    pos['position_type'] = None
+                else:
+                    action = f"Partially closed long position for {symbol}"
+
         elif pos['position_type'] == 'Short':
             if order['side'] == 'sell' and order['info'].get('ordType') in ['1', '3']:
                 action = f"Added to existing short position for {symbol}"
@@ -86,15 +141,28 @@ for symbol in symbols:
                 pos['position_closes'].append(order)
                 pos['current_open_qty'] += qty
                 closed_qty_so_far = sum(float(c['filled']) for c in pos['position_closes'])
-                if abs(pos['current_open_qty']) < 0.0001:  # Handle floating-point precision
+                temp_used = set(used_trades)
+                open_trades_so_far = find_trades_for_orders(symbol, pos['position_opens'], 'sell', temp_used, closed_qty_so_far)
+                close_trades_so_far = find_trades_for_orders(symbol, pos['position_closes'], 'buy', temp_used, closed_qty_so_far)
+                if open_trades_so_far and close_trades_so_far:
+                    open_avg = sum(t['price'] * t['amount'] for t in open_trades_so_far) / sum(t['amount'] for t in open_trades_so_far)
+                    close_avg = sum(t['price'] * t['amount'] for t in close_trades_so_far) / sum(t['amount'] for t in close_trades_so_far)
+                    total_fee_so_far = sum(float(t['fee']['cost']) for t in open_trades_so_far + close_trades_so_far)
+                    delta = open_avg - close_avg  # Short: sell - buy
+                    gross_pnl = delta * closed_qty_so_far
+                    pos['realized_pnl'] = gross_pnl - total_fee_so_far
+                    print(f"  PNL Total so far: {pos['realized_pnl']:.4f} USDT")
+                    print(f"  Delta (sell - buy): {delta:.4f}")
+                if abs(pos['current_open_qty']) < 0.0001:
                     action = f"Closed short position for {symbol}"
                     status = "Closed"
                     total_open_qty = sum(float(o['filled']) for o in pos['position_opens'])
                     total_close_qty = sum(float(c['filled']) for c in pos['position_closes'])
-                    open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'sell', used_trades)
-                    close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'buy', used_trades)
+                    temp_used = set()
+                    open_trades = find_trades_for_orders(symbol, pos['position_opens'], 'sell', temp_used)
+                    close_trades = find_trades_for_orders(symbol, pos['position_closes'], 'buy', temp_used)
                     print(f"{symbol} closing: {len(open_trades)} open trades, {len(close_trades)} close trades")
-                    if len(open_trades) > 0 and len(close_trades) > 0:
+                    if open_trades and close_trades:
                         open_avg = sum(t['price'] * t['amount'] for t in open_trades) / sum(t['amount'] for t in open_trades)
                         close_avg = sum(t['price'] * t['amount'] for t in close_trades) / sum(t['amount'] for t in close_trades)
                         total_fee = sum(float(t['fee']['cost']) for t in open_trades + close_trades)
@@ -102,8 +170,8 @@ for symbol in symbols:
                         gross_pnl = delta * total_open_qty
                         pnl = gross_pnl - total_fee
                         pos['realized_pnl'] = pnl
-                        print(f"  PNL Total so far: {pos['realized_pnl']:.4f} USDT")
-                        print(f"  Delta (sell - buy): {delta:.4f}")
+                        print(f"  Final PNL Total: {pos['realized_pnl']:.4f} USDT")
+                        print(f"  Final Delta (sell - buy): {delta:.4f}")
                         results.append({
                             'symbol': symbol,
                             'order_size': total_open_qty,
@@ -118,18 +186,6 @@ for symbol in symbols:
                     pos['position_type'] = None
                 else:
                     action = f"Partially closed short position for {symbol}"
-                    temp_used = set(used_trades)
-                    open_trades_so_far = find_trades_for_orders(symbol, pos['position_opens'], 'sell', temp_used, closed_qty_so_far)
-                    close_trades_so_far = find_trades_for_orders(symbol, pos['position_closes'], 'buy', temp_used, closed_qty_so_far)
-                    if open_trades_so_far and close_trades_so_far:
-                        open_avg = sum(t['price'] * t['amount'] for t in open_trades_so_far) / sum(t['amount'] for t in open_trades_so_far)
-                        close_avg = sum(t['price'] * t['amount'] for t in close_trades_so_far) / sum(t['amount'] for t in close_trades_so_far)
-                        total_fee_so_far = sum(float(t['fee']['cost']) for t in open_trades_so_far + close_trades_so_far)
-                        delta = open_avg - close_avg
-                        gross_pnl = delta * closed_qty_so_far
-                        pos['realized_pnl'] = gross_pnl - total_fee_so_far
-                        print(f"  PNL Total so far: {pos['realized_pnl']:.4f} USDT")
-                        print(f"  Delta (sell - buy): {delta:.4f}")
 
         if abs(pos['current_open_qty']) < 0.0001 and pos['position_type'] is not None:
             status = "Closed"
