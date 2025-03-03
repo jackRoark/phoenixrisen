@@ -49,41 +49,44 @@ position_data = {symbol: {'current_open_qty': 0, 'position_opens': [], 'position
 results = []  # Store completed position PNLs for final reporting
 position_count = 0  # Track total number of opened positions
 
-def find_trades_for_orders(symbol, order_list, side, used_trades, limit_qty=None):
+def find_trades_for_orders(symbol, order_list, side, used_trades, available_trades, limit_qty=None):
     """
     Match executed trades to orders for a given symbol and side.
-    Matches based on symbol, side, and quantity instead of relying on order IDs or timestamps.
+    Ensure trades are permanently excluded once used in a position.
     """
     matched_trades = []
-    total_order_qty = sum(float(order['filled']) for order in order_list) if limit_qty is None else limit_qty
     accumulated_qty = 0
     
-    # Sort orders to process them in a structured manner
-    sorted_orders = sorted(order_list, key=lambda x: x['amount'], reverse=True)
-    
-    for order in sorted_orders:
+    for order in order_list:
         order_qty = float(order['filled'])
-        order_side = 'buy' if order['side'] == '1' else 'sell'
+        remaining_qty = order_qty  # Track how much of the order still needs matching
+        temp_trades = []
         
-        for trade in all_trades:
-            if (
-                trade['symbol'] == symbol 
-                and trade['side'] == side 
-                and trade['id'] not in used_trades 
-                and accumulated_qty < total_order_qty  # Stop when matched quantity is sufficient
-            ):
-                matched_trades.append(trade)
-                accumulated_qty += trade['amount']
-                used_trades.add(trade['id'])
-                print(f"Matched trade {trade['id']} for {symbol}, qty: {trade['amount']}, price: {trade['price']}")
+        # Iterate over available_trades to match trades
+        for trade in available_trades[:]:
+            if trade['id'] not in used_trades and remaining_qty > 0:
+                trade_qty = min(trade['amount'], remaining_qty)  # Avoid over-matching
+                temp_trades.append(trade)
+                used_trades.add(trade['id'])  # Mark as used before moving forward
+                remaining_qty -= trade_qty
+                print(f"Matched trade {trade['id']} for {symbol}, qty: {trade_qty}, price: {trade['price']}")
                 
-                if accumulated_qty >= total_order_qty:
-                    break
-    
-    if accumulated_qty < total_order_qty:
-        print(f"Warning: Only {accumulated_qty} matched for {symbol} {side}, needed {total_order_qty}")
+                # Remove trade from available_trades globally
+                available_trades.remove(trade)
+                
+                if remaining_qty <= 0:
+                    break  # Stop once the order is fully matched
+        
+        if remaining_qty > 0:
+            print(f"Warning: Order {order['id']} for {symbol} could not be fully matched. Missing {remaining_qty} qty")
+        
+        matched_trades.extend(temp_trades)
     
     return matched_trades
+
+
+
+
 
 
 print("\nProcessing orders for all symbols:")
