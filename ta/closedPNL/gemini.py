@@ -5,37 +5,36 @@ from fns_ccxt import *
 from datetime import datetime
 
 # Configuration for exchange connection
-thisSubAcct = 'five'  # Sub-account identifier for Phemex exchange
-coin = 'CAKE'          # Trading pair base currency (Jupiter token)
-symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)  # Convert to Phemex format (e.g., JUP/USDT:USDT)
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)  # Initialize exchange object
+thisSubAcct = 'five'
+coin = 'CAKE'
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-# Define time range for fetching trades and orders (Feb 25-28, 2025)
-start_date = datetime(2025, 2, 25, 0, 0, 0, 0)  # Start at midnight UTC
-end_date = datetime(2025, 2, 28, 23, 59, 59)    # End just before midnight UTC
-start_timestamp = int(start_date.timestamp() * 1000)  # Convert to milliseconds
+# Define time range for fetching trades and orders
+start_date = datetime(2025, 2, 25, 0, 0, 0, 0)
+end_date = datetime(2025, 2, 28, 23, 59, 59)
+start_timestamp = int(start_date.timestamp() * 1000)
 end_timestamp = int(end_date.timestamp() * 1000)
 
-# Parameters for fetching trade history from Phemex API
+# Parameters for fetching trade history
 params_fetchMyTrades = {
-    'symbol': symbol_phemex,  # Specific trading pair
-    'currency': 'USDT',       # Filter trades settled in USDT
-    'ordType': '',            # No specific order type filter
-    'start': start_timestamp, # Start of time range
-    'offset': 0,              # Start at first entry (pagination offset)
-    'limit': 200,             # Max 200 trades per fetch
-    'withCount': ''           # Include total trade count (optional)
+    'symbol': symbol_phemex,
+    'currency': 'USDT',
+    'ordType': '',
+    'start': start_timestamp,
+    'offset': 0,
+    'limit': 200,
+    'withCount': ''
 }
-all_trades = exchange.fetch_my_trades(params=params_fetchMyTrades)  # Fetch trade history
-all_orders = exchange.fetch_closed_orders(symbol=symbol_phemex, since=start_timestamp, limit=1000) # Fetch closed orders
+all_trades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+all_orders = exchange.fetch_closed_orders(symbol=symbol_phemex, since=start_timestamp, limit=1000)
 
-# Initialize data structures for position tracking
-position_data = {}  # Store position data by symbol
-used_trades = set()  # Track trade IDs to avoid duplicates
-results = []        # Store results for each closed position
-position_count = 0  # Counter for positions
+# Initialize position tracking
+position_data = {}
+used_trades = set()
+results = []
+position_count = 0
 
-# Function to find trades matching a specific order
 def find_trades_for_orders(order, trades, used_trades):
     matched_trades = []
     for trade in trades:
@@ -43,7 +42,7 @@ def find_trades_for_orders(order, trades, used_trades):
             matched_trades.append(trade)
     return matched_trades
 
-# Process each closed order
+# Process orders
 for order in all_orders:
     if order['symbol'] == symbol_phemex:
         symbol = order['symbol']
@@ -53,7 +52,6 @@ for order in all_orders:
         timestamp = order['timestamp']
         order_id = order['info']['orderId']
 
-        # Initialize position data if not already present
         if symbol not in position_data:
             position_data[symbol] = {
                 'position_opens': [],
@@ -65,7 +63,14 @@ for order in all_orders:
         status = "Open"
         action = "No Action"
 
-        # Update position based on order side (buy/sell)
+        print(f"\nOrder: {side} {order['info'].get('ordType')} Qty: {qty}, Timestamp: {timestamp}")
+        print(f"  Order ID: {order_id}")
+        print(f"  Current Size: {pos['current_open_qty']:.2f}")
+        print(f"  Position Type: {pos['position_type'] or 'Not Set'}")
+        print(f"  Position Count: {position_count}")
+        print(f"  Used Trades: {used_trades}")
+        print(f"  position_data: {position_data}")
+
         if side == 'buy':
             if pos['current_open_qty'] == 0:
                 pos['position_type'] = 'Long'
@@ -81,26 +86,28 @@ for order in all_orders:
             pos['current_open_qty'] -= qty
             pos['position_closes'].append(order)
 
-        # Find and process trades matching the order
         matched_trades = find_trades_for_orders(order, all_trades, used_trades)
 
         for trade in matched_trades:
+            print(f"Matched trade {trade['id']} for {symbol}, qty: {trade['amount']}, price: {trade['price']}")
             used_trades.add(trade['id'])
 
-            # Calculate PNL for long and short positions
             if pos['position_type'] == 'Long' and side == 'sell':
                 pnl = (trade['price'] - pos['position_opens'][0]['price']) * trade['amount']
                 fee = trade['fee']['cost']
+                print(f"  PNL Total so far: {pnl:.4f} USDT")
+                print(f"  Delta (sell - buy): {trade['price'] - pos['position_opens'][0]['price']}")
+
             elif pos['position_type'] == 'Short' and side == 'buy':
                 pnl = (pos['position_opens'][0]['price'] - trade['price']) * trade['amount']
                 fee = trade['fee']['cost']
+                print(f"  PNL Total so far: {pnl:.4f} USDT")
+                print(f"  Delta (buy - sell): {pos['position_opens'][0]['price'] - trade['price']}")
 
-        # Check if position is closed
         if abs(pos['current_open_qty']) < 0.0001 and pos['position_type'] is not None:
             status = "Closed"
             action = f"Closed {pos['position_type']} position for {symbol}"
             pnl_total = 0
-            # Calculate total PNL for the position
             for open_order in pos['position_opens']:
                 for close_order in pos['position_closes']:
                     trades_for_open = find_trades_for_orders(open_order, all_trades, set())
@@ -115,7 +122,6 @@ for order in all_orders:
                                     pnl = (open_trade['price'] - close_trade['price']) * close_trade['amount']
                                 pnl_total += pnl
 
-            # Store position results
             results.append({
                 'symbol': symbol,
                 'order_size': abs(pos['current_open_qty']),
@@ -124,7 +130,6 @@ for order in all_orders:
                 'open_time': min(o['timestamp'] for o in pos['position_opens']),
                 'close_time': max(c['timestamp'] for c in pos['position_closes'])
             })
-            # Reset position data and used trades
             pos['position_opens'] = []
             pos['position_closes'] = []
             pos['current_open_qty'] = 0
@@ -133,16 +138,11 @@ for order in all_orders:
         else:
             action = f"Partially closed {pos['position_type']} position for {symbol}"
 
-        # Print order processing details
-        print(f"Order: {order['side']} {order['info'].get('ordType')} Qty: {qty}, Timestamp: {order['timestamp']}")
         print(f"  Size: {pos['current_open_qty']:.2f}")
         print(f"  Status: {status}")
         print(f"  Action: {action}")
-        print(f"  Position Type: {pos['position_type'] or 'Not Set'}")
-        print(f"  Position Count: {position_count}")
         print("---")
 
-# Print overall trades results
 print("\nTrades Results:")
 counter = 1
 for result in results:
