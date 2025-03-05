@@ -62,31 +62,34 @@ for infoKey in json_fetchMyTrades:
 #endregion
 # for trade in list_justInfo:
 #     print(trade['symbol'])
-symbols = list(set(trade['symbol'] for trade in list_justInfo))
+coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
 
-# I wanna work with one coin at a time, put in the order they closed
-# the last spacetime is the last trade when it closed...
-tradesSortedDesc = [trade for trade in sorted(list_justInfo, key=lambda x: (x['createdAt']), reverse=True) ] # ['symbol'], 
+for symbol in coins_unique:    
+    # this coin's trades
+    trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
 #region: ok
-counter = 1
-for trade in tradesSortedDesc:
-    print(counter, trade['symbol'], trade['createdAt'] )
-    counter += 1
+    counter = 1
+    for trade in trades_thiscoin:
+        print(trade['createdAt'],trade['symbol'])
+        counter += 1
+    print('---------------------------------------------')
 #endregion
-# ...and I don't want to work on a coin I've already worked on
-# Use a dictionary to track the first occurrence of each symbol
-first_occurrences = {}
-for trade in tradesSortedDesc:
-    symbol = trade['symbol']
-    if symbol not in first_occurrences:
-        first_occurrences[symbol] = trade
-        # I could work on each coin's position here but        
-
-# Convert the dictionary to a list of first occurrences, maintaining the order
-uniqueCoinsLastSpacetime = list(first_occurrences.values())
-print('uniqueCoinsLastSpacetime')
-counter = 101
-for trade in uniqueCoinsLastSpacetime:
-    print(counter, trade['symbol'], trade['createdAt'] )
-    counter += 1
     
+    # begin building position
+    for trade in trades_thiscoin:
+        size_ordered = trade['createdAt']
+        size_filled  = trade['createdAt']
+        trade['symbol']
+        trade['symbol']
+        
+# Count trades per symbol using a dictionary
+symbol_counts = {}
+for trade in list_justInfo:
+    symbol = trade["symbol"]
+    symbol_counts[symbol] = symbol_counts.get(symbol, 0) + 1
+
+# Find the symbol with the max count
+max_symbol = max(symbol_counts, key=symbol_counts.get)
+max_count = symbol_counts[max_symbol]
+
+print(f"Symbol with most trades: {max_symbol} ({max_count} trades)")
