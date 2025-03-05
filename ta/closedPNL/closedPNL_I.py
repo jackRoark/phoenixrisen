@@ -70,7 +70,7 @@ tradesSortedDesc = [trade for trade in sorted(list_justInfo, key=lambda x: (x['c
 #region: ok
 counter = 1
 for trade in tradesSortedDesc:
-    # print(counter, trade['symbol'], trade['createdAt'] )
+    print(counter, trade['symbol'], trade['createdAt'] )
     counter += 1
 #endregion
 # ...and I don't want to work on a coin I've already worked on
@@ -84,9 +84,7 @@ for trade in tradesSortedDesc:
 
 # Convert the dictionary to a list of first occurrences, maintaining the order
 uniqueCoinsLastSpacetime = list(first_occurrences.values())
-# print('uniqueCoinsLastSpacetime')
-
-now loop through these unique coins that are in reverse order like...no, we gotta do positions first
+print('uniqueCoinsLastSpacetime')
 counter = 101
 for trade in uniqueCoinsLastSpacetime:
     print(counter, trade['symbol'], trade['createdAt'] )
