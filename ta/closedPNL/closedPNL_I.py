@@ -6,14 +6,15 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
 from fns_ccxt import *
 import pandas as pd
+from tabulate import tabulate
 
 thisSubAcct = 'five'
-coin        = 'ZEC' 
+coin        = 'op' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
                               'start': fn_epochIso('2024-03-25 12:59:59'), 
@@ -68,28 +69,32 @@ for symbol in coins_unique:
     # this coin's trades
     trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
 #region: ok
-    counter = 1
-    for trade in trades_thiscoin:
-        print(trade['createdAt'],trade['symbol'])
-        counter += 1
-    print('---------------------------------------------')
+    ## counter = 1
+    ## for trade in trades_thiscoin:
+    ##     print(trade['createdAt'],trade['symbol'])
+    ##     counter += 1
+    ## print('---------------------------------------------')
 #endregion
     
-    # begin building position
+    # # begin building position
     for trade in trades_thiscoin:
-        size_ordered = trade['createdAt']
-        size_filled  = trade['createdAt']
-        trade['symbol']
-        trade['symbol']
-        
-# Count trades per symbol using a dictionary
-symbol_counts = {}
-for trade in list_justInfo:
-    symbol = trade["symbol"]
-    symbol_counts[symbol] = symbol_counts.get(symbol, 0) + 1
-
-# Find the symbol with the max count
-max_symbol = max(symbol_counts, key=symbol_counts.get)
-max_count = symbol_counts[max_symbol]
-
-print(f"Symbol with most trades: {max_symbol} ({max_count} trades)")
+        symbol       = trade['symbol']
+        size_ordered = trade['orderQtyRq']
+        size_filled  = trade['execQtyRq']
+        buySell      = trade['side']
+        shortLong    = trade['posSide']
+        createdAt    = trade['createdAt']
+    
+    print(tabulate(([
+        t['symbol'], 
+        {'1': 'Buy the', '2': 'Sell the'}.get(t['side'], 'error_side'), 
+        {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(t['posSide'], 'error_posSide'),
+        t['orderQtyRq'], 
+        t['execQtyRq'], 
+        ] for t in trades_thiscoin), headers=[
+            "coin", 
+            "buySell", 
+            "posSide",
+            "size_ordered", 
+            "size_filled", 
+            ], tablefmt="pipe"))
