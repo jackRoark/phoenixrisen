@@ -79,68 +79,88 @@ for symbol in coins_unique:
 
 
     # begin building position loop -------------------------------------------------------------------------------------
-    # reset for each coin
-    posTotal = 0
-    # reset for each trade
-    fillTally = 0
-    # for tabulate
-    tableDate = []
+    posTotal           = 0 # reset for each position
+    fillTally          = 0 # use when trade is only partially filled initially
+    
+    order_openedClosed = 'open, closed, partially?'
+    pos_status         = 'positins status waiting, ARCHIVE'
+    neededToFill       = 7432
+    
+    tableDate = [] # for tabulate
     for trade in trades_thiscoin:
-        symbol           = trade['symbol']
-        size_ordered     = Decimal(trade['orderQtyRq'])
-        size_filled      = Decimal(trade['execQtyRq'])
-        buySell          = {'1': 'Buy the', '2': 'Sell the'}.get(trade['side'], 'error_side')
-        shortLong        = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
-        createdAt        = trade['createdAt']
-        pos_openedClosed = 'open closed?'
-        pos_status       = 'status?'
-        neededToFill     = 7432
         
-        # OPEN SHORT: if sell-the-short or buy-the-long (opening a pos)
+        symbol       = trade['symbol']
+        size_ordered = Decimal(trade['orderQtyRq'])
+        size_filled  = Decimal(trade['execQtyRq'])
+        buySell      = {'1': 'Buy the', '2': 'Sell the'}.get(trade['side'], 'error_side')
+        shortLong    = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
+        createdAt    = trade['createdAt']
+        
+        
+        # OPEN SHORT: if sell-the-short or buy-the-long (opening a pos)=================================================
         if buySell == 'Sell the' and shortLong == 'Short' or buySell=='Buy the' and shortLong == 'Long':
             if size_ordered == size_filled:
-                pos_openedClosed = 'opened fully (+ ok)'
+                order_openedClosed = 'opened fully, immediately'
                 neededToFill     = size_ordered - size_filled # should equal 0
-                pos_status       = f'fillTallyBEFORE::{fillTally},waiting for buy-the-short to complete pos (but you can still add by selling more)'
-                posTotal         = posTotal + size_ordered
-                fillTally        = size_filled
-            elif size_ordered - size_filled > 0:
+                pos_status       = f'waiting for buy-the-short to complete pos (but you can still add by selling more)'
+                posTotal         = posTotal + size_filled
+                # fillTally        = 0 # reset, because;...no, shouldn't be set here, at all
+            elif size_ordered > size_filled:
+                # now we have to start keeping track of this '''size_ordered''' and tally '''size_filled''', because 
+                # when fillTally == currentSizeOrdered, it's opened fully
+                currentSizeOrdered =  size_ordered # REDUNDANT
+                fillTally          += size_filled
+                neededToFill       =  size_ordered - size_filled
                 
-                if fillTally == 0:
-                    pos_openedClosed = 'opened partially'
-                    neededToFill     = size_ordered - size_filled
-                    pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                # when it's partial, it could either either incremental (adds) or final (one that closes)*******
+                if size_ordered > fillTally:
+                    order_openedClosed = 'opened partially'
+                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
                     posTotal         = posTotal + size_filled
-                    fillTally        += size_filled                
+                    # fillTally        += size_filled # done above now
+                elif size_ordered == fillTally:
+                    order_openedClosed = "opened fully, finally"
+                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    posTotal         = posTotal + size_filled
+                    # fillTally        += size_filled # done above now
                 else:
-                    pos_openedClosed = "opened fully (+'d)"
-                    neededToFill     = size_ordered - size_filled
-                    pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
-                    posTotal         = posTotal + size_filled
-                    fillTally        += size_filled
+                    order_openedClosed = "ERROR partial"
+                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
                 
-        # CLOSE SHORT: if buy-the-short or sell-the-long (closing a pos)
+        # CLOSE SHORT: if buy-the-short or sell-the-long (closing a pos)================================================
         elif (buySell == 'Buy the' and shortLong == 'Short') or (buySell=='Sell the' and shortLong == 'Long'):
             if size_ordered == size_filled:
-                pos_openedClosed = 'closed fully'
+                order_openedClosed = 'closed fully, immediately'
                 neededToFill     = 0
-                pos_status       = f'fillTallyBEFORE::{fillTally},*ARCHIVED* short pos; waiting on new pos to open'
                 posTotal         = posTotal - size_filled # should equal 0
                 fillTally        = size_filled
+                if posTotal > 0:
+                    pos_status= f'but posTotal::{posTotal} still > 1'
+                elif posTotal == 0:
+                    pos_status= f'posTotal::{posTotal} is 0, we have a complete position; ARCHIVE'
+                else:
+                    pos_status= f'giirls: wad just happened!'
+                
+                # **********************************************************************************************
             elif posTotal - size_filled > 0:
-                pos_openedClosed = 'closed partially'
+                order_openedClosed = 'closed partially'
                 neededToFill     = posTotal - size_filled
-                pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish closing fully'
                 posTotal         = posTotal - size_filled
                 fillTally        += size_filled
+                pos_status       = f'waiting on {neededToFill} more to finish closing fully(posTotal::{posTotal}, fillTally::{fillTally} )'
             else:
-                pos_openedClosed = 'closed fully'
+                order_openedClosed = 'closed fully, finally'
                 neededToFill     = posTotal - size_filled
-                pos_status       = f'fillTallyBEFORE::{fillTally},*ARCHIVED* short pos; waiting on new pos to open neededToFill::{neededToFill}' # should equal 0
                 posTotal         = posTotal - size_filled
                 fillTally        += size_filled
+                if posTotal > 0:
+                    pos_status= f'but posTotal::{posTotal} still > 1'
+                elif posTotal == 0:
+                    pos_status= f'posTotal::{posTotal} is 0, we have a complete position; ARCHIVE dateOpen::dateOpen, dateClosed::dateClosed, PNL'
+                else:
+                    pos_status= f'guhhs: wut juss happened!'
         else:
-            pos_openedClosed = f'{buySell} {shortLong}'
+            order_openedClosed = f'{buySell} {shortLong}'
             pos_status = 'girls, what just happened?'
         if size_ordered == fillTally:
             fillTally = 0
@@ -155,7 +175,7 @@ for symbol in coins_unique:
             posTotal,
             neededToFill,
             fillTally,
-            pos_openedClosed,
+            order_openedClosed,
             pos_status      
             ])
         
@@ -169,28 +189,9 @@ for symbol in coins_unique:
         "posTotal",
         'neededToFill',
         "fillTally",
-        "pos_openedClosed", 
+        "order_openedClosed", 
         "pos_status"
     ]
 
     print(tabulate(tableDate, headers, tablefmt="pipe"))
-
-    # print(tabulate(([
-    #     t['symbol'], 
-    #     t['createdAt'],
-    #     {'1': 'Buy the', '2': 'Sell the'}.get(t['side'], 'error_side'), 
-    #     {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(t['posSide'], 'error_posSide'),
-    #     t['orderQtyRq'], 
-    #     t['execQtyRq'], 
-    #     pos_openedClosed ,
-    #     pos_status     
-    #     ] for t in trades_thiscoin), headers=[
-    #         "coin", 
-    #         'spaceTime',
-    #         "buySell", 
-    #         "posSide",
-    #         "s_order", 
-    #         "s_fill", 
-    #         "pos_openedClosed", 
-    #         "pos_status", 
-    #         ], tablefmt="pipe"))
+    
