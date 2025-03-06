@@ -7,6 +7,7 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_ar
 from fns_ccxt import *
 import pandas as pd
 from tabulate import tabulate
+from decimal import Decimal
 
 thisSubAcct = 'five'
 coin        = 'op' 
@@ -75,26 +76,121 @@ for symbol in coins_unique:
     ##     counter += 1
     ## print('---------------------------------------------')
 #endregion
-    
-    # # begin building position
+
+
+    # begin building position loop -------------------------------------------------------------------------------------
+    # reset for each coin
+    posTotal = 0
+    # reset for each trade
+    fillTally = 0
+    # for tabulate
+    tableDate = []
     for trade in trades_thiscoin:
-        symbol       = trade['symbol']
-        size_ordered = trade['orderQtyRq']
-        size_filled  = trade['execQtyRq']
-        buySell      = trade['side']
-        shortLong    = trade['posSide']
-        createdAt    = trade['createdAt']
-    
-    print(tabulate(([
-        t['symbol'], 
-        {'1': 'Buy the', '2': 'Sell the'}.get(t['side'], 'error_side'), 
-        {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(t['posSide'], 'error_posSide'),
-        t['orderQtyRq'], 
-        t['execQtyRq'], 
-        ] for t in trades_thiscoin), headers=[
-            "coin", 
-            "buySell", 
-            "posSide",
-            "size_ordered", 
-            "size_filled", 
-            ], tablefmt="pipe"))
+        symbol           = trade['symbol']
+        size_ordered     = Decimal(trade['orderQtyRq'])
+        size_filled      = Decimal(trade['execQtyRq'])
+        buySell          = {'1': 'Buy the', '2': 'Sell the'}.get(trade['side'], 'error_side')
+        shortLong        = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
+        createdAt        = trade['createdAt']
+        pos_openedClosed = 'open closed?'
+        pos_status       = 'status?'
+        neededToFill     = 7432
+        
+        # OPEN SHORT: if sell-the-short or buy-the-long (opening a pos)
+        if buySell == 'Sell the' and shortLong == 'Short' or buySell=='Buy the' and shortLong == 'Long':
+            if size_ordered == size_filled:
+                pos_openedClosed = 'opened fully (+ ok)'
+                neededToFill     = size_ordered - size_filled # should equal 0
+                pos_status       = f'fillTallyBEFORE::{fillTally},waiting for buy-the-short to complete pos (but you can still add by selling more)'
+                posTotal         = posTotal + size_ordered
+                fillTally        = size_filled
+            elif size_ordered - size_filled > 0:
+                
+                if fillTally == 0:
+                    pos_openedClosed = 'opened partially'
+                    neededToFill     = size_ordered - size_filled
+                    pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    posTotal         = posTotal + size_filled
+                    fillTally        += size_filled                
+                else:
+                    pos_openedClosed = "opened fully (+'d)"
+                    neededToFill     = size_ordered - size_filled
+                    pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    posTotal         = posTotal + size_filled
+                    fillTally        += size_filled
+                
+        # CLOSE SHORT: if buy-the-short or sell-the-long (closing a pos)
+        elif (buySell == 'Buy the' and shortLong == 'Short') or (buySell=='Sell the' and shortLong == 'Long'):
+            if size_ordered == size_filled:
+                pos_openedClosed = 'closed fully'
+                neededToFill     = 0
+                pos_status       = f'fillTallyBEFORE::{fillTally},*ARCHIVED* short pos; waiting on new pos to open'
+                posTotal         = posTotal - size_filled # should equal 0
+                fillTally        = size_filled
+            elif posTotal - size_filled > 0:
+                pos_openedClosed = 'closed partially'
+                neededToFill     = posTotal - size_filled
+                pos_status       = f'fillTallyBEFORE::{fillTally},waiting on {neededToFill} more to finish closing fully'
+                posTotal         = posTotal - size_filled
+                fillTally        += size_filled
+            else:
+                pos_openedClosed = 'closed fully'
+                neededToFill     = posTotal - size_filled
+                pos_status       = f'fillTallyBEFORE::{fillTally},*ARCHIVED* short pos; waiting on new pos to open neededToFill::{neededToFill}' # should equal 0
+                posTotal         = posTotal - size_filled
+                fillTally        += size_filled
+        else:
+            pos_openedClosed = f'{buySell} {shortLong}'
+            pos_status = 'girls, what just happened?'
+        if size_ordered == fillTally:
+            fillTally = 0
+        
+        tableDate.append([
+            # symbol,          
+            # createdAt       ,             
+            buySell         ,
+            # shortLong       ,
+            size_ordered    ,
+            size_filled     ,            
+            posTotal,
+            neededToFill,
+            fillTally,
+            pos_openedClosed,
+            pos_status      
+            ])
+        
+    headers=[
+        # "coin", 
+        # 'spaceTime',        
+        "buySell", 
+        # "posSide",
+        "s_order", 
+        "s_fill",         
+        "posTotal",
+        'neededToFill',
+        "fillTally",
+        "pos_openedClosed", 
+        "pos_status"
+    ]
+
+    print(tabulate(tableDate, headers, tablefmt="pipe"))
+
+    # print(tabulate(([
+    #     t['symbol'], 
+    #     t['createdAt'],
+    #     {'1': 'Buy the', '2': 'Sell the'}.get(t['side'], 'error_side'), 
+    #     {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(t['posSide'], 'error_posSide'),
+    #     t['orderQtyRq'], 
+    #     t['execQtyRq'], 
+    #     pos_openedClosed ,
+    #     pos_status     
+    #     ] for t in trades_thiscoin), headers=[
+    #         "coin", 
+    #         'spaceTime',
+    #         "buySell", 
+    #         "posSide",
+    #         "s_order", 
+    #         "s_fill", 
+    #         "pos_openedClosed", 
+    #         "pos_status", 
+    #         ], tablefmt="pipe"))
