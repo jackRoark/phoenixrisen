@@ -1,0 +1,42 @@
+
+####################################################
+## simple example (the first of 3 positions for OP)
+####################################################
+# heads up! position is opening (Market):
+    if Type is Market and Direction is either Open Short/Open Long:
+        (ID 7a5ed83) order size = 87.4 # the opening of this position won't be complete if the full amount was not executed.
+        (ID 7a5ed83) Exec. Size = 87.4 # the full amount ordered WAS executed. opening of position complete.
+# heads up!: position is closing (Stop/Limit)"
+    if Type is either Stop/Limit and Direction is either Close Short/Close Long:
+        (ID d8bf020) Exec. Size = 87.4 # full amount that was ordered above (ID 7a5ed83) has executed. closing of position complete.
+
+
+####################################################
+now for a complex example (the third of the 3 OP positions)
+####################################################
+# heads up! position is opening (Market):
+    if Type is Market and Direction is either Open Short/Open Long:
+        (ID 70f2183) order size = 92.4 # the opening of this position won't be complete if the full amount was not executed.
+        (ID 7a5ed83) Exec. Size = 92.4 # the full amount ordered WAS executed. opening of position complete.
+        # order size for this one (ID 70f2183)
+        orderSize_OP = 92.4
+
+# heads up! position is opening (Market) for a symbol that is still open!:
+    if Type is Market and Direction is either Open Short/Open Long:
+        (ID 168b682) order size = 92.4 # the opening of this position won't be complete if the full amount was not executed.
+        (ID 168b682) Exec. Size = 77.6 # only PARTIAL amount ordered was executed. opening of position NOT YET complete.
+        (ID 1422a91) Exec. Size = 14.8 # the REMAINING amount ordered has executed. opening of position IS NOW complete.
+    # but since the position for this symbol is still open, the size is the sum of the first Market and this one
+        # order size for this one (ID 168b682)
+        orderSize_additional = 92.4
+        # since this symbol's position WAS still open, the two must be combined
+        orderSize_OP = orderSize_OP + orderSize_additional
+
+# now we have one open position of order size: 184.8
+# from here on it, when trades occur to close this Short (Direction:Close Short and Type:Stop/Limit) with order size of 184.8, 
+# we wait until their values for Exec. Size total 184.8 before we consider this position closed
+        (ID 3c16a81) Exec. Size = 170.0 # only PARTIAL amount ordered was executed. closing of position NOT YET complete.
+        (ID 393d308) Exec. Size = 14.8 # the REMAINING amount ordered has executed. closing of position IS NOW complete.
+
+let me know if you have any questions. I know there's a lot missing here but I'm hoping you udnerstand
+what I'm getting at

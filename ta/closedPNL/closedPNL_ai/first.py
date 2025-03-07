@@ -1,36 +1,11 @@
-from pathlib import Path
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
-from fns_ccxt import *
+import json
 from datetime import datetime
 
-# Set up exchange
-thisSubAcct = 'five'
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+with open("D:\_\gitRepos\phoenixRisen\jsonReturned\\fetchMyTrades_ALL_250302_0731.json", 'r') as trades_file:  # Updated to your latest trades file
+    all_trades = json.loads(trades_file.read())
+with open("D:\_\gitRepos\phoenixRisen\jsonReturned\\fetchClosedOrders_all_250302_0729.json", 'r') as orders_file:
+    all_orders = json.loads(orders_file.read())
 
-# Define time range
-start_date = datetime(2025, 2, 25, 0, 0, 0, 0)
-end_date = datetime(2025, 2, 28, 23, 59, 59)
-start_timestamp = int(start_date.timestamp() * 1000)
-end_timestamp = int(end_date.timestamp() * 1000)
-
-# Fetch trades
-all_trades = exchange.fetch_my_trades(symbol=None, since=start_timestamp, limit=1000)
-print("Total trades fetched:", len(all_trades))
-
-# Fetch closed orders
-params_fetchedClosedOrders = {
-    'currency': 'USDT',
-    'ordStatus': '7',
-    'ordType': '',
-    'start': start_timestamp,
-    'offset': 0,
-    'limit': 200
-}
-all_orders = exchange.fetchClosedOrders(params=params_fetchedClosedOrders)
-print("Total closed orders fetched:", len(all_orders))
-
-# Extract unique symbols from orders
 symbols = list(set(order['symbol'] for order in all_orders))
 position_data = {symbol: {'current_open_qty': 0, 'position_opens': [], 'position_closes': [], 'position_type': None} for symbol in symbols}
 results = []
@@ -45,12 +20,10 @@ def find_trades_for_orders(symbol, order_list, side, used_trades):
             if (trade['symbol'] == symbol and
                 trade['side'] == side and
                 float(trade['info']['orderQtyRq']) == order_qty and
-                # trade not in used_trades):
-                trade['id'] not in used_trades):  # Use trade['id'] instead of trade
+                trade['id'] not in used_trades):
                 matched_trades.append(trade)
                 accumulated_qty += trade['amount']
-                # used_trades.add(trade)  # Mark as used
-                used_trades.add(trade['id'])  # Add trade ID to set
+                used_trades.add(trade['id'])
                 print(f"Matched trade {trade['id']} for order {order['id']}, qty: {trade['amount']}, price: {trade['price']}")
                 if accumulated_qty >= order['filled']:
                     break
@@ -58,7 +31,7 @@ def find_trades_for_orders(symbol, order_list, side, used_trades):
 
 print("\nProcessing orders for all symbols:")
 for symbol in symbols:
-    used_trades = set()  # Initialize here, once per script run, before processing orders
+    used_trades = set()
     print(f"\n--- Processing {symbol} ---")
     symbol_orders = [order for order in all_orders if order['symbol'] == symbol]
     sorted_orders = sorted(symbol_orders, key=lambda x: x['timestamp'])
@@ -67,13 +40,19 @@ for symbol in symbols:
     for order in sorted_orders:
         qty = float(order['filled'])
         action = ""
-        status = "Open"
+        status = "Open" if pos['current_open_qty'] != 0 else "Closed"
         
-        if pos['position_type'] is None and order['info'].get('ordType') == '1':
+        # Allow ordType '1' or '3' to open positions if none exists
+        if pos['position_type'] is None and order['info'].get('ordType') in ['1', '3']:
             pos['position_type'] = 'Long' if order['side'] == 'buy' else 'Short'
+            if pos['current_open_qty'] == 0:
+                action = f"Created new {'long' if pos['position_type'] == 'Long' else 'short'} position for {symbol}"
+                position_count += 1
+            pos['position_opens'].append(order)
+            pos['current_open_qty'] += qty if pos['position_type'] == 'Long' else -qty
         
-        if pos['position_type'] == 'Long':
-            if order['side'] == 'buy' and order['info'].get('ordType') == '1':
+        elif pos['position_type'] == 'Long':
+            if order['side'] == 'buy' and order['info'].get('ordType') in ['1', '3']:
                 if pos['current_open_qty'] == 0:
                     action = f"Created new long position for {symbol}"
                     position_count += 1
@@ -115,7 +94,7 @@ for symbol in symbols:
                     action = f"Partially closed long position for {symbol}"
         
         elif pos['position_type'] == 'Short':
-            if order['side'] == 'sell' and order['info'].get('ordType') == '1':
+            if order['side'] == 'sell' and order['info'].get('ordType') in ['1', '3']:
                 if pos['current_open_qty'] == 0:
                     action = f"Created new short position for {symbol}"
                     position_count += 1
@@ -165,6 +144,8 @@ for symbol in symbols:
         print("---")
 
 print("\nTrades Results:")
+counter = 1
 for result in results:
-    print(f"{result['symbol']} ({result['position_type']}), Open: {result['open_time']}, Close: {result['close_time']}, "
+    print(f"{counter}.) {result['symbol']} ({result['position_type']}), Open: {result['open_time']}, Close: {result['close_time']}, "
           f"Size: {result['order_size']}, Realized PNL: {result['pnl']:.4f} USDT")
+    counter += 1

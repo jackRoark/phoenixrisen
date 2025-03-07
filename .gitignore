@@ -10,3 +10,4 @@ venv_dashboards/
 # venv_pgsqlFlask/
 venvs
 delete.*
+*.lnk

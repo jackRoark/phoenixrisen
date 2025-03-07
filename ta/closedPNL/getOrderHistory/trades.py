@@ -16,12 +16,12 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'neun' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'five' #|||||||||||||||||||||||||||||||| 
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin          = 'ondo' #||||||||||||||||||||||||||||||||
+coin          = 'op' #||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -29,46 +29,49 @@ symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
-                              'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-11-20 09:00:00'), 
-                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value
+                              'start': fn_epochIso('2025-02-25 09:00:00'),     # these 3 aren't even in the docs --this one is obviously working
+                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'),   # these 3 aren't even in the docs
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
-list_fetchMyTrades = exchange.fetchMyTrades(
+json_fetchMyTrades = exchange.fetchMyTrades(
                                                 symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
                                                 params=params_fetchMyTrades)
-#region: foo
-if len(list_fetchMyTrades) == 0:print('empty');quit()
-
+if len(json_fetchMyTrades) == 0:print('empty');quit()
+#region: just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
-for infoKey in list_fetchMyTrades:
+for infoKey in json_fetchMyTrades:
     list_justInfo.append(
         infoKey['info']
     )
-
 df_trades = pd.DataFrame(list_justInfo)
-
-# df_trades = df_trades.apply(lambda x: fn_epochIso(x) if x.name == 'createdAt' else x)
-
-
-# df_jsonFile.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/trades240325.csv')
-# print(df_fixed.createdAt)
-# df_fixed.to_csv('data.txt')
-
 #endregion
+#region:  csv-------------------------------------------------------------------
+# printed2 = fn_jsonResultsToFile('fetchMyTrades_ZEC', json_fetchMyTrades, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
+# print("open this file for json returned: ", printed2)
+# ------- json------------------------------------------------------------------
+# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_250305_055408.csv')
+#endregion
+
 df_trades['createdAt'] = df_trades['createdAt'].apply(fn_epochIso)
 
-# side = ('Buy the'  if side == '1' else 
-#         'Sell the' if side == '2' else 
-#         'error_side')    
-df_trades['side'] = df_trades['side'].apply(lambda x: 'Buy the'  if x == '1' else
-                                                      'Sell the' if x == '2' else 'error_side')
-df_trades['posSide'] = df_trades['posSide'].apply(lambda posSide: 'Long (merged)'    if posSide == '1' else 
-                                                                  'Short (merged)'   if posSide == '2' else 
-                                                                  'Merged (onewway)' if posSide == '3' else 'error_posSide')
-
+# df_trades = df_trades.apply(lambda x: fn_epochIso(x) if x.name == 'createdAt' else x)
+ 
+df_trades['side']       = df_trades['side'].apply(lambda x: 'Buy the'  if x == '1' else
+                                                            'Sell the' if x == '2' else 'error_side')
+df_trades['posSide']    = df_trades['posSide'].apply(lambda posSide: 'Long'   if posSide == '1' else                   # 'Long (merged)'   
+                                                                     'Short'  if posSide == '2' else                   # 'Short (merged)'  
+                                                                     'Merged' if posSide == '3' else 'error_posSide')  # 'Merged (onewway)'
+df_trades['execStatus'] = df_trades['execStatus'].apply(lambda execStatus: 'Maker' if execStatus == '6' else    
+                                                                           'Taker' if execStatus == '7' else  'execStatus is other, see https://phemex-docs.github.io/#overview')  
+df_trades['ordType']    = df_trades['ordType'].apply(lambda ordType: 'Market'          if ordType == '1' else                   
+                                                                     'Limit'           if ordType == '2' else                   
+                                                                     'Stop'            if ordType == '3' else                    
+                                                                     'StopLimit'       if ordType == '4' else                    
+                                                                     'MarketIfTouched' if ordType == '5' else                    
+                                                                     'LimitIfTouched'  if ordType == '6' else 'error_ordType')
 # df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
-df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp', 'execFeeRv', 'feeRateRr']]
+df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'execQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp', 'execFeeRv', 'feeRateRr', 'execStatus', 'ordType']]
 print(df_trades)
-# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_241123_141238.txt.csv')
+# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_250228_201933.csv')

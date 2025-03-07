@@ -1,0 +1,5 @@
+here are the latest
+Results:
+OP: Order Size: 87.4, PNL: -0.69578
+
+tell you what, lets take a closer, step-by-step look at how the code is handling the filtered results of OP only. 

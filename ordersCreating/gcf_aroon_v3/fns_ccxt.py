@@ -45,7 +45,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
     })
     markets = exchange.load_markets()
     return exchange
-# test = fn_getExchangeForThisSubAcct('vier')
+# test = fn_getExchangeForThisSubAcct('five')
 # print(test)
 
 # apparently phemex doesn't have accountPosition (no 's') for ccxt to make a

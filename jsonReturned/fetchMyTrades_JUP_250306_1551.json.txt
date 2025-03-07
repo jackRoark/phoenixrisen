@@ -1,0 +1,242 @@
+[
+    {
+        "info": {
+            "createdAt": "1740616283295",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "0.7202",
+            "side": "2",
+            "orderQtyRq": "196",
+            "priceRp": "0.6989",
+            "execValueRv": "0.7202",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00043212",
+            "ordType": "3",
+            "execId": "14e1d2d",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "14e1d2d",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740616283295,
+        "datetime": "2025-02-27T00:31:23.295Z",
+        "order": null,
+        "type": null,
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.7202,
+        "amount": 1.0,
+        "cost": 0.7202,
+        "fee": {
+            "cost": 0.00043212,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00043212,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740616283295",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "195",
+            "execPriceRp": "0.7202",
+            "side": "2",
+            "orderQtyRq": "196",
+            "priceRp": "0.6989",
+            "execValueRv": "140.439",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0842634",
+            "ordType": "3",
+            "execId": "d35134c",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d35134c",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740616283295,
+        "datetime": "2025-02-27T00:31:23.295Z",
+        "order": null,
+        "type": null,
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.7202,
+        "amount": 195.0,
+        "cost": 140.439,
+        "fee": {
+            "cost": 0.0842634,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0842634,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "86",
+            "execPriceRp": "0.736",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "63.296",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0379776",
+            "ordType": "3",
+            "execId": "15bfdfb",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "15bfdfb",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.736,
+        "amount": 86.0,
+        "cost": 63.296,
+        "fee": {
+            "cost": 0.0379776,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0379776,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "0.7358",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "0.7358",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00044148",
+            "ordType": "3",
+            "execId": "18700b8",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "18700b8",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.7358,
+        "amount": 1.0,
+        "cost": 0.7358,
+        "fee": {
+            "cost": 0.00044148,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00044148,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "109",
+            "execPriceRp": "0.7361",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "80.2349",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.04814094",
+            "ordType": "3",
+            "execId": "d33a877",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d33a877",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.7361,
+        "amount": 109.0,
+        "cost": 80.2349,
+        "fee": {
+            "cost": 0.04814094,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.04814094,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    }
+]

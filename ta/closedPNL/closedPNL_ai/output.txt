@@ -1,0 +1,305 @@
+
+Processing orders for all symbols:
+
+--- Processing TAO/USDT:USDT ---
+Order: buy 1 Qty: 0.23, Timestamp: 1740603066427
+  Size: 0.23
+  Status: Open
+  Action: Created new long position for TAO/USDT:USDT
+  Position Type: Long
+  Position Count: 1
+---
+Finding trades for TAO/USDT:USDT buy, needed qty: 0.23, used trades: set()
+Matched trade 7c80ebf for TAO/USDT:USDT, qty: 0.23, price: 355.98
+Finding trades for TAO/USDT:USDT sell, needed qty: 0.23, used trades: {'7c80ebf'}
+Matched trade cf0626f for TAO/USDT:USDT, qty: 0.23, price: 357.42
+  PNL Total so far: 0.2739 USDT
+  Delta (sell - buy): 1.4400
+Used trades before full close for TAO/USDT:USDT: {'cf0626f', '7c80ebf'}
+Finding trades for TAO/USDT:USDT buy, needed qty: 0.23, used trades: {'cf0626f', '7c80ebf'}
+Warning: Only 0 matched for TAO/USDT:USDT buy, needed 0.23
+Finding trades for TAO/USDT:USDT sell, needed qty: 0.23, used trades: {'cf0626f', '7c80ebf'}
+Warning: Only 0 matched for TAO/USDT:USDT sell, needed 0.23
+Used trades after full close for TAO/USDT:USDT: {'cf0626f', '7c80ebf'}
+TAO/USDT:USDT closing: 0 open trades, 0 close trades
+Order: sell 2 Qty: 0.23, Timestamp: 1740603066643
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for TAO/USDT:USDT
+  Position Type: Not Set
+  Position Count: 1
+---
+
+--- Processing TIA/USDT:USDT ---
+Order: sell 1 Qty: 25.0, Timestamp: 1740604274028
+  Size: -25.00
+  Status: Open
+  Action: Created new short position for TIA/USDT:USDT
+  Position Type: Short
+  Position Count: 2
+---
+Finding trades for TIA/USDT:USDT sell, needed qty: 25.0, used trades: set()
+Matched trade 4c944aa for TIA/USDT:USDT, qty: 14.0, price: 3.992
+Matched trade 50bfce1 for TIA/USDT:USDT, qty: 11.0, price: 3.992
+Finding trades for TIA/USDT:USDT buy, needed qty: 25.0, used trades: {'4c944aa', '50bfce1'}
+Matched trade 789f2be for TIA/USDT:USDT, qty: 25.0, price: 3.972
+  PNL Total so far: 0.4302 USDT
+  Delta (sell - buy): 0.0200
+Finding trades for TIA/USDT:USDT sell, needed qty: 25.0, used trades: {'789f2be', '4c944aa', '50bfce1'}
+Warning: Only 0 matched for TIA/USDT:USDT sell, needed 25.0
+Finding trades for TIA/USDT:USDT buy, needed qty: 25.0, used trades: {'789f2be', '4c944aa', '50bfce1'}
+Warning: Only 0 matched for TIA/USDT:USDT buy, needed 25.0
+TIA/USDT:USDT closing: 0 open trades, 0 close trades
+Order: buy 2 Qty: 25.0, Timestamp: 1740604337411
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for TIA/USDT:USDT
+  Position Type: Not Set
+  Position Count: 2
+---
+
+--- Processing MERL/USDT:USDT ---
+Order: buy 1 Qty: 415.2, Timestamp: 1740602474214
+  Size: 415.20
+  Status: Open
+  Action: Created new long position for MERL/USDT:USDT
+  Position Type: Long
+  Position Count: 3
+---
+Finding trades for MERL/USDT:USDT buy, needed qty: 415.2, used trades: set()
+Matched trade 5bba567 for MERL/USDT:USDT, qty: 130.2, price: 0.0853
+Matched trade c25d20d for MERL/USDT:USDT, qty: 285.0, price: 0.0853
+Finding trades for MERL/USDT:USDT sell, needed qty: 415.2, used trades: {'c25d20d', '5bba567'}
+Matched trade 1c30d76 for MERL/USDT:USDT, qty: 415.2, price: 0.0854
+  PNL Total so far: 0.0167 USDT
+  Delta (sell - buy): 0.0001
+Used trades before full close for MERL/USDT:USDT: {'1c30d76', 'c25d20d', '5bba567'}
+Finding trades for MERL/USDT:USDT buy, needed qty: 415.2, used trades: {'1c30d76', 'c25d20d', '5bba567'}
+Matched trade 29ae397 for MERL/USDT:USDT, qty: 422.1, price: 0.0863
+Finding trades for MERL/USDT:USDT sell, needed qty: 415.2, used trades: {'29ae397', '1c30d76', 'c25d20d', '5bba567'}
+Matched trade 5867098 for MERL/USDT:USDT, qty: 422.1, price: 0.0866
+Used trades after full close for MERL/USDT:USDT: {'29ae397', '5867098', '1c30d76', 'c25d20d', '5bba567'}
+MERL/USDT:USDT closing: 1 open trades, 1 close trades
+  Final PNL Total: 0.0990 USDT
+  Final Delta (sell - buy): 0.0003
+Order: sell 2 Qty: 415.2, Timestamp: 1740602474446
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for MERL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 3
+---
+Order: buy 1 Qty: 422.1, Timestamp: 1740603666319
+  Size: 422.10
+  Status: Open
+  Action: Created new long position for MERL/USDT:USDT
+  Position Type: Long
+  Position Count: 4
+---
+Finding trades for MERL/USDT:USDT buy, needed qty: 422.1, used trades: set()
+Matched trade 5bba567 for MERL/USDT:USDT, qty: 130.2, price: 0.0853
+Matched trade c25d20d for MERL/USDT:USDT, qty: 285.0, price: 0.0853
+Matched trade 29ae397 for MERL/USDT:USDT, qty: 422.1, price: 0.0863
+Finding trades for MERL/USDT:USDT sell, needed qty: 422.1, used trades: {'29ae397', 'c25d20d', '5bba567'}
+Matched trade 1c30d76 for MERL/USDT:USDT, qty: 415.2, price: 0.0854
+Matched trade 5867098 for MERL/USDT:USDT, qty: 422.1, price: 0.0866
+  PNL Total so far: 0.0345 USDT
+  Delta (sell - buy): 0.0002
+Used trades before full close for MERL/USDT:USDT: {'29ae397', '5867098', '1c30d76', '5bba567', 'c25d20d'}
+Finding trades for MERL/USDT:USDT buy, needed qty: 422.1, used trades: {'29ae397', '5867098', '1c30d76', '5bba567', 'c25d20d'}
+Warning: Only 0 matched for MERL/USDT:USDT buy, needed 422.1
+Finding trades for MERL/USDT:USDT sell, needed qty: 422.1, used trades: {'29ae397', '5867098', '1c30d76', '5bba567', 'c25d20d'}
+Warning: Only 0 matched for MERL/USDT:USDT sell, needed 422.1
+Used trades after full close for MERL/USDT:USDT: {'29ae397', '5867098', '1c30d76', '5bba567', 'c25d20d'}
+MERL/USDT:USDT closing: 0 open trades, 0 close trades
+Order: sell 2 Qty: 422.1, Timestamp: 1740604181140
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for MERL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 4
+---
+
+--- Processing METIS/USDT:USDT ---
+Order: buy 1 Qty: 1.56, Timestamp: 1740602458910
+  Size: 1.56
+  Status: Open
+  Action: Created new long position for METIS/USDT:USDT
+  Position Type: Long
+  Position Count: 5
+---
+Finding trades for METIS/USDT:USDT buy, needed qty: 1.56, used trades: set()
+Matched trade 57902c9 for METIS/USDT:USDT, qty: 1.0, price: 23.4
+Matched trade f83336d for METIS/USDT:USDT, qty: 0.56, price: 23.41
+Finding trades for METIS/USDT:USDT sell, needed qty: 1.56, used trades: {'57902c9', 'f83336d'}
+Matched trade 988f616 for METIS/USDT:USDT, qty: 1.0, price: 23.57
+Matched trade 60adbea for METIS/USDT:USDT, qty: 0.56, price: 23.57
+  PNL Total so far: 0.2340 USDT
+  Delta (sell - buy): 0.1664
+Used trades before full close for METIS/USDT:USDT: {'57902c9', '60adbea', '988f616', 'f83336d'}
+Finding trades for METIS/USDT:USDT buy, needed qty: 1.56, used trades: {'57902c9', '60adbea', '988f616', 'f83336d'}
+Matched trade b211c82 for METIS/USDT:USDT, qty: 1.0, price: 23.52
+Matched trade d47ef78 for METIS/USDT:USDT, qty: 0.64, price: 23.52
+Finding trades for METIS/USDT:USDT sell, needed qty: 1.56, used trades: {'57902c9', '60adbea', '988f616', 'b211c82', 'd47ef78', 'f83336d'}
+Matched trade 7a859e9 for METIS/USDT:USDT, qty: 0.44, price: 23.67
+Matched trade 13c1558 for METIS/USDT:USDT, qty: 1.2, price: 23.67
+Used trades after full close for METIS/USDT:USDT: {'57902c9', '60adbea', '988f616', 'b211c82', '7a859e9', 'd47ef78', '13c1558', 'f83336d'}
+METIS/USDT:USDT closing: 2 open trades, 2 close trades
+  Final PNL Total: 0.2070 USDT
+  Final Delta (sell - buy): 0.1500
+Order: sell 2 Qty: 1.56, Timestamp: 1740602459122
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for METIS/USDT:USDT
+  Position Type: Not Set
+  Position Count: 5
+---
+Order: buy 1 Qty: 1.64, Timestamp: 1740603038227
+  Size: 1.64
+  Status: Open
+  Action: Created new long position for METIS/USDT:USDT
+  Position Type: Long
+  Position Count: 6
+---
+Finding trades for METIS/USDT:USDT buy, needed qty: 1.64, used trades: set()
+Matched trade 57902c9 for METIS/USDT:USDT, qty: 1.0, price: 23.4
+Matched trade f83336d for METIS/USDT:USDT, qty: 0.56, price: 23.41
+Matched trade b211c82 for METIS/USDT:USDT, qty: 1.0, price: 23.52
+Finding trades for METIS/USDT:USDT sell, needed qty: 1.64, used trades: {'57902c9', 'b211c82', 'f83336d'}
+Matched trade 988f616 for METIS/USDT:USDT, qty: 1.0, price: 23.57
+Matched trade 60adbea for METIS/USDT:USDT, qty: 0.56, price: 23.57
+Matched trade 7a859e9 for METIS/USDT:USDT, qty: 0.44, price: 23.67
+  PNL Total so far: 0.1937 USDT
+  Delta (sell - buy): 0.1429
+Used trades before full close for METIS/USDT:USDT: {'57902c9', '60adbea', '988f616', 'b211c82', '7a859e9', 'f83336d'}
+Finding trades for METIS/USDT:USDT buy, needed qty: 1.64, used trades: {'57902c9', '60adbea', '988f616', 'b211c82', '7a859e9', 'f83336d'}
+Matched trade d47ef78 for METIS/USDT:USDT, qty: 0.64, price: 23.52
+Warning: Only 0.64 matched for METIS/USDT:USDT buy, needed 1.64
+Finding trades for METIS/USDT:USDT sell, needed qty: 1.64, used trades: {'57902c9', 'd47ef78', '60adbea', '988f616', 'b211c82', '7a859e9', 'f83336d'}
+Matched trade 13c1558 for METIS/USDT:USDT, qty: 1.2, price: 23.67
+Warning: Only 1.2 matched for METIS/USDT:USDT sell, needed 1.64
+Used trades after full close for METIS/USDT:USDT: {'57902c9', 'd47ef78', '60adbea', '988f616', 'b211c82', '7a859e9', '13c1558', 'f83336d'}
+METIS/USDT:USDT closing: 1 open trades, 1 close trades
+  Final PNL Total: 0.2341 USDT
+  Final Delta (sell - buy): 0.1500
+Order: sell 2 Qty: 1.64, Timestamp: 1740603038439
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for METIS/USDT:USDT
+  Position Type: Not Set
+  Position Count: 6
+---
+
+--- Processing OP/USDT:USDT ---
+Order: sell 1 Qty: 87.4, Timestamp: 1740604848328
+  Size: -87.40
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 7
+---
+Finding trades for OP/USDT:USDT sell, needed qty: 87.4, used trades: set()
+Matched trade 7a5ed83 for OP/USDT:USDT, qty: 87.4, price: 1.1308
+Finding trades for OP/USDT:USDT buy, needed qty: 87.4, used trades: {'7a5ed83'}
+Matched trade d8bf020 for OP/USDT:USDT, qty: 87.4, price: 1.1374
+  PNL Total so far: -0.6958 USDT
+  Delta (sell - buy): -0.0066
+Finding trades for OP/USDT:USDT sell, needed qty: 87.4, used trades: {'7a5ed83', 'd8bf020'}
+Matched trade f2424db for OP/USDT:USDT, qty: 84.1, price: 1.1373
+Matched trade 70f2183 for OP/USDT:USDT, qty: 92.4, price: 1.1294
+Finding trades for OP/USDT:USDT buy, needed qty: 87.4, used trades: {'7a5ed83', 'd8bf020', 'f2424db', '70f2183'}
+Matched trade 203fbeb for OP/USDT:USDT, qty: 84.1, price: 1.1356
+Matched trade 393d308 for OP/USDT:USDT, qty: 14.8, price: 1.1474
+OP/USDT:USDT closing: 2 open trades, 2 close trades
+  Final PNL Total: -0.5070 USDT
+  Final Delta (sell - buy): -0.0042
+Order: buy 3 Qty: 87.4, Timestamp: 1740604870164
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 7
+---
+Order: sell 1 Qty: 84.1, Timestamp: 1740604877304
+  Size: -84.10
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 8
+---
+Finding trades for OP/USDT:USDT sell, needed qty: 84.1, used trades: set()
+Matched trade 7a5ed83 for OP/USDT:USDT, qty: 87.4, price: 1.1308
+Finding trades for OP/USDT:USDT buy, needed qty: 84.1, used trades: {'7a5ed83'}
+Matched trade d8bf020 for OP/USDT:USDT, qty: 87.4, price: 1.1374
+  PNL Total so far: -0.6740 USDT
+  Delta (sell - buy): -0.0066
+Finding trades for OP/USDT:USDT sell, needed qty: 84.1, used trades: {'7a5ed83', 'd8bf020'}
+Matched trade f2424db for OP/USDT:USDT, qty: 84.1, price: 1.1373
+Finding trades for OP/USDT:USDT buy, needed qty: 84.1, used trades: {'7a5ed83', 'd8bf020', 'f2424db'}
+Matched trade 203fbeb for OP/USDT:USDT, qty: 84.1, price: 1.1356
+OP/USDT:USDT closing: 1 open trades, 1 close trades
+  Final PNL Total: 0.0760 USDT
+  Final Delta (sell - buy): 0.0017
+Order: buy 2 Qty: 84.1, Timestamp: 1740604891924
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 8
+---
+Order: sell 1 Qty: 92.4, Timestamp: 1740606631202
+  Size: -92.40
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 9
+---
+Order: sell 1 Qty: 92.4, Timestamp: 1740606632202
+  Size: -184.80
+  Status: Open
+  Action: Added to existing short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 9
+---
+Finding trades for OP/USDT:USDT sell, needed qty: 184.8, used trades: set()
+Matched trade 7a5ed83 for OP/USDT:USDT, qty: 87.4, price: 1.1308
+Matched trade f2424db for OP/USDT:USDT, qty: 84.1, price: 1.1373
+Matched trade 70f2183 for OP/USDT:USDT, qty: 92.4, price: 1.1294
+Finding trades for OP/USDT:USDT buy, needed qty: 184.8, used trades: {'7a5ed83', '70f2183', 'f2424db'}
+Matched trade d8bf020 for OP/USDT:USDT, qty: 87.4, price: 1.1374
+Matched trade 203fbeb for OP/USDT:USDT, qty: 84.1, price: 1.1356
+Matched trade 393d308 for OP/USDT:USDT, qty: 14.8, price: 1.1474
+  PNL Total so far: -1.1828 USDT
+  Delta (sell - buy): -0.0050
+Finding trades for OP/USDT:USDT sell, needed qty: 184.8, used trades: {'d8bf020', '203fbeb', '70f2183', 'f2424db', '7a5ed83', '393d308'}
+Matched trade 1422a91 for OP/USDT:USDT, qty: 14.8, price: 1.1293
+Matched trade 168b682 for OP/USDT:USDT, qty: 77.6, price: 1.1294
+Warning: Only 92.39999999999999 matched for OP/USDT:USDT sell, needed 184.8
+Finding trades for OP/USDT:USDT buy, needed qty: 184.8, used trades: {'d8bf020', '203fbeb', '1422a91', '70f2183', 'f2424db', '168b682', '7a5ed83', '393d308'}
+Matched trade 3c16a81 for OP/USDT:USDT, qty: 170.0, price: 1.1473
+Warning: Only 170.0 matched for OP/USDT:USDT buy, needed 184.8
+OP/USDT:USDT closing: 2 open trades, 1 close trades
+  Final PNL Total: -3.4905 USDT
+  Final Delta (sell - buy): -0.0179
+Order: buy 3 Qty: 184.8, Timestamp: 1740607165226
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 9
+---
+
+Trades Results:
+1.) MERL/USDT:USDT (Long), Open: 1740602474214, Close: 1740602474446, Size: 415.2, Realized PNL: 0.0990 USDT
+2.) METIS/USDT:USDT (Long), Open: 1740602458910, Close: 1740602459122, Size: 1.56, Realized PNL: 0.2070 USDT
+3.) METIS/USDT:USDT (Long), Open: 1740603038227, Close: 1740603038439, Size: 1.64, Realized PNL: 0.2341 USDT
+4.) OP/USDT:USDT (Short), Open: 1740604848328, Close: 1740604870164, Size: 87.4, Realized PNL: -0.5070 USDT
+5.) OP/USDT:USDT (Short), Open: 1740604877304, Close: 1740604891924, Size: 84.1, Realized PNL: 0.0760 USDT
+6.) OP/USDT:USDT (Short), Open: 1740606631202, Close: 1740607165226, Size: 184.8, Realized PNL: -3.4905 USDT
+
+D:\_\gitRepos\phoenixRisen>
+
+
+
+
+

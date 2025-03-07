@@ -9,7 +9,7 @@ thisSubAcct = 'five'
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 # symbol = 'OP/USDT:USDT'
-coin          = 'ZEC' #||||||||||||||||||||||||||||||||
+coin          = 'ETH' #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 params_fetchMyTrades       = {'symbol': symbol_phemex, 'currency': 'USDT',                 'ordType':'', 'start': fn_epochIso('2025-02-25 09:00:00'), 'offset': 0, 'limit': 200, 'withCount':''}
@@ -20,7 +20,7 @@ closed_orders              = exchange.fetchClosedOrders(symbol_phemex, params=pa
 
 def match_trades_to_orders(closed_orders, trades):
     matches = {}
-    used_trades = set()  # Track used trades to avoid double-matching
+    used_trades = set()
     
     for order in closed_orders:
         order_id = order['id']
@@ -34,7 +34,6 @@ def match_trades_to_orders(closed_orders, trades):
         order_fee = float(order_info['execFeeRv'])
         order_type = order_info['ordType']
         
-        # Find potential matching trades
         potential_trades = []
         for trade in trades:
             trade_info = trade['info']
@@ -47,15 +46,12 @@ def match_trades_to_orders(closed_orders, trades):
                 float(trade_info['execFeeRv']) == order_fee):
                 potential_trades.append(trade)
         
-        # For single-fill orders, exact match should suffice
         if potential_trades and len(potential_trades) == 1 and potential_trades[0]['amount'] == order_exec_qty:
             matches[order_id] = potential_trades
             used_trades.add(potential_trades[0]['id'])
         else:
-            # For multi-fill or ambiguous cases, collect trades up to execQtyRq
             total_amount = 0
-            total_fee = 0
-            for trade in trades:  # Re-scan all trades if exact match fails
+            for trade in trades:
                 if trade['id'] not in used_trades:
                     trade_info = trade['info']
                     if (trade['symbol'] == order_symbol and
@@ -65,18 +61,27 @@ def match_trades_to_orders(closed_orders, trades):
                         if total_amount + trade['amount'] <= order_exec_qty:
                             matches[order_id].append(trade)
                             total_amount += trade['amount']
-                            total_fee += float(trade_info['execFeeRv'])
                             used_trades.add(trade['id'])
                         if total_amount == order_exec_qty:
                             break
     
     return matches
 
+# Calculate PNL per trade based on ordType profitability rule
+def calculate_trade_pnl(trade):
+    ord_type = trade['info']['ordType']
+    profit_factor = 1 if ord_type in ['1', '2'] else -1  # Market/Limit positive, Stop negative
+    trade_value = trade['amount'] * trade['price']
+    fee = trade['fee']['cost'] if 'fee' in trade and 'cost' in trade['fee'] else float(trade['info']['execFeeRv'])
+    return (trade_value * profit_factor) - fee
+
 # Helper functions for string representations
 def get_ord_type_string(ord_type):
     return {'1': 'Market', '2': 'Limit', '3': 'Stop'}.get(ord_type, 'Unknown')
+
 def get_side_string(side_num):
     return {'1': 'Buy the', '2': 'Sell the'}.get(side_num, 'Unknown')
+
 def get_pos_side_string(pos_side):
     return {'1': 'Long', '2': 'Short'}.get(pos_side, 'Unknown')
 
@@ -94,7 +99,7 @@ def get_pos_side_string(pos_side):
 # Run the MultiKeySumMatch method
 matches = match_trades_to_orders(closed_orders, trades)
 
-# Print results with additional details
+# Print results with PNL
 for order_id, matched_trades in matches.items():
     order = next(o for o in closed_orders if o['id'] == order_id)
     order_info = order['info']
@@ -107,14 +112,16 @@ for order_id, matched_trades in matches.items():
     print(f"  Side: {side_str}")
     print(f"  Position Side: {pos_side_str}")
     total_amount = sum(trade['amount'] for trade in matched_trades)
-    print(f"  Total matched amount: {round(total_amount, 2)}")  # Rounded to avoid float precision issues
+    print(f"  Total matched amount: {round(total_amount, 2)}")
     for trade in matched_trades:
         trade_info = trade['info']
         trade_ord_type_str = get_ord_type_string(trade_info['ordType'])
         trade_side_str = get_side_string(trade_info['side'])
         trade_pos_side_str = get_pos_side_string(trade_info['posSide'])
+        # pnl = calculate_trade_pnl(trade)
         print(f"    Trade ID: {trade['id']}, Amount: {trade['amount']}, Price: {trade['price']}, ExecPriceRp: {trade['info']['execPriceRp']}")
         print(f"      Trade Order Type: {trade_ord_type_str}")
         print(f"      Trade Side: {trade_side_str}")
         print(f"      Trade Position Side: {trade_pos_side_str}")
+        # print(f"      PNL Contribution: {pnl:.5f} USDT")
     print("---")

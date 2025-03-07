@@ -40,9 +40,10 @@ for tup in tuples_tpSlSubaccts:
     pnl_cumSum = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
-        if position['contracts'] != 0: # or position['info'].get('size') #open
-        # if position['contracts'] == 0: # or position['info'].get('size')   #closed
-            symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
+        # if position['contracts'] != 0: # or position['info'].get('size') #open
+        if position['contracts'] == 0: # or position['info'].get('size')   #closed
+            symbol              = position['info'].get('symbol')
+            # symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
             size                = float(position['info'].get('size'))
             side                = position['info'].get('side')
             entry               = float(position['info'].get('avgEntryPrice'))
@@ -57,8 +58,8 @@ for tup in tuples_tpSlSubaccts:
             # transactTimeNs      = 7432
             transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
-            unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
-            # unrealizedPNL       = 'none (closed pos)'                                      #closed
+            # unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
+            unrealizedPNL       = 'none (closed pos)'                                      #closed
             if side == 'Buy':
                 unrealizedPNL_mine = size * (mark_float - entry)
             elif side == 'Sell':
@@ -98,7 +99,14 @@ df_openPositions = pd.DataFrame(list_openPositions, columns=(
                 'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
                 'size', 'entry', 'mark', 'mark_stale',
                 'unrealizedPNL_mine', 'unrealizedPNL', 'realizedPNL', 
-                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs'))   
+                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs')).tail(20)
 sr_openPositions_coins = df_openPositions['symbol']
 
-print(sr_openPositions_coins)
+# print(sr_openPositions_coins.tolist())
+# print("\n".join(sr_openPositions_coins.tolist()))
+# print(", ".join(sr_openPositions_coins.tolist()))
+# print(", ".join(sr_openPositions_coins.tolist()[-10:]))
+print(",\n".join(sr_openPositions_coins.tolist()[-20:]))
+print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in sr_openPositions_coins.tolist()[-20:]))
+
+print(df_openPositions)

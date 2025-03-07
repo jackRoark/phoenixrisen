@@ -1,0 +1,194 @@
+[
+    {
+        "info": {
+            "createdAt": "1740602437412",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.7",
+            "execPriceRp": "12.828",
+            "side": "1",
+            "orderQtyRq": "7.7",
+            "priceRp": "13.198",
+            "execValueRv": "98.7756",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05926536",
+            "ordType": "1",
+            "execId": "22a6680",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "22a6680",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740602437412,
+        "datetime": "2025-02-26T20:40:37.412Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 12.828,
+        "amount": 7.7,
+        "cost": 98.7756,
+        "fee": {
+            "cost": 0.05926536,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05926536,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602737356",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.7",
+            "execPriceRp": "12.9",
+            "side": "2",
+            "orderQtyRq": "7.7",
+            "priceRp": "12.9",
+            "execValueRv": "99.33",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.009933",
+            "ordType": "2",
+            "execId": "6813aec",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "6813aec",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740602737356,
+        "datetime": "2025-02-26T20:45:37.356Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 12.9,
+        "amount": 7.7,
+        "cost": 99.33,
+        "fee": {
+            "cost": 0.009933,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.009933,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603034321",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.4",
+            "execPriceRp": "12.969",
+            "side": "1",
+            "orderQtyRq": "7.4",
+            "priceRp": "13.358",
+            "execValueRv": "95.9706",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05758236",
+            "ordType": "1",
+            "execId": "34b8040",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "34b8040",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740603034321,
+        "datetime": "2025-02-26T20:50:34.321Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 12.969,
+        "amount": 7.4,
+        "cost": 95.9706,
+        "fee": {
+            "cost": 0.05758236,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05758236,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604056224",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.4",
+            "execPriceRp": "13.066",
+            "side": "2",
+            "orderQtyRq": "7.4",
+            "priceRp": "13.066",
+            "execValueRv": "96.6884",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00966884",
+            "ordType": "2",
+            "execId": "8d7f69f",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "8d7f69f",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740604056224,
+        "datetime": "2025-02-26T21:07:36.224Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 13.066,
+        "amount": 7.4,
+        "cost": 96.6884,
+        "fee": {
+            "cost": 0.00966884,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00966884,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    }
+]

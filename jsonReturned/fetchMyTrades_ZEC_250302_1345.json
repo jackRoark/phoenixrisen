@@ -1,0 +1,386 @@
+[
+    {
+        "info": {
+            "createdAt": "1740604835110",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.21",
+            "side": "2",
+            "orderQtyRq": "2.78",
+            "priceRp": "35.17",
+            "execValueRv": "27.1575",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0162945",
+            "ordType": "1",
+            "execId": "49a1584",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "49a1584",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604835110,
+        "datetime": "2025-02-26T21:20:35.110Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.21,
+        "amount": 0.75,
+        "cost": 27.1575,
+        "fee": {
+            "cost": 0.0162945,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0162945,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604835110",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "2.03",
+            "execPriceRp": "36.2",
+            "side": "2",
+            "orderQtyRq": "2.78",
+            "priceRp": "35.17",
+            "execValueRv": "73.486",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0440916",
+            "ordType": "1",
+            "execId": "a2b20d1",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a2b20d1",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604835110,
+        "datetime": "2025-02-26T21:20:35.110Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.2,
+        "amount": 2.03,
+        "cost": 73.486,
+        "fee": {
+            "cost": 0.0440916,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0440916,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604862721",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "2.7",
+            "execPriceRp": "36.38",
+            "side": "2",
+            "orderQtyRq": "2.7",
+            "priceRp": "35.3",
+            "execValueRv": "98.226",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0589356",
+            "ordType": "1",
+            "execId": "ecb7813",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "ecb7813",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604862721,
+        "datetime": "2025-02-26T21:21:02.721Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.38,
+        "amount": 2.7,
+        "cost": 98.226,
+        "fee": {
+            "cost": 0.0589356,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0589356,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606330436",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "2.78",
+            "execPriceRp": "36.24",
+            "side": "1",
+            "orderQtyRq": "2.78",
+            "priceRp": "36.24",
+            "execValueRv": "100.7472",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01007472",
+            "ordType": "2",
+            "execId": "b68d7d5",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b68d7d5",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606330436,
+        "datetime": "2025-02-26T21:45:30.436Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.24,
+        "amount": 2.78,
+        "cost": 100.7472,
+        "fee": {
+            "cost": 0.01007472,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01007472,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333609",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "9ad5acd",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "9ad5acd",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333609,
+        "datetime": "2025-02-26T21:45:33.609Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333614",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "531e57c",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "531e57c",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333614,
+        "datetime": "2025-02-26T21:45:33.614Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333638",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "dcffdd7",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "dcffdd7",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333638,
+        "datetime": "2025-02-26T21:45:33.638Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333651",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.45",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "16.299",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0016299",
+            "ordType": "2",
+            "execId": "09269c5",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "09269c5",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333651,
+        "datetime": "2025-02-26T21:45:33.651Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.45,
+        "cost": 16.299,
+        "fee": {
+            "cost": 0.0016299,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0016299,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    }
+]

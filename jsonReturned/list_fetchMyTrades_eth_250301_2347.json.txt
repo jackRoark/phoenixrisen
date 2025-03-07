@@ -1,0 +1,194 @@
+[
+    {
+        "info": {
+            "createdAt": "1740602434912",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2318.42",
+            "side": "1",
+            "orderQtyRq": "0.08",
+            "priceRp": "2387.66",
+            "execValueRv": "185.4736",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.11128416",
+            "ordType": "1",
+            "execId": "cbd963f",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "cbd963f",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740602434912,
+        "datetime": "2025-02-26T20:40:34.912Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2318.42,
+        "amount": 0.08,
+        "cost": 185.4736,
+        "fee": {
+            "cost": 0.11128416,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.11128416,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602902076",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2333.33",
+            "side": "2",
+            "orderQtyRq": "0.08",
+            "priceRp": "2333.33",
+            "execValueRv": "186.6664",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01866664",
+            "ordType": "2",
+            "execId": "e8f12d5",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e8f12d5",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740602902076,
+        "datetime": "2025-02-26T20:48:22.076Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2333.33,
+        "amount": 0.08,
+        "cost": 186.6664,
+        "fee": {
+            "cost": 0.01866664,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01866664,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603026617",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2323.66",
+            "side": "1",
+            "orderQtyRq": "0.08",
+            "priceRp": "2393.31",
+            "execValueRv": "185.8928",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.11153568",
+            "ordType": "1",
+            "execId": "e27df9a",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e27df9a",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740603026617,
+        "datetime": "2025-02-26T20:50:26.617Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2323.66,
+        "amount": 0.08,
+        "cost": 185.8928,
+        "fee": {
+            "cost": 0.11153568,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.11153568,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603594277",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2335.06",
+            "side": "2",
+            "orderQtyRq": "0.08",
+            "priceRp": "2335.06",
+            "execValueRv": "186.8048",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01868048",
+            "ordType": "2",
+            "execId": "8fa7c39",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "8fa7c39",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740603594277,
+        "datetime": "2025-02-26T20:59:54.277Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2335.06,
+        "amount": 0.08,
+        "cost": 186.8048,
+        "fee": {
+            "cost": 0.01868048,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01868048,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    }
+]

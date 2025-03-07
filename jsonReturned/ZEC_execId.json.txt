@@ -1,0 +1,5378 @@
+[
+    {
+        "info": {
+            "createdAt": "1740602434803",
+            "symbol": "BNTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "35",
+            "execPriceRp": "0.4434",
+            "side": "1",
+            "orderQtyRq": "90",
+            "priceRp": "0.4565",
+            "execValueRv": "15.519",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0093114",
+            "ordType": "1",
+            "execId": "f56d99d",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f56d99d",
+        "symbol": "BNT/USDT:USDT",
+        "timestamp": 1740602434803,
+        "datetime": "2025-02-26T20:40:34.803Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.4434,
+        "amount": 35.0,
+        "cost": 15.519,
+        "fee": {
+            "cost": 0.0093114,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0093114,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602434803",
+            "symbol": "BNTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "55",
+            "execPriceRp": "0.4433",
+            "side": "1",
+            "orderQtyRq": "90",
+            "priceRp": "0.4565",
+            "execValueRv": "24.3815",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0146289",
+            "ordType": "1",
+            "execId": "fc4fbc7",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "fc4fbc7",
+        "symbol": "BNT/USDT:USDT",
+        "timestamp": 1740602434803,
+        "datetime": "2025-02-26T20:40:34.803Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.4433,
+        "amount": 55.0,
+        "cost": 24.3815,
+        "fee": {
+            "cost": 0.0146289,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0146289,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602434912",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2318.42",
+            "side": "1",
+            "orderQtyRq": "0.08",
+            "priceRp": "2387.66",
+            "execValueRv": "185.4736",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.11128416",
+            "ordType": "1",
+            "execId": "cbd963f",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "cbd963f",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740602434912,
+        "datetime": "2025-02-26T20:40:34.912Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2318.42,
+        "amount": 0.08,
+        "cost": 185.4736,
+        "fee": {
+            "cost": 0.11128416,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.11128416,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602437412",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.7",
+            "execPriceRp": "12.828",
+            "side": "1",
+            "orderQtyRq": "7.7",
+            "priceRp": "13.198",
+            "execValueRv": "98.7756",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05926536",
+            "ordType": "1",
+            "execId": "22a6680",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "22a6680",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740602437412,
+        "datetime": "2025-02-26T20:40:37.412Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 12.828,
+        "amount": 7.7,
+        "cost": 98.7756,
+        "fee": {
+            "cost": 0.05926536,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05926536,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602448294",
+            "symbol": "CAKEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "45",
+            "execPriceRp": "2.0803",
+            "side": "1",
+            "orderQtyRq": "45",
+            "priceRp": "2.1425",
+            "execValueRv": "93.6135",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0561681",
+            "ordType": "1",
+            "execId": "06e359a",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "06e359a",
+        "symbol": "CAKE/USDT:USDT",
+        "timestamp": 1740602448294,
+        "datetime": "2025-02-26T20:40:48.294Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2.0803,
+        "amount": 45.0,
+        "cost": 93.6135,
+        "fee": {
+            "cost": 0.0561681,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0561681,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602458825",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "3029",
+            "execPriceRp": "0.002854",
+            "side": "1",
+            "orderQtyRq": "12890",
+            "priceRp": "0.002936",
+            "execValueRv": "8.644766",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00518686",
+            "ordType": "1",
+            "execId": "a568bc2",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a568bc2",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740602458825,
+        "datetime": "2025-02-26T20:40:58.825Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002854,
+        "amount": 3029.0,
+        "cost": 8.644766,
+        "fee": {
+            "cost": 0.00518686,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00518686,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602458825",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "9861",
+            "execPriceRp": "0.002854",
+            "side": "1",
+            "orderQtyRq": "12890",
+            "priceRp": "0.002936",
+            "execValueRv": "28.143294",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01688598",
+            "ordType": "1",
+            "execId": "c23f77b",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "c23f77b",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740602458825,
+        "datetime": "2025-02-26T20:40:58.825Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002854,
+        "amount": 9861.0,
+        "cost": 28.143294,
+        "fee": {
+            "cost": 0.01688598,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01688598,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602458916",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "23.4",
+            "side": "1",
+            "orderQtyRq": "1.56",
+            "priceRp": "24.1",
+            "execValueRv": "23.4",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01404",
+            "ordType": "1",
+            "execId": "57902c9",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "57902c9",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740602458916,
+        "datetime": "2025-02-26T20:40:58.916Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 23.4,
+        "amount": 1.0,
+        "cost": 23.4,
+        "fee": {
+            "cost": 0.01404,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01404,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602458916",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.56",
+            "execPriceRp": "23.41",
+            "side": "1",
+            "orderQtyRq": "1.56",
+            "priceRp": "24.1",
+            "execValueRv": "13.1096",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00786576",
+            "ordType": "1",
+            "execId": "f83336d",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f83336d",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740602458916,
+        "datetime": "2025-02-26T20:40:58.916Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 23.41,
+        "amount": 0.56,
+        "cost": 13.1096,
+        "fee": {
+            "cost": 0.00786576,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00786576,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602461224",
+            "symbol": "BALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14",
+            "execPriceRp": "1.719",
+            "side": "1",
+            "orderQtyRq": "53.44",
+            "priceRp": "1.769",
+            "execValueRv": "24.066",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0144396",
+            "ordType": "1",
+            "execId": "21073cb",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "21073cb",
+        "symbol": "BAL/USDT:USDT",
+        "timestamp": 1740602461224,
+        "datetime": "2025-02-26T20:41:01.224Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.719,
+        "amount": 14.0,
+        "cost": 24.066,
+        "fee": {
+            "cost": 0.0144396,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0144396,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602461224",
+            "symbol": "BALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "11.44",
+            "execPriceRp": "1.719",
+            "side": "1",
+            "orderQtyRq": "53.44",
+            "priceRp": "1.769",
+            "execValueRv": "19.66536",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01179922",
+            "ordType": "1",
+            "execId": "79b91ab",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "79b91ab",
+        "symbol": "BAL/USDT:USDT",
+        "timestamp": 1740602461224,
+        "datetime": "2025-02-26T20:41:01.224Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.719,
+        "amount": 11.44,
+        "cost": 19.66536,
+        "fee": {
+            "cost": 0.01179922,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01179922,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602461224",
+            "symbol": "BALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14",
+            "execPriceRp": "1.718",
+            "side": "1",
+            "orderQtyRq": "53.44",
+            "priceRp": "1.769",
+            "execValueRv": "24.052",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0144312",
+            "ordType": "1",
+            "execId": "a80e435",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a80e435",
+        "symbol": "BAL/USDT:USDT",
+        "timestamp": 1740602461224,
+        "datetime": "2025-02-26T20:41:01.224Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.718,
+        "amount": 14.0,
+        "cost": 24.052,
+        "fee": {
+            "cost": 0.0144312,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0144312,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602461224",
+            "symbol": "BALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14",
+            "execPriceRp": "1.718",
+            "side": "1",
+            "orderQtyRq": "53.44",
+            "priceRp": "1.769",
+            "execValueRv": "24.052",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0144312",
+            "ordType": "1",
+            "execId": "c2da86b",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "c2da86b",
+        "symbol": "BAL/USDT:USDT",
+        "timestamp": 1740602461224,
+        "datetime": "2025-02-26T20:41:01.224Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.718,
+        "amount": 14.0,
+        "cost": 24.052,
+        "fee": {
+            "cost": 0.0144312,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0144312,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602465239",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "12890",
+            "execPriceRp": "0.002866",
+            "side": "2",
+            "orderQtyRq": "12890",
+            "priceRp": "0.002866",
+            "execValueRv": "36.94274",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00369427",
+            "ordType": "2",
+            "execId": "1bb284d",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "1bb284d",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740602465239,
+        "datetime": "2025-02-26T20:41:05.239Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.002866,
+        "amount": 12890.0,
+        "cost": 36.94274,
+        "fee": {
+            "cost": 0.00369427,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00369427,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602474221",
+            "symbol": "MERLUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "130.2",
+            "execPriceRp": "0.0853",
+            "side": "1",
+            "orderQtyRq": "415.2",
+            "priceRp": "0.0875",
+            "execValueRv": "11.10606",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00666364",
+            "ordType": "1",
+            "execId": "5bba567",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "5bba567",
+        "symbol": "MERL/USDT:USDT",
+        "timestamp": 1740602474221,
+        "datetime": "2025-02-26T20:41:14.221Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.0853,
+        "amount": 130.2,
+        "cost": 11.10606,
+        "fee": {
+            "cost": 0.00666364,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00666364,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602474221",
+            "symbol": "MERLUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "285",
+            "execPriceRp": "0.0853",
+            "side": "1",
+            "orderQtyRq": "415.2",
+            "priceRp": "0.0875",
+            "execValueRv": "24.3105",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0145863",
+            "ordType": "1",
+            "execId": "c25d20d",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "c25d20d",
+        "symbol": "MERL/USDT:USDT",
+        "timestamp": 1740602474221,
+        "datetime": "2025-02-26T20:41:14.221Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.0853,
+        "amount": 285.0,
+        "cost": 24.3105,
+        "fee": {
+            "cost": 0.0145863,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0145863,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602508819",
+            "symbol": "MERLUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "415.2",
+            "execPriceRp": "0.0854",
+            "side": "2",
+            "orderQtyRq": "415.2",
+            "priceRp": "0.0854",
+            "execValueRv": "35.45808",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00354581",
+            "ordType": "2",
+            "execId": "1c30d76",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "1c30d76",
+        "symbol": "MERL/USDT:USDT",
+        "timestamp": 1740602508819,
+        "datetime": "2025-02-26T20:41:48.819Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.0854,
+        "amount": 415.2,
+        "cost": 35.45808,
+        "fee": {
+            "cost": 0.00354581,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00354581,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602737356",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.7",
+            "execPriceRp": "12.9",
+            "side": "2",
+            "orderQtyRq": "7.7",
+            "priceRp": "12.9",
+            "execValueRv": "99.33",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.009933",
+            "ordType": "2",
+            "execId": "6813aec",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "6813aec",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740602737356,
+        "datetime": "2025-02-26T20:45:37.356Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 12.9,
+        "amount": 7.7,
+        "cost": 99.33,
+        "fee": {
+            "cost": 0.009933,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.009933,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602748506",
+            "symbol": "CAKEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "45",
+            "execPriceRp": "2.0926",
+            "side": "2",
+            "orderQtyRq": "45",
+            "priceRp": "2.0926",
+            "execValueRv": "94.167",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0094167",
+            "ordType": "2",
+            "execId": "bcca354",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "bcca354",
+        "symbol": "CAKE/USDT:USDT",
+        "timestamp": 1740602748506,
+        "datetime": "2025-02-26T20:45:48.506Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2.0926,
+        "amount": 45.0,
+        "cost": 94.167,
+        "fee": {
+            "cost": 0.0094167,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0094167,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602879448",
+            "symbol": "BNTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "55",
+            "execPriceRp": "0.446",
+            "side": "2",
+            "orderQtyRq": "90",
+            "priceRp": "0.446",
+            "execValueRv": "24.53",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.002453",
+            "ordType": "2",
+            "execId": "6e7625d",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "6e7625d",
+        "symbol": "BNT/USDT:USDT",
+        "timestamp": 1740602879448,
+        "datetime": "2025-02-26T20:47:59.448Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.446,
+        "amount": 55.0,
+        "cost": 24.53,
+        "fee": {
+            "cost": 0.002453,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.002453,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602879515",
+            "symbol": "BNTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "35",
+            "execPriceRp": "0.446",
+            "side": "2",
+            "orderQtyRq": "90",
+            "priceRp": "0.446",
+            "execValueRv": "15.61",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.001561",
+            "ordType": "2",
+            "execId": "a43c968",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a43c968",
+        "symbol": "BNT/USDT:USDT",
+        "timestamp": 1740602879515,
+        "datetime": "2025-02-26T20:47:59.515Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.446,
+        "amount": 35.0,
+        "cost": 15.61,
+        "fee": {
+            "cost": 0.001561,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.001561,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602880366",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "23.57",
+            "side": "2",
+            "orderQtyRq": "1.56",
+            "priceRp": "23.57",
+            "execValueRv": "23.57",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.002357",
+            "ordType": "2",
+            "execId": "988f616",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "988f616",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740602880366,
+        "datetime": "2025-02-26T20:48:00.366Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 23.57,
+        "amount": 1.0,
+        "cost": 23.57,
+        "fee": {
+            "cost": 0.002357,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.002357,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602880434",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.56",
+            "execPriceRp": "23.57",
+            "side": "2",
+            "orderQtyRq": "1.56",
+            "priceRp": "23.57",
+            "execValueRv": "13.1992",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00131992",
+            "ordType": "2",
+            "execId": "60adbea",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "60adbea",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740602880434,
+        "datetime": "2025-02-26T20:48:00.434Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 23.57,
+        "amount": 0.56,
+        "cost": 13.1992,
+        "fee": {
+            "cost": 0.00131992,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00131992,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602883919",
+            "symbol": "BALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "53.44",
+            "execPriceRp": "1.728",
+            "side": "2",
+            "orderQtyRq": "53.44",
+            "priceRp": "1.728",
+            "execValueRv": "92.34432",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00923443",
+            "ordType": "2",
+            "execId": "89105ca",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "89105ca",
+        "symbol": "BAL/USDT:USDT",
+        "timestamp": 1740602883919,
+        "datetime": "2025-02-26T20:48:03.919Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.728,
+        "amount": 53.44,
+        "cost": 92.34432,
+        "fee": {
+            "cost": 0.00923443,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00923443,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740602902076",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2333.33",
+            "side": "2",
+            "orderQtyRq": "0.08",
+            "priceRp": "2333.33",
+            "execValueRv": "186.6664",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01866664",
+            "ordType": "2",
+            "execId": "e8f12d5",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e8f12d5",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740602902076,
+        "datetime": "2025-02-26T20:48:22.076Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2333.33,
+        "amount": 0.08,
+        "cost": 186.6664,
+        "fee": {
+            "cost": 0.01866664,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01866664,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603026009",
+            "symbol": "CAKEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "49",
+            "execPriceRp": "2.0989",
+            "side": "1",
+            "orderQtyRq": "49",
+            "priceRp": "2.1614",
+            "execValueRv": "102.8461",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.06170766",
+            "ordType": "1",
+            "execId": "f62d6ac",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f62d6ac",
+        "symbol": "CAKE/USDT:USDT",
+        "timestamp": 1740603026009,
+        "datetime": "2025-02-26T20:50:26.009Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2.0989,
+        "amount": 49.0,
+        "cost": 102.8461,
+        "fee": {
+            "cost": 0.06170766,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.06170766,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603026114",
+            "symbol": "PENDLEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "15",
+            "execPriceRp": "2.7417",
+            "side": "1",
+            "orderQtyRq": "15",
+            "priceRp": "2.82",
+            "execValueRv": "41.1255",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0246753",
+            "ordType": "1",
+            "execId": "3b82796",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "3b82796",
+        "symbol": "PENDLE/USDT:USDT",
+        "timestamp": 1740603026114,
+        "datetime": "2025-02-26T20:50:26.114Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2.7417,
+        "amount": 15.0,
+        "cost": 41.1255,
+        "fee": {
+            "cost": 0.0246753,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0246753,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603026617",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2323.66",
+            "side": "1",
+            "orderQtyRq": "0.08",
+            "priceRp": "2393.31",
+            "execValueRv": "185.8928",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.11153568",
+            "ordType": "1",
+            "execId": "e27df9a",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e27df9a",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740603026617,
+        "datetime": "2025-02-26T20:50:26.617Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 2323.66,
+        "amount": 0.08,
+        "cost": 185.8928,
+        "fee": {
+            "cost": 0.11153568,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.11153568,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603034130",
+            "symbol": "BTCUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.002",
+            "execPriceRp": "84207.1",
+            "side": "1",
+            "orderQtyRq": "0.002",
+            "priceRp": "86732.2",
+            "execValueRv": "168.4142",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.10104852",
+            "ordType": "1",
+            "execId": "1e2a309",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "1e2a309",
+        "symbol": "BTC/USDT:USDT",
+        "timestamp": 1740603034130,
+        "datetime": "2025-02-26T20:50:34.130Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 84207.1,
+        "amount": 0.002,
+        "cost": 168.4142,
+        "fee": {
+            "cost": 0.10104852,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.10104852,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603034321",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.4",
+            "execPriceRp": "12.969",
+            "side": "1",
+            "orderQtyRq": "7.4",
+            "priceRp": "13.358",
+            "execValueRv": "95.9706",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05758236",
+            "ordType": "1",
+            "execId": "34b8040",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "34b8040",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740603034321,
+        "datetime": "2025-02-26T20:50:34.321Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 12.969,
+        "amount": 7.4,
+        "cost": 95.9706,
+        "fee": {
+            "cost": 0.05758236,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05758236,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603038230",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "23.52",
+            "side": "1",
+            "orderQtyRq": "1.64",
+            "priceRp": "24.22",
+            "execValueRv": "23.52",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.014112",
+            "ordType": "1",
+            "execId": "b211c82",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b211c82",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740603038230,
+        "datetime": "2025-02-26T20:50:38.230Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 23.52,
+        "amount": 1.0,
+        "cost": 23.52,
+        "fee": {
+            "cost": 0.014112,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.014112,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603038230",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.64",
+            "execPriceRp": "23.52",
+            "side": "1",
+            "orderQtyRq": "1.64",
+            "priceRp": "24.22",
+            "execValueRv": "15.0528",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00903168",
+            "ordType": "1",
+            "execId": "d47ef78",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d47ef78",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740603038230,
+        "datetime": "2025-02-26T20:50:38.230Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 23.52,
+        "amount": 0.64,
+        "cost": 15.0528,
+        "fee": {
+            "cost": 0.00903168,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00903168,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603039283",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1227",
+            "execPriceRp": "0.002925",
+            "side": "1",
+            "orderQtyRq": "13240",
+            "priceRp": "0.003009",
+            "execValueRv": "3.588975",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00215339",
+            "ordType": "1",
+            "execId": "661228e",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "661228e",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740603039283,
+        "datetime": "2025-02-26T20:50:39.283Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002925,
+        "amount": 1227.0,
+        "cost": 3.588975,
+        "fee": {
+            "cost": 0.00215339,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00215339,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603039283",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "12013",
+            "execPriceRp": "0.002924",
+            "side": "1",
+            "orderQtyRq": "13240",
+            "priceRp": "0.003009",
+            "execValueRv": "35.126012",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.02107561",
+            "ordType": "1",
+            "execId": "70fc56b",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "70fc56b",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740603039283,
+        "datetime": "2025-02-26T20:50:39.283Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002924,
+        "amount": 12013.0,
+        "cost": 35.126012,
+        "fee": {
+            "cost": 0.02107561,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.02107561,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603039816",
+            "symbol": "OMUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "13",
+            "execPriceRp": "7.19082",
+            "side": "1",
+            "orderQtyRq": "13",
+            "priceRp": "7.40611",
+            "execValueRv": "93.48066",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0560884",
+            "ordType": "1",
+            "execId": "f0461d7",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f0461d7",
+        "symbol": "OM/USDT:USDT",
+        "timestamp": 1740603039816,
+        "datetime": "2025-02-26T20:50:39.816Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 7.19082,
+        "amount": 13.0,
+        "cost": 93.48066,
+        "fee": {
+            "cost": 0.0560884,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0560884,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603053416",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "10500",
+            "execPriceRp": "0.002269",
+            "side": "1",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002332",
+            "execValueRv": "23.8245",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0142947",
+            "ordType": "1",
+            "execId": "5b40772",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "5b40772",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740603053416,
+        "datetime": "2025-02-26T20:50:53.416Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002269,
+        "amount": 10500.0,
+        "cost": 23.8245,
+        "fee": {
+            "cost": 0.0142947,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0142947,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603053416",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "10500",
+            "execPriceRp": "0.002268",
+            "side": "1",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002332",
+            "execValueRv": "23.814",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0142884",
+            "ordType": "1",
+            "execId": "aad82fe",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "aad82fe",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740603053416,
+        "datetime": "2025-02-26T20:50:53.416Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002268,
+        "amount": 10500.0,
+        "cost": 23.814,
+        "fee": {
+            "cost": 0.0142884,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0142884,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603053416",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "10500",
+            "execPriceRp": "0.002268",
+            "side": "1",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002332",
+            "execValueRv": "23.814",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0142884",
+            "ordType": "1",
+            "execId": "b33d6d5",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b33d6d5",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740603053416,
+        "datetime": "2025-02-26T20:50:53.416Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002268,
+        "amount": 10500.0,
+        "cost": 23.814,
+        "fee": {
+            "cost": 0.0142884,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0142884,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603053416",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "6870",
+            "execPriceRp": "0.002269",
+            "side": "1",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002332",
+            "execValueRv": "15.58803",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00935282",
+            "ordType": "1",
+            "execId": "b66713e",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b66713e",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740603053416,
+        "datetime": "2025-02-26T20:50:53.416Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.002269,
+        "amount": 6870.0,
+        "cost": 15.58803,
+        "fee": {
+            "cost": 0.00935282,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00935282,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603066433",
+            "symbol": "TAOUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.23",
+            "execPriceRp": "355.98",
+            "side": "1",
+            "orderQtyRq": "0.23",
+            "priceRp": "366.48",
+            "execValueRv": "81.8754",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.04912524",
+            "ordType": "1",
+            "execId": "7c80ebf",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "7c80ebf",
+        "symbol": "TAO/USDT:USDT",
+        "timestamp": 1740603066433,
+        "datetime": "2025-02-26T20:51:06.433Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 355.98,
+        "amount": 0.23,
+        "cost": 81.8754,
+        "fee": {
+            "cost": 0.04912524,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.04912524,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603301489",
+            "symbol": "TAOUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.23",
+            "execPriceRp": "357.42",
+            "side": "2",
+            "orderQtyRq": "0.23",
+            "priceRp": "357.42",
+            "execValueRv": "82.2066",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00822066",
+            "ordType": "2",
+            "execId": "cf0626f",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "cf0626f",
+        "symbol": "TAO/USDT:USDT",
+        "timestamp": 1740603301489,
+        "datetime": "2025-02-26T20:55:01.489Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 357.42,
+        "amount": 0.23,
+        "cost": 82.2066,
+        "fee": {
+            "cost": 0.00822066,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00822066,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603324346",
+            "symbol": "FOXYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "13240",
+            "execPriceRp": "0.00294",
+            "side": "2",
+            "orderQtyRq": "13240",
+            "priceRp": "0.00294",
+            "execValueRv": "38.9256",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00389256",
+            "ordType": "2",
+            "execId": "660f5c4",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "660f5c4",
+        "symbol": "FOXY/USDT:USDT",
+        "timestamp": 1740603324346,
+        "datetime": "2025-02-26T20:55:24.346Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.00294,
+        "amount": 13240.0,
+        "cost": 38.9256,
+        "fee": {
+            "cost": 0.00389256,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00389256,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603350003",
+            "symbol": "PENDLEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "15",
+            "execPriceRp": "2.7542",
+            "side": "2",
+            "orderQtyRq": "15",
+            "priceRp": "2.7542",
+            "execValueRv": "41.313",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0041313",
+            "ordType": "2",
+            "execId": "b4582f3",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b4582f3",
+        "symbol": "PENDLE/USDT:USDT",
+        "timestamp": 1740603350003,
+        "datetime": "2025-02-26T20:55:50.003Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2.7542,
+        "amount": 15.0,
+        "cost": 41.313,
+        "fee": {
+            "cost": 0.0041313,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0041313,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603351863",
+            "symbol": "OMUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "13",
+            "execPriceRp": "7.23324",
+            "side": "2",
+            "orderQtyRq": "13",
+            "priceRp": "7.23324",
+            "execValueRv": "94.03212",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00940321",
+            "ordType": "2",
+            "execId": "e3e9da2",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e3e9da2",
+        "symbol": "OM/USDT:USDT",
+        "timestamp": 1740603351863,
+        "datetime": "2025-02-26T20:55:51.863Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 7.23324,
+        "amount": 13.0,
+        "cost": 94.03212,
+        "fee": {
+            "cost": 0.00940321,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00940321,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603594277",
+            "symbol": "ETHUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.08",
+            "execPriceRp": "2335.06",
+            "side": "2",
+            "orderQtyRq": "0.08",
+            "priceRp": "2335.06",
+            "execValueRv": "186.8048",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01868048",
+            "ordType": "2",
+            "execId": "8fa7c39",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "8fa7c39",
+        "symbol": "ETH/USDT:USDT",
+        "timestamp": 1740603594277,
+        "datetime": "2025-02-26T20:59:54.277Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2335.06,
+        "amount": 0.08,
+        "cost": 186.8048,
+        "fee": {
+            "cost": 0.01868048,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01868048,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603639912",
+            "symbol": "ALPACAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "220",
+            "execPriceRp": "0.12973",
+            "side": "2",
+            "orderQtyRq": "291",
+            "priceRp": "0.12621",
+            "execValueRv": "28.5406",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01712436",
+            "ordType": "1",
+            "execId": "645c3dd",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "645c3dd",
+        "symbol": "ALPACA/USDT:USDT",
+        "timestamp": 1740603639912,
+        "datetime": "2025-02-26T21:00:39.912Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.12973,
+        "amount": 220.0,
+        "cost": 28.5406,
+        "fee": {
+            "cost": 0.01712436,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01712436,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603639912",
+            "symbol": "ALPACAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "71",
+            "execPriceRp": "0.12972",
+            "side": "2",
+            "orderQtyRq": "291",
+            "priceRp": "0.12621",
+            "execValueRv": "9.21012",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00552607",
+            "ordType": "1",
+            "execId": "bb9ab94",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "bb9ab94",
+        "symbol": "ALPACA/USDT:USDT",
+        "timestamp": 1740603639912,
+        "datetime": "2025-02-26T21:00:39.912Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.12972,
+        "amount": 71.0,
+        "cost": 9.21012,
+        "fee": {
+            "cost": 0.00552607,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00552607,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603653016",
+            "symbol": "RONUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "55",
+            "execPriceRp": "0.973",
+            "side": "1",
+            "orderQtyRq": "95",
+            "priceRp": "1.001",
+            "execValueRv": "53.515",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.032109",
+            "ordType": "1",
+            "execId": "a31bf74",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a31bf74",
+        "symbol": "RON/USDT:USDT",
+        "timestamp": 1740603653016,
+        "datetime": "2025-02-26T21:00:53.016Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.973,
+        "amount": 55.0,
+        "cost": 53.515,
+        "fee": {
+            "cost": 0.032109,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.032109,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603653016",
+            "symbol": "RONUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "40",
+            "execPriceRp": "0.974",
+            "side": "1",
+            "orderQtyRq": "95",
+            "priceRp": "1.001",
+            "execValueRv": "38.96",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.023376",
+            "ordType": "1",
+            "execId": "d2ae98a",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d2ae98a",
+        "symbol": "RON/USDT:USDT",
+        "timestamp": 1740603653016,
+        "datetime": "2025-02-26T21:00:53.016Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.974,
+        "amount": 40.0,
+        "cost": 38.96,
+        "fee": {
+            "cost": 0.023376,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.023376,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603666324",
+            "symbol": "MERLUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "422.1",
+            "execPriceRp": "0.0863",
+            "side": "1",
+            "orderQtyRq": "422.1",
+            "priceRp": "0.0889",
+            "execValueRv": "36.42723",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.02185634",
+            "ordType": "1",
+            "execId": "29ae397",
+            "execStatus": "7",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "29ae397",
+        "symbol": "MERL/USDT:USDT",
+        "timestamp": 1740603666324,
+        "datetime": "2025-02-26T21:01:06.324Z",
+        "order": null,
+        "type": "market",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.0863,
+        "amount": 422.1,
+        "cost": 36.42723,
+        "fee": {
+            "cost": 0.02185634,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.02185634,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603918152",
+            "symbol": "RONUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "52",
+            "execPriceRp": "0.979",
+            "side": "2",
+            "orderQtyRq": "95",
+            "priceRp": "0.979",
+            "execValueRv": "50.908",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0050908",
+            "ordType": "2",
+            "execId": "44bb0c4",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "44bb0c4",
+        "symbol": "RON/USDT:USDT",
+        "timestamp": 1740603918152,
+        "datetime": "2025-02-26T21:05:18.152Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.979,
+        "amount": 52.0,
+        "cost": 50.908,
+        "fee": {
+            "cost": 0.0050908,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0050908,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603918153",
+            "symbol": "RONUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "25",
+            "execPriceRp": "0.979",
+            "side": "2",
+            "orderQtyRq": "95",
+            "priceRp": "0.979",
+            "execValueRv": "24.475",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0024475",
+            "ordType": "2",
+            "execId": "9bf9237",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "9bf9237",
+        "symbol": "RON/USDT:USDT",
+        "timestamp": 1740603918153,
+        "datetime": "2025-02-26T21:05:18.153Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.979,
+        "amount": 25.0,
+        "cost": 24.475,
+        "fee": {
+            "cost": 0.0024475,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0024475,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740603918155",
+            "symbol": "RONUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "18",
+            "execPriceRp": "0.979",
+            "side": "2",
+            "orderQtyRq": "95",
+            "priceRp": "0.979",
+            "execValueRv": "17.622",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0017622",
+            "ordType": "2",
+            "execId": "65ad53b",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "65ad53b",
+        "symbol": "RON/USDT:USDT",
+        "timestamp": 1740603918155,
+        "datetime": "2025-02-26T21:05:18.155Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.979,
+        "amount": 18.0,
+        "cost": 17.622,
+        "fee": {
+            "cost": 0.0017622,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0017622,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604051837",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.44",
+            "execPriceRp": "23.67",
+            "side": "2",
+            "orderQtyRq": "1.64",
+            "priceRp": "23.67",
+            "execValueRv": "10.4148",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00104148",
+            "ordType": "2",
+            "execId": "7a859e9",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "7a859e9",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740604051837,
+        "datetime": "2025-02-26T21:07:31.837Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 23.67,
+        "amount": 0.44,
+        "cost": 10.4148,
+        "fee": {
+            "cost": 0.00104148,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00104148,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604051839",
+            "symbol": "METISUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1.2",
+            "execPriceRp": "23.67",
+            "side": "2",
+            "orderQtyRq": "1.64",
+            "priceRp": "23.67",
+            "execValueRv": "28.404",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0028404",
+            "ordType": "2",
+            "execId": "13c1558",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "13c1558",
+        "symbol": "METIS/USDT:USDT",
+        "timestamp": 1740604051839,
+        "datetime": "2025-02-26T21:07:31.839Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 23.67,
+        "amount": 1.2,
+        "cost": 28.404,
+        "fee": {
+            "cost": 0.0028404,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0028404,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604056224",
+            "symbol": "INJUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "7.4",
+            "execPriceRp": "13.066",
+            "side": "2",
+            "orderQtyRq": "7.4",
+            "priceRp": "13.066",
+            "execValueRv": "96.6884",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00966884",
+            "ordType": "2",
+            "execId": "8d7f69f",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "8d7f69f",
+        "symbol": "INJ/USDT:USDT",
+        "timestamp": 1740604056224,
+        "datetime": "2025-02-26T21:07:36.224Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 13.066,
+        "amount": 7.4,
+        "cost": 96.6884,
+        "fee": {
+            "cost": 0.00966884,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00966884,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604056405",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "10500",
+            "execPriceRp": "0.002278",
+            "side": "2",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002278",
+            "execValueRv": "23.919",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0023919",
+            "ordType": "2",
+            "execId": "f97cd4b",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f97cd4b",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740604056405,
+        "datetime": "2025-02-26T21:07:36.405Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.002278,
+        "amount": 10500.0,
+        "cost": 23.919,
+        "fee": {
+            "cost": 0.0023919,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0023919,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604056473",
+            "symbol": "MEWUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "27870",
+            "execPriceRp": "0.002278",
+            "side": "2",
+            "orderQtyRq": "38370",
+            "priceRp": "0.002278",
+            "execValueRv": "63.48786",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00634879",
+            "ordType": "2",
+            "execId": "5f8adf9",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "5f8adf9",
+        "symbol": "MEW/USDT:USDT",
+        "timestamp": 1740604056473,
+        "datetime": "2025-02-26T21:07:36.473Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.002278,
+        "amount": 27870.0,
+        "cost": 63.48786,
+        "fee": {
+            "cost": 0.00634879,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00634879,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604105595",
+            "symbol": "ALPACAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "71",
+            "execPriceRp": "0.13114",
+            "side": "1",
+            "orderQtyRq": "291",
+            "priceRp": "0.16391",
+            "execValueRv": "9.31094",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00558656",
+            "ordType": "3",
+            "execId": "66b06f3",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "66b06f3",
+        "symbol": "ALPACA/USDT:USDT",
+        "timestamp": 1740604105595,
+        "datetime": "2025-02-26T21:08:25.595Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.13114,
+        "amount": 71.0,
+        "cost": 9.31094,
+        "fee": {
+            "cost": 0.00558656,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00558656,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604105595",
+            "symbol": "ALPACAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "220",
+            "execPriceRp": "0.13113",
+            "side": "1",
+            "orderQtyRq": "291",
+            "priceRp": "0.16391",
+            "execValueRv": "28.8486",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01730916",
+            "ordType": "3",
+            "execId": "ea5c967",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "ea5c967",
+        "symbol": "ALPACA/USDT:USDT",
+        "timestamp": 1740604105595,
+        "datetime": "2025-02-26T21:08:25.595Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.13113,
+        "amount": 220.0,
+        "cost": 28.8486,
+        "fee": {
+            "cost": 0.01730916,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01730916,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604274032",
+            "symbol": "TIAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14",
+            "execPriceRp": "3.992",
+            "side": "2",
+            "orderQtyRq": "25",
+            "priceRp": "3.879",
+            "execValueRv": "55.888",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0335328",
+            "ordType": "1",
+            "execId": "4c944aa",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "4c944aa",
+        "symbol": "TIA/USDT:USDT",
+        "timestamp": 1740604274032,
+        "datetime": "2025-02-26T21:11:14.032Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 3.992,
+        "amount": 14.0,
+        "cost": 55.888,
+        "fee": {
+            "cost": 0.0335328,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0335328,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604274032",
+            "symbol": "TIAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "11",
+            "execPriceRp": "3.992",
+            "side": "2",
+            "orderQtyRq": "25",
+            "priceRp": "3.879",
+            "execValueRv": "43.912",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0263472",
+            "ordType": "1",
+            "execId": "50bfce1",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "50bfce1",
+        "symbol": "TIA/USDT:USDT",
+        "timestamp": 1740604274032,
+        "datetime": "2025-02-26T21:11:14.032Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 3.992,
+        "amount": 11.0,
+        "cost": 43.912,
+        "fee": {
+            "cost": 0.0263472,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0263472,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604822123",
+            "symbol": "TIAUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "25",
+            "execPriceRp": "3.972",
+            "side": "1",
+            "orderQtyRq": "25",
+            "priceRp": "3.972",
+            "execValueRv": "99.3",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00993",
+            "ordType": "2",
+            "execId": "789f2be",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "789f2be",
+        "symbol": "TIA/USDT:USDT",
+        "timestamp": 1740604822123,
+        "datetime": "2025-02-26T21:20:22.123Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 3.972,
+        "amount": 25.0,
+        "cost": 99.3,
+        "fee": {
+            "cost": 0.00993,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00993,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604835110",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.21",
+            "side": "2",
+            "orderQtyRq": "2.78",
+            "priceRp": "35.17",
+            "execValueRv": "27.1575",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0162945",
+            "ordType": "1",
+            "execId": "49a1584",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "49a1584",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604835110,
+        "datetime": "2025-02-26T21:20:35.110Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.21,
+        "amount": 0.75,
+        "cost": 27.1575,
+        "fee": {
+            "cost": 0.0162945,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0162945,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604835110",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "2.03",
+            "execPriceRp": "36.2",
+            "side": "2",
+            "orderQtyRq": "2.78",
+            "priceRp": "35.17",
+            "execValueRv": "73.486",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0440916",
+            "ordType": "1",
+            "execId": "a2b20d1",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a2b20d1",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604835110,
+        "datetime": "2025-02-26T21:20:35.110Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.2,
+        "amount": 2.03,
+        "cost": 73.486,
+        "fee": {
+            "cost": 0.0440916,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0440916,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604835524",
+            "symbol": "APTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "17.2",
+            "execPriceRp": "5.843",
+            "side": "2",
+            "orderQtyRq": "17.2",
+            "priceRp": "5.675",
+            "execValueRv": "100.4996",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.06029976",
+            "ordType": "1",
+            "execId": "eecf7e4",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "eecf7e4",
+        "symbol": "APT/USDT:USDT",
+        "timestamp": 1740604835524,
+        "datetime": "2025-02-26T21:20:35.524Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 5.843,
+        "amount": 17.2,
+        "cost": 100.4996,
+        "fee": {
+            "cost": 0.06029976,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.06029976,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604842497",
+            "symbol": "BTCUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.002",
+            "execPriceRp": "84532.7",
+            "side": "2",
+            "orderQtyRq": "0.002",
+            "priceRp": "84532.7",
+            "execValueRv": "169.0654",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01690654",
+            "ordType": "2",
+            "execId": "2fe2733",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "2fe2733",
+        "symbol": "BTC/USDT:USDT",
+        "timestamp": 1740604842497,
+        "datetime": "2025-02-26T21:20:42.497Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 84532.7,
+        "amount": 0.002,
+        "cost": 169.0654,
+        "fee": {
+            "cost": 0.01690654,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01690654,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604845596",
+            "symbol": "APTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "17.2",
+            "execPriceRp": "5.869",
+            "side": "1",
+            "orderQtyRq": "17.2",
+            "priceRp": "7.336",
+            "execValueRv": "100.9468",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.06056808",
+            "ordType": "3",
+            "execId": "c5c1de4",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "c5c1de4",
+        "symbol": "APT/USDT:USDT",
+        "timestamp": 1740604845596,
+        "datetime": "2025-02-26T21:20:45.596Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 5.869,
+        "amount": 17.2,
+        "cost": 100.9468,
+        "fee": {
+            "cost": 0.06056808,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.06056808,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604848333",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "87.4",
+            "execPriceRp": "1.1308",
+            "side": "2",
+            "orderQtyRq": "87.4",
+            "priceRp": "1.0996",
+            "execValueRv": "98.83192",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05929915",
+            "ordType": "1",
+            "execId": "7a5ed83",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "7a5ed83",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740604848333,
+        "datetime": "2025-02-26T21:20:48.333Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.1308,
+        "amount": 87.4,
+        "cost": 98.83192,
+        "fee": {
+            "cost": 0.05929915,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05929915,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604862217",
+            "symbol": "APTUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "16.7",
+            "execPriceRp": "5.873",
+            "side": "2",
+            "orderQtyRq": "16.7",
+            "priceRp": "5.703",
+            "execValueRv": "98.0791",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05884746",
+            "ordType": "1",
+            "execId": "e47f057",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "e47f057",
+        "symbol": "APT/USDT:USDT",
+        "timestamp": 1740604862217,
+        "datetime": "2025-02-26T21:21:02.217Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 5.873,
+        "amount": 16.7,
+        "cost": 98.0791,
+        "fee": {
+            "cost": 0.05884746,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05884746,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604862721",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "2.7",
+            "execPriceRp": "36.38",
+            "side": "2",
+            "orderQtyRq": "2.7",
+            "priceRp": "35.3",
+            "execValueRv": "98.226",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0589356",
+            "ordType": "1",
+            "execId": "ecb7813",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "ecb7813",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740604862721,
+        "datetime": "2025-02-26T21:21:02.721Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 36.38,
+        "amount": 2.7,
+        "cost": 98.226,
+        "fee": {
+            "cost": 0.0589356,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0589356,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604870172",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "87.4",
+            "execPriceRp": "1.1374",
+            "side": "1",
+            "orderQtyRq": "87.4",
+            "priceRp": "1.4217",
+            "execValueRv": "99.40876",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05964526",
+            "ordType": "3",
+            "execId": "d8bf020",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d8bf020",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740604870172,
+        "datetime": "2025-02-26T21:21:10.172Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.1374,
+        "amount": 87.4,
+        "cost": 99.40876,
+        "fee": {
+            "cost": 0.05964526,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05964526,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604876251",
+            "symbol": "ACEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "11",
+            "execPriceRp": "0.986",
+            "side": "2",
+            "orderQtyRq": "38",
+            "priceRp": "0.955",
+            "execValueRv": "10.846",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0065076",
+            "ordType": "1",
+            "execId": "3161e23",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "3161e23",
+        "symbol": "ACE/USDT:USDT",
+        "timestamp": 1740604876251,
+        "datetime": "2025-02-26T21:21:16.251Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.986,
+        "amount": 11.0,
+        "cost": 10.846,
+        "fee": {
+            "cost": 0.0065076,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0065076,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604876251",
+            "symbol": "ACEUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "27",
+            "execPriceRp": "0.986",
+            "side": "2",
+            "orderQtyRq": "38",
+            "priceRp": "0.955",
+            "execValueRv": "26.622",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0159732",
+            "ordType": "1",
+            "execId": "702c6c4",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "702c6c4",
+        "symbol": "ACE/USDT:USDT",
+        "timestamp": 1740604876251,
+        "datetime": "2025-02-26T21:21:16.251Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.986,
+        "amount": 27.0,
+        "cost": 26.622,
+        "fee": {
+            "cost": 0.0159732,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0159732,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604877308",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "84.1",
+            "execPriceRp": "1.1373",
+            "side": "2",
+            "orderQtyRq": "84.1",
+            "priceRp": "1.1053",
+            "execValueRv": "95.64693",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05738816",
+            "ordType": "1",
+            "execId": "f2424db",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "f2424db",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740604877308,
+        "datetime": "2025-02-26T21:21:17.308Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.1373,
+        "amount": 84.1,
+        "cost": 95.64693,
+        "fee": {
+            "cost": 0.05738816,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05738816,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604880671",
+            "symbol": "MERLUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "422.1",
+            "execPriceRp": "0.0866",
+            "side": "2",
+            "orderQtyRq": "422.1",
+            "priceRp": "0.0866",
+            "execValueRv": "36.55386",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00365539",
+            "ordType": "2",
+            "execId": "5867098",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "5867098",
+        "symbol": "MERL/USDT:USDT",
+        "timestamp": 1740604880671,
+        "datetime": "2025-02-26T21:21:20.671Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.0866,
+        "amount": 422.1,
+        "cost": 36.55386,
+        "fee": {
+            "cost": 0.00365539,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00365539,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604919136",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "84.1",
+            "execPriceRp": "1.1356",
+            "side": "1",
+            "orderQtyRq": "84.1",
+            "priceRp": "1.1356",
+            "execValueRv": "95.50396",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0095504",
+            "ordType": "2",
+            "execId": "203fbeb",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "203fbeb",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740604919136,
+        "datetime": "2025-02-26T21:21:59.136Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.1356,
+        "amount": 84.1,
+        "cost": 95.50396,
+        "fee": {
+            "cost": 0.0095504,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0095504,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604922482",
+            "symbol": "ACEUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "27",
+            "execPriceRp": "0.982",
+            "side": "1",
+            "orderQtyRq": "38",
+            "priceRp": "0.982",
+            "execValueRv": "26.514",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0026514",
+            "ordType": "2",
+            "execId": "4c9a438",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "4c9a438",
+        "symbol": "ACE/USDT:USDT",
+        "timestamp": 1740604922482,
+        "datetime": "2025-02-26T21:22:02.482Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.982,
+        "amount": 27.0,
+        "cost": 26.514,
+        "fee": {
+            "cost": 0.0026514,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0026514,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740604922495",
+            "symbol": "ACEUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "11",
+            "execPriceRp": "0.982",
+            "side": "1",
+            "orderQtyRq": "38",
+            "priceRp": "0.982",
+            "execValueRv": "10.802",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0010802",
+            "ordType": "2",
+            "execId": "00ba286",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "00ba286",
+        "symbol": "ACE/USDT:USDT",
+        "timestamp": 1740604922495,
+        "datetime": "2025-02-26T21:22:02.495Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.982,
+        "amount": 11.0,
+        "cost": 10.802,
+        "fee": {
+            "cost": 0.0010802,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0010802,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740605116256",
+            "symbol": "APTUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "16.7",
+            "execPriceRp": "5.861",
+            "side": "1",
+            "orderQtyRq": "16.7",
+            "priceRp": "5.861",
+            "execValueRv": "97.8787",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.00978787",
+            "ordType": "2",
+            "execId": "483100d",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "483100d",
+        "symbol": "APT/USDT:USDT",
+        "timestamp": 1740605116256,
+        "datetime": "2025-02-26T21:25:16.256Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 5.861,
+        "amount": 16.7,
+        "cost": 97.8787,
+        "fee": {
+            "cost": 0.00978787,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00978787,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606330436",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "2.78",
+            "execPriceRp": "36.24",
+            "side": "1",
+            "orderQtyRq": "2.78",
+            "priceRp": "36.24",
+            "execValueRv": "100.7472",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01007472",
+            "ordType": "2",
+            "execId": "b68d7d5",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "b68d7d5",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606330436,
+        "datetime": "2025-02-26T21:45:30.436Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.24,
+        "amount": 2.78,
+        "cost": 100.7472,
+        "fee": {
+            "cost": 0.01007472,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01007472,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333609",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "9ad5acd",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "9ad5acd",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333609,
+        "datetime": "2025-02-26T21:45:33.609Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333614",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "531e57c",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "531e57c",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333614,
+        "datetime": "2025-02-26T21:45:33.614Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333638",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.75",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "27.165",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0027165",
+            "ordType": "2",
+            "execId": "dcffdd7",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "dcffdd7",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333638,
+        "datetime": "2025-02-26T21:45:33.638Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.75,
+        "cost": 27.165,
+        "fee": {
+            "cost": 0.0027165,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0027165,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606333651",
+            "symbol": "ZECUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "0.45",
+            "execPriceRp": "36.22",
+            "side": "1",
+            "orderQtyRq": "2.7",
+            "priceRp": "36.22",
+            "execValueRv": "16.299",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.0016299",
+            "ordType": "2",
+            "execId": "09269c5",
+            "execStatus": "6",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "09269c5",
+        "symbol": "ZEC/USDT:USDT",
+        "timestamp": 1740606333651,
+        "datetime": "2025-02-26T21:45:33.651Z",
+        "order": null,
+        "type": "limit",
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 36.22,
+        "amount": 0.45,
+        "cost": 16.299,
+        "fee": {
+            "cost": 0.0016299,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0016299,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606631209",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "92.4",
+            "execPriceRp": "1.1294",
+            "side": "2",
+            "orderQtyRq": "92.4",
+            "priceRp": "1.0962",
+            "execValueRv": "104.35656",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.06261394",
+            "ordType": "1",
+            "execId": "70f2183",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "70f2183",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740606631209,
+        "datetime": "2025-02-26T21:50:31.209Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.1294,
+        "amount": 92.4,
+        "cost": 104.35656,
+        "fee": {
+            "cost": 0.06261394,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.06261394,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606632208",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14.8",
+            "execPriceRp": "1.1293",
+            "side": "2",
+            "orderQtyRq": "92.4",
+            "priceRp": "1.0967",
+            "execValueRv": "16.71364",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01002818",
+            "ordType": "1",
+            "execId": "1422a91",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "1422a91",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740606632208,
+        "datetime": "2025-02-26T21:50:32.208Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.1293,
+        "amount": 14.8,
+        "cost": 16.71364,
+        "fee": {
+            "cost": 0.01002818,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01002818,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606632208",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "77.6",
+            "execPriceRp": "1.1294",
+            "side": "2",
+            "orderQtyRq": "92.4",
+            "priceRp": "1.0967",
+            "execValueRv": "87.64144",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05258486",
+            "ordType": "1",
+            "execId": "168b682",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "168b682",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740606632208,
+        "datetime": "2025-02-26T21:50:32.208Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 1.1294,
+        "amount": 77.6,
+        "cost": 87.64144,
+        "fee": {
+            "cost": 0.05258486,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05258486,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606644118",
+            "symbol": "ENAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "235",
+            "execPriceRp": "0.425",
+            "side": "2",
+            "orderQtyRq": "235",
+            "priceRp": "0.414",
+            "execValueRv": "99.875",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.059925",
+            "ordType": "1",
+            "execId": "4acdf26",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "4acdf26",
+        "symbol": "ENA/USDT:USDT",
+        "timestamp": 1740606644118,
+        "datetime": "2025-02-26T21:50:44.118Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.425,
+        "amount": 235.0,
+        "cost": 99.875,
+        "fee": {
+            "cost": 0.059925,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.059925,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606644320",
+            "symbol": "PORTALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "480",
+            "execPriceRp": "0.1324",
+            "side": "2",
+            "orderQtyRq": "755",
+            "priceRp": "0.1285",
+            "execValueRv": "63.552",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0381312",
+            "ordType": "1",
+            "execId": "760d44e",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "760d44e",
+        "symbol": "PORTAL/USDT:USDT",
+        "timestamp": 1740606644320,
+        "datetime": "2025-02-26T21:50:44.320Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.1324,
+        "amount": 480.0,
+        "cost": 63.552,
+        "fee": {
+            "cost": 0.0381312,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0381312,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606644320",
+            "symbol": "PORTALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "275",
+            "execPriceRp": "0.1324",
+            "side": "2",
+            "orderQtyRq": "755",
+            "priceRp": "0.1285",
+            "execValueRv": "36.41",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.021846",
+            "ordType": "1",
+            "execId": "d846766",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d846766",
+        "symbol": "PORTAL/USDT:USDT",
+        "timestamp": 1740606644320,
+        "datetime": "2025-02-26T21:50:44.320Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.1324,
+        "amount": 275.0,
+        "cost": 36.41,
+        "fee": {
+            "cost": 0.021846,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.021846,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606656212",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "31.5",
+            "execPriceRp": "0.8312",
+            "side": "2",
+            "orderQtyRq": "115.2",
+            "priceRp": "0.8051",
+            "execValueRv": "26.1828",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01570968",
+            "ordType": "1",
+            "execId": "59a26b4",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "59a26b4",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606656212,
+        "datetime": "2025-02-26T21:50:56.212Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.8312,
+        "amount": 31.5,
+        "cost": 26.1828,
+        "fee": {
+            "cost": 0.01570968,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01570968,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606656212",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "83.7",
+            "execPriceRp": "0.8311",
+            "side": "2",
+            "orderQtyRq": "115.2",
+            "priceRp": "0.8051",
+            "execValueRv": "69.56307",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.04173784",
+            "ordType": "1",
+            "execId": "a4bad0a",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a4bad0a",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606656212,
+        "datetime": "2025-02-26T21:50:56.212Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.8311,
+        "amount": 83.7,
+        "cost": 69.56307,
+        "fee": {
+            "cost": 0.04173784,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.04173784,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606657407",
+            "symbol": "BCHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.323",
+            "execPriceRp": "295.81",
+            "side": "2",
+            "orderQtyRq": "0.323",
+            "priceRp": "287.01",
+            "execValueRv": "95.54663",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05732798",
+            "ordType": "1",
+            "execId": "d9742aa",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d9742aa",
+        "symbol": "BCH/USDT:USDT",
+        "timestamp": 1740606657407,
+        "datetime": "2025-02-26T21:50:57.407Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 295.81,
+        "amount": 0.323,
+        "cost": 95.54663,
+        "fee": {
+            "cost": 0.05732798,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05732798,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606669320",
+            "symbol": "BCHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.309",
+            "execPriceRp": "295.8",
+            "side": "2",
+            "orderQtyRq": "0.309",
+            "priceRp": "287.06",
+            "execValueRv": "91.4022",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05484132",
+            "ordType": "1",
+            "execId": "030c100",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "030c100",
+        "symbol": "BCH/USDT:USDT",
+        "timestamp": 1740606669320,
+        "datetime": "2025-02-26T21:51:09.320Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 295.8,
+        "amount": 0.309,
+        "cost": 91.4022,
+        "fee": {
+            "cost": 0.05484132,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05484132,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606670823",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "110.2",
+            "execPriceRp": "0.8313",
+            "side": "2",
+            "orderQtyRq": "110.2",
+            "priceRp": "0.8057",
+            "execValueRv": "91.60926",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.05496556",
+            "ordType": "1",
+            "execId": "1b19d01",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "1b19d01",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606670823,
+        "datetime": "2025-02-26T21:51:10.823Z",
+        "order": null,
+        "type": "market",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.8313,
+        "amount": 110.2,
+        "cost": 91.60926,
+        "fee": {
+            "cost": 0.05496556,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.05496556,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606730611",
+            "symbol": "ENAUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "235",
+            "execPriceRp": "0.428",
+            "side": "1",
+            "orderQtyRq": "235",
+            "priceRp": "0.535",
+            "execValueRv": "100.58",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.060348",
+            "ordType": "3",
+            "execId": "5894d51",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "5894d51",
+        "symbol": "ENA/USDT:USDT",
+        "timestamp": 1740606730611,
+        "datetime": "2025-02-26T21:52:10.611Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.428,
+        "amount": 235.0,
+        "cost": 100.58,
+        "fee": {
+            "cost": 0.060348,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.060348,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606848660",
+            "symbol": "CAKEUSDT",
+            "currency": "USDT",
+            "action": "3",
+            "tradeType": "1",
+            "execQtyRq": "49",
+            "execPriceRp": "2.0804",
+            "side": "2",
+            "orderQtyRq": "49",
+            "priceRp": "2.0804",
+            "execValueRv": "101.9396",
+            "feeRateRr": "0.0001",
+            "execFeeRv": "0.01019396",
+            "ordType": "2",
+            "execId": "a02d042",
+            "execStatus": "6",
+            "posSide": "1",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "a02d042",
+        "symbol": "CAKE/USDT:USDT",
+        "timestamp": 1740606848660,
+        "datetime": "2025-02-26T21:54:08.660Z",
+        "order": null,
+        "type": "limit",
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 2.0804,
+        "amount": 49.0,
+        "cost": 101.9396,
+        "fee": {
+            "cost": 0.01019396,
+            "rate": 0.0001,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01019396,
+                "rate": 0.0001,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606901714",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "12.4",
+            "execPriceRp": "0.8358",
+            "side": "1",
+            "orderQtyRq": "225.4",
+            "priceRp": "1.0443",
+            "execValueRv": "10.36392",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00621835",
+            "ordType": "3",
+            "execId": "2ecb6ff",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "2ecb6ff",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606901714,
+        "datetime": "2025-02-26T21:55:01.714Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.8358,
+        "amount": 12.4,
+        "cost": 10.36392,
+        "fee": {
+            "cost": 0.00621835,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00621835,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606901714",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "31.5",
+            "execPriceRp": "0.8355",
+            "side": "1",
+            "orderQtyRq": "225.4",
+            "priceRp": "1.0443",
+            "execValueRv": "26.31825",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01579095",
+            "ordType": "3",
+            "execId": "45d5fe5",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "45d5fe5",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606901714,
+        "datetime": "2025-02-26T21:55:01.714Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.8355,
+        "amount": 31.5,
+        "cost": 26.31825,
+        "fee": {
+            "cost": 0.01579095,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01579095,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606901714",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "150",
+            "execPriceRp": "0.8356",
+            "side": "1",
+            "orderQtyRq": "225.4",
+            "priceRp": "1.0443",
+            "execValueRv": "125.34",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.075204",
+            "ordType": "3",
+            "execId": "bdd54d3",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "bdd54d3",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606901714,
+        "datetime": "2025-02-26T21:55:01.714Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.8356,
+        "amount": 150.0,
+        "cost": 125.34,
+        "fee": {
+            "cost": 0.075204,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.075204,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740606901714",
+            "symbol": "LQTYUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "31.5",
+            "execPriceRp": "0.8357",
+            "side": "1",
+            "orderQtyRq": "225.4",
+            "priceRp": "1.0443",
+            "execValueRv": "26.32455",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01579473",
+            "ordType": "3",
+            "execId": "cfae8ae",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "cfae8ae",
+        "symbol": "LQTY/USDT:USDT",
+        "timestamp": 1740606901714,
+        "datetime": "2025-02-26T21:55:01.714Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.8357,
+        "amount": 31.5,
+        "cost": 26.32455,
+        "fee": {
+            "cost": 0.01579473,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01579473,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740607165233",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "14.8",
+            "execPriceRp": "1.1474",
+            "side": "1",
+            "orderQtyRq": "184.8",
+            "priceRp": "1.4341",
+            "execValueRv": "16.98152",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.01018891",
+            "ordType": "3",
+            "execId": "393d308",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "393d308",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740607165233,
+        "datetime": "2025-02-26T21:59:25.233Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.1474,
+        "amount": 14.8,
+        "cost": 16.98152,
+        "fee": {
+            "cost": 0.01018891,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.01018891,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740607165233",
+            "symbol": "OPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "170",
+            "execPriceRp": "1.1473",
+            "side": "1",
+            "orderQtyRq": "184.8",
+            "priceRp": "1.4341",
+            "execValueRv": "195.041",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.1170246",
+            "ordType": "3",
+            "execId": "3c16a81",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "3c16a81",
+        "symbol": "OP/USDT:USDT",
+        "timestamp": 1740607165233,
+        "datetime": "2025-02-26T21:59:25.233Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 1.1473,
+        "amount": 170.0,
+        "cost": 195.041,
+        "fee": {
+            "cost": 0.1170246,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.1170246,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740607226926",
+            "symbol": "BCHUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "0.632",
+            "execPriceRp": "299.45",
+            "side": "1",
+            "orderQtyRq": "0.632",
+            "priceRp": "374.31",
+            "execValueRv": "189.2524",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.11355144",
+            "ordType": "3",
+            "execId": "876104a",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "876104a",
+        "symbol": "BCH/USDT:USDT",
+        "timestamp": 1740607226926,
+        "datetime": "2025-02-26T22:00:26.926Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 299.45,
+        "amount": 0.632,
+        "cost": 189.2524,
+        "fee": {
+            "cost": 0.11355144,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.11355144,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740607476553",
+            "symbol": "PORTALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "275",
+            "execPriceRp": "0.136",
+            "side": "1",
+            "orderQtyRq": "755",
+            "priceRp": "0.17",
+            "execValueRv": "37.4",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.02244",
+            "ordType": "3",
+            "execId": "3fb67c0",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "3fb67c0",
+        "symbol": "PORTAL/USDT:USDT",
+        "timestamp": 1740607476553,
+        "datetime": "2025-02-26T22:04:36.553Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.136,
+        "amount": 275.0,
+        "cost": 37.4,
+        "fee": {
+            "cost": 0.02244,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.02244,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740607476553",
+            "symbol": "PORTALUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "480",
+            "execPriceRp": "0.136",
+            "side": "1",
+            "orderQtyRq": "755",
+            "priceRp": "0.17",
+            "execValueRv": "65.28",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.039168",
+            "ordType": "3",
+            "execId": "fe9aa52",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "fe9aa52",
+        "symbol": "PORTAL/USDT:USDT",
+        "timestamp": 1740607476553,
+        "datetime": "2025-02-26T22:04:36.553Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.136,
+        "amount": 480.0,
+        "cost": 65.28,
+        "fee": {
+            "cost": 0.039168,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.039168,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740616283295",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "0.7202",
+            "side": "2",
+            "orderQtyRq": "196",
+            "priceRp": "0.6989",
+            "execValueRv": "0.7202",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00043212",
+            "ordType": "3",
+            "execId": "14e1d2d",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "14e1d2d",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740616283295,
+        "datetime": "2025-02-27T00:31:23.295Z",
+        "order": null,
+        "type": null,
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.7202,
+        "amount": 1.0,
+        "cost": 0.7202,
+        "fee": {
+            "cost": 0.00043212,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00043212,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740616283295",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "195",
+            "execPriceRp": "0.7202",
+            "side": "2",
+            "orderQtyRq": "196",
+            "priceRp": "0.6989",
+            "execValueRv": "140.439",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0842634",
+            "ordType": "3",
+            "execId": "d35134c",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d35134c",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740616283295,
+        "datetime": "2025-02-27T00:31:23.295Z",
+        "order": null,
+        "type": null,
+        "side": "sell",
+        "takerOrMaker": null,
+        "price": 0.7202,
+        "amount": 195.0,
+        "cost": 140.439,
+        "fee": {
+            "cost": 0.0842634,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0842634,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "86",
+            "execPriceRp": "0.736",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "63.296",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.0379776",
+            "ordType": "3",
+            "execId": "15bfdfb",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "15bfdfb",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.736,
+        "amount": 86.0,
+        "cost": 63.296,
+        "fee": {
+            "cost": 0.0379776,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.0379776,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "1",
+            "execPriceRp": "0.7358",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "0.7358",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.00044148",
+            "ordType": "3",
+            "execId": "18700b8",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "18700b8",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.7358,
+        "amount": 1.0,
+        "cost": 0.7358,
+        "fee": {
+            "cost": 0.00044148,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.00044148,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    },
+    {
+        "info": {
+            "createdAt": "1740627183438",
+            "symbol": "JUPUSDT",
+            "currency": "USDT",
+            "action": "1",
+            "tradeType": "1",
+            "execQtyRq": "109",
+            "execPriceRp": "0.7361",
+            "side": "1",
+            "orderQtyRq": "196",
+            "priceRp": "0.9197",
+            "execValueRv": "80.2349",
+            "feeRateRr": "0.0006",
+            "execFeeRv": "0.04814094",
+            "ordType": "3",
+            "execId": "d33a877",
+            "execStatus": "7",
+            "posSide": "2",
+            "ptFeeRv": "0",
+            "ptPriceRp": "0",
+            "pegPriceType": "0",
+            "pegOffsetValueRp": "0"
+        },
+        "id": "d33a877",
+        "symbol": "JUP/USDT:USDT",
+        "timestamp": 1740627183438,
+        "datetime": "2025-02-27T03:33:03.438Z",
+        "order": null,
+        "type": null,
+        "side": "buy",
+        "takerOrMaker": null,
+        "price": 0.7361,
+        "amount": 109.0,
+        "cost": 80.2349,
+        "fee": {
+            "cost": 0.04814094,
+            "rate": 0.0006,
+            "currency": "USDT"
+        },
+        "fees": [
+            {
+                "cost": 0.04814094,
+                "rate": 0.0006,
+                "currency": "USDT"
+            }
+        ]
+    }
+]

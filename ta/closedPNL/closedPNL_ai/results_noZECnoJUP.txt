@@ -1,0 +1,786 @@
+
+Total trades fetched: 112
+Total closed orders fetched: 73
+
+Processing orders for all symbols:
+
+--- Processing INJ/USDT:USDT ---
+Order: buy 1 Qty: 7.7, Timestamp: 1740602437407
+  Size: 7.70
+  Status: Open
+  Action: Created new long position for INJ/USDT:USDT
+  Position Type: Long
+  Position Count: 1
+---
+Matched trade 22a6680 for order 4e4b0cfe-e2a8-4fc1-b75a-62b59405de6e, qty: 7.7, price: 12.828
+Matched trade 6813aec for order d61d56b0-ea14-4c0a-b80d-b8c7a61b1ac2, qty: 7.7, price: 12.9
+INJ/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 7.7, Timestamp: 1740602437623
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for INJ/USDT:USDT
+  Position Type: Not Set
+  Position Count: 1
+---
+Order: buy 1 Qty: 7.4, Timestamp: 1740603034315
+  Size: 7.40
+  Status: Open
+  Action: Created new long position for INJ/USDT:USDT
+  Position Type: Long
+  Position Count: 2
+---
+Matched trade 34b8040 for order e5fb8b06-fe75-4c84-8cf2-49fb0974b75a, qty: 7.4, price: 12.969
+Matched trade 8d7f69f for order 242aed19-45ee-416b-abf5-1dd7f958f37b, qty: 7.4, price: 13.066
+INJ/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 7.4, Timestamp: 1740603034527
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for INJ/USDT:USDT
+  Position Type: Not Set
+  Position Count: 2
+---
+
+--- Processing MEW/USDT:USDT ---
+Order: buy 1 Qty: 38370.0, Timestamp: 1740603053411
+  Size: 38370.00
+  Status: Open
+  Action: Created new long position for MEW/USDT:USDT
+  Position Type: Long
+  Position Count: 3
+---
+Matched trade 5b40772 for order ed36c173-9423-4875-b3ca-a994aa64f6b4, qty: 10500.0, price: 0.002269
+Matched trade aad82fe for order ed36c173-9423-4875-b3ca-a994aa64f6b4, qty: 10500.0, price: 0.002268
+Matched trade b33d6d5 for order ed36c173-9423-4875-b3ca-a994aa64f6b4, qty: 10500.0, price: 0.002268
+Matched trade b66713e for order ed36c173-9423-4875-b3ca-a994aa64f6b4, qty: 6870.0, price: 0.002269
+Matched trade f97cd4b for order bb651fe9-7b66-477c-8b93-814f8b645baa, qty: 10500.0, price: 0.002278
+Matched trade 5f8adf9 for order bb651fe9-7b66-477c-8b93-814f8b645baa, qty: 27870.0, price: 0.002278
+MEW/USDT:USDT closing: 4 open trades, 2 close trades
+Order: sell 2 Qty: 38370.0, Timestamp: 1740603053623
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for MEW/USDT:USDT
+  Position Type: Not Set
+  Position Count: 3
+---
+
+--- Processing ALPACA/USDT:USDT ---
+Order: sell 1 Qty: 291.0, Timestamp: 1740603639907
+  Size: 291.00
+  Status: Open
+  Action: Created new short position for ALPACA/USDT:USDT
+  Position Type: Short
+  Position Count: 4
+---
+Matched trade 645c3dd for order b2e6b3a4-1dd2-4347-9e1a-a0ab05128a4b, qty: 220.0, price: 0.12973
+Matched trade bb9ab94 for order b2e6b3a4-1dd2-4347-9e1a-a0ab05128a4b, qty: 71.0, price: 0.12972
+Matched trade 66b06f3 for order 2f157c26-adbb-445b-821b-298c0ac21e35, qty: 71.0, price: 0.13114
+Matched trade ea5c967 for order 2f157c26-adbb-445b-821b-298c0ac21e35, qty: 220.0, price: 0.13113
+ALPACA/USDT:USDT closing: 2 open trades, 2 close trades
+Order: buy 3 Qty: 291.0, Timestamp: 1740604105589
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for ALPACA/USDT:USDT
+  Position Type: Not Set
+  Position Count: 4
+---
+
+--- Processing ZEC/USDT:USDT ---
+Order: sell 1 Qty: 2.78, Timestamp: 1740604835108
+  Size: 2.78
+  Status: Open
+  Action: Created new short position for ZEC/USDT:USDT
+  Position Type: Short
+  Position Count: 5
+---
+Order: sell 1 Qty: 2.7, Timestamp: 1740604862716
+  Size: 5.48
+  Status: Open
+  Action: Added to existing short position for ZEC/USDT:USDT
+  Position Type: Short
+  Position Count: 5
+---
+Order: buy 2 Qty: 2.78, Timestamp: 1740604947240
+  Size: 2.70
+  Status: Open
+  Action: Partially closed short position for ZEC/USDT:USDT
+  Position Type: Short
+  Position Count: 5
+---
+Order: buy 2 Qty: 2.7, Timestamp: 1740604952332
+  Size: 0.00
+  Status: Open
+  Action: Partially closed short position for ZEC/USDT:USDT
+  Position Type: Short
+  Position Count: 5
+---
+
+--- Processing METIS/USDT:USDT ---
+Order: buy 1 Qty: 1.56, Timestamp: 1740602458910
+  Size: 1.56
+  Status: Open
+  Action: Created new long position for METIS/USDT:USDT
+  Position Type: Long
+  Position Count: 6
+---
+Matched trade 57902c9 for order dad98af1-d532-4372-9e4f-5cdc840c464a, qty: 1.0, price: 23.4
+Matched trade f83336d for order dad98af1-d532-4372-9e4f-5cdc840c464a, qty: 0.56, price: 23.41
+Matched trade 988f616 for order cfc5f165-aba1-4f74-a07a-328b0ecaada6, qty: 1.0, price: 23.57
+Matched trade 60adbea for order cfc5f165-aba1-4f74-a07a-328b0ecaada6, qty: 0.56, price: 23.57
+METIS/USDT:USDT closing: 2 open trades, 2 close trades
+Order: sell 2 Qty: 1.56, Timestamp: 1740602459122
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for METIS/USDT:USDT
+  Position Type: Not Set
+  Position Count: 6
+---
+Order: buy 1 Qty: 1.64, Timestamp: 1740603038227
+  Size: 1.64
+  Status: Open
+  Action: Created new long position for METIS/USDT:USDT
+  Position Type: Long
+  Position Count: 7
+---
+Matched trade b211c82 for order efe45180-ba36-4629-9786-1eb0309cf35c, qty: 1.0, price: 23.52
+Matched trade d47ef78 for order efe45180-ba36-4629-9786-1eb0309cf35c, qty: 0.64, price: 23.52
+Matched trade 7a859e9 for order dc97ded9-b833-4260-93f4-3d3fe9e50cdd, qty: 0.44, price: 23.67
+Matched trade 13c1558 for order dc97ded9-b833-4260-93f4-3d3fe9e50cdd, qty: 1.2, price: 23.67
+METIS/USDT:USDT closing: 2 open trades, 2 close trades
+Order: sell 2 Qty: 1.64, Timestamp: 1740603038439
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for METIS/USDT:USDT
+  Position Type: Not Set
+  Position Count: 7
+---
+
+--- Processing RON/USDT:USDT ---
+Order: buy 1 Qty: 95.0, Timestamp: 1740603653011
+  Size: 95.00
+  Status: Open
+  Action: Created new long position for RON/USDT:USDT
+  Position Type: Long
+  Position Count: 8
+---
+Matched trade a31bf74 for order 2b95fb30-a133-41a7-a26f-7fa8e86515bd, qty: 55.0, price: 0.973
+Matched trade d2ae98a for order 2b95fb30-a133-41a7-a26f-7fa8e86515bd, qty: 40.0, price: 0.974
+Matched trade 44bb0c4 for order fce5c06b-b69e-4785-ab9e-14853bb911c2, qty: 52.0, price: 0.979
+Matched trade 9bf9237 for order fce5c06b-b69e-4785-ab9e-14853bb911c2, qty: 25.0, price: 0.979
+Matched trade 65ad53b for order fce5c06b-b69e-4785-ab9e-14853bb911c2, qty: 18.0, price: 0.979
+RON/USDT:USDT closing: 2 open trades, 3 close trades
+Order: sell 2 Qty: 95.0, Timestamp: 1740603653227
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for RON/USDT:USDT
+  Position Type: Not Set
+  Position Count: 8
+---
+
+--- Processing JUP/USDT:USDT ---
+Order: sell 3 Qty: 196.0, Timestamp: 1740616283292
+  Size: 0.00
+  Status: Open
+  Action:
+  Position Type: Not Set
+  Position Count: 8
+---
+Order: buy 3 Qty: 196.0, Timestamp: 1740627183435
+  Size: 0.00
+  Status: Open
+  Action:
+  Position Type: Not Set
+  Position Count: 8
+---
+
+--- Processing TAO/USDT:USDT ---
+Order: buy 1 Qty: 0.23, Timestamp: 1740603066427
+  Size: 0.23
+  Status: Open
+  Action: Created new long position for TAO/USDT:USDT
+  Position Type: Long
+  Position Count: 9
+---
+Matched trade 7c80ebf for order d45fb67c-6ac0-474e-900b-2e3a2660ce96, qty: 0.23, price: 355.98
+Matched trade cf0626f for order 468b5de9-5dc7-4b2d-808d-bf2691c624d0, qty: 0.23, price: 357.42
+TAO/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 0.23, Timestamp: 1740603066643
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for TAO/USDT:USDT
+  Position Type: Not Set
+  Position Count: 9
+---
+
+--- Processing CAKE/USDT:USDT ---
+Order: buy 1 Qty: 45.0, Timestamp: 1740602448291
+  Size: 45.00
+  Status: Open
+  Action: Created new long position for CAKE/USDT:USDT
+  Position Type: Long
+  Position Count: 10
+---
+Matched trade 06e359a for order 4feb1dcd-2626-4249-b21d-f3dfc1e09c9d, qty: 45.0, price: 2.0803
+Matched trade bcca354 for order e16afbdc-cba1-44d6-902a-ba7f59bfa879, qty: 45.0, price: 2.0926
+CAKE/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 45.0, Timestamp: 1740602448699
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for CAKE/USDT:USDT
+  Position Type: Not Set
+  Position Count: 10
+---
+Order: buy 1 Qty: 49.0, Timestamp: 1740603026003
+  Size: 49.00
+  Status: Open
+  Action: Created new long position for CAKE/USDT:USDT
+  Position Type: Long
+  Position Count: 11
+---
+Matched trade f62d6ac for order 5a5ef5fc-16b6-4632-b999-c3841a50d1a6, qty: 49.0, price: 2.0989
+Matched trade a02d042 for order 0169ca02-6813-4fef-bb08-c1869153aa47, qty: 49.0, price: 2.0804
+CAKE/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 49.0, Timestamp: 1740606590870
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for CAKE/USDT:USDT
+  Position Type: Not Set
+  Position Count: 11
+---
+
+--- Processing OM/USDT:USDT ---
+Order: buy 1 Qty: 13.0, Timestamp: 1740603039811
+  Size: 13.00
+  Status: Open
+  Action: Created new long position for OM/USDT:USDT
+  Position Type: Long
+  Position Count: 12
+---
+Matched trade f0461d7 for order 4d6ea30a-847b-4331-8ca2-f20309f76f50, qty: 13.0, price: 7.19082
+Matched trade e3e9da2 for order 9d55bb5b-54ab-4339-b118-59eb81e9bcd5, qty: 13.0, price: 7.23324
+OM/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 13.0, Timestamp: 1740603040215
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for OM/USDT:USDT
+  Position Type: Not Set
+  Position Count: 12
+---
+
+--- Processing PORTAL/USDT:USDT ---
+Order: sell 1 Qty: 755.0, Timestamp: 1740606644314
+  Size: 755.00
+  Status: Open
+  Action: Created new short position for PORTAL/USDT:USDT
+  Position Type: Short
+  Position Count: 13
+---
+Matched trade 760d44e for order 84a1bb92-0186-4ad5-accb-0c07480d7a00, qty: 480.0, price: 0.1324
+Matched trade d846766 for order 84a1bb92-0186-4ad5-accb-0c07480d7a00, qty: 275.0, price: 0.1324
+Matched trade 3fb67c0 for order ee6e0741-4029-4b9d-9614-e724253f0157, qty: 275.0, price: 0.136
+Matched trade fe9aa52 for order ee6e0741-4029-4b9d-9614-e724253f0157, qty: 480.0, price: 0.136
+PORTAL/USDT:USDT closing: 2 open trades, 2 close trades
+Order: buy 3 Qty: 755.0, Timestamp: 1740607476549
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for PORTAL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 13
+---
+
+--- Processing PENDLE/USDT:USDT ---
+Order: buy 1 Qty: 15.0, Timestamp: 1740603026111
+  Size: 15.00
+  Status: Open
+  Action: Created new long position for PENDLE/USDT:USDT
+  Position Type: Long
+  Position Count: 14
+---
+Matched trade 3b82796 for order 0c637d19-6e62-4a2d-8800-1bf5c8bf58de, qty: 15.0, price: 2.7417
+Matched trade b4582f3 for order 580ae1da-538e-4d35-8ff1-fe4745a7beca, qty: 15.0, price: 2.7542
+PENDLE/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 15.0, Timestamp: 1740603026323
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for PENDLE/USDT:USDT
+  Position Type: Not Set
+  Position Count: 14
+---
+
+--- Processing MERL/USDT:USDT ---
+Order: buy 1 Qty: 415.2, Timestamp: 1740602474214
+  Size: 415.20
+  Status: Open
+  Action: Created new long position for MERL/USDT:USDT
+  Position Type: Long
+  Position Count: 15
+---
+Matched trade 5bba567 for order 431eccc1-f7f1-48d2-a7f4-ea73ece40fc5, qty: 130.2, price: 0.0853
+Matched trade c25d20d for order 431eccc1-f7f1-48d2-a7f4-ea73ece40fc5, qty: 285.0, price: 0.0853
+Matched trade 1c30d76 for order 8efcccbd-5d2b-4f72-8dc2-e3b3b01ee7fc, qty: 415.2, price: 0.0854
+MERL/USDT:USDT closing: 2 open trades, 1 close trades
+Order: sell 2 Qty: 415.2, Timestamp: 1740602474446
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for MERL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 15
+---
+Order: buy 1 Qty: 422.1, Timestamp: 1740603666319
+  Size: 422.10
+  Status: Open
+  Action: Created new long position for MERL/USDT:USDT
+  Position Type: Long
+  Position Count: 16
+---
+Matched trade 29ae397 for order a040dad8-03bd-43bb-9ad5-0708582b5c13, qty: 422.1, price: 0.0863
+Matched trade 5867098 for order 15d19422-b2cb-4444-a4b4-1bad57a140cc, qty: 422.1, price: 0.0866
+MERL/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 422.1, Timestamp: 1740604181140
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for MERL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 16
+---
+
+--- Processing FOXY/USDT:USDT ---
+Order: buy 1 Qty: 12890.0, Timestamp: 1740602458818
+  Size: 12890.00
+  Status: Open
+  Action: Created new long position for FOXY/USDT:USDT
+  Position Type: Long
+  Position Count: 17
+---
+Matched trade a568bc2 for order d44f4828-07cc-47be-8669-d5b66901e971, qty: 3029.0, price: 0.002854
+Matched trade c23f77b for order d44f4828-07cc-47be-8669-d5b66901e971, qty: 9861.0, price: 0.002854
+Matched trade 1bb284d for order bb587226-d6ec-41ed-b5c4-527ed05a5b3a, qty: 12890.0, price: 0.002866
+FOXY/USDT:USDT closing: 2 open trades, 1 close trades
+Order: sell 2 Qty: 12890.0, Timestamp: 1740602459030
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for FOXY/USDT:USDT
+  Position Type: Not Set
+  Position Count: 17
+---
+Order: buy 1 Qty: 13240.0, Timestamp: 1740603039279
+  Size: 13240.00
+  Status: Open
+  Action: Created new long position for FOXY/USDT:USDT
+  Position Type: Long
+  Position Count: 18
+---
+Matched trade 661228e for order 4ddb45b5-0539-476e-8a0d-5b7b9d6b540a, qty: 1227.0, price: 0.002925
+Matched trade 70fc56b for order 4ddb45b5-0539-476e-8a0d-5b7b9d6b540a, qty: 12013.0, price: 0.002924
+Matched trade 660f5c4 for order 5ef3ed53-1eb8-4852-823e-31eb039fbfbf, qty: 13240.0, price: 0.00294
+FOXY/USDT:USDT closing: 2 open trades, 1 close trades
+Order: sell 2 Qty: 13240.0, Timestamp: 1740603039491
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for FOXY/USDT:USDT
+  Position Type: Not Set
+  Position Count: 18
+---
+
+--- Processing BCH/USDT:USDT ---
+Order: sell 1 Qty: 0.323, Timestamp: 1740606657401
+  Size: 0.32
+  Status: Open
+  Action: Created new short position for BCH/USDT:USDT
+  Position Type: Short
+  Position Count: 19
+---
+Order: sell 1 Qty: 0.309, Timestamp: 1740606669317
+  Size: 0.63
+  Status: Open
+  Action: Added to existing short position for BCH/USDT:USDT
+  Position Type: Short
+  Position Count: 19
+---
+Matched trade d9742aa for order d6a2713e-b53e-4afc-8571-d0a49e5dfadc, qty: 0.323, price: 295.81
+Matched trade 030c100 for order af007c61-3c0c-42cb-ac5b-85172a2ded3e, qty: 0.309, price: 295.8
+Matched trade 876104a for order 38c4305e-d12e-417b-8e2c-296c427e0bdd, qty: 0.632, price: 299.45
+BCH/USDT:USDT closing: 2 open trades, 1 close trades
+Order: buy 3 Qty: 0.632, Timestamp: 1740607226918
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for BCH/USDT:USDT
+  Position Type: Not Set
+  Position Count: 19
+---
+
+--- Processing ACE/USDT:USDT ---
+Order: sell 1 Qty: 38.0, Timestamp: 1740604876248
+  Size: 38.00
+  Status: Open
+  Action: Created new short position for ACE/USDT:USDT
+  Position Type: Short
+  Position Count: 20
+---
+Matched trade 3161e23 for order 0cb4db21-a277-4881-88e5-626321be7a28, qty: 11.0, price: 0.986
+Matched trade 702c6c4 for order 0cb4db21-a277-4881-88e5-626321be7a28, qty: 27.0, price: 0.986
+Matched trade 4c9a438 for order 9a3ef85a-fd56-4591-9a81-c41b8f199f6c, qty: 27.0, price: 0.982
+Matched trade 00ba286 for order 9a3ef85a-fd56-4591-9a81-c41b8f199f6c, qty: 11.0, price: 0.982
+ACE/USDT:USDT closing: 2 open trades, 2 close trades
+Order: buy 2 Qty: 38.0, Timestamp: 1740604907732
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for ACE/USDT:USDT
+  Position Type: Not Set
+  Position Count: 20
+---
+
+--- Processing OP/USDT:USDT ---
+Order: sell 1 Qty: 87.4, Timestamp: 1740604848328
+  Size: 87.40
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 21
+---
+Matched trade 7a5ed83 for order 174026f6-7b69-40bb-851e-42594dd44c66, qty: 87.4, price: 1.1308
+Matched trade d8bf020 for order 2973859c-b32a-44ab-939c-a0f54bc5266e, qty: 87.4, price: 1.1374
+OP/USDT:USDT closing: 1 open trades, 1 close trades
+Order: buy 3 Qty: 87.4, Timestamp: 1740604870164
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 21
+---
+Order: sell 1 Qty: 84.1, Timestamp: 1740604877304
+  Size: 84.10
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 22
+---
+Matched trade f2424db for order 519f7f71-0c8e-4ecd-8a18-beaf574909be, qty: 84.1, price: 1.1373
+Matched trade 203fbeb for order d03d83ba-331d-4954-98b7-653eb3cef3de, qty: 84.1, price: 1.1356
+OP/USDT:USDT closing: 1 open trades, 1 close trades
+Order: buy 2 Qty: 84.1, Timestamp: 1740604891924
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 22
+---
+Order: sell 1 Qty: 92.4, Timestamp: 1740606631202
+  Size: 92.40
+  Status: Open
+  Action: Created new short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 23
+---
+Order: sell 1 Qty: 92.4, Timestamp: 1740606632202
+  Size: 184.80
+  Status: Open
+  Action: Added to existing short position for OP/USDT:USDT
+  Position Type: Short
+  Position Count: 23
+---
+Matched trade 70f2183 for order 1df3bb13-a63e-4d6d-ac33-5dbfc83bae30, qty: 92.4, price: 1.1294
+Matched trade 1422a91 for order 06ee5a7c-6aa7-4dd3-b955-4150625b5137, qty: 14.8, price: 1.1293
+Matched trade 168b682 for order 06ee5a7c-6aa7-4dd3-b955-4150625b5137, qty: 77.6, price: 1.1294
+Matched trade 393d308 for order b8bf8138-ff2c-4782-b1fa-9987570eff20, qty: 14.8, price: 1.1474
+Matched trade 3c16a81 for order b8bf8138-ff2c-4782-b1fa-9987570eff20, qty: 170.0, price: 1.1473
+OP/USDT:USDT closing: 3 open trades, 2 close trades
+Order: buy 3 Qty: 184.8, Timestamp: 1740607165226
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for OP/USDT:USDT
+  Position Type: Not Set
+  Position Count: 23
+---
+
+--- Processing BAL/USDT:USDT ---
+Order: buy 1 Qty: 53.44, Timestamp: 1740602461218
+  Size: 53.44
+  Status: Open
+  Action: Created new long position for BAL/USDT:USDT
+  Position Type: Long
+  Position Count: 24
+---
+Matched trade 21073cb for order 5e3491e5-85e2-4cb8-a163-e710cae61b8b, qty: 14.0, price: 1.719
+Matched trade 79b91ab for order 5e3491e5-85e2-4cb8-a163-e710cae61b8b, qty: 11.44, price: 1.719
+Matched trade a80e435 for order 5e3491e5-85e2-4cb8-a163-e710cae61b8b, qty: 14.0, price: 1.718
+Matched trade c2da86b for order 5e3491e5-85e2-4cb8-a163-e710cae61b8b, qty: 14.0, price: 1.718
+Matched trade 89105ca for order 047126bd-8b45-448d-9300-c6bfc2dba3f8, qty: 53.44, price: 1.728
+BAL/USDT:USDT closing: 4 open trades, 1 close trades
+Order: sell 2 Qty: 53.44, Timestamp: 1740602461434
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for BAL/USDT:USDT
+  Position Type: Not Set
+  Position Count: 24
+---
+
+--- Processing LQTY/USDT:USDT ---
+Order: sell 1 Qty: 115.2, Timestamp: 1740606656205
+  Size: 115.20
+  Status: Open
+  Action: Created new short position for LQTY/USDT:USDT
+  Position Type: Short
+  Position Count: 25
+---
+Order: sell 1 Qty: 110.2, Timestamp: 1740606670821
+  Size: 225.40
+  Status: Open
+  Action: Added to existing short position for LQTY/USDT:USDT
+  Position Type: Short
+  Position Count: 25
+---
+Matched trade 59a26b4 for order 60beac11-a68a-44fe-9bf5-7abc1a4e622d, qty: 31.5, price: 0.8312
+Matched trade a4bad0a for order 60beac11-a68a-44fe-9bf5-7abc1a4e622d, qty: 83.7, price: 0.8311
+Matched trade 1b19d01 for order 5c84fc8f-de82-460b-8e37-6a366b84a579, qty: 110.2, price: 0.8313
+Matched trade 2ecb6ff for order 32f059a0-f5b9-4d75-a16c-1f653f225346, qty: 12.4, price: 0.8358
+Matched trade 45d5fe5 for order 32f059a0-f5b9-4d75-a16c-1f653f225346, qty: 31.5, price: 0.8355
+Matched trade bdd54d3 for order 32f059a0-f5b9-4d75-a16c-1f653f225346, qty: 150.0, price: 0.8356
+Matched trade cfae8ae for order 32f059a0-f5b9-4d75-a16c-1f653f225346, qty: 31.5, price: 0.8357
+LQTY/USDT:USDT closing: 3 open trades, 4 close trades
+Order: buy 3 Qty: 225.4, Timestamp: 1740606901708
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for LQTY/USDT:USDT
+  Position Type: Not Set
+  Position Count: 25
+---
+
+--- Processing ENA/USDT:USDT ---
+Order: sell 1 Qty: 235.0, Timestamp: 1740606644114
+  Size: 235.00
+  Status: Open
+  Action: Created new short position for ENA/USDT:USDT
+  Position Type: Short
+  Position Count: 26
+---
+Matched trade 4acdf26 for order 0290569a-98a6-41c3-81c3-f0c095f464b6, qty: 235.0, price: 0.425
+Matched trade 5894d51 for order b939bc66-773c-4374-a9ed-cccba4145e76, qty: 235.0, price: 0.428
+ENA/USDT:USDT closing: 1 open trades, 1 close trades
+Order: buy 3 Qty: 235.0, Timestamp: 1740606730609
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for ENA/USDT:USDT
+  Position Type: Not Set
+  Position Count: 26
+---
+
+--- Processing BTC/USDT:USDT ---
+Order: buy 1 Qty: 0.002, Timestamp: 1740603034127
+  Size: 0.00
+  Status: Open
+  Action: Created new long position for BTC/USDT:USDT
+  Position Type: Long
+  Position Count: 27
+---
+Matched trade 1e2a309 for order d0dabee5-74b5-4c1a-b984-7e3201fdad5d, qty: 0.002, price: 84207.1
+Matched trade 2fe2733 for order df2237ba-e3bb-4700-9bf3-972d4e508e1e, qty: 0.002, price: 84532.7
+BTC/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 0.002, Timestamp: 1740604633365
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for BTC/USDT:USDT
+  Position Type: Not Set
+  Position Count: 27
+---
+
+--- Processing TIA/USDT:USDT ---
+Order: sell 1 Qty: 25.0, Timestamp: 1740604274028
+  Size: 25.00
+  Status: Open
+  Action: Created new short position for TIA/USDT:USDT
+  Position Type: Short
+  Position Count: 28
+---
+Matched trade 4c944aa for order 48028a90-6cf5-4307-8b22-3f9aae5741ec, qty: 14.0, price: 3.992
+Matched trade 50bfce1 for order 48028a90-6cf5-4307-8b22-3f9aae5741ec, qty: 11.0, price: 3.992
+Matched trade 789f2be for order 66d2c0df-0e13-44a0-9ef2-6a0ef5ecca92, qty: 25.0, price: 3.972
+TIA/USDT:USDT closing: 2 open trades, 1 close trades
+Order: buy 2 Qty: 25.0, Timestamp: 1740604337411
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for TIA/USDT:USDT
+  Position Type: Not Set
+  Position Count: 28
+---
+
+--- Processing ETH/USDT:USDT ---
+Order: buy 1 Qty: 0.08, Timestamp: 1740602434907
+  Size: 0.08
+  Status: Open
+  Action: Created new long position for ETH/USDT:USDT
+  Position Type: Long
+  Position Count: 29
+---
+Matched trade cbd963f for order 17d76922-7a35-4aa1-be07-100b04326da8, qty: 0.08, price: 2318.42
+Matched trade e8f12d5 for order bb6694ff-6868-4de3-a4d8-f44c4a888a6a, qty: 0.08, price: 2333.33
+ETH/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 0.08, Timestamp: 1740602435315
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for ETH/USDT:USDT
+  Position Type: Not Set
+  Position Count: 29
+---
+Order: buy 1 Qty: 0.08, Timestamp: 1740603026611
+  Size: 0.08
+  Status: Open
+  Action: Created new long position for ETH/USDT:USDT
+  Position Type: Long
+  Position Count: 30
+---
+Matched trade e27df9a for order 52cdbffb-2f9b-4515-8318-ca6d83b9c5ff, qty: 0.08, price: 2323.66
+Matched trade 8fa7c39 for order d38adfd7-3d0e-4955-b5bd-806c019b337a, qty: 0.08, price: 2335.06
+ETH/USDT:USDT closing: 1 open trades, 1 close trades
+Order: sell 2 Qty: 0.08, Timestamp: 1740603534308
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for ETH/USDT:USDT
+  Position Type: Not Set
+  Position Count: 30
+---
+
+--- Processing BNT/USDT:USDT ---
+Order: buy 1 Qty: 90.0, Timestamp: 1740602434799
+  Size: 90.00
+  Status: Open
+  Action: Created new long position for BNT/USDT:USDT
+  Position Type: Long
+  Position Count: 31
+---
+Matched trade f56d99d for order a0e5d6df-55bf-4d2d-9b02-41fa537a2b06, qty: 35.0, price: 0.4434
+Matched trade fc4fbc7 for order a0e5d6df-55bf-4d2d-9b02-41fa537a2b06, qty: 55.0, price: 0.4433
+Matched trade 6e7625d for order e712f38e-1620-4715-a2dd-a9548cd04b11, qty: 55.0, price: 0.446
+Matched trade a43c968 for order e712f38e-1620-4715-a2dd-a9548cd04b11, qty: 35.0, price: 0.446
+BNT/USDT:USDT closing: 2 open trades, 2 close trades
+Order: sell 2 Qty: 90.0, Timestamp: 1740602435011
+  Size: 0.00
+  Status: Closed
+  Action: Closed long position for BNT/USDT:USDT
+  Position Type: Not Set
+  Position Count: 31
+---
+
+--- Processing APT/USDT:USDT ---
+Order: sell 1 Qty: 17.2, Timestamp: 1740604835520
+  Size: 17.20
+  Status: Open
+  Action: Created new short position for APT/USDT:USDT
+  Position Type: Short
+  Position Count: 32
+---
+Matched trade eecf7e4 for order 2a95c611-e5f1-48fb-a21d-026b6f8d7b30, qty: 17.2, price: 5.843
+Matched trade c5c1de4 for order 9e35e439-7002-4f3a-adc1-045d9c705758, qty: 17.2, price: 5.869
+APT/USDT:USDT closing: 1 open trades, 1 close trades
+Order: buy 3 Qty: 17.2, Timestamp: 1740604845592
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for APT/USDT:USDT
+  Position Type: Not Set
+  Position Count: 32
+---
+Order: sell 1 Qty: 16.7, Timestamp: 1740604862212
+  Size: 16.70
+  Status: Open
+  Action: Created new short position for APT/USDT:USDT
+  Position Type: Short
+  Position Count: 33
+---
+Matched trade e47f057 for order 04ce2827-2ba9-451e-8e2a-48f4823b091d, qty: 16.7, price: 5.873
+Matched trade 483100d for order 6b3f4a0c-a467-488d-a694-7148d7e3a3c8, qty: 16.7, price: 5.861
+APT/USDT:USDT closing: 1 open trades, 1 close trades
+Order: buy 2 Qty: 16.7, Timestamp: 1740605070843
+  Size: 0.00
+  Status: Closed
+  Action: Closed short position for APT/USDT:USDT
+  Position Type: Not Set
+  Position Count: 33
+---
+
+Trades Results:
+INJ/USDT:USDT (Long), Open: 1740602437407, Close: 1740602437623, Size: 7.7, Realized PNL: 0.4852 USDT
+INJ/USDT:USDT (Long), Open: 1740603034315, Close: 1740603034527, Size: 7.4, Realized PNL: 0.6505 USDT
+MEW/USDT:USDT (Long), Open: 1740603053411, Close: 1740603053623, Size: 38370.0, Realized PNL: 0.3054 USDT
+ALPACA/USDT:USDT (Short), Open: 1740603639907, Close: 1740604105589, Size: 291.0, Realized PNL: -0.4544 USDT
+METIS/USDT:USDT (Long), Open: 1740602458910, Close: 1740602459122, Size: 1.56, Realized PNL: 0.2340 USDT
+METIS/USDT:USDT (Long), Open: 1740603038227, Close: 1740603038439, Size: 1.64, Realized PNL: 0.2190 USDT
+RON/USDT:USDT (Long), Open: 1740603653011, Close: 1740603653227, Size: 95.0, Realized PNL: 0.4652 USDT
+TAO/USDT:USDT (Long), Open: 1740603066427, Close: 1740603066643, Size: 0.23, Realized PNL: 0.2739 USDT
+CAKE/USDT:USDT (Long), Open: 1740602448291, Close: 1740602448699, Size: 45.0, Realized PNL: 0.4879 USDT
+CAKE/USDT:USDT (Long), Open: 1740603026003, Close: 1740606590870, Size: 49.0, Realized PNL: -0.9784 USDT
+OM/USDT:USDT (Long), Open: 1740603039811, Close: 1740603040215, Size: 13.0, Realized PNL: 0.4860 USDT
+PORTAL/USDT:USDT (Short), Open: 1740606644314, Close: 1740607476549, Size: 755.0, Realized PNL: -2.8396 USDT
+PENDLE/USDT:USDT (Long), Open: 1740603026111, Close: 1740603026323, Size: 15.0, Realized PNL: 0.1587 USDT
+MERL/USDT:USDT (Long), Open: 1740602474214, Close: 1740602474446, Size: 415.2, Realized PNL: 0.0167 USDT
+MERL/USDT:USDT (Long), Open: 1740603666319, Close: 1740604181140, Size: 422.1, Realized PNL: 0.1011 USDT
+FOXY/USDT:USDT (Long), Open: 1740602458818, Close: 1740602459030, Size: 12890.0, Realized PNL: 0.1289 USDT
+FOXY/USDT:USDT (Long), Open: 1740603039279, Close: 1740603039491, Size: 13240.0, Realized PNL: 0.1835 USDT
+BCH/USDT:USDT (Short), Open: 1740606657401, Close: 1740607226918, Size: 0.632, Realized PNL: -2.5293 USDT
+ACE/USDT:USDT (Short), Open: 1740604876248, Close: 1740604907732, Size: 38.0, Realized PNL: 0.1258 USDT
+OP/USDT:USDT (Short), Open: 1740604848328, Close: 1740604870164, Size: 87.4, Realized PNL: -0.6958 USDT
+OP/USDT:USDT (Short), Open: 1740604877304, Close: 1740604891924, Size: 84.1, Realized PNL: 0.0760 USDT
+OP/USDT:USDT (Short), Open: 1740606631202, Close: 1740607165226, Size: 184.8, Realized PNL: -3.5633 USDT
+BAL/USDT:USDT (Long), Open: 1740602461218, Close: 1740602461434, Size: 53.44, Realized PNL: 0.4446 USDT
+LQTY/USDT:USDT (Short), Open: 1740606656205, Close: 1740606901708, Size: 225.4, Realized PNL: -1.2170 USDT
+ENA/USDT:USDT (Short), Open: 1740606644114, Close: 1740606730609, Size: 235.0, Realized PNL: -0.8253 USDT
+BTC/USDT:USDT (Long), Open: 1740603034127, Close: 1740604633365, Size: 0.002, Realized PNL: 0.5332 USDT
+TIA/USDT:USDT (Short), Open: 1740604274028, Close: 1740604337411, Size: 25.0, Realized PNL: 0.4302 USDT
+ETH/USDT:USDT (Long), Open: 1740602434907, Close: 1740602435315, Size: 0.08, Realized PNL: 1.0628 USDT
+ETH/USDT:USDT (Long), Open: 1740603026611, Close: 1740603534308, Size: 0.08, Realized PNL: 0.7818 USDT
+BNT/USDT:USDT (Long), Open: 1740602434799, Close: 1740602435011, Size: 90.0, Realized PNL: 0.2115 USDT
+APT/USDT:USDT (Short), Open: 1740604835520, Close: 1740604845592, Size: 17.2, Realized PNL: -0.5681 USDT
+APT/USDT:USDT (Short), Open: 1740604862212, Close: 1740605070843, Size: 16.7, Realized PNL: 0.1318 USDT
+
+D:\_\gitRepos\phoenixRisen>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

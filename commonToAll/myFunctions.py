@@ -1,4 +1,4 @@
-# functions not used in live~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#region: functions not used in live~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # in file calling this, insert:
 # import sys
@@ -10,7 +10,7 @@
 # json file:
 # printed1 = fn_jsonResultsToFile("balance", balance, True, False, False)
 # print("printed:: balance: ", printed1)
-
+#endregion
 
 import datetime
 from datetime import timezone
@@ -25,6 +25,8 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
+from decimal import Decimal
+
 def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
 
     thisNow = datetime.datetime.now()
@@ -103,6 +105,7 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
     else:
         return "none"
 
+#region: old contractSize
 # from scratch_getContractSize.py
 # left here for backward compatability but this was moved to fns_misc.py because
 # it will now be needed to calculate leverage
@@ -123,6 +126,7 @@ def fn_timeMicro(epochNanoseconds, range="hourToMicroseconds"):
 # force it to stay in UTC with ', tz=timezone.utc' 
 # epoch returns milli
 # added: return now in epoch (later return now in iso?)
+#endregion
 def fn_epochIso(spacetime):
     # convert to str for len tests
     str_spacetime = str(spacetime)
@@ -154,6 +158,7 @@ def fn_epochIso(spacetime):
     else:
         return f'errorrrr in epoch::{spacetime}::::'
      
+#region: examples
 # print('1718999672988706533', fn_epochIso(1732111459250797470))
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
 # print(fn_epochIso(1705525528289))
@@ -165,7 +170,7 @@ def fn_epochIso(spacetime):
 
 # print('supposed to be 10:45a')
 # print(fn_epochIso(1706957114309767723))
-# print(fn_epochIso('2024-02-03 10:45:14'))
+# print(fn_epochIso('2024-02-03 10:45:14'))n
 # print('list', fn_epochIso(1706041200)) # 1706041200,600 ASC
 # print('last', fn_epochIso(1706340900)) # 1706340900,600 DESC
 # print('1711434900', fn_epochIso(1711434900))
@@ -178,7 +183,8 @@ def fn_epochIso(spacetime):
 # print('lastFundingTimeNs', fn_epochIso(1715862607874))
 # print('now in epoch', fn_epochIso('now_epoch'))
 # print('now in iso', fn_epochIso('now_iso'))
-
+# print(fn_epochIso('2025-02-26 00:00:00'))
+#endregion
 
 # atr and close for manual order to main.py
 # moved here from misc because it's not needed at gcf. this is for local manual
@@ -216,3 +222,31 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod
     json_atrClose = {'atr': atr, 'close': float(close), 'timestamp': timestamp, 'high': high, 'low': low}
     return json_atrClose
 # print(fn_atrClose('dUsk'))--->has to come it as phemex symbol
+
+# for closedPNL_I.py
+def calculate_pnl(trades: list) -> float:
+    """
+    Calculate the PNL for a fully closed position using the weighted average method.
+    """
+    # Separate opening and closing trades
+    opening_trades = [trade for trade in trades if trade['side'] == '2']  # Sell for short
+    closing_trades = [trade for trade in trades if trade['side'] == '1']  # Buy for short
+
+    # Calculate weighted average open price
+    open_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in opening_trades)
+    open_size = sum(Decimal(trade['execQtyRq']) for trade in opening_trades)
+    open_price = open_total / open_size
+
+    # Calculate weighted average close price
+    close_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in closing_trades)
+    close_size = sum(Decimal(trade['execQtyRq']) for trade in closing_trades)
+    close_price = close_total / close_size
+
+    # Calculate PNL without fees
+    pnl = (open_price - close_price) * close_size
+
+    # Subtract fees
+    total_fees = sum(Decimal(trade['execFeeRv']) for trade in trades)
+    realised_pnl = pnl - total_fees
+
+    return float(realised_pnl)
