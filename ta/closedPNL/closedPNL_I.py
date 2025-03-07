@@ -10,7 +10,7 @@ from tabulate import tabulate
 from decimal import Decimal
 
 thisSubAcct = 'five'
-coin        = 'OP' 
+coin        = 'bch' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -99,7 +99,7 @@ for symbol in coins_unique:
         execId       = trade['execId']
         
         
-        # OPEN SHORT: if sell-the-short or buy-the-long (opening a pos)=================================================
+        # OPEN -- if sell-the-short or buy-the-long (opening a pos)=====================================================
         if buySell == 'Sell the' and shortLong == 'Short' or buySell=='Buy the' and shortLong == 'Long':
             if size_ordered == size_filled:
                 order_openedClosed = 'opened fully, immediately'
@@ -119,23 +119,23 @@ for symbol in coins_unique:
                 # when it's partial, it could either either incremental (adds) or final (one that closes)*******
                 if size_ordered > fillTally:
                     order_openedClosed = 'opened partially'
-                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    pos_status       = f'waiting on {neededToFill} more to finish opening fully'
                     posTotal         = posTotal + size_filled
                     # every time you add to the posTotal, save the id
                     posIDs.add(execId)
                     # fillTally        += size_filled # done above now
                 elif size_ordered == fillTally:
                     order_openedClosed = "opened fully, finally"
-                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    pos_status       = f'waiting for buy-the-short to complete pos (but you can still add by selling more)'
                     posTotal         = posTotal + size_filled
                     # every time you add to the posTotal, save the id
                     posIDs.add(execId)
                     # fillTally        += size_filled # done above now
                 else:
                     order_openedClosed = "ERROR partial"
-                    pos_status       = f'waiting on {neededToFill} more to finish opening fully {fillTally} + {size_filled} '
+                    pos_status       = f'{size_ordered} == {fillTally}'
                 
-        # CLOSE SHORT: if buy-the-short or sell-the-long (closing a pos)================================================
+        # CLOSE -- if buy-the-short or sell-the-long (closing a pos)====================================================
         elif (buySell == 'Buy the' and shortLong == 'Short') or (buySell=='Sell the' and shortLong == 'Long'):
             if size_ordered == size_filled:
                 order_openedClosed = 'closed fully, immediately'
@@ -147,10 +147,10 @@ for symbol in coins_unique:
                 if posTotal > 0:
                     pos_status= f'but posTotal::{posTotal} still > 1'
                 elif posTotal == 0:
-                    pos_status= f'posTotal::{posTotal} is 0, we have a complete position; ARCHIVE'
-                    print('immed', posIDs)
+                    # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    print('immed.', calculate_pnl(trades_thisPosOnly))
+                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pos_status= f'posTotal=0, we now have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
                 else:
@@ -164,7 +164,7 @@ for symbol in coins_unique:
                 # every time you subtract from posTotal, save the id
                 posIDs.add(execId)
                 fillTally        += size_filled
-                pos_status       = f'waiting on {neededToFill} more to finish closing fully(posTotal::{posTotal}, fillTally::{fillTally} )'
+                pos_status       = f'waiting on {neededToFill} more to finish closing fully'
             else:
                 order_openedClosed = 'closed fully, finally'
                 neededToFill     = posTotal - size_filled
@@ -175,10 +175,10 @@ for symbol in coins_unique:
                 if posTotal > 0:
                     pos_status= f'but posTotal::{posTotal} still > 1'
                 elif posTotal == 0:
-                    pos_status= f'posTotal::{posTotal} is 0, we have a complete position; ARCHIVE dateOpen::dateOpen, dateClosed::dateClosed, PNL, coin, size? (max(posTotal))'
-                    print('fially', posIDs)
+                    # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    print('fially.', calculate_pnl(trades_thisPosOnly))
+                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pos_status= f'posTotal is {posTotal}, we FINALLY have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
                 else:
@@ -190,11 +190,11 @@ for symbol in coins_unique:
             fillTally = 0
         
         tableDate.append([
-            execId,
-            # symbol,          
+            # execId,
+            symbol,          
             # createdAt       ,             
             buySell         ,
-            # shortLong       ,
+            shortLong       ,
             size_ordered    ,
             size_filled     ,            
             posTotal,
@@ -205,11 +205,11 @@ for symbol in coins_unique:
             ])
         
     headers=[
-        'execId',
-        # "coin", 
+        # 'execId',
+        "coin", 
         # 'spaceTime',        
         "buySell", 
-        # "posSide",
+        "posSide",
         "s_order", 
         "s_fill",         
         "posTotal",
