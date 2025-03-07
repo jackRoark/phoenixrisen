@@ -111,7 +111,7 @@ def fn_orderCreate_response(request):
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"]        
-        thisSubAcct      = 'vier'
+        thisSubAcct      = 'five'
         percentOfAccount = 0.02
         #region: do opposite?
         doOpposite = False
@@ -174,11 +174,13 @@ def fn_orderCreate_response(request):
 
         # only if we're going through with the order do we you get/set the following--------
         if tv_side == 'long' or tv_side == 'short':
-            # remember that the tp/sl are reversded because of how highest v1 was set up
-            priceSell_tp = tv_close * 0.9915 
-            priceSell_sl = tv_close * 1.0085
-            priceBuy_tp  = tv_close * 1.0085
-            priceBuy_sl  = tv_close * 0.9915 
+            # remember that the tp/sl are reversded because of how highest v1 was set up-->fuck that,
+            # let just do it right https://shorturl.at/bcTi1
+            priceSell_sl = 1.0200 # $1.020	2.00%	sell - sl - highest
+            priceBuy_tp  = 1.0060 # $1.006	0.60%	buy  - tp - high
+            priceSell_tp = 0.9940 # $0.994 -0.60%	sell - tp - low
+            priceBuy_sl  = 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+
             messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
                                    f' priceSell_sl::{priceSell_sl}<BR>\n'
                                    f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
@@ -210,7 +212,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                # 'stopLoss': {'triggerPrice': priceBuy_sl},
+                'stopLoss': {'triggerPrice': priceBuy_sl},
                 'clOrdID': 'Le ' + signalID # long entry
             }
             b_entrySuccessful = False
@@ -252,7 +254,7 @@ def fn_orderCreate_response(request):
             price  = None
             params = {
                 'posSide': 'Short',
-                # 'stopLoss': {'triggerPrice': priceSell_sl},
+                'stopLoss': {'triggerPrice': priceSell_sl},
                 'clOrdID': 'Se ' + signalID # short entry
             }
             b_entrySuccessful = False
