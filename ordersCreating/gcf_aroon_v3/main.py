@@ -57,9 +57,6 @@ def fn_orderCreate_response(request):
         coins_prefered = set(dict_prefered['coins_prefered'])  # Set for O(1) lookup
         coins_avoid    = set(dict_avoid['coins_avoid'])        # Set for O(1) lookup
         coins_15       = {d['coin'] for d in dict_15}          # Set of coins in dict_15
-        print('$$$$----coins_prefered::', coins_prefered)
-        print('$$$$----coins_avoid:::::', coins_avoid)
-        print('$$$$----coins_15::::::::', coins_15)
         messages = (messages +  f'$$$$----coins_prefered::{coins_prefered}<BR>\n'
                                 f'$$$$----coins_avoid:::::{coins_avoid}<BR>\n'
                                 f'$$$$----coins_15::::::::{coins_15}<BR>\n'
@@ -69,7 +66,7 @@ def fn_orderCreate_response(request):
         # Step 2: Initialize dict_orders
         dict_orders = filtered_dict_prefered.copy()
         # Step 3: Calculate how many more entries are needed
-        n = 4 - len(dict_orders) if len(dict_orders) < 4 else 0
+        n = 50 - len(dict_orders) if len(dict_orders) < 50 else 0
         # Step 4: Add n random entries from dict_15
         if n > 0:
             coins_orders = {d['coin'] for d in dict_orders}
