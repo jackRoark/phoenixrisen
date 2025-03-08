@@ -1,5 +1,6 @@
 # this displays all the alerts (coin,side) for one
 # orderDicts document (yymmss_hhmm)
+DEP, see D:\_\gitRepos\phoenixRisen\ordersCreating\scratch_collectionsOrderDicts.py
 from google.cloud import firestore
 
 db = firestore.Client()
