@@ -140,8 +140,9 @@ def fn_orderCreate_response(request):
         # the gates (tv_side will determine if order goes through)======================================================
 
         #region: not accepting long or not accepting shorts---------------------------------------
-        accepting_longs  = True
-        accepting_shorts = True
+        dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
+        accepting_longs  = dict_acceptingLongsShorts.get("acceptingLong" , False)  # Default to False if missing
+        accepting_shorts = dict_acceptingLongsShorts.get("acceptingShort", False)  # Default to False if missing
         if not accepting_longs and tv_side == 'long':
             tv_side = 'no_longs_today'
         elif not accepting_shorts and tv_side == 'short':
@@ -151,7 +152,7 @@ def fn_orderCreate_response(request):
                                 f'tv_side::::{tv_side}<BR>\n')
         #endregion
 
-        #region: don't open additional position if one already exists-------------------------------
+        #region: don't open additional position if one already exists----------------------
         # (moot with counterTxt--not if it's not closed by next immediate timeframe)
         ##if tv_side == 'long' or tv_side == 'short':
         ##    b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
@@ -161,15 +162,15 @@ def fn_orderCreate_response(request):
         ##                           f'tv_side:::::::::::::::::{tv_side}<BR>\n')
         #endregion
 
-        # can't open order without enough funds--------------------------------------------
+        # can't open order without enough funds (and amount sent in order)------------------
         if tv_side == 'long' or tv_side == 'short':
             int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
-            if int_amountContracts <= 0:
+            if int_amountContracts <= 0: # off switch
                 tv_side = 'amountContracts <= 0'
             messages = (messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
                                     f'tv_side::::::::::::::{tv_side}<BR>\n')
 
-        # only if we're going through with the order do we you get/set the following--------
+        # only if we're going through with the order do we you get/set the following-------
         if tv_side == 'long' or tv_side == 'short':
             # remember that the tp/sl are reversded because of how highest v1 was set up-->fuck that,
             # let just do it right https://shorturl.at/bcTi1
