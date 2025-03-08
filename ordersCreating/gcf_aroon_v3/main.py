@@ -39,9 +39,11 @@ def fn_orderCreate_response(request):
     doc = counter_ref.get()
     count = doc.to_dict()['count']
 
-    # only need to get() dict of orders if exactly 7
+    # only need to get() dict of orders if exactly 7-------also prefered/avoid-------------------------
     if count < 7:
         # send nothing, wait
+        messages = (messages +  f'count < 7 [{count} so fars]<BR>\n'
+        )
         pass
     elif count == 7:
         # send 7-order dict
@@ -77,6 +79,8 @@ def fn_orderCreate_response(request):
             else:
                 dict_orders.extend(random.sample(available_entries, n))
         list_toSend = dict_orders
+        rejected_coins = [d['coin'] for d in dict_15 if d['coin'] not in [o['coin'] for o in list_toSend]]
+        messages = (messages +  f'$$$$----rejected_coins::{rejected_coins}<BR>\n')
         # END inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````
     elif count > 7: 
         # send additional single-order dict 
@@ -108,7 +112,7 @@ def fn_orderCreate_response(request):
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"]        
-        thisSubAcct      = 'five'
+        thisSubAcct      = 'sechs'
         percentOfAccount = 0.02
         #region: do opposite?
         doOpposite = False
