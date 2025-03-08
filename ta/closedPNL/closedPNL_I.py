@@ -9,8 +9,8 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'five'
-coin        = 'bch' 
+thisSubAcct = 'sechs'
+coin        = 'jto' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,7 +18,7 @@ params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2024-03-25 12:59:59'), 
+                              'start': fn_epochIso('2025-03-07 12:59:59'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
