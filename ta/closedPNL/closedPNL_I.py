@@ -15,7 +15,7 @@ symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
                               'start': fn_epochIso('2025-03-07 12:59:59'), 
@@ -65,6 +65,7 @@ for infoKey in json_fetchMyTrades:
 # for trade in list_justInfo:
 #     print(trade['symbol'])
 coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
+tableDate = [] # for tabulate
 
 for symbol in coins_unique:    
     # this coin's trades
@@ -87,7 +88,6 @@ for symbol in coins_unique:
     neededToFill       = 7432
     posIDs             = set()
     
-    tableDate = [] # for tabulate
     for trade in trades_thiscoin:
         
         symbol       = trade['symbol']
@@ -97,6 +97,7 @@ for symbol in coins_unique:
         shortLong    = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
         createdAt    = trade['createdAt']
         execId       = trade['execId']
+        pnl          = 0
         
         
         # OPEN -- if sell-the-short or buy-the-long (opening a pos)=====================================================
@@ -192,7 +193,8 @@ for symbol in coins_unique:
         tableDate.append([
             # execId,
             symbol,          
-            # createdAt       ,             
+            pnl,          
+            createdAt       ,             
             buySell         ,
             shortLong       ,
             size_ordered    ,
@@ -203,21 +205,21 @@ for symbol in coins_unique:
             order_openedClosed,
             pos_status      
             ])
-        
-    headers=[
-        # 'execId',
-        "coin", 
-        # 'spaceTime',        
-        "buySell", 
-        "posSide",
-        "s_order", 
-        "s_fill",         
-        "posTotal",
-        'neededToFill',
-        "fillTally",
-        "order_openedClosed", 
-        "pos_status"
-    ]
-
-    print(tabulate(tableDate, headers, tablefmt="pipe"))
     
+headers=[
+    # 'execId',
+    "coin", 
+    "pnl",
+    'spaceTime',        
+    "buySell", 
+    "posSide",
+    "s_order", 
+    "s_fill",         
+    "posTotal",
+    'neededToFill',
+    "fillTally",
+    "order_openedClosed", 
+    "pos_status"
+]
+
+print(tabulate(tableDate, headers, tablefmt="pipe"))
