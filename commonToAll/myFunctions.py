@@ -160,7 +160,7 @@ def fn_epochIso(spacetime):
      
 #region: examples
 # print('1718999672988706533', fn_epochIso(1732111459250797470))
-# print('1718999672988706533', fn_epochIso(1732111459255055547))
+# print('1741453238000', fn_epochIso(1741453238001))
 # print(fn_epochIso(1705525528289))
 # print(fn_epochIso(1718974381))
 # print(fn_epochIso('2024-01-10 23:59:15'))
@@ -235,18 +235,33 @@ def calculate_pnl(trades: list) -> float:
     # Calculate weighted average open price
     open_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in opening_trades)
     open_size = sum(Decimal(trade['execQtyRq']) for trade in opening_trades)
-    open_price = open_total / open_size
+    priceOpen = open_total / open_size
 
     # Calculate weighted average close price
     close_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in closing_trades)
     close_size = sum(Decimal(trade['execQtyRq']) for trade in closing_trades)
-    close_price = close_total / close_size
+    priceClose = Decimal(close_total) / Decimal(close_size)
 
     # Calculate PNL without fees
-    pnl = (open_price - close_price) * close_size
+    pnl = (priceOpen - priceClose) * close_size
 
     # Subtract fees
     total_fees = sum(Decimal(trade['execFeeRv']) for trade in trades)
-    realised_pnl = pnl - total_fees
+    realised_pnl = Decimal(pnl - total_fees)
 
-    return float(realised_pnl)
+    # Calculate ROI
+    total_investment = sum(Decimal(trade['execValueRv']) for trade in trades)
+    roi = round((realised_pnl / Decimal(total_investment)) * 100 * 100, 2)  # ROI in percentage
+
+    # Get timeOpen and timeClose
+    timeOpen = min(trade['createdAt'] for trade in trades)  # Earliest trade
+    timeClose = max(trade['createdAt'] for trade in trades)  # Latest trade
+
+    return {
+        'realised_pnl': realised_pnl,
+        'roi'         : roi,
+        'timeOpen'    : timeOpen,
+        'timeClose'   : timeClose,
+        'priceOpen'   : priceOpen,
+        'priceClose'  : priceClose
+    }
