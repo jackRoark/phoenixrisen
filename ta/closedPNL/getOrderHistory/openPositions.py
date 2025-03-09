@@ -23,7 +23,7 @@ tuples_tpSlSubaccts =[
     # ('10, 3  ', 'drei' ),
     # ('5 , 1.5', 'fier' ),
     # ('5 , 2  ', 'five' ),
-    ('5 , 3  ', 'vier')
+    ('5 , 3  ', 'sechs')
     ]
 
 list_openPositions = []
@@ -56,7 +56,7 @@ for tup in tuples_tpSlSubaccts:
             mark_formatted      = f'{mark_float:.4f}'
             # transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
             # transactTimeNs      = 7432
-            transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
+            # transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
             # unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
             unrealizedPNL       = 'none (closed pos)'                                      #closed
@@ -106,7 +106,7 @@ sr_openPositions_coins = df_openPositions['symbol']
 # print("\n".join(sr_openPositions_coins.tolist()))
 # print(", ".join(sr_openPositions_coins.tolist()))
 # print(", ".join(sr_openPositions_coins.tolist()[-10:]))
-print(",\n".join(sr_openPositions_coins.tolist()[-20:]))
-print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in sr_openPositions_coins.tolist()[-20:]))
+print(",\n".join(sr_openPositions_coins.tolist()))
+print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in sr_openPositions_coins.tolist()))
 
-print(df_openPositions)
+print(sr_openPositions_coins)
