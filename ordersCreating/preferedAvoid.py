@@ -9,8 +9,8 @@ prefered_ref = db.collection('preferedAvoid').document('prefered')
 avoid_ref = db.collection('preferedAvoid').document('avoid')
 
 # Define coins and their intended actions
-addPreferedRemoveAvoid = ['btc']   #|||||||||||||||||||||||||||||||||
-addAvoidRemovePrefered = ['cake']   #|||||||||||||||||||||||||||||||||
+addPreferedRemoveAvoid = ['AIUSDT', 'BAKEUSDT', 'SAGAUSDT', 'DEGENUSDT', 'POPCATUSDT', 'u1000SHIBUSDT', 'GALAUSDT', 'WIFUSDT', 'XAIUSDT', 'INJUSDT', 'RPLUSDT', 'ARUSDT', 'LINKUSDT', 'APTUSDT', 'WLDUSDT', 'JUPUSDT', 'HBARUSDT', 'CKBUSDT', 'u1000FLOKIUSDT', 'CYBERUSDT', 'JTOUSDT']   #|||||||||||||||||||||||||||||||||
+addAvoidRemovePrefered = []   #|||||||||||||||||||||||||||||||||
 actions = {
     'add_prefered'   : addPreferedRemoveAvoid, 
     'add_avoid'      : addAvoidRemovePrefered, 
@@ -29,8 +29,8 @@ def process_coin(coin):
     return None
 
 # Reset flags
-reset_prefered = True  #|||||||||||||||||||||||||||||||||
-reset_avoid    = True  #|||||||||||||||||||||||||||||||||
+reset_prefered = False  #|||then chamge it right back to False!! |||||||||||||||||||||
+reset_avoid    = False  #|||then chamge it right back to False!! |||||||||||||||||||||
 
 # Handle resets and filter actions
 if reset_prefered:
