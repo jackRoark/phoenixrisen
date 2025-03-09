@@ -1,0 +1,197 @@
+#region: imports, api
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
+from myFunctions import *
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+from fns_ccxt import *
+import pandas as pd
+from tabulate import tabulate
+from decimal import Decimal
+
+thisSubAcct = 'sechs'
+coin        = 'jto' 
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
+
+params_fetchMyTrades = {
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'currency': 'USDT', 
+                              'ordType'  : '', # see below for number
+                              'start': fn_epochIso('2025-03-07 12:59:59'), 
+                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'offset': 0, 'limit': 200, 'withCount':''
+                              } # currency*, start*, end*, offset*, limit*
+json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+
+print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}')
+#region: just info key, which is phemex's--don't need/want ccxt's
+list_justInfo = []
+for infoKey in json_fetchMyTrades:
+    list_justInfo.append(
+        infoKey['info']
+    )
+#endregion
+
+coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
+tableDate = [] # for tabulate
+
+for symbol in coins_unique:    
+    # this coin's trades
+    trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
+#region: ok
+    ## counter = 1
+    ## for trade in trades_thiscoin:
+    ##     print(trade['createdAt'],trade['symbol'])
+    ##     counter += 1
+    ## print('---------------------------------------------')
+#endregion
+
+
+    # begin building position loop -------------------------------------------------------------------------------------
+    posTotal           = 0 # reset for each position
+    fillTally          = 0 # use when trade is only partially filled initially
+    
+    order_openedClosed = 'open, closed, partially?'
+    pos_status         = 'positins status waiting, ARCHIVE'
+    neededToFill       = 7432
+    posIDs             = set()
+    
+    for trade in trades_thiscoin:
+        
+        symbol       = trade['symbol']
+        size_ordered = Decimal(trade['orderQtyRq'])
+        size_filled  = Decimal(trade['execQtyRq'])
+        buySell      = {'1': 'Buy the', '2': 'Sell the'}.get(trade['side'], 'error_side')
+        shortLong    = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
+        createdAt    = trade['createdAt']
+        execId       = trade['execId']
+        pnl          = 0
+        
+        
+        # OPEN -- if sell-the-short or buy-the-long (opening a pos)=====================================================
+        if buySell == 'Sell the' and shortLong == 'Short' or buySell=='Buy the' and shortLong == 'Long':
+            if size_ordered == size_filled:
+                order_openedClosed = 'opened fully, immediately'
+                neededToFill     = size_ordered - size_filled # should equal 0
+                pos_status       = f'waiting for buy-the-short to complete pos (but you can still add by selling more)'
+                posTotal         = posTotal + size_filled
+                # every time you add to the posTotal, save the id
+                posIDs.add(execId)
+                # fillTally        = 0 # reset, because;...no, shouldn't be set here, at all
+            elif size_ordered > size_filled:
+                # now we have to start keeping track of this '''size_ordered''' and tally '''size_filled''', because 
+                # when fillTally == currentSizeOrdered, it's opened fully
+                currentSizeOrdered =  size_ordered # REDUNDANT
+                fillTally          += size_filled
+                neededToFill       =  size_ordered - size_filled
+                
+                # when it's partial, it could either either incremental (adds) or final (one that closes)*******
+                if size_ordered > fillTally:
+                    order_openedClosed = 'opened partially'
+                    pos_status       = f'waiting on {neededToFill} more to finish opening fully'
+                    posTotal         = posTotal + size_filled
+                    # every time you add to the posTotal, save the id
+                    posIDs.add(execId)
+                    # fillTally        += size_filled # done above now
+                elif size_ordered == fillTally:
+                    order_openedClosed = "opened fully, finally"
+                    pos_status       = f'waiting for buy-the-short to complete pos (but you can still add by selling more)'
+                    posTotal         = posTotal + size_filled
+                    # every time you add to the posTotal, save the id
+                    posIDs.add(execId)
+                    # fillTally        += size_filled # done above now
+                else:
+                    order_openedClosed = "ERROR partial"
+                    pos_status       = f'{size_ordered} == {fillTally}'
+                
+        # CLOSE -- if buy-the-short or sell-the-long (closing a pos)====================================================
+        elif (buySell == 'Buy the' and shortLong == 'Short') or (buySell=='Sell the' and shortLong == 'Long'):
+            if size_ordered == size_filled:
+                order_openedClosed = 'closed fully, immediately'
+                neededToFill     = 0
+                posTotal         = posTotal - size_filled # should equal 0
+                # every time you subtract from posTotal, save the id
+                posIDs.add(execId)
+                fillTally        = size_filled
+                if posTotal > 0:
+                    pos_status= f'but posTotal::{posTotal} still > 1'
+                elif posTotal == 0:
+                    # now that position is closed, get pnl
+                    trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
+                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pos_status= f'posTotal=0, we now have a complete position, here\'s the pnl: {pnl}'
+                    # and empty the execId set for ready next one
+                    posIDs = set()
+                else:
+                    pos_status= f'giirls: wad just happened!'
+                
+                # **********************************************************************************************
+            elif posTotal - size_filled > 0:
+                order_openedClosed = 'closed partially'
+                neededToFill     = posTotal - size_filled
+                posTotal         = posTotal - size_filled
+                # every time you subtract from posTotal, save the id
+                posIDs.add(execId)
+                fillTally        += size_filled
+                pos_status       = f'waiting on {neededToFill} more to finish closing fully'
+            else:
+                order_openedClosed = 'closed fully, finally'
+                neededToFill     = posTotal - size_filled
+                posTotal         = posTotal - size_filled
+                # every time you subtract from posTotal, save the id
+                posIDs.add(execId)
+                fillTally        += size_filled
+                if posTotal > 0:
+                    pos_status= f'but posTotal::{posTotal} still > 1'
+                elif posTotal == 0:
+                    # now that position is closed, get pnl
+                    trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
+                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pos_status= f'posTotal is {posTotal}, we FINALLY have a complete position, here\'s the pnl: {pnl}'
+                    # and empty the execId set for ready next one
+                    posIDs = set()
+                else:
+                    pos_status= f'guhhs: wut juss happened!'
+        else:
+            order_openedClosed = f'{buySell} {shortLong}'
+            pos_status = 'girls, what just happened?'
+        if size_ordered == fillTally:
+            fillTally = 0
+        
+        if posTotal == 0:
+            tableDate.append([
+                # execId,
+                symbol,          
+                pnl,          
+                createdAt       ,   
+                createdAt       ,                       
+                buySell         ,
+                shortLong       ,
+                size_ordered    ,
+                # size_filled     ,            
+                # posTotal,
+                # neededToFill,
+                # fillTally,
+                # order_openedClosed,
+                # pos_status      
+                ])
+    
+headers=[
+    # 'execId',
+    "coin", 
+    "pnl",
+    'spaceTime',       
+    'spaceTime',         
+    "buySell", 
+    "posSide",
+    "s_order", 
+    # "s_fill",         
+    # "posTotal",
+    # 'neededToFill',
+    # "fillTally",
+    # "order_openedClosed", 
+    # "pos_status"
+]
+
+print(tabulate(tableDate, headers, tablefmt="pipe"))
