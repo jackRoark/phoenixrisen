@@ -260,14 +260,20 @@ def calculate_pnl(trades: list) -> float:
     if total_investment == 0:
         roi = Decimal("0.0000")  # Avoid div-by-zero errors
     else:
-        roi = (realised_pnl / total_investment * 100).quantize(Decimal("0.0001"))
-    # Even though Decimal avoids floating-point issues, it may still produce more digits than expected.
-    # ✅ Use .quantize() for rounding
-    roi = (realised_pnl / total_investment * 100).quantize(Decimal("0.0001")) * 100
+        # Even though Decimal avoids floating-point issues, it may still produce more digits than expected.
+        # ✅ Use .quantize() for rounding
+        roi = (realised_pnl / total_investment * 100 * 100).quantize(Decimal("0.01"))
 
     # Get timeOpen and timeClose
     timeOpen = min(trade['createdAt'] for trade in trades)  # Earliest trade
     timeClose = max(trade['createdAt'] for trade in trades)  # Latest trade
+
+    # just noticed longs have opn/close prices reversed
+    position_type = 'long' if trades[0]['posSide'] == '1' else 'short'
+    if position_type == 'long':
+        priceClose = open_total / open_size
+        priceOpen  = close_total / close_size
+
 
     return {
         'realised_pnl': realised_pnl,
