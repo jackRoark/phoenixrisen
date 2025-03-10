@@ -9,17 +9,17 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'five'
+thisSubAcct = 'sechs'
 coin        = 'apt' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-02-25 12:59:59'), 
-                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'start': fn_epochIso('2025-03-05 12:59:59'), 
+                              'end'  : fn_epochIso('2025-03-09 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
@@ -119,14 +119,16 @@ for symbol in coins_unique:
                 elif posTotal == 0:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    pnl = calculate_pnl(trades_thisPosOnly)
-                    # result = calculate_pnl(trades_thiscoin)
-                    # pnl       = result['realised_pnl']
-                    # roi       = str(result['roi']) + ' %'
-                    # timeOpen  = str(fn_epochIso(result['timeOpen' ]))[:-16]
-                    # timeClose = str(fn_epochIso(result['timeClose']))[:-13]
-                    # priceOpen = result['priceOpen']
-                    # priceClose= result['priceClose']
+                    # pnl = calculate_pnl(trades_thisPosOnly)
+                    # print("***", pnl)
+                    result = calculate_pnl(trades_thisPosOnly)
+                    pnl       = result['realised_pnl']
+                    # print("$$$", pnl)
+                    roi       = result['roi']
+                    timeOpen  = result['timeOpen' ]
+                    timeClose = result['timeClose']
+                    priceOpen = result['priceOpen']
+                    priceClose= result['priceClose']
                     pos_status= f'posTotal=0, we now have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
@@ -154,14 +156,16 @@ for symbol in coins_unique:
                 elif posTotal == 0:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    pnl = calculate_pnl(trades_thisPosOnly)
-                    # result = calculate_pnl(trades_thiscoin)
-                    # pnl       = result['realised_pnl']
-                    # roi       = str(result['roi']) + ' %'
-                    # timeOpen  = str(fn_epochIso(result['timeOpen' ]))[:-16]
-                    # timeClose = str(fn_epochIso(result['timeClose']))[:-13]
-                    # priceOpen = result['priceOpen']
-                    # priceClose= result['priceClose']
+                    # pnl = calculate_pnl(trades_thisPosOnly)
+                    # print("***", pnl)
+                    result = calculate_pnl(trades_thisPosOnly)
+                    pnl       = result['realised_pnl']
+                    # print("$$$", pnl)
+                    roi       = result['roi']
+                    timeOpen  = result['timeOpen' ]
+                    timeClose = result['timeClose']
+                    priceOpen = result['priceOpen']
+                    priceClose= result['priceClose']
                     pos_status= f'posTotal is {posTotal}, we FINALLY have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
@@ -176,51 +180,58 @@ for symbol in coins_unique:
         # check it, copy-paste to _compact.py, if pnl != 0 on top of tableData.append
         if pnl != 0:
             tableData.append([
-                thisSubAcct,
-                # execId,
                 symbol,          
                 pnl,          
-                # timeOpen  ,
-                # timeClose ,               
+                str(fn_epochIso(result['timeOpen' ]))[:-13],
+                str(fn_epochIso(result['timeClose']))[:-13],              
                 buySell         ,
                 shortLong       ,
-                size_ordered    ,
+                # size_ordered    ,
                 # size_filled     ,            
                 # posTotal,
                 # neededToFill,
                 # fillTally,
                 # order_openedClosed,
                 # pos_status
-                # priceOpen ,
-                # priceClose,
-                # roi
+                priceOpen ,
+                priceClose,
+                str(result['roi']) + ' %'
                 ])
             # reset after it's 'recorded' in table
             pnl = 0
     
 headers=[
-    thisSubAcct,
     # 'execId',
     "coin", 
     "pnl",
-# 'timeOpen  ',
-# 'timeClose ',
+    'timeOpen  ',
+    'timeClose ',
     "buySell", 
-    "posSide",
-    "s_order", 
+    "side", # "posSide",
+    # "s_order", 
     # "s_fill",         
     # "posTotal",
     # 'neededToFill',
     # "fillTally",
     # "order_openedClosed", 
     # "pos_status"
-# 'priceOpen ',
-# 'priceClose',
-# 'roi'
+    'priceOpen ',
+    'priceClose',
+    'roi'
 
 ]
-# tableData.sort(key=lambda x: x[3], reverse=True) 
-print(tabulate(tableData, headers, tablefmt="pipe"))
+# Sort the data
+tableData.sort(key=lambda x: x[3], reverse=True) 
+
+# Add row numbers and running total
+runningTotal = 0
+tableDataWithRowNumbersAndRunningTotal = []
+for i, row in enumerate(tableData):
+    runningTotal += row[1]
+    tableDataWithRowNumbersAndRunningTotal.append([i + 1, *row, runningTotal])
+
+# combine headers
+print(tabulate(tableDataWithRowNumbersAndRunningTotal, headers=["#",] + headers + ["Running Total"], tablefmt="pipe"))
 
 import datetime
-print(datetime.datetime.now())
+print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
