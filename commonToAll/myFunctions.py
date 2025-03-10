@@ -25,7 +25,6 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
-from decimal import Decimal
 
 def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
 
@@ -223,38 +222,49 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod
     return json_atrClose
 # print(fn_atrClose('dUsk'))--->has to come it as phemex symbol
 
-# for closedPNL_I.py
+# for closedPNL_I.py============================================================
+# (fixes from chatgpt)
+# Ensure Consistent Decimal Precision
+from decimal import Decimal, getcontext
+getcontext().prec = 10  # Set precision to 10 (or adjust as needed)
 def calculate_pnl(trades: list) -> float:
     """
     Calculate the PNL for a fully closed position using the weighted average method.
     """
-    # Separate opening and closing trades
+    # Separate opening and closing trades---------------------------------------
     opening_trades = [trade for trade in trades if trade['side'] == '2']  # Sell for short
     closing_trades = [trade for trade in trades if trade['side'] == '1']  # Buy for short
 
-    # Calculate weighted average open price
+    # Calculate weighted average open price-------------------------------------
     open_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in opening_trades)
     open_size = sum(Decimal(trade['execQtyRq']) for trade in opening_trades)
     priceOpen = open_total / open_size
 
-    # Calculate weighted average close price
+    # Calculate weighted average close price------------------------------------
     close_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in closing_trades)
     close_size = sum(Decimal(trade['execQtyRq']) for trade in closing_trades)
     priceClose = close_total / close_size
 
-    # Calculate PNL without fees
+    # Calculate PNL without fees------------------------------------------------
     pnl = (priceOpen - priceClose) * close_size
 
-    # Subtract fees
+    # Subtract fees-------------------------------------------------------------
     total_fees = sum(Decimal(trade['execFeeRv']) for trade in trades)
     realised_pnl = pnl - total_fees
 
-    # Calculate ROI
+    # Calculate ROI-------------------------------------------------------------
+    # Make Sure total_investment is Not Zero
+    # If total_investment is very small or zero, rounding artifacts might be exaggerated.
+    # ✅ Guard Against Division by Zero
     total_investment = sum(Decimal(trade['execValueRv']) for trade in trades)
-    roi = realised_pnl / total_investment * 100  # ROI in percentage
-    # roi = round(realised_pnl / total_investment * 100 * 100, 2) 
-    # roi = str(roi) + ' %'
-    
+    if total_investment == 0:
+        roi = Decimal("0.0000")  # Avoid div-by-zero errors
+    else:
+        roi = (realised_pnl / total_investment * 100).quantize(Decimal("0.0001"))
+    # Even though Decimal avoids floating-point issues, it may still produce more digits than expected.
+    # ✅ Use .quantize() for rounding
+    roi = (realised_pnl / total_investment * 100).quantize(Decimal("0.0001")) * 100
+
     # Get timeOpen and timeClose
     timeOpen = min(trade['createdAt'] for trade in trades)  # Earliest trade
     timeClose = max(trade['createdAt'] for trade in trades)  # Latest trade
