@@ -9,7 +9,7 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'five'
+thisSubAcct = 'sechs'
 coin        = 'jto' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -18,8 +18,8 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-02-25 12:59:59'), 
-                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
+                              'start': fn_epochIso('2025-03-05 12:59:59'), 
+                              'end'  : fn_epochIso('2025-03-09 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
@@ -165,7 +165,7 @@ for symbol in coins_unique:
                 elif posTotal == 0:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pnl = calculate_pnl(trades_thisPosOnly)['realised_pnl']
                     pos_status= f'posTotal=0, we now have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
@@ -193,7 +193,7 @@ for symbol in coins_unique:
                 elif posTotal == 0:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
-                    pnl = calculate_pnl(trades_thisPosOnly)
+                    pnl = calculate_pnl(trades_thisPosOnly)['realised_pnl']
                     pos_status= f'posTotal is {posTotal}, we FINALLY have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
