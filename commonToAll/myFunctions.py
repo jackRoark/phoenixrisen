@@ -160,7 +160,7 @@ def fn_epochIso(spacetime):
      
 #region: examples
 # print('1718999672988706533', fn_epochIso(1732111459250797470))
-# print('1741453238000', fn_epochIso(1741453238001))
+# print('1718999672988706533', fn_epochIso(1732111459255055547))
 # print(fn_epochIso(1705525528289))
 # print(fn_epochIso(1718974381))
 # print(fn_epochIso('2024-01-10 23:59:15'))
@@ -240,19 +240,21 @@ def calculate_pnl(trades: list) -> float:
     # Calculate weighted average close price
     close_total = sum(Decimal(trade['execQtyRq']) * Decimal(trade['execPriceRp']) for trade in closing_trades)
     close_size = sum(Decimal(trade['execQtyRq']) for trade in closing_trades)
-    priceClose = Decimal(close_total) / Decimal(close_size)
+    priceClose = close_total / close_size
 
     # Calculate PNL without fees
     pnl = (priceOpen - priceClose) * close_size
 
     # Subtract fees
     total_fees = sum(Decimal(trade['execFeeRv']) for trade in trades)
-    realised_pnl = Decimal(pnl - total_fees)
+    realised_pnl = pnl - total_fees
 
     # Calculate ROI
     total_investment = sum(Decimal(trade['execValueRv']) for trade in trades)
-    roi = round((realised_pnl / Decimal(total_investment)) * 100 * 100, 2)  # ROI in percentage
-
+    roi = realised_pnl / total_investment * 100  # ROI in percentage
+    # roi = round(realised_pnl / total_investment * 100 * 100, 2) 
+    # roi = str(roi) + ' %'
+    
     # Get timeOpen and timeClose
     timeOpen = min(trade['createdAt'] for trade in trades)  # Earliest trade
     timeClose = max(trade['createdAt'] for trade in trades)  # Latest trade
