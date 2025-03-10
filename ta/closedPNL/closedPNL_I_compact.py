@@ -9,16 +9,16 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'sechs'
-coin        = 'jto' 
+thisSubAcct = 'five'
+coin        = 'apt' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-07 12:59:59'), 
+                              'start': fn_epochIso('2025-02-25 12:59:59'), 
                             #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
@@ -34,7 +34,8 @@ for infoKey in json_fetchMyTrades:
 #endregion
 
 coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
-tableDate = [] # for tabulate
+pnl = 0
+tableData = [] # for tabulate
 
 for symbol in coins_unique:    
     # this coin's trades
@@ -66,7 +67,6 @@ for symbol in coins_unique:
         shortLong    = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
         createdAt    = trade['createdAt']
         execId       = trade['execId']
-        pnl          = 0
         
         
         # OPEN -- if sell-the-short or buy-the-long (opening a pos)=====================================================
@@ -120,6 +120,13 @@ for symbol in coins_unique:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
                     pnl = calculate_pnl(trades_thisPosOnly)
+                    # result = calculate_pnl(trades_thiscoin)
+                    # pnl       = result['realised_pnl']
+                    # roi       = str(result['roi']) + ' %'
+                    # timeOpen  = str(fn_epochIso(result['timeOpen' ]))[:-16]
+                    # timeClose = str(fn_epochIso(result['timeClose']))[:-13]
+                    # priceOpen = result['priceOpen']
+                    # priceClose= result['priceClose']
                     pos_status= f'posTotal=0, we now have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
@@ -148,6 +155,13 @@ for symbol in coins_unique:
                     # now that position is closed, get pnl
                     trades_thisPosOnly = [trade for trade in trades_thiscoin if trade["execId"] in posIDs]
                     pnl = calculate_pnl(trades_thisPosOnly)
+                    # result = calculate_pnl(trades_thiscoin)
+                    # pnl       = result['realised_pnl']
+                    # roi       = str(result['roi']) + ' %'
+                    # timeOpen  = str(fn_epochIso(result['timeOpen' ]))[:-16]
+                    # timeClose = str(fn_epochIso(result['timeClose']))[:-13]
+                    # priceOpen = result['priceOpen']
+                    # priceClose= result['priceClose']
                     pos_status= f'posTotal is {posTotal}, we FINALLY have a complete position, here\'s the pnl: {pnl}'
                     # and empty the execId set for ready next one
                     posIDs = set()
@@ -159,13 +173,15 @@ for symbol in coins_unique:
         if size_ordered == fillTally:
             fillTally = 0
         
-        if posTotal == 0:
-            tableDate.append([
+        # check it, copy-paste to _compact.py, if pnl != 0 on top of tableData.append
+        if pnl != 0:
+            tableData.append([
+                thisSubAcct,
                 # execId,
                 symbol,          
                 pnl,          
-                createdAt       ,   
-                createdAt       ,                       
+                # timeOpen  ,
+                # timeClose ,               
                 buySell         ,
                 shortLong       ,
                 size_ordered    ,
@@ -174,15 +190,21 @@ for symbol in coins_unique:
                 # neededToFill,
                 # fillTally,
                 # order_openedClosed,
-                # pos_status      
+                # pos_status
+                # priceOpen ,
+                # priceClose,
+                # roi
                 ])
+            # reset after it's 'recorded' in table
+            pnl = 0
     
 headers=[
+    thisSubAcct,
     # 'execId',
     "coin", 
     "pnl",
-    'spaceTime',       
-    'spaceTime',         
+# 'timeOpen  ',
+# 'timeClose ',
     "buySell", 
     "posSide",
     "s_order", 
@@ -192,6 +214,13 @@ headers=[
     # "fillTally",
     # "order_openedClosed", 
     # "pos_status"
-]
+# 'priceOpen ',
+# 'priceClose',
+# 'roi'
 
-print(tabulate(tableDate, headers, tablefmt="pipe"))
+]
+# tableData.sort(key=lambda x: x[3], reverse=True) 
+print(tabulate(tableData, headers, tablefmt="pipe"))
+
+import datetime
+print(datetime.datetime.now())
