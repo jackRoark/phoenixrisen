@@ -65,7 +65,24 @@ for infoKey in json_fetchMyTrades:
 # for trade in list_justInfo:
 #     print(trade['symbol'])
 coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
-
+tableDate = [] # for tabulate
+headers=[
+    # 'execId',
+    "coin", 
+    'spaceTime',        
+    "buySell", 
+    "posSide",
+    "s_order", 
+    "s_fill",         
+    "posTotal",
+    # 'neededToFill', working fine but needed the room to display
+    # "fillTally",    working fine but needed the room to display
+    "order_openedClosed", 
+    "pos_status",
+    "pnl",
+    "thisSubAcct"
+]
+pnl = 0
 for symbol in coins_unique:    
     # this coin's trades
     trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
@@ -87,7 +104,6 @@ for symbol in coins_unique:
     neededToFill       = 7432
     posIDs             = set()
     
-    tableDate = [] # for tabulate
     for trade in trades_thiscoin:
         
         symbol       = trade['symbol']
@@ -192,32 +208,24 @@ for symbol in coins_unique:
         tableDate.append([
             # execId,
             symbol,          
-            # createdAt       ,             
+            str(fn_epochIso(createdAt))[:-16]       ,             
             buySell         ,
             shortLong       ,
             size_ordered    ,
             size_filled     ,            
             posTotal,
-            neededToFill,
-            fillTally,
+            # neededToFill,
+            # fillTally,
             order_openedClosed,
-            pos_status      
+            pos_status,
+            pnl,
+            thisSubAcct
             ])
+        # reset after it's 'recorded' in table
+        pnl = 0
         
-    headers=[
-        # 'execId',
-        "coin", 
-        # 'spaceTime',        
-        "buySell", 
-        "posSide",
-        "s_order", 
-        "s_fill",         
-        "posTotal",
-        'neededToFill',
-        "fillTally",
-        "order_openedClosed", 
-        "pos_status"
-    ]
 
-    print(tabulate(tableDate, headers, tablefmt="pipe"))
+print(tabulate(tableDate, headers, tablefmt="pipe"))
+import datetime
+print(datetime.datetime.now())
     
