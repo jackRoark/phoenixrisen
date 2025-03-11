@@ -82,7 +82,7 @@ def fn_orderCreate_response(request):
         rejected_coins = [d['coin'] for d in dict_15 if d['coin'] not in [o['coin'] for o in list_toSend]]
         messages = (messages +  f'$$$$----rejected_coins::{rejected_coins}<BR>\n')
         # END inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````
-    elif count > 7: 
+    elif count > 7 and count <= 50: 
         # send additional single-order dict 
         list_toSend = [dict_new]
         print('$$$$$$---list_toSend::::::::::::::', list_toSend)
@@ -178,10 +178,10 @@ def fn_orderCreate_response(request):
         if tv_side == 'long' or tv_side == 'short':
             # remember that the tp/sl are reversded because of how highest v1 was set up-->fuck that,
             # let just do it right https://shorturl.at/bcTi1
-            priceSell_sl = 1.0200 # $1.020	2.00%	sell - sl - highest
-            priceBuy_tp  = 1.0060 # $1.006	0.60%	buy  - tp - high
-            priceSell_tp = 0.9940 # $0.994 -0.60%	sell - tp - low
-            priceBuy_sl  = 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+            priceSell_sl = tv_close * 1.0200 # $1.020	2.00%	sell - sl - highest
+            priceBuy_tp  = tv_close * 1.0060 # $1.006	0.60%	buy  - tp - high
+            priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
+            priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
 
             messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
                                    f' priceSell_sl::{priceSell_sl}<BR>\n'
