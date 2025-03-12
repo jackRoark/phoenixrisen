@@ -10,7 +10,7 @@ from tabulate import tabulate
 from decimal import Decimal
 
 thisSubAcct = 'sechs'
-coin        = 'apt' 
+coin        = 'ena' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,8 +18,8 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-05 12:59:59'), 
-                              'end'  : fn_epochIso('2025-03-09 12:59:59'), 
+                              'start': fn_epochIso('2025-03-11 11:59:59'), 
+                            #   'end'  : fn_epochIso('2025-03-09 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
@@ -201,34 +201,50 @@ for symbol in coins_unique:
             pnl = 0
     
 headers=[
-    # 'execId',
+    "#"
     "coin", 
     "pnl",
+    "runTot",#"Running Total",
+    
+    'roi',
     'timeOpen  ',
     'timeClose ',
     "buySell", 
-    "side", # "posSide",
-    # "s_order", 
-    # "s_fill",         
-    # "posTotal",
-    # 'neededToFill',
-    # "fillTally",
-    # "order_openedClosed", 
-    # "pos_status"
+    
+    "side", 
     'priceOpen ',
-    'priceClose',
-    'roi'
+    'priceClose'
 
 ]
 # Sort the data
-tableData.sort(key=lambda x: x[3], reverse=True) 
+tableData.sort(key=lambda x: x[3], reverse=False) # -->reverse it after you get the runningTotal
 
 # Add row numbers and running total
 runningTotal = 0
 tableDataWithRowNumbersAndRunningTotal = []
 for i, row in enumerate(tableData):
     runningTotal += row[1]
-    tableDataWithRowNumbersAndRunningTotal.append([i + 1, *row, runningTotal])
+    # tableDataWithRowNumbersAndRunningTotal.append([i + 1, *row, runningTotal])
+    tableDataWithRowNumbersAndRunningTotal.append([i + 1,        # 
+                                                   row[0],       # coin
+                                                   row[1],       # pnl
+                                                   runningTotal, # 
+                                                   
+                                                   row[8],       # roi
+                                                   row[2],       #  'timeOpen  ',
+                                                   row[3],       #  'timeClose ',
+                                                   row[4],       #  "buySell", 
+                                                   
+                                                   row[5],       #  "side", # "posSide",
+                                                   row[6],       #  'priceOpen ',
+                                                   row[7]        #  'priceClose',
+                                                   ]                                                
+                                                   )
+
+## # no need for sort again, just exactly backwards after it was sorted above
+## tableDataWithRowNumbersAndRunningTotal.sort(key=lambda x: x[3], reverse=True) # -->reverse it after you get the runningTotal
+# Reverse the list to get the latest trade and running total at the top
+tableDataWithRowNumbersAndRunningTotal = tableDataWithRowNumbersAndRunningTotal[::-1]
 
 # combine headers
 print(tabulate(tableDataWithRowNumbersAndRunningTotal, headers=["#",] + headers + ["Running Total"], tablefmt="pipe"))
