@@ -18,14 +18,14 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-11 11:59:59'), 
+                              'start': fn_epochIso('2025-03-13 16:44:59'), 
                             #   'end'  : fn_epochIso('2025-03-09 12:59:59'), 
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
 
 print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}')
-#region: just info key, which is phemex's--don't need/want ccxt's
+# just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
 for infoKey in json_fetchMyTrades:
     list_justInfo.append(
