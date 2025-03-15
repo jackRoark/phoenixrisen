@@ -26,20 +26,21 @@ symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 positionSide        = 'long' # long means the limit will sell
 best_bid            = exchange.fetch_order_book(symbol_phemex, limit=1)['bids'][0][0]
 tv_close            = best_bid
-percentOfAccount    = 0.10
+percentOfAccount    = 0.05
 # int_amountContracts = 293.4  # get using a fn of openPositions.py
 int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
 # priceSell_tp        = 0.2515
 price_tp            = best_bid * (1.02 if positionSide == 'long' else 0.98) if positionSide in ['long', 'short'] else 'error'
+# price_tp            = best_bid * 1.02 if positionSide == 'long' else best_bid * 0.98 if positionSide == 'short' else 'error'
 
 print(f'''
-coin{coin}
-positionSide       {positionSide       }
-best_bid           {best_bid           }
-tv_close           {tv_close           }
-percentOfAccount   {percentOfAccount   }
-int_amountContracts{int_amountContracts}
-price_tp           {price_tp           }
+coin               :: {coin}
+positionSide       :: {positionSide       }
+best_bid           :: {best_bid           }
+tv_close           :: {tv_close           }
+percentOfAccount   :: {percentOfAccount   }
+int_amountContracts:: {int_amountContracts}
+price_tp           :: {price_tp           }
 
 
 ''')
