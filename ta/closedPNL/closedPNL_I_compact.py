@@ -15,30 +15,47 @@ symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-12 12:50:21'), 
-                              'end'  : fn_epochIso('2025-03-12 13:39:49'), # remember these are trades so this would be the last close time
-                              'offset': 0, 'limit': 200, 'withCount': True
+                              'start': fn_epochIso('2025-03-10 19:39:21'), 
+                              'end'  : fn_epochIso('2025-03-12 11:49:49'), # remember these are trades so this would be the last close time
+                              'offset': 0, 'limit': 50, 'withCount': True
                               }
 
-json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+all_trades = []
+
+while True:
+    json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+    
+    # when 'withCount': True, Access total_count and trades this way
+    total_count = json_fetchMyTrades['total_count']
+    trades      = json_fetchMyTrades['trades']
+    all_trades.extend(trades)
+    print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+    print(f'offset before from params {params_fetchMyTrades["offset"]}')
+    print(f'total count this batch   :: {total_count}')
+    # print(f'len(json_fetchMyTrades)X:: {len(json_fetchMyTrades)}')
+    print(f'trades in this batch     :: {len(trades)}')
+    print(f'all_trades running total :: {len(all_trades)}')
+    
+    
+    params_fetchMyTrades['offset'] += 50  # Move to the next batch
+    print(f'offset after {params_fetchMyTrades["offset"]}^^^^^^^^^^^^^^^^^^^')
+   
+    if len(trades) < 50:
+        print(f'that was less than 50 so stopping here')
+        break # this would be the last one
+
+    
+
+# print(f"Total Trades: {total_count}")
+# print(f"Trades: {trades}")
+quit()
 
 
 
 
-# when 'withCount': True, Access total_count and trades this way
-total_count = json_fetchMyTrades['total_count']
-trades = json_fetchMyTrades['trades']
-
-print(f"Total Trades: {total_count}")
-print(f"Trades: {trades}")
-
-
-
-
-print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}');quit()
 # just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
 for infoKey in all_trades:
