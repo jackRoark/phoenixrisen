@@ -188,7 +188,7 @@ def fn_orderCreate_response(request):
                                    f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
                                    f' priceBuy_sl:::{priceBuy_sl }<BR>\n'
             )
-            #region: exchange, hedge & lev 
+            #region: exchange, 1.) hedge, 2.) lev 
             exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
             # 1.) oneway/hedged-------------------------------------------------------------
