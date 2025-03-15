@@ -10,24 +10,38 @@ from tabulate import tabulate
 from decimal import Decimal
 
 thisSubAcct = 'sechs'
-coin        = 'ena' 
+coin        = 'high' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-13 16:44:59'), 
-                            #   'end'  : fn_epochIso('2025-03-09 12:59:59'), 
-                              'offset': 0, 'limit': 200, 'withCount':''
-                              } # currency*, start*, end*, offset*, limit*
+                              'start': fn_epochIso('2025-03-12 12:50:21'), 
+                              'end'  : fn_epochIso('2025-03-12 13:39:49'), # remember these are trades so this would be the last close time
+                              'offset': 0, 'limit': 200, 'withCount': True
+                              }
+
 json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
 
-print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}')
+
+
+
+# when 'withCount': True, Access total_count and trades this way
+total_count = json_fetchMyTrades['total_count']
+trades = json_fetchMyTrades['trades']
+
+print(f"Total Trades: {total_count}")
+print(f"Trades: {trades}")
+
+
+
+
+print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}');quit()
 # just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
-for infoKey in json_fetchMyTrades:
+for infoKey in all_trades:
     list_justInfo.append(
         infoKey['info']
     )
