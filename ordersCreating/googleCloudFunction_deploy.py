@@ -139,6 +139,14 @@ gcloud functions deploy gcf--aroon_v3 ^
 --allow-unauthenticated ^
 --entry-point=fn_orderCreate_response
 --------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
+gcloud functions deploy gcf--highest2-8 ^
+--runtime python39 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_orderCreate_response
+--------------------------------------------------------------------------------
 
 
 ^

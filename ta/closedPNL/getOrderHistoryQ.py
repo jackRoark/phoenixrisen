@@ -9,12 +9,12 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs')) # fn_getExchangeForThisSubAcct in fns_ccxt
 from fns_ccxt import *
 
-thisSubAcct = 'acht'                                                #|||||
+thisSubAcct = 'sechs'                                                #|||||
 # ********************************************************
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 # ********************************************************   
 
-thisSymbol = fn_phemexSymbolFromTVsymbol('core')                     #|||||
+thisSymbol = fn_phemexSymbolFromTVsymbol('ata')                     #|||||
 print('thisSymbol:::', thisSymbol)
 
 params_fetchedOpenOrders       = {'symbol': thisSymbol} # symbol has to be first argumanet in function, instead of in params
@@ -48,9 +48,9 @@ print("open this file for json returned: ", printed2)
 
 
 
-# params_fetchedOpenOrders = {'symbol': thisSymbol} # symbol has to be first argumanet in function, instead of in params
-# list_fetchedOpenOrders = exchange.fetchOpenOrders( symbol=thisSymbol, params=params_fetchedOpenOrders    ) 
-# print(list)
+params_fetchedOpenOrders = {'symbol': thisSymbol} # symbol has to be first argumanet in function, instead of in params
+list_fetchedOpenOrders = exchange.fetchOpenOrders( symbol=thisSymbol, params=params_fetchedOpenOrders    ) 
+print(list_fetchedOpenOrders)
 # if len(list_fetchedOpenOrders) >= 1:
 #     tv_side = 'overExtended'
 # messages = messages + f'tv_side_overExtended::{tv_side}<BR>\n'

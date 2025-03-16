@@ -7,17 +7,17 @@ import time
 thisSubAcct = 'sechs'
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-tv_ticker = 'arb'
+tv_ticker = 'xec'
 symbol_phemex = fn_phemexSymbolFromTVsymbol(tv_ticker)
-symbol = 'ARB/USDT:USDT'
-# symbol = symbol_phemex
+# symbol = 'ARB/USDT:USDT'
+symbol = symbol_phemex
 
 # Step 1: Fetch all open TP orders and their sizes
 open_orders = exchange.fetch_open_orders(symbol)
 # print(open_orders)
-tp_orders = [o for o in open_orders if o['side'] == 'buy' and o['type'] == 'limit']
+# tp_orders = [o for o in open_orders if o['side'] == 'buy' and o['type'] == 'limit']
 # print(tp_orders)
-# tp_orders = [o for o in open_orders if o['info'].get('side', '').lower() == 'buy'   and o['info'].get('orderType', '').lower() == 'limit']
+tp_orders = [o for o in open_orders if o['info'].get('side', '').lower() == 'buy' and o['info'].get('orderType', '').lower() == 'limit']
 # print(tp_orders)
 
 if not tp_orders:

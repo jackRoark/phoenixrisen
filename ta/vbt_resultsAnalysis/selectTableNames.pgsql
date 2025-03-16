@@ -35,7 +35,7 @@ SELECT table_name
 -- SUBSTRING(table_name from 17 for 3) = '804' AND
 -- RIGHT(table_name, 11) = '_usdt_right'
 -- table_name LIKE '%tb_aps_%usdt'
-table_name LIKE '%close%'
+table_name LIKE '%230913_231102_aroon%'
 
 )
  ORDER BY 
