@@ -5,9 +5,9 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc, fn_contractQty
-import datetime
-timeStart = datetime.datetime.utcnow()
-print("time_______Start", timeStart)
+# import datetime
+# timeStart = datetime.datetime.utcnow()
+# print("time_______Start", timeStart)
 
 #endregion
 thisSubAcct = 'gift' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -17,34 +17,46 @@ messages = 'prefix'
 
 #endregion
 # -------------------------------------------------------------------
-coin = 'sxp' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'zbcn' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 #endregion
 
 # changing from hardcoding contracts, tp and close to 10%, 2.0% and bestBid respectively
-positionSide        = 'long' # long means the limit will sell
-best_bid            = exchange.fetch_order_book(symbol_phemex, limit=1)['bids'][0][0]
-tv_close            = best_bid
-percentOfAccount    = 0.05
+tv_side   = 'long' # long means the limit will sell # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+orderBook = exchange.fetch_order_book(symbol_phemex, limit=1)
+bestBid   = orderBook['bids'][0][0]
+bestAsk   = orderBook['asks'][0][0]
+# print(f'bestBid::{bestBid} bestAsk::{bestAsk}')
+# tv_close            = best_bidfuck tv
+percentOfAccount = 0.05
+size             = 0000
 # int_amountContracts = 293.4  # get using a fn of openPositions.py
-int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
-# priceSell_tp        = 0.2515
-price_tp            = best_bid * (1.02 if positionSide == 'long' else 0.98) if positionSide in ['long', 'short'] else 'error'
-# price_tp            = best_bid * 1.02 if positionSide == 'long' else best_bid * 0.98 if positionSide == 'short' else 'error'
+if percentOfAccount < 1:
+    int_amountContracts = fn_contractQty(symbol_phemex, bestBid, percentOfAccount, thisSubAcct) #bestBid/either one
+else:
+    int_amountContracts = size
+    
+priceSell_sl = bestAsk * 1.0200 # $1.020  2.00%	sell - sl - highest
+priceBuy_tp  = bestBid * 1.0060 # $1.006  0.60%	buy  - tp - high
+priceSell_tp = bestAsk * 0.9940 # $0.994 -0.60%	sell - tp - low
+priceBuy_sl  = bestBid * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+
+signalID = str(fn_epochIso('now_epoch'))
 
 print(f'''
 coin               :: {coin}
-positionSide       :: {positionSide       }
-best_bid           :: {best_bid           }
-tv_close           :: {tv_close           }
-percentOfAccount   :: {percentOfAccount   }
+positionSide       :: {tv_side       }
 int_amountContracts:: {int_amountContracts}
-price_tp           :: {price_tp           }
+bestBid            :: {bestBid            }
+bestAsk            :: {bestAsk            }
+priceSell_sl       :: {priceSell_sl       }
+priceBuy_tp        :: {priceBuy_tp        }
+priceSell_tp       :: {priceSell_tp       }
+priceBuy_sl        :: {priceBuy_sl        }
 
 
 ''')
-quit()
 
 # not finished, but why not just do it on the adnin? for bulk reasons?
 #region: hedge & lev
@@ -61,33 +73,110 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 # print(messages)
 #endregion
 
-# # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
-# type   = "Limit"
-# side   =  "Sell"
-# amount = int_amountContracts
-# price  = priceBuy_tp
-# params = {
-#     'posSide': 'Long',
-#     'clOrdID': "Lt " + coin, # long tp
-#     "triggerType": "ByLastPrice", 
-#     'closeOnTrigger': True
-# }            
-# ```````````````````````````````````````tp short`````````````````````````````````````````````short tp limit
-type   = "Limit"
-side   =  "Buy"
-amount = int_amountContracts
-price  = priceSell_tp
-params = {
-    'posSide': 'Short',
-    # 'clOrdID': "St " + coin, # short tp
-    "triggerType": "ByLastPrice", 
-    'closeOnTrigger': True
-}
-try:
-    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-    messages = messages + f'short_tp_response::{thisOrderResponse}<BR><BR>\n'
-except Exception as e:
-    thisErrorMessage = str(e)
-    messages = messages + f'short_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
 
+# 3.) the long================================entry long==============================================long entry
+if tv_side == 'long':
+    type   = "Market"
+    side   =  "Buy"
+    amount = int_amountContracts
+    price  = None
+    params = {
+        'posSide': 'Long',
+        'stopLoss': {'triggerPrice': priceBuy_sl},
+        'clOrdID': 'Le ' + signalID # long entry
+    }
+    b_entrySuccessful = False
+    try:
+        thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+        messages = messages + f'''
+            leavesQtyRq::{thisBuyResponse['info']['leavesQtyRq']}
+            orderType::::{thisBuyResponse['info']['orderType']}
+            priceRp::::::{thisBuyResponse['info']['priceRp']}
+            side:::::::::{thisBuyResponse['info']['side']}
+            priceBuy_sl::{priceBuy_sl}
+            stopLossRp:::{thisBuyResponse['info']['stopLossRp']}
+            symbol:::::::{thisBuyResponse['info']['symbol']}
+            \n'
+            '''
+        execStatus = thisBuyResponse['info']['execStatus']
+        ordStatus  = thisBuyResponse['info']['ordStatus']
+        messages = messages + f'execStatus::{execStatus}\n'
+        messages = messages + f'ordStatus:::{ordStatus}\n'
+        if ordStatus != 'Suspended':
+            b_entrySuccessful = True
+    except Exception as e:
+        thisErrorMessage = str(e)
+        messages = messages + f'long_ERROR_quit::{thisErrorMessage}\n'
+    # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
+    type   = "Limit"
+    side   =  "Sell"
+    amount = int_amountContracts
+    price  = priceBuy_tp
+    params = {
+        'posSide': 'Long',
+        'clOrdID': "Lt " + signalID, # long tp
+        "triggerType": "ByLastPrice", 
+        'closeOnTrigger': True
+    }
+    if b_entrySuccessful == True:
+        try:
+            thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+            messages = messages + f'''
+            orderType::::{thisOrderResponse['info']['orderType']}
+            orderQtyRq:::{thisOrderResponse['info']['orderQtyRq']}
+            priceBuy_tp::{priceBuy_tp}
+            priceRp::::::{thisOrderResponse['info']['priceRp']}
+            side:::::::::{thisOrderResponse['info']['side']}
+            symbol:::::::{thisOrderResponse['info']['symbol']}
+            \n'
+            '''
+        except Exception as e:
+            thisErrorMessage = str(e)
+            messages = messages + f'long_tp_ERROR::{thisErrorMessage}\n'
+# 4.) the short==============================entry short=============================================short entry
+elif tv_side == 'short':
+    type   = "Market"
+    side   =  "Sell"
+    amount = int_amountContracts
+    price  = None
+    params = {
+        'posSide': 'Short',
+        'stopLoss': {'triggerPrice': priceSell_sl},
+        'clOrdID': 'Se ' + signalID # short entry
+    }
+    b_entrySuccessful = False
+    try:
+        thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+        messages = messages + f'\nshort_response::{thisSellResponse}\n'
+        execStatus = thisSellResponse['info']['execStatus']
+        ordStatus  = thisSellResponse['info']['ordStatus']
+        messages = messages + f'execStatus::{execStatus}\n'
+        messages = messages + f'ordStatus:::{ordStatus}\n'
+        if ordStatus != 'Suspended':
+            b_entrySuccessful = True
+    except Exception as e:
+        thisErrorMessage = str(e)
+        messages = messages + f'short_ERROR::{thisErrorMessage}\n'
+    # ```````````````````````````````````````tp short`````````````````````````````````````````````short tp limit
+    type   = "Limit"
+    side   =  "Buy"
+    amount = int_amountContracts
+    price  = priceSell_tp
+    params = {
+        'posSide': 'Short',
+        'clOrdID': "St " + signalID, # short tp
+        "triggerType": "ByLastPrice", 
+        'closeOnTrigger': True
+    }
+    if b_entrySuccessful == True:
+        try:
+            thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+            messages = messages + f'short_tp_response::{thisOrderResponse}\n'
+        except Exception as e:
+            thisErrorMessage = str(e)
+            messages = messages + f'short_tp_ERROR::{thisErrorMessage}\n'
+# no order creation-------------------------------------------------------------
+else:
+    messages = messages + f'::no order creation::\n'
+    
 print(messages)
