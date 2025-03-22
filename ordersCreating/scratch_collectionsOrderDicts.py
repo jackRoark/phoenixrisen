@@ -13,28 +13,34 @@ db = firestore.Client()
 orderDocuments = db.collection('orderDicts').list_documents()
 
 #endregion
-show_spaceTimes = False #                                             |||||||||||||||||||||||||||||
-show_watchlist  = False #                                             |||||||||||||||||||||||||||||
-show_coinList   = False #                                             |||||||||||||||||||||||||||||
+show_spaceTimes   = False #                                             |||||||||||||||||||||||||||||
+show_watchlist    = True #                                             |||||||||||||||||||||||||||||
+show_coinList     = False #                                             |||||||||||||||||||||||||||||
+show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
 for doc_ref in orderDocuments:
-    # Define the filter prefix and length dynamically
-    filter_prefix = '250310_19'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    # Define the filter prefix and length dynamically (ie 250310_1910)
+    filter_prefix = '250322_'  # Change this to your desired prefix |||||||||||||||||||||||||||||
     filter_length = len(filter_prefix)  # Automatically calculate the length
     # Apply the filter
     if str(doc_ref.id)[:filter_length] == filter_prefix:
         dict_orders = doc_ref.get().to_dict()
         list_orders = dict_orders['data']
         coin_list   = []
+        list_coinSideDict = []
         print(f'\n{doc_ref.id} ---[{len(list_orders)}]--------------------------')
         for orderDict in list_orders:
-            # add to list for bottom to copy-paste later
-            coin_list.append(orderDict["coin"])
             if show_spaceTimes:
                 print(f'{orderDict["side"]}::{orderDict["coin"]}')
+            if show_watchlist or show_coinList:
+                coin_list.append(orderDict["coin"])
+            if show_coinSideDict: 
+                list_coinSideDict.append(orderDict)
         if show_watchlist:
             print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in coin_list))
         if show_coinList:
             print(coin_list)
+        if show_coinSideDict:
+            print(list_coinSideDict)
 
 
 dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()        
