@@ -3,20 +3,48 @@
 from google.cloud import firestore
 db = firestore.Client()
 
-timeName = '250225_1615' # ||||||||||||||||||||||||||||||||||||
+timeName = '250322_0701' # ||||||||||||||||||||||||||||||||||||
+setBothTo6 = True       # ||||||||||||||||||||||||||||||||||||
+setBothTo0 = False       # ||||||||||||||||||||||||||||||||||||
 
 # counter increment for this list
 counter_ref = db.collection('counters').document(timeName)
 # counter_ref.set({'count': firestore.Increment(1)}, merge=True)
+count = counter_ref.get().to_dict()['count']
 
-# set counter backc to 6--------------------------------------------------------
-counter_ref.set({'count': 6}, merge=True)
+# set counter and list back to 6--------------------------------------------------------
+if counter_ref.get().exists:
+    ref_orders = db.collection('orderDicts').document(timeName)
+    list_orderDicts = ref_orders.get().to_dict()['data']
+    if setBothTo6:
+        # set out to 6
+        counter_ref.set({'count': 6}, merge=True)
+        count = counter_ref.get().to_dict()['count']
+        # set list back to 6
+        list_orderDicts6 = list_orderDicts[:6] 
+        db.collection('orderDicts').document(timeName).set({'data': list_orderDicts6}, merge=True)
+        list_orderDicts = ref_orders.get().to_dict()['data']
+        
+        print(f'count::::::::::::::::{count}\n'
+              f'list_orderDicts len::{len(list_orderDicts)}\n'
+              f'list_orderDicts::::::{list_orderDicts}\n')
+    elif setBothTo0:
+        # set count to 0
+        counter_ref.set({'count': 0}, merge=True)
+        count = counter_ref.get().to_dict()['count']
+        # set list to empty
+        ref_orders.update({'data': []})
+        list_orderDicts = ref_orders.get().to_dict()['data']
 
-# set list   backc to 6--------------------------------------------------------
-list_doc_ref_orderDicts = db.collection('orderDicts').document(timeName).get().to_dict()['data']
-list_doc_ref_orderDicts6 = list_doc_ref_orderDicts[:6] 
-print('\nlist_doc_ref_orderDicts6:::', 'len:::', len(list_doc_ref_orderDicts6))
+        print(f'count::::::::::::::::{count}\n'
+              f'list_orderDicts len::{len(list_orderDicts)}\n'
+              f'list_orderDicts::::::{list_orderDicts}\n')
+    else:
+        print(f'count::::::::::::::::{count}\n'
+              f'list_orderDicts len::{len(list_orderDicts)}\n'
+              f'list_orderDicts::::::{list_orderDicts}\n')
+        
 
-# Update the Firestore document with the trimmed list
-# set list backc to 6-----------------------------------------------------------
-db.collection('orderDicts').document(timeName).set({'data': list_doc_ref_orderDicts6}, merge=True)
+else:
+    print('does not exist')
+    
