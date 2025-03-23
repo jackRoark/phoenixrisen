@@ -31,7 +31,7 @@ def fn_orderCreate_response(request):
     counter_ref = db.collection('counters').document(timeName)
     counter_ref.set({'count': firestore.Increment(1)}, merge=True)
 
-    # insert list_new (create if no exist, add either way, ignore if already there)
+    # insert list_new (create if doesn't exist, add either way, ignore if already there)
     doc_ref = db.collection('orderDicts').document(timeName)
     doc_ref.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
 
@@ -39,17 +39,22 @@ def fn_orderCreate_response(request):
     doc = counter_ref.get()
     count = doc.to_dict()['count']
 
-    # only need to get() dict of orders if exactly 7-------also prefered/avoid-------------------------
+    # only need to get() dict of orders if exactly 7-------also prefered/avoid--
     if count < 7:
+
+        # # just for debug right now--don't get in production    
+        list_toSend_HOLDING = doc_ref.get().to_dict()['data']    
+
         # send nothing, wait
-        messages = (messages +  f'count < 7 [{count} so fars]<BR>\n'
+        messages = (messages + f'timeName::{timeName}<BR>\n'
+                               f'count < 7 [{count} so fars]<BR>\n'
+                               f'count < 7  list_toSend_HOLDING NOT YET::{list_toSend_HOLDING}<BR>\n'
         )
-        pass
     elif count == 7:
         # send 7-order dict
         dict_orders = doc_ref.get().to_dict()
         list_toSend = dict_orders['data']
-        # inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````````
+        # inserting scratch_dict_prefered.py here```````````````````````````````
         dict_15       = list_toSend
         prefered_ref  = db.collection('preferedAvoid').document('prefered')
         avoid_ref     = db.collection('preferedAvoid').document('avoid')
@@ -59,9 +64,11 @@ def fn_orderCreate_response(request):
         coins_prefered = set(dict_prefered['coins_prefered'])  # Set for O(1) lookup
         coins_avoid    = set(dict_avoid['coins_avoid'])        # Set for O(1) lookup
         coins_15       = {d['coin'] for d in dict_15}          # Set of coins in dict_15
-        messages = (messages +  f'$$$$----coins_prefered::{coins_prefered}<BR>\n'
-                                f'$$$$----coins_avoid:::::{coins_avoid}<BR>\n'
-                                f'$$$$----coins_15::::::::{coins_15}<BR>\n'
+        messages = (messages + f'timeName::{timeName}<BR>\n'
+                               f'$$$$----count == 7 :::::<BR>\n'
+                               f'$$$$----coins_prefered::{coins_prefered}<BR>\n'
+                               f'$$$$----coins_avoid:::::{coins_avoid}<BR>\n'
+                               f'$$$$----coins_15::::::::{coins_15}<BR>\n'
         )
         # Step 1: Filter dict_15 for preferred coins that are in coins_15 and not in coins_avoid
         filtered_dict_prefered = [d for d in dict_15 if d['coin'] in coins_prefered and d['coin'] not in coins_avoid]
@@ -74,45 +81,44 @@ def fn_orderCreate_response(request):
             coins_orders = {d['coin'] for d in dict_orders}
             available_entries = [d for d in dict_15 if d['coin'] not in coins_avoid and d['coin'] not in coins_orders]
             if len(available_entries) < n:
-                print(f"Warning: Only {len(available_entries)} available, needed {n}")
+                messages = messages +  (f"available_entries (coins_avoid removed):: {len(available_entries)} (and is still under {n})\n")
                 dict_orders.extend(available_entries)
             else:
                 dict_orders.extend(random.sample(available_entries, n))
         list_toSend = dict_orders
         rejected_coins = [d['coin'] for d in dict_15 if d['coin'] not in [o['coin'] for o in list_toSend]]
-        messages = (messages +  f'$$$$----rejected_coins::{rejected_coins}<BR>\n')
-        # END inserting scratch_dict_prefered.py here```````````````````````````````````````````````````````````````````
+        messages = (messages + f'$$$$----rejected_coins::{rejected_coins}<BR>\n'
+                               f'$$$$----list_toSend:::::{list_toSend}<BR>\n'
+                    )
+        # END inserting scratch_dict_prefered.py here```````````````````````````
     elif count > 7 and count <= 50: 
         # send additional single-order dict 
         list_toSend = [dict_new]
-        print('$$$$$$---list_toSend::::::::::::::', list_toSend)
-        messages = (messages +  f'$$$$$$---list_toSend::::::::::::::{list_toSend}<BR>\n')
+        messages = (messages +  f'timeName::{timeName}<BR>\n'
+                                f'$$$$$$---list_toSend::::::::::::::{list_toSend}<BR>\n'
+                    )
         # but first let's make sure it's not in avoid
         # Filter list_toSend for coins that are not in coins_avoid
         avoid_ref     = db.collection('preferedAvoid').document('avoid')
         dict_avoid    = avoid_ref.get().to_dict() or {}
         set_coins_avoid = set(dict_avoid['coins_avoid']) # Set for O(1) lookup
-        print('$$$$$$---set_coins_avoid::::::::::', set_coins_avoid)
         list_toSend_noBadCoins = [d for d in list_toSend if d['coin'] not in set_coins_avoid]
-        print('$$$$$$---list_toSend_noBadCoins:::', list_toSend_noBadCoins)
         list_toSend = list_toSend_noBadCoins.copy()
-        
         messages = (messages +  f'$$$$$$---set_coins_avoid::::::::::{set_coins_avoid}<BR>\n'
                                 f'$$$$$$---list_toSend_noBadCoins:::{list_toSend_noBadCoins}<BR>\n'
         )
-
     else:
         list_toSend = []
         messages = (messages + f'something went wrong::{list_toSend}<BR>\n')
     
-    messages = (messages + f'list_toSend::{list_toSend}<BR>\n')
+    messages = (messages + f'list_toSend::(outside of counter 7 loop)::::::{list_toSend}<BR>\n')
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
-        processedCoin = orderDict["coin"]        
-        thisSubAcct      = 'sechs'
+        processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
+        thisSubAcct      = 'gift'
         percentOfAccount = 0.02
         #region: do opposite?
         doOpposite = False
@@ -130,7 +136,7 @@ def fn_orderCreate_response(request):
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
         
         tv_strat = 'counterTxt'
-        signalID = symbol_phemex.replace('USDT', '') + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
+        signalID = processedCoin.replace('USDT', '') + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
                     thisSubAcct + "_" + tv_strat + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
         messages = (messages + f'signalID::::{signalID}<BR>\n'
@@ -139,7 +145,9 @@ def fn_orderCreate_response(request):
                                 f'tv_exit::::{tv_exit }<BR>\n'
                                 f'tv_tp  ::::{tv_tp   }<BR>\n'
                                 f'tv_sl  ::::{tv_sl   }<BR>\n'
+                                f'percentOfAccount::::{percentOfAccount}<BR>\n'
         )
+        messages = (messages + 'just inside PLACE ORDER LOOP, before 1.), 2.), 3.), \n')
 
         # the gates (tv_side will determine if order goes through)======================================================
 
@@ -151,9 +159,9 @@ def fn_orderCreate_response(request):
             tv_side = 'no_longs_today'
         elif not accepting_shorts and tv_side == 'short':
             tv_side = 'no_shorts_today '
-        messages = (messages + f'accepting_longs::::{accepting_longs}<BR>\n'
-                                f'accepting_shorts:::::{accepting_shorts}<BR>\n'
-                                f'tv_side::::{tv_side}<BR>\n')
+        messages = (messages + f'accepting_longs:::{accepting_longs}<BR>\n'
+                               f'accepting_shorts::{accepting_shorts}<BR>\n'
+                               f'tv_side:::::::::::{tv_side}<BR>\n')
         #endregion
 
         #region: don't open additional position if one already exists----------------------
@@ -194,7 +202,6 @@ def fn_orderCreate_response(request):
             # 1.) oneway/hedged-------------------------------------------------------------
             this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
             messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
-            # print(messages)
 
             # 2.) leverage (cross and max leverage)-----------------------------------------
             # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
@@ -203,7 +210,6 @@ def fn_orderCreate_response(request):
             messages = messages + f'fn_maxLeverage::{setThisLev}<BR>\n'
             this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
             messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
-            # print(messages)
             #endregion
 
         # 3.) the long================================entry long==============================================long entry
@@ -293,6 +299,6 @@ def fn_orderCreate_response(request):
         # no order creation-------------------------------------------------------------
         else:
             messages = messages + f'::no order creation::<BR><BR>\n'
-    
+    print(messages)
     # after tuple loop, end fn
     return messages
