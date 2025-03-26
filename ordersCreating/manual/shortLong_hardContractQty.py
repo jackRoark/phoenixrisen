@@ -1,6 +1,6 @@
 #region: foo
 ################################################  
-# enter sub-acct, side, coin, size
+# enter sub-acct, side, coin, size, priceTrig
 ################################################  
 from pathlib import Path
 import sys
@@ -9,12 +9,13 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion  
-thisSubAcct = 'neun' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-side        = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-coin        = 'one' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-size        = 2000  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceTrig   = 0.03088  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-
+thisSubAcct  = 'sechs' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+side         = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+coin         = 'astr' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+size         = 3500  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig    = 0.03431  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig_tp = 0.03397
+priceTrig_sl = 0.03453
 exchange       = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages       = 'prefix' 
 symbol_phemex  = fn_phemexSymbolFromTVsymbol(coin)
@@ -44,9 +45,9 @@ if side == 'short':
     price  = priceTrig
     params = {
         'posSide': 'Short',
-        # 'takeProfit': {'triggerPrice': priceSell_tp},
+        'takeProfit': {'triggerPrice': priceTrig_tp},
         'stopPrice': priceTrig,    
-        # 'stopLoss': {'triggerPrice': priceSell_sl}
+        'stopLoss': {'triggerPrice': priceTrig_sl}
     }
 elif side == 'long':
     # 3.) the long------------------------------------------------------------------
@@ -58,7 +59,7 @@ elif side == 'long':
         'posSide': 'Long',
         # 'takeProfit': {'triggerPrice': priceBuy_tp},
         'stopPrice': priceTrig,    
-        # 'stopLoss': {'triggerPrice': priceBuy_sl}
+        'stopLoss': {'triggerPrice': priceTrig_sl}
     }
 else:
     messages = messages + f'side error::{side}<BR>\n'
@@ -68,15 +69,14 @@ thisbuyStopSellStopResponse = exchange.createOrder(symbol_phemex, type, side, am
 written = fn_jsonResultsToFile('thisbuyStopSellStopResponse', thisbuyStopSellStopResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
 print('success!, ctrl-click: ', written)
 
-print(
-        f"""
-            thisSubAcct {thisSubAcct}
-            side        {side       }
-            coin        {coin       }
-            size        {size       }
-            priceTrig   {priceTrig  }
-        """
-
+print(f"""
+          thisSubAcct ::{thisSubAcct}
+          side        ::{side       }
+          coin        ::{coin       }
+          size        ::{size       }
+          priceTrig   ::{priceTrig  }
+          priceTrig_sl::{priceTrig_sl}
+      """
 )
       
 #endregion
