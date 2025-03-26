@@ -9,18 +9,18 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'sechs'
-coin        = 'high' 
+thisSubAcct = 'sechs'         #||||||||||||||||||||||||||||||||
+coin        = 'rsr'       #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-10 19:39:21'), 
-                              'end'  : fn_epochIso('2025-03-12 11:49:49'), # remember these are trades so this would be the last close time
-                              'offset': 0, 'limit': 50, 'withCount': True
+                              'start': fn_epochIso('2025-03-24 16:49:01'), 
+                            #   'end'  : fn_epochIso('2025-03-16 00:00:00'), # remember these are trades so this would be the last close time
+                              'offset': 0, 'limit': 200, 'withCount': True
                               }
 
 all_trades = []
@@ -32,45 +32,43 @@ while True:
     total_count = json_fetchMyTrades['total_count']
     trades      = json_fetchMyTrades['trades']
     all_trades.extend(trades)
-    print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
-    print(f'offset before from params {params_fetchMyTrades["offset"]}')
-    print(f'total count this batch   :: {total_count}')
+    # print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+    # print(f'offset before from params {params_fetchMyTrades["offset"]}')
+    # print(f'total count this batch   :: {total_count}')
     # print(f'len(json_fetchMyTrades)X:: {len(json_fetchMyTrades)}')
-    print(f'trades in this batch     :: {len(trades)}')
-    print(f'all_trades running total :: {len(all_trades)}')
+    # print(f'trades in this batch     :: {len(trades)}')
+    # print(f'all_trades running total :: {len(all_trades)}')
     
     
-    params_fetchMyTrades['offset'] += 50  # Move to the next batch
-    print(f'offset after {params_fetchMyTrades["offset"]}^^^^^^^^^^^^^^^^^^^')
+    params_fetchMyTrades['offset'] += 200  # Move to the next batch
+    # print(f'offset after {params_fetchMyTrades["offset"]}^^^^^^^^^^^^^^^^^^^')
    
-    if len(trades) < 50:
-        print(f'that was less than 50 so stopping here')
+    if len(trades) < 200:
+        # print(f'that was less than 200 so stopping here')
         break # this would be the last one
 
-    
+print(f'all_trades running total :: {len(all_trades)}')
 
-# print(f"Total Trades: {total_count}")
-# print(f"Trades: {trades}")
-quit()
-
-
-
-
-# just info key, which is phemex's--don't need/want ccxt's
+# region just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
 for infoKey in all_trades:
     list_justInfo.append(
         infoKey['info']
     )
+print(f'list_justInfo :: {len(list_justInfo)}')
 #endregion
 
 coins_unique = list(set(trade['symbol'] for trade in list_justInfo))
+print(f'coins_unique:: {len(coins_unique)}')
+# quit()
 pnl = 0
 tableData = [] # for tabulate
 
 for symbol in coins_unique:    
     # this coin's trades
     trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
+    # because pagination ruins the sort somewhere
+    trades_thiscoin = sorted(trades_thiscoin, key=lambda x: x['createdAt'])
 #region: ok
     ## counter = 1
     ## for trade in trades_thiscoin:
@@ -217,7 +215,7 @@ for symbol in coins_unique:
                 str(fn_epochIso(result['timeClose']))[:-13],              
                 buySell         ,
                 shortLong       ,
-                # size_ordered    ,
+                size_ordered    ,
                 # size_filled     ,            
                 # posTotal,
                 # neededToFill,
@@ -226,25 +224,28 @@ for symbol in coins_unique:
                 # pos_status
                 priceOpen ,
                 priceClose,
-                str(result['roi']) + ' %'
+                str(result['roi']) + ' %',
+                "{:.3f} %".format((abs(priceClose - priceOpen) / priceOpen) * 100)
                 ])
             # reset after it's 'recorded' in table
             pnl = 0
     
 headers=[
-    "#"
+    # "#",
     "coin", 
+    "size", 
     "pnl",
     "runTot",#"Running Total",
     
     'roi',
     'timeOpen  ',
     'timeClose ',
-    "buySell", 
+    # "buySell", 
     
     "side", 
     'priceOpen ',
-    'priceClose'
+    'priceClose',
+    'delta'
 
 ]
 # Sort the data
@@ -258,17 +259,19 @@ for i, row in enumerate(tableData):
     # tableDataWithRowNumbersAndRunningTotal.append([i + 1, *row, runningTotal])
     tableDataWithRowNumbersAndRunningTotal.append([i + 1,        # 
                                                    row[0],       # coin
+                                                   row[6],       # size
                                                    row[1],       # pnl
                                                    runningTotal, # 
                                                    
-                                                   row[8],       # roi
+                                                   row[9],       # roi
                                                    row[2],       #  'timeOpen  ',
                                                    row[3],       #  'timeClose ',
-                                                   row[4],       #  "buySell", 
+                                                #    row[4],       #  "buySell", 
                                                    
                                                    row[5],       #  "side", # "posSide",
-                                                   row[6],       #  'priceOpen ',
-                                                   row[7]        #  'priceClose',
+                                                   row[7],       #  'priceOpen ',
+                                                   row[8],        #  'priceClose',
+                                                   row[10]
                                                    ]                                                
                                                    )
 
