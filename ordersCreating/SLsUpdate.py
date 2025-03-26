@@ -14,22 +14,27 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import time
 from tabulate import tabulate
 #endregion
-thisSubAcct = 'gift' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct       = 'sechs' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
-
-print(symbols_openPositions)
+if symbols_openPositions:
+    print(symbols_openPositions)
+else:
+    print('empty')
+    quit()
 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 tableData = [] # for tabulate
+messages   = 'nuthingYet\n'
+counter = 1
 
 # loop through symbols from openPositions---------------------------------------
 for symbol in symbols_openPositions:
     
     
     openOrders_symbol = exchange.fetchOpenOrders(symbol)
-    counter = 1
     stopPxRp_new = 7432
     for openOrder in openOrders_symbol:
         
@@ -49,10 +54,15 @@ for symbol in symbols_openPositions:
         # if SL-----------------------------------------------------------------
         if orderType == 'Stop':
             # long, tryna sell, so the SL is just under the ask
+            doIt = False
             if side == 'Sell':
                 stopPxRp_new = bestAsk * 0.995
+                if stopPxRp_new > float(stopPxRp):
+                    doIt = True
             elif side == 'Buy':
                 stopPxRp_new = bestBid * 1.005
+                if stopPxRp_new < float(stopPxRp):
+                    doIt = True
             else:
                 stopPxRp_new = 61615
             
@@ -64,8 +74,18 @@ for symbol in symbols_openPositions:
             } 
             print(params_editOrder)
             
-            list_editOrder = exchange.editOrder(orderID, symbol, params=params_editOrder)
-            print(list_editOrder)
+            newOrderStatus = 'nuthin'
+            if doIt:
+                try:
+                    list_responseEditOrder = exchange.editOrder(orderID, symbol, params=params_editOrder)
+                    newOrderStatus = list_responseEditOrder['info']['ordStatus']
+                    messages += f'$$$ newOrderStatus::{newOrderStatus}\n'
+                except Exception as e:
+                    thisErrorMessage = str(e)
+                    messages += f'$$$ thisErrorMessage::{thisErrorMessage}\n'
+            else:
+                messages = f'$$$ doIt={doIt}, no change\n'
+            print(messages)
         # else:
         #     stopPxRp_new = 77777        
             headers = ['c',
@@ -73,11 +93,14 @@ for symbol in symbols_openPositions:
                     'ordStatus'    ,
                     'orderType'    ,
                     'side'         ,
-                    'priceRp'      ,
+                    # 'priceRp'      ,
                     'bestBid',
                     'bestAsk',
                     'stopPxRp'     ,
                     'stopPxRp_new',
+                    'doIt',
+                    '%', 
+                    'newOrderStatus',
                     'stopDirection',
                     'orderID'
                     ]
@@ -87,14 +110,17 @@ for symbol in symbols_openPositions:
                 ordStatus    ,
                 orderType    ,
                 side         ,
-                priceRp      ,
+                # priceRp      ,
                 bestBid,
                 bestAsk,
                 stopPxRp     ,
                 stopPxRp_new,
+                doIt,
+                    priceDeltaPercent, 
+                    newOrderStatus,
                 stopDirection,
                 orderID      
             ])
             counter += 1
     
-print(tabulate(tableData, headers=headers, tablefmt="pipe"))
+print(tabulate(tableData, headers, tablefmt="pipe"))
