@@ -3,9 +3,10 @@
 from google.cloud import firestore
 db = firestore.Client()
 
-timeName = '250322_0701' # ||||||||||||||||||||||||||||||||||||
-setBothTo6 = True       # ||||||||||||||||||||||||||||||||||||
-setBothTo0 = False       # ||||||||||||||||||||||||||||||||||||
+timeName = '250322_2203' # ||||||||||||||||||||||||||||||||||||
+setBothTo6 = False       # ||||||||||||||||||||||||||||||||||||
+setBothTo0 = True       # ||||||||||||||||||||||||||||||||||||
+setBothTo5 = False       # ||||||||||||||||||||||||||||||||||||
 
 # counter increment for this list
 counter_ref = db.collection('counters').document(timeName)
@@ -24,10 +25,14 @@ if counter_ref.get().exists:
         list_orderDicts6 = list_orderDicts[:6] 
         db.collection('orderDicts').document(timeName).set({'data': list_orderDicts6}, merge=True)
         list_orderDicts = ref_orders.get().to_dict()['data']
-        
-        print(f'count::::::::::::::::{count}\n'
-              f'list_orderDicts len::{len(list_orderDicts)}\n'
-              f'list_orderDicts::::::{list_orderDicts}\n')
+    elif setBothTo5:
+        # set out to 5
+        counter_ref.set({'count': 5}, merge=True)
+        count = counter_ref.get().to_dict()['count']
+        # set list back to 5
+        list_orderDicts5 = list_orderDicts[:5] 
+        db.collection('orderDicts').document(timeName).set({'data': list_orderDicts5}, merge=True)
+        list_orderDicts = ref_orders.get().to_dict()['data']
     elif setBothTo0:
         # set count to 0
         counter_ref.set({'count': 0}, merge=True)
@@ -35,14 +40,12 @@ if counter_ref.get().exists:
         # set list to empty
         ref_orders.update({'data': []})
         list_orderDicts = ref_orders.get().to_dict()['data']
-
-        print(f'count::::::::::::::::{count}\n'
-              f'list_orderDicts len::{len(list_orderDicts)}\n'
-              f'list_orderDicts::::::{list_orderDicts}\n')
     else:
-        print(f'count::::::::::::::::{count}\n'
-              f'list_orderDicts len::{len(list_orderDicts)}\n'
-              f'list_orderDicts::::::{list_orderDicts}\n')
+        print('huh?')
+        
+    print(f'count::::::::::::::::{count}\n'
+            f'list_orderDicts len::{len(list_orderDicts)}\n'
+            f'list_orderDicts::::::{list_orderDicts}\n')
         
 
 else:
