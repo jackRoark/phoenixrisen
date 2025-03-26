@@ -26,6 +26,10 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_ar
 from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
 
+from decimal import Decimal, getcontext
+getcontext().prec = 10  # Set precision to 10 (or adjust as needed)
+
+
 def fn_jsonResultsToFile(nameForFile, theData, inboundIsJSON=True, appendDateSuffix=True, sort_keys=True):
 
     thisNow = datetime.datetime.now()
@@ -70,8 +74,9 @@ def fn_decimalize(string, decimalPlaces, descale=False):
             return "nope"
     else:
         return "none"
-# print('decimalize:::', fn_decimalize('0.037378000', 3, descale=False))
-# print('decimalize:::', type((fn_decimalize('0.037378000', 3, descale=False))))
+# print('decimalize:::', fn_decimalize('0.06109394999999999', 3, descale=False))
+# print('decimalize:::', Decimal(0.06109394999999999))
+# print('decimalize:::', type((fn_decimalize('0.06109394999999999', 3, descale=False))))
 
 # see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
 # used in signals_aa.py
@@ -225,8 +230,6 @@ def fn_atrClose(coin, str_numberOfKlines='500', str_resolution='600', timeperiod
 # for closedPNL_I.py============================================================
 # (fixes from chatgpt)
 # Ensure Consistent Decimal Precision
-from decimal import Decimal, getcontext
-getcontext().prec = 10  # Set precision to 10 (or adjust as needed)
 def calculate_pnl(trades: list) -> float:
     """
     Calculate the PNL for a fully closed position using the weighted average method.
