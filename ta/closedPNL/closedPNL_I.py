@@ -10,34 +10,47 @@ from tabulate import tabulate
 from decimal import Decimal
 
 thisSubAcct = 'sechs'
-coin        = 'ena' 
+coin        = 'rsr' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-13 12:45:59'),
-                            #   'end'  : fn_epochIso('2025-03-09 12:59:59'), 
+                              'start': fn_epochIso('2025-03-24 16:49:01'), 
+                            #   'end'  : fn_epochIso('2025-03-17 00:00:00'), 
                               'offset': 0, 'limit': '200', 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
-json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+all_trades = []
 
-# params_fetchedClosedOrders = {'currency': 'USDT',
-#                               'ordStatus': '7',
-#                               'ordType': '',
-#                               'start': start_timestamp,
-#                               'offset': 0,
-#                               'limit': 200}
-# all_orders = exchange.fetchClosedOrders(
-#                             # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
-#                             params=params_fetchedClosedOrders)
-#endregion
-print(f'len(json_fetchMyTrades):: {len(json_fetchMyTrades)}')
-#region: just info key, which is phemex's--don't need/want ccxt's
+while True:
+    json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+    
+    # when 'withCount': True, Access total_count and trades this way
+    total_count = json_fetchMyTrades['total_count']
+    trades      = json_fetchMyTrades['trades']
+    all_trades.extend(trades)
+    # print('vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv')
+    # print(f'offset before from params {params_fetchMyTrades["offset"]}')
+    # print(f'total count this batch   :: {total_count}')
+    # print(f'len(json_fetchMyTrades)X:: {len(json_fetchMyTrades)}')
+    # print(f'trades in this batch     :: {len(trades)}')
+    # print(f'all_trades running total :: {len(all_trades)}')
+    
+    
+    params_fetchMyTrades['offset'] += 200  # Move to the next batch
+    # print(f'offset after {params_fetchMyTrades["offset"]}^^^^^^^^^^^^^^^^^^^')
+   
+    if len(trades) < 200:
+        # print(f'that was less than 200 so stopping here')
+        break # this would be the last one
+
+print(f'all_trades running total :: {len(all_trades)}')
+print(all_trades)
+# region just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
-for infoKey in json_fetchMyTrades:
+for infoKey in all_trades:
     list_justInfo.append(
         infoKey['info']
     )
@@ -86,12 +99,14 @@ pnl = 0
 for symbol in coins_unique:    
     # this coin's trades
     trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
+    # because pagination ruins the sort somewhere
+    trades_thiscoin = sorted(trades_thiscoin, key=lambda x: x['createdAt'])
 #region: ok
-    ## counter = 1
-    ## for trade in trades_thiscoin:
-    ##     print(trade['createdAt'],trade['symbol'])
-    ##     counter += 1
-    ## print('---------------------------------------------')
+    counter = 1
+    for trade in trades_thiscoin:
+        print(trade['createdAt'],trade['symbol'])
+        counter += 1
+    print('---------------------------------------------')
 #endregion
 
 
