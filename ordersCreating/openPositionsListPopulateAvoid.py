@@ -16,19 +16,17 @@ avoid_ref = db.collection('preferedAvoid').document('avoid')
 
 avoidCoins_before = avoid_ref.get().to_dict().get('coins_avoid') # , ['error_empty']
 
-
 list_openPositions = fn_positionAlreadyOpen('all', 'sechs') 
-# list_openPositions = ['ETHFIUSDT', 'OGNUSDT', 'C98USDT', 'FLMUSDT', 'LUNA2USDT', 'RLCUSDT', 'HOOKUSDT', 'ALTUSDT', 'MANTAUSDT', 'STXUSDT', 'AIUSDT', 'SLERFUSDT', 'TRUUSDT', 'IDUSDT', 'ARKMUSDT', 'WLDUSDT', 'PENDLEUSDT', 'ONDOUSDT', 'ZETAUSDT', 'ARUSDT', 'ADAUSDT', 'POLYXUSDT', 'AGLDUSDT', 'GTCUSDT', 
-# 'BATUSDT', 'UMAUSDT', 'BIGTIMEUSDT', 'IMXUSDT', 'TAOUSDT', 'PYTHUSDT', 'MEWUSDT', 'GRTUSDT', 'CETUSUSDT', 'GMTUSDT', 'STRKUSDT', 'LUNCUSDT']
-
-avoid_ref.set({'coins_avoid': firestore.ArrayUnion(list_openPositions)}, merge=True)
+# list_openPositions = ['MYROUSDT', 'STEEMUSDT', 'MANAUSDT', 'STRKUSDT', 'TIAUSDT', 'SANDUSDT', 'COTIUSDT', 'LUNA2USDT', 'POWRUSDT', 'BOMEUSDT', 'ROSEUSDT', 'ETHWUSDT', 'ZKUSDT', 'STORJUSDT', 'RSRUSDT', 'RVNUSDT', 'RONUSDT', 'GLMUSDT', 'POLYXUSDT', 'PENDLEUSDT', 'ARBUSDT']
+if list_openPositions:
+    avoid_ref.set({'coins_avoid': firestore.ArrayUnion(list_openPositions)}, merge=True)
 avoidCoins_now = avoid_ref.get().to_dict().get('coins_avoid') # or {}
 
-print("\n-------*** 'preferedAvoid/avoid/coins_avoid' ***-----------------------------------------")
-print("avoid before:", avoidCoins_before)
-print()
-print("avoid now:", avoidCoins_now)
-print("\n-------***for tradingview watchlist***----------------------------------------------------")
+print("\nvvvvvvv*** 'preferedAvoid/avoid/coins_avoid' ***vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+print(f'\navoid before::[{len(avoidCoins_before)}] {avoidCoins_before}')
+print(f'\namount live to add::[{len(list_openPositions)}]')
+print(f'\navoid now::[{len(avoidCoins_now)}]  avoidCoins_now {avoidCoins_now}')
+print(f'\n-------***for tradingview watchlist***--[{len(list_openPositions)}]-----------------------------------------------')
 # commas, prefix, sufix, omit u
 print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_openPositions))
-print("--------------------------------------------------------------------------------------------")
+print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
