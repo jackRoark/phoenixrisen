@@ -2,6 +2,7 @@
 # from ordersCreating\aroonV3_followUp\scratch_editOrder.py, version:
 # 3435f358032cbef0978ed009c7af1eb079a459f7
 #$ git cat-file -p 3435f358032cbef0978ed009c7af1eb079a459f7:ordersCreating/aroonV3_followUp/scratch_editOrder.py > ordersCreating/aroonV3_followUp/scratch_fn_updateSL.py
+# (it's the one with commit message "I can now change SL and TP on an existing position")
 # and \ordersCreating\queriesOrdersPhemex\closedOrders.py
 # logic: ordersCreating\aroonV3_followUp\notes_finalize3strats.py
 
@@ -66,7 +67,7 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                    f'ageMin_now::{ageMin_now} ageMin_max::{ageMin_max}'
                   )
 
-        if posSide == 'Long':
+        if posSide == 'Long': # ========================================================================================
             # 1::set sl=0 asap*, if not already -------------------------------------------------------------------------
             if (mark > entry 
                 and 
@@ -124,8 +125,8 @@ def fn_updateSlTp(thisSubAcct, symbol, tpOrSl, entry, mark):
                 return f'\n###4###long{message}-4l-{return_upsertTS}' # closed via small TS
 
                            
-        elif posSide == 'Short':
-            # 1::set sl=0 asap*, if not already -------------------------------------------------------------------------
+        elif posSide == 'Short': # =====================================================================================
+            # 1::set sl=0 asap*, if not already ------------------------------------------------------------------------
             if (mark < entry 
                 and 
                 currentSlTp > entry
