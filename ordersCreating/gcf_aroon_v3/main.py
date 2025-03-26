@@ -35,10 +35,15 @@ def fn_orderCreate_response(request):
     doc_ref = db.collection('orderDicts').document(timeName)
     doc_ref.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
 
-    # counter how many in this list now
+    # counter -- how many in this list now
     doc = counter_ref.get()
     count = doc.to_dict()['count']
 
+    messages = (messages + f'$$$ just inside fn timeName:::::::{timeName}<BR>\n'
+                           f'$$$ just inside fn symbol_phemex::{symbol_phemex}<BR>\n'
+                           f'$$$ just inside fn tv_side::::::::{tv_side}<BR>\n'
+                           f'$$$ just inside fn count::::::::::{count} so fars<BR>\n'
+    )
     # only need to get() dict of orders if exactly 7-------also prefered/avoid--
     if count < 7:
 
@@ -46,9 +51,7 @@ def fn_orderCreate_response(request):
         list_toSend_HOLDING = doc_ref.get().to_dict()['data']    
 
         # send nothing, wait
-        messages = (messages + f'timeName::{timeName}<BR>\n'
-                               f'count < 7 [{count} so fars]<BR>\n'
-                               f'count < 7  list_toSend_HOLDING NOT YET::{list_toSend_HOLDING}<BR>\n'
+        messages = (messages + f'$$$ count < 7 list_toSend_HOLDING [{len(list_toSend_HOLDING)}]::{list_toSend_HOLDING}<BR>\n'
         )
     elif count == 7:
         # send 7-order dict
@@ -64,11 +67,9 @@ def fn_orderCreate_response(request):
         coins_prefered = set(dict_prefered['coins_prefered'])  # Set for O(1) lookup
         coins_avoid    = set(dict_avoid['coins_avoid'])        # Set for O(1) lookup
         coins_15       = {d['coin'] for d in dict_15}          # Set of coins in dict_15
-        messages = (messages + f'timeName::{timeName}<BR>\n'
-                               f'$$$$----count == 7 :::::<BR>\n'
-                               f'$$$$----coins_prefered::{coins_prefered}<BR>\n'
-                               f'$$$$----coins_avoid:::::{coins_avoid}<BR>\n'
-                               f'$$$$----coins_15::::::::{coins_15}<BR>\n'
+        messages = (messages + f'$$$ count == 7 coins_prefered [{len(coins_prefered)}]::{coins_prefered}<BR>\n'
+                               f'$$$ count == 7 coins_avoid [{len(coins_avoid)}]::{coins_avoid}<BR>\n'
+                               f'$$$ count == 7 coins_15 [{len(coins_15)}]::{coins_15}<BR>\n'
         )
         # Step 1: Filter dict_15 for preferred coins that are in coins_15 and not in coins_avoid
         filtered_dict_prefered = [d for d in dict_15 if d['coin'] in coins_prefered and d['coin'] not in coins_avoid]
@@ -81,21 +82,20 @@ def fn_orderCreate_response(request):
             coins_orders = {d['coin'] for d in dict_orders}
             available_entries = [d for d in dict_15 if d['coin'] not in coins_avoid and d['coin'] not in coins_orders]
             if len(available_entries) < n:
-                messages = messages +  (f"available_entries (coins_avoid removed):: {len(available_entries)} (and is still under {n})\n")
+                # messages = messages +  (f'$$$ count == 7 available_entries (coins_avoid removed):: {len(available_entries)} (and is still under {n})\n')
                 dict_orders.extend(available_entries)
             else:
                 dict_orders.extend(random.sample(available_entries, n))
         list_toSend = dict_orders
         rejected_coins = [d['coin'] for d in dict_15 if d['coin'] not in [o['coin'] for o in list_toSend]]
-        messages = (messages + f'$$$$----rejected_coins::{rejected_coins}<BR>\n'
-                               f'$$$$----list_toSend:::::{list_toSend}<BR>\n'
+        messages = (messages + f'$$$ count == 7 rejected_coins [{len(rejected_coins)}]::{rejected_coins}<BR>\n'
+                               f'$$$ count == 7 new list_toSend [{len(list_toSend)}]::{list_toSend}<BR>\n'
                     )
         # END inserting scratch_dict_prefered.py here```````````````````````````
     elif count > 7 and count <= 50: 
         # send additional single-order dict 
         list_toSend = [dict_new]
-        messages = (messages +  f'timeName::{timeName}<BR>\n'
-                                f'$$$$$$---list_toSend::::::::::::::{list_toSend}<BR>\n'
+        messages = (messages +  f'$$$ count > 7 list_toSend:::::::::::::{list_toSend}<BR>\n'
                     )
         # but first let's make sure it's not in avoid
         # Filter list_toSend for coins that are not in coins_avoid
@@ -104,22 +104,22 @@ def fn_orderCreate_response(request):
         set_coins_avoid = set(dict_avoid['coins_avoid']) # Set for O(1) lookup
         list_toSend_noBadCoins = [d for d in list_toSend if d['coin'] not in set_coins_avoid]
         list_toSend = list_toSend_noBadCoins.copy()
-        messages = (messages +  f'$$$$$$---set_coins_avoid::::::::::{set_coins_avoid}<BR>\n'
-                                f'$$$$$$---list_toSend_noBadCoins:::{list_toSend_noBadCoins}<BR>\n'
+        messages = (messages +  f'$$$ count > 7 set_coins_avoid:::::::::{set_coins_avoid}<BR>\n'
+                                f'$$$ count > 7 list_toSend_noBadCoins::{list_toSend_noBadCoins}<BR>\n'
         )
     else:
         list_toSend = []
-        messages = (messages + f'something went wrong::{list_toSend}<BR>\n')
+        messages = (messages + f'$$$ something went wrong::{list_toSend}<BR>\n')
     
-    messages = (messages + f'list_toSend::(outside of counter 7 loop)::::::{list_toSend}<BR>\n')
+    messages = (messages + f'$$$ just after 7 loop list_toSend len::{len(list_toSend)}<BR>\n')
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
-        thisSubAcct      = 'gift'
-        percentOfAccount = 0.02
+        thisSubAcct      = 'sechs'
+        percentOfAccount = 0.03
         #region: do opposite?
         doOpposite = False
         if doOpposite:
@@ -139,15 +139,14 @@ def fn_orderCreate_response(request):
         signalID = processedCoin.replace('USDT', '') + "_" + tv_timeBarClose.replace(".", "").replace(" ", "-").replace(":", "")[2:-2] + "_" + \
                     thisSubAcct + "_" + tv_strat + "_" + \
                     str(datetime.datetime.now(timezone.utc).timestamp())
-        messages = (messages + f'signalID::::{signalID}<BR>\n'
-                                f'tv_side::::{tv_side }<BR>\n'
-                                f'tv_close:::{tv_close}<BR>\n'
-                                f'tv_exit::::{tv_exit }<BR>\n'
-                                f'tv_tp  ::::{tv_tp   }<BR>\n'
-                                f'tv_sl  ::::{tv_sl   }<BR>\n'
-                                f'percentOfAccount::::{percentOfAccount}<BR>\n'
+        messages = (messages + f'$$$ just inside PLACE ORDER LOOP signalID::{signalID}<BR>\n'
+                               # f'tv_side::::{tv_side }<BR>\n'
+                               f'$$$ tv_close::::::::::{tv_close}<BR>\n'
+                               # f'tv_exit:::::::::::{tv_exit }<BR>\n'
+                               # f'tv_sl:::::::::::::{tv_sl   }<BR>\n'
+                               # f'tv_tp:::::::::::::{tv_tp   }<BR>\n'
+                               f'$$$ percentOfAccount::{percentOfAccount}<BR>\n'
         )
-        messages = (messages + 'just inside PLACE ORDER LOOP, before 1.), 2.), 3.), \n')
 
         # the gates (tv_side will determine if order goes through)======================================================
 
@@ -159,9 +158,9 @@ def fn_orderCreate_response(request):
             tv_side = 'no_longs_today'
         elif not accepting_shorts and tv_side == 'short':
             tv_side = 'no_shorts_today '
-        messages = (messages + f'accepting_longs:::{accepting_longs}<BR>\n'
-                               f'accepting_shorts::{accepting_shorts}<BR>\n'
-                               f'tv_side:::::::::::{tv_side}<BR>\n')
+        messages = (messages + f'$$$ just inside PLACE ORDER LOOP accepting_longs:::{accepting_longs}<BR>\n'
+                               f'$$$ just inside PLACE ORDER LOOP accepting_shorts::{accepting_shorts}<BR>\n'
+                               f'$$$ just inside PLACE ORDER LOOP new tv_side:::::::{tv_side}<BR>\n')
         #endregion
 
         #region: don't open additional position if one already exists----------------------
@@ -179,8 +178,8 @@ def fn_orderCreate_response(request):
             int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
             if int_amountContracts <= 0: # off switch
                 tv_side = 'amountContracts <= 0'
-            messages = (messages + f'int_amountContracts::{int_amountContracts}<BR>\n'
-                                    f'tv_side::::::::::::::{tv_side}<BR>\n')
+            messages = (messages + f'$$$ just inside PLACE ORDER LOOP int_amountContracts::{int_amountContracts}<BR>\n'
+                                   f'$$$ just inside PLACE ORDER LOOP tv_side::::::::::::::{tv_side}<BR>\n')
 
         # only if we're going through with the order do we you get/set the following-------
         if tv_side == 'long' or tv_side == 'short':
@@ -191,25 +190,25 @@ def fn_orderCreate_response(request):
             priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
             priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
 
-            messages = (messages + f' priceSell_tp::{priceSell_tp}<BR>\n'
-                                   f' priceSell_sl::{priceSell_sl}<BR>\n'
-                                   f' priceBuy_tp:::{priceBuy_tp }<BR>\n'
-                                   f' priceBuy_sl:::{priceBuy_sl }<BR>\n'
+            messages = (messages + f'$$$ just inside PLACE ORDER LOOP priceSell_tp::{priceSell_tp}<BR>\n'
+                                   f'$$$ just inside PLACE ORDER LOOP priceSell_sl::{priceSell_sl}<BR>\n'
+                                   f'$$$ just inside PLACE ORDER LOOP priceBuy_tp:::{priceBuy_tp }<BR>\n'
+                                   f'$$$ just inside PLACE ORDER LOOP priceBuy_sl:::{priceBuy_sl }<BR>\n'
             )
             #region: exchange, 1.) hedge, 2.) lev 
             exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
             # 1.) oneway/hedged-------------------------------------------------------------
             this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-            messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
 
             # 2.) leverage (cross and max leverage)-----------------------------------------
             # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
             params = {'hedged': True}
             setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
-            messages = messages + f'fn_maxLeverage::{setThisLev}<BR>\n'
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP fn_maxLeverage::{setThisLev}<BR>\n'
             this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-            messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
             #endregion
 
         # 3.) the long================================entry long==============================================long entry
@@ -226,16 +225,24 @@ def fn_orderCreate_response(request):
             b_entrySuccessful = False
             try:
                 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                messages = messages + f'\nlong_response::{thisBuyResponse}<BR><BR>\n'            
-                execStatus = thisBuyResponse['info']['execStatus']
+                # messages = messages + f'\nlong_response::{thisBuyResponse}<BR><BR>\n'
                 ordStatus  = thisBuyResponse['info']['ordStatus']
-                messages = messages + f'execStatus::{execStatus}<BR><BR>\n'
-                messages = messages + f'ordStatus:::{ordStatus}<BR><BR>\n'
+                orderType  = thisBuyResponse['info']['orderType']
+                side       = thisBuyResponse['info']['side']
+                orderQtyRq = thisBuyResponse['info']['orderQtyRq']
+                stopLossRp = thisBuyResponse['info']['stopLossRp']
+                # use fetchMyTrades for execPriceRp 
+                messages = (messages + f'$$$ long_ordStatus:::{ordStatus }<BR>\n'
+                                       f'$$$ long_orderType:::{orderType }<BR>\n'
+                                       f'$$$ long_side::::::::{side      }<BR>\n'
+                                       f'$$$ long_orderQtyRq::{orderQtyRq}<BR>\n'
+                                       f'$$$ long_stopLossRp::{stopLossRp}<BR>\n'
+                                       )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
             except Exception as e:
                 thisErrorMessage = str(e)
-                messages = messages + f'long_ERROR_quit::{thisErrorMessage}<BR><BR>\n'
+                messages = messages + f'$$$ long_ERROR_quit::{thisErrorMessage}<BR><BR>\n'
             # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
             type   = "Limit"
             side   =  "Sell"
@@ -250,10 +257,19 @@ def fn_orderCreate_response(request):
             if b_entrySuccessful == True:
                 try:
                     thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    messages = messages + f'long_tp_response::{thisOrderResponse}<BR><BR>\n'
+                    # messages = messages + f'$$$ long_tp_response::{thisOrderResponse}<BR><BR>\n'
+                    orderType  = thisOrderResponse['info']['orderType']
+                    side       = thisOrderResponse['info']['side']
+                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
+                    priceRp    = thisOrderResponse['info']['priceRp']
+                    messages = (messages + f'$$$ long_tp_orderType:::{orderType}<BR><BR>\n'
+                                           f'$$$ long_tp_side::::::::{side}<BR><BR>\n'
+                                           f'$$$ long_tp_orderQtyRq::{orderQtyRq}<BR><BR>\n'
+                                           f'$$$ long_tp_priceRp:::::{priceRp}<BR><BR>\n'
+                                           )
                 except Exception as e:
                     thisErrorMessage = str(e)
-                    messages = messages + f'long_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
+                    messages = messages + f'$$$ long_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
         # 4.) the short==============================entry short=============================================short entry
         elif tv_side == 'short':
             type   = "Market"
@@ -268,11 +284,18 @@ def fn_orderCreate_response(request):
             b_entrySuccessful = False
             try:
                 thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                messages = messages + f'\nshort_response::{thisSellResponse}<BR><BR>\n'
-                execStatus = thisSellResponse['info']['execStatus']
+                # messages = messages + f'\nshort_response::{thisSellResponse}<BR><BR>\n'
                 ordStatus  = thisSellResponse['info']['ordStatus']
-                messages = messages + f'execStatus::{execStatus}<BR><BR>\n'
-                messages = messages + f'ordStatus:::{ordStatus}<BR><BR>\n'
+                orderType  = thisSellResponse['info']['orderType']
+                side       = thisSellResponse['info']['side']
+                orderQtyRq = thisSellResponse['info']['orderQtyRq']
+                stopLossRp = thisSellResponse['info']['stopLossRp']
+                messages = (messages + f'$$$ short_ordStatus:::{ordStatus }<BR>\n'
+                                       f'$$$ short_orderType:::{orderType }<BR>\n'
+                                       f'$$$ short_side::::::::{side      }<BR>\n'
+                                       f'$$$ short_orderQtyRq::{orderQtyRq}<BR>\n'
+                                       f'$$$ short_stopLossRp::{stopLossRp}<BR>\n'
+                                       )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
             except Exception as e:
@@ -292,13 +315,22 @@ def fn_orderCreate_response(request):
             if b_entrySuccessful == True:
                 try:
                     thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    messages = messages + f'short_tp_response::{thisOrderResponse}<BR><BR>\n'
+                    # messages = messages + f'short_tp_response::{thisOrderResponse}<BR><BR>\n'
+                    orderType  = thisOrderResponse['info']['orderType']
+                    side       = thisOrderResponse['info']['side']
+                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
+                    priceRp    = thisOrderResponse['info']['priceRp']
+                    messages = (messages + f'$$$ short_tp_orderType:::{orderType}<BR><BR>\n'
+                                           f'$$$ short_tp_side::::::::{side}<BR><BR>\n'
+                                           f'$$$ short_tp_orderQtyRq::{orderQtyRq}<BR><BR>\n'
+                                           f'$$$ short_tp_priceRp:::::{priceRp}<BR><BR>\n'
+                                           )
                 except Exception as e:
                     thisErrorMessage = str(e)
                     messages = messages + f'short_tp_ERROR::{thisErrorMessage}<BR><BR>\n'
         # no order creation-------------------------------------------------------------
         else:
-            messages = messages + f'::no order creation::<BR><BR>\n'
+            messages = messages + f'$$$ no order creation<BR><BR>\n'
     print(messages)
     # after tuple loop, end fn
     return messages
