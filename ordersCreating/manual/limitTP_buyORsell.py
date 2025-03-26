@@ -10,26 +10,28 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc, fn_con
 # print("time_______Start", timeStart)
 
 #endregion
-thisSubAcct = 'gift' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-messages = 'prefix'   
+messages = '' # 'prefix'   
 
 #endregion
 # -------------------------------------------------------------------
-coin = 'zbcn' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin = 'trx' # ||||||||||||||||||||||||||||||||||||||||||||||||||||**222222222||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-#endregion
 
 # changing from hardcoding contracts, tp and close to 10%, 2.0% and bestBid respectively
-tv_side   = 'long' # long means the limit will sell # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+#endregion
+tv_side   = 'short' # long means the limit will sell # ||||||||||**33333333333||||||||||||||||||||||||||||||||||||||||||||||||
+#region: orderbook
 orderBook = exchange.fetch_order_book(symbol_phemex, limit=1)
 bestBid   = orderBook['bids'][0][0]
 bestAsk   = orderBook['asks'][0][0]
 # print(f'bestBid::{bestBid} bestAsk::{bestAsk}')
 # tv_close            = best_bidfuck tv
-percentOfAccount = 0.05
+#endregion
+percentOfAccount = 0.08 # ||||||||||||||||||||||||||||||||||||||**444444444||||||||||||||||||||||||||||||||||||||||||||||
 size             = 0000
 # int_amountContracts = 293.4  # get using a fn of openPositions.py
 if percentOfAccount < 1:
@@ -37,10 +39,10 @@ if percentOfAccount < 1:
 else:
     int_amountContracts = size
     
-priceSell_sl = bestAsk * 1.0200 # $1.020  2.00%	sell - sl - highest
-priceBuy_tp  = bestBid * 1.0060 # $1.006  0.60%	buy  - tp - high
-priceSell_tp = bestAsk * 0.9940 # $0.994 -0.60%	sell - tp - low
-priceBuy_sl  = bestBid * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+priceSell_sl = bestBid * 1.0200 # $1.020  2.00%	sell - sl - highest
+priceBuy_tp  = bestAsk * 1.0060 # $1.006  0.60%	buy  - tp - high
+priceSell_tp = bestBid * 0.9940 # $0.994 -0.60%	sell - tp - low
+priceBuy_sl  = bestAsk * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
 
 signalID = str(fn_epochIso('now_epoch'))
 
@@ -62,14 +64,14 @@ priceBuy_sl        :: {priceBuy_sl        }
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
 this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
+# messages = messages + f'this_setPositionModeResponse::{this_setPositionModeResponse}<BR>\n'
 # print(messages)
 
 # 2.) leverage (cross and max leverage)-----------------------------------------
 params = {'hedged': True}
 setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
 this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
+# messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>\n'
 # print(messages)
 #endregion
 
@@ -96,12 +98,11 @@ if tv_side == 'long':
             priceBuy_sl::{priceBuy_sl}
             stopLossRp:::{thisBuyResponse['info']['stopLossRp']}
             symbol:::::::{thisBuyResponse['info']['symbol']}
-            \n'
             '''
-        execStatus = thisBuyResponse['info']['execStatus']
+        # execStatus = thisBuyResponse['info']['execStatus']
         ordStatus  = thisBuyResponse['info']['ordStatus']
-        messages = messages + f'execStatus::{execStatus}\n'
-        messages = messages + f'ordStatus:::{ordStatus}\n'
+        # messages = messages + f'execStatus::{execStatus}\n'
+        # messages = messages + f'ordStatus:::{ordStatus}\n'
         if ordStatus != 'Suspended':
             b_entrySuccessful = True
     except Exception as e:
@@ -128,7 +129,6 @@ if tv_side == 'long':
             priceRp::::::{thisOrderResponse['info']['priceRp']}
             side:::::::::{thisOrderResponse['info']['side']}
             symbol:::::::{thisOrderResponse['info']['symbol']}
-            \n'
             '''
         except Exception as e:
             thisErrorMessage = str(e)
@@ -147,11 +147,19 @@ elif tv_side == 'short':
     b_entrySuccessful = False
     try:
         thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-        messages = messages + f'\nshort_response::{thisSellResponse}\n'
-        execStatus = thisSellResponse['info']['execStatus']
+        messages = messages + f'''
+            leavesQtyRq:::{thisSellResponse['info']['leavesQtyRq']}
+            orderType:::::{thisSellResponse['info']['orderType']}
+            priceRp:::::::{thisSellResponse['info']['priceRp']}
+            side::::::::::{thisSellResponse['info']['side']}
+            priceSell_sl::{priceSell_sl}
+            stopLossRp::::{thisSellResponse['info']['stopLossRp']}
+            symbol::::::::{thisSellResponse['info']['symbol']}
+            '''
+        # execStatus = thisSellResponse['info']['execStatus']
         ordStatus  = thisSellResponse['info']['ordStatus']
-        messages = messages + f'execStatus::{execStatus}\n'
-        messages = messages + f'ordStatus:::{ordStatus}\n'
+        # messages = messages + f'execStatus::{execStatus}\n'
+        # messages = messages + f'ordStatus:::{ordStatus}\n'
         if ordStatus != 'Suspended':
             b_entrySuccessful = True
     except Exception as e:
@@ -171,7 +179,15 @@ elif tv_side == 'short':
     if b_entrySuccessful == True:
         try:
             thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-            messages = messages + f'short_tp_response::{thisOrderResponse}\n'
+            messages = messages + f'''
+            orderType:::::{thisOrderResponse['info']['orderType']}
+            orderQtyRq::::{thisOrderResponse['info']['orderQtyRq']}
+            priceSell_tp::{priceBuy_tp}
+            priceRp:::::::{thisOrderResponse['info']['priceRp']}
+            side::::::::::{thisOrderResponse['info']['side']}
+            symbol::::::::{thisOrderResponse['info']['symbol']}
+            \n'
+            '''
         except Exception as e:
             thisErrorMessage = str(e)
             messages = messages + f'short_tp_ERROR::{thisErrorMessage}\n'
