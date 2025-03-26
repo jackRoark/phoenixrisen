@@ -13,13 +13,13 @@ db = firestore.Client()
 orderDocuments = db.collection('orderDicts').list_documents()
 
 #endregion
-show_spaceTimes   = False #                                             |||||||||||||||||||||||||||||
-show_watchlist    = True #                                             |||||||||||||||||||||||||||||
+show_spaceTimes   = True #                                             |||||||||||||||||||||||||||||
+show_watchlist    = False #                                             |||||||||||||||||||||||||||||
 show_coinList     = False #                                             |||||||||||||||||||||||||||||
 show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
 for doc_ref in orderDocuments:
     # Define the filter prefix and length dynamically (ie 250310_1910)
-    filter_prefix = '250322_'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_prefix = '250326_2'  # Change this to your desired prefix |||||||||||||||||||||||||||||
     filter_length = len(filter_prefix)  # Automatically calculate the length
     # Apply the filter
     if str(doc_ref.id)[:filter_length] == filter_prefix:
@@ -37,11 +37,10 @@ for doc_ref in orderDocuments:
                 list_coinSideDict.append(orderDict)
         if show_watchlist:
             print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in coin_list))
-        if show_coinList:
-            print(coin_list)
         if show_coinSideDict:
             print(list_coinSideDict)
-
+        if show_coinList:
+            print(coin_list)
 
 dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()        
 print(f"acceptingLong ::{dict_acceptingLongsShorts['acceptingLong' ]}\n"

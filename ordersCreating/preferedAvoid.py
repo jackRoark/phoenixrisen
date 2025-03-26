@@ -10,7 +10,8 @@ avoid_ref = db.collection('preferedAvoid').document('avoid')
 
 # Define coins and their intended actions
 addPreferedRemoveAvoid = []   #|||||||||||||||||||||||||||||||||
-addAvoidRemovePrefered = ['kava', 'degen', 'w', 'flm', 'joe', 'rdnt', 'tnsr', 'xvs']   #|||||||||||||||||||||||||||||||||
+addAvoidRemovePrefered = ['kava', 'degen', 'w', 'flm', 'joe', 'rdnt', 'tnsr', 
+                          'xvs', 'mina', 'lina', 'eos', 'dydx', 'alt']   #|||||||||||||||||||||||||||||||||
 actions = {
     'add_prefered'   : addPreferedRemoveAvoid, 
     'add_avoid'      : addAvoidRemovePrefered, 

@@ -1,0 +1,149 @@
+{
+    "total_count": 3,
+    "trades": [
+        {
+            "info": {
+                "createdAt": "1742682040838",
+                "symbol": "SUPERUSDT",
+                "currency": "USDT",
+                "action": "1",
+                "tradeType": "1",
+                "execQtyRq": "21",
+                "execPriceRp": "0.4571",
+                "side": "1",
+                "orderQtyRq": "21",
+                "priceRp": "0.4707",
+                "execValueRv": "9.5991",
+                "feeRateRr": "0.0006",
+                "execFeeRv": "0.00575946",
+                "ordType": "1",
+                "execId": "e8853f4",
+                "execStatus": "7",
+                "posSide": "1",
+                "ptFeeRv": "0",
+                "ptPriceRp": "0",
+                "pegPriceType": "0",
+                "pegOffsetValueRp": "0"
+            },
+            "id": "e8853f4",
+            "symbol": "SUPER/USDT:USDT",
+            "timestamp": 1742682040838,
+            "datetime": "2025-03-22T22:20:40.838Z",
+            "order": null,
+            "type": "market",
+            "side": "buy",
+            "takerOrMaker": null,
+            "price": 0.4571,
+            "amount": 21.0,
+            "cost": 9.5991,
+            "fee": {
+                "cost": 0.00575946,
+                "rate": 0.0006,
+                "currency": "USDT"
+            },
+            "fees": [
+                {
+                    "cost": 0.00575946,
+                    "rate": 0.0006,
+                    "currency": "USDT"
+                }
+            ]
+        },
+        {
+            "info": {
+                "createdAt": "1742682580246",
+                "symbol": "SUPERUSDT",
+                "currency": "USDT",
+                "action": "1",
+                "tradeType": "1",
+                "execQtyRq": "21",
+                "execPriceRp": "0.4552",
+                "side": "2",
+                "orderQtyRq": "21",
+                "priceRp": "0.3414",
+                "execValueRv": "9.5592",
+                "feeRateRr": "0.0006",
+                "execFeeRv": "0.00573552",
+                "ordType": "3",
+                "execId": "7dd5098",
+                "execStatus": "7",
+                "posSide": "1",
+                "ptFeeRv": "0",
+                "ptPriceRp": "0",
+                "pegPriceType": "0",
+                "pegOffsetValueRp": "0"
+            },
+            "id": "7dd5098",
+            "symbol": "SUPER/USDT:USDT",
+            "timestamp": 1742682580246,
+            "datetime": "2025-03-22T22:29:40.246Z",
+            "order": null,
+            "type": null,
+            "side": "sell",
+            "takerOrMaker": null,
+            "price": 0.4552,
+            "amount": 21.0,
+            "cost": 9.5592,
+            "fee": {
+                "cost": 0.00573552,
+                "rate": 0.0006,
+                "currency": "USDT"
+            },
+            "fees": [
+                {
+                    "cost": 0.00573552,
+                    "rate": 0.0006,
+                    "currency": "USDT"
+                }
+            ]
+        },
+        {
+            "info": {
+                "createdAt": "1742752727300",
+                "symbol": "SUPERUSDT",
+                "currency": "USDT",
+                "action": "1",
+                "tradeType": "1",
+                "execQtyRq": "21",
+                "execPriceRp": "0.4436",
+                "side": "1",
+                "orderQtyRq": "21",
+                "priceRp": "0.457",
+                "execValueRv": "9.3156",
+                "feeRateRr": "0.0006",
+                "execFeeRv": "0.00558936",
+                "ordType": "1",
+                "execId": "58d1611",
+                "execStatus": "7",
+                "posSide": "1",
+                "ptFeeRv": "0",
+                "ptPriceRp": "0",
+                "pegPriceType": "0",
+                "pegOffsetValueRp": "0"
+            },
+            "id": "58d1611",
+            "symbol": "SUPER/USDT:USDT",
+            "timestamp": 1742752727300,
+            "datetime": "2025-03-23T17:58:47.300Z",
+            "order": null,
+            "type": "market",
+            "side": "buy",
+            "takerOrMaker": null,
+            "price": 0.4436,
+            "amount": 21.0,
+            "cost": 9.3156,
+            "fee": {
+                "cost": 0.00558936,
+                "rate": 0.0006,
+                "currency": "USDT"
+            },
+            "fees": [
+                {
+                    "cost": 0.00558936,
+                    "rate": 0.0006,
+                    "currency": "USDT"
+                }
+            ]
+        }
+    ]
+}

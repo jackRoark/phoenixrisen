@@ -40,8 +40,8 @@ for tup in tuples_tpSlSubaccts:
     pnl_cumSum = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
-        # if position['contracts'] != 0: # or position['info'].get('size') #open
-        if position['contracts'] == 0: # or position['info'].get('size')   #closed
+        if position['contracts'] != 0: # or position['info'].get('size') #open
+        # if position['contracts'] == 0: # or position['info'].get('size')   #closed
             symbol              = position['info'].get('symbol')
             # symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
             size                = float(position['info'].get('size'))
@@ -55,7 +55,7 @@ for tup in tuples_tpSlSubaccts:
             mark_float          = mark_spacetime
             mark_formatted      = f'{mark_float:.4f}'
             # transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
-            # transactTimeNs      = 7432
+            transactTimeNs      = 7432
             # transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
             # unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
@@ -100,13 +100,14 @@ df_openPositions = pd.DataFrame(list_openPositions, columns=(
                 'size', 'entry', 'mark', 'mark_stale',
                 'unrealizedPNL_mine', 'unrealizedPNL', 'realizedPNL', 
                 'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs')).tail(20)
+print(df_openPositions);quit()
 sr_openPositions_coins = df_openPositions['symbol']
 
 # print(sr_openPositions_coins.tolist())
 # print("\n".join(sr_openPositions_coins.tolist()))
 # print(", ".join(sr_openPositions_coins.tolist()))
 # print(", ".join(sr_openPositions_coins.tolist()[-10:]))
-print(",\n".join(sr_openPositions_coins.tolist()))
-print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in sr_openPositions_coins.tolist()))
-
-print(sr_openPositions_coins)
+### print(",\n".join(sr_openPositions_coins.tolist()))
+### print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in sr_openPositions_coins.tolist()))
+### 
+### print(sr_openPositions_coins)

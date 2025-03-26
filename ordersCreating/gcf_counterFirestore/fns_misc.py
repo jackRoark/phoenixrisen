@@ -31,7 +31,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
 #region: tests
-# print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
+print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
 # print("('1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
 # print("('1000SHIBUSDT.P'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
@@ -44,18 +44,18 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print("('lever'))", fn_phemexSymbolFromTVsymbol('lever'))
 # print("('btc'))", fn_phemexSymbolFromTVsymbol('btc'))
 # print("('eth'))", fn_phemexSymbolFromTVsymbol('eth'))
-# print('ubtcUSDT', fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
-# print('UbtcUSDT', fn_phemexSymbolFromTVsymbol('UbtcUSDT'))
+print('ubtcUSDT', fn_phemexSymbolFromTVsymbol('ubtcUSDT'))
+print('UbtcUSDT', fn_phemexSymbolFromTVsymbol('UbtcUSDT'))
 # print('omUSDT'  , fn_phemexSymbolFromTVsymbol('omUSDT'))
 # print('omU'     , fn_phemexSymbolFromTVsymbol('omU'))
 # print('omu'     , fn_phemexSymbolFromTVsymbol('omu'))
 # print('omg'     , fn_phemexSymbolFromTVsymbol('omg'))
 # print('om'     , fn_phemexSymbolFromTVsymbol('om'))
-# print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
+print('ladys'  , fn_phemexSymbolFromTVsymbol('ladys'))
 # print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 # print('dusk'  , fn_phemexSymbolFromTVsymbol('dUsk'))
 # print('PYTHUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT.P'))
-# print('1000FLOKIUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
+print('1000FLOKIUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
 
 
 #endregion

@@ -18,7 +18,7 @@ WHERE
 	in_spacetime >= EXTRACT(EPOCH FROM TIMESTAMP '2023-12-02 00:00:00.00-00')
 AND 
 	in_spacetime <= EXTRACT(EPOCH FROM TIMESTAMP '2024-01-19 23:55:00.00-00')
-AND
+AND 
         vc_symbol IN (
                         WITH cte_turnovers as (
                             SELECT 
