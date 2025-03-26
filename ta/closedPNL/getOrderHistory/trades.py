@@ -21,7 +21,7 @@ thisSubAcct = 'sechs' #||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin          = 'fxs' #||||||||||||||||||||||||||||||||
+coin          = 'phb' #||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
@@ -30,28 +30,40 @@ params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value
-                              'start': fn_epochIso('2025-03-11 09:00:00'),     # these 3 aren't even in the docs --this one is obviously working
-                            #   'end'  : fn_epochIso('2024-03-25 12:59:59'),   # these 3 aren't even in the docs
+                              'start': fn_epochIso('2025-03-24 16:49:01'),     # these 3 aren't even in the docs --this one is obviously working
+                            #   'end'  : fn_epochIso('2025-03-16 00:00:00'),   # these 3 aren't even in the docs
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
 json_fetchMyTrades = exchange.fetchMyTrades(
                                                 symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
                                                 params=params_fetchMyTrades)
-if len(json_fetchMyTrades) == 0:print('empty');quit()
-#region: just info key, which is phemex's--don't need/want ccxt's
+#region: see ta\closedPNL\closedPNL_I_compact.py
+all_trades = []
+while True:
+    json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
+    total_count = json_fetchMyTrades['total_count']
+    trades      = json_fetchMyTrades['trades']
+    all_trades.extend(trades)
+    params_fetchMyTrades['offset'] += 200  # Move to the next batch
+    if len(trades) < 200:
+        break # this would be the last one
+print(f'all_trades running total :: {len(all_trades)}')
+
+#endregion
+# region just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
-for infoKey in json_fetchMyTrades:
+for infoKey in all_trades:
     list_justInfo.append(
         infoKey['info']
     )
 df_trades = pd.DataFrame(list_justInfo)
 #endregion
-#region:  csv-------------------------------------------------------------------
+#region: json ------------------------------------------------------------------
 # printed2 = fn_jsonResultsToFile('fetchMyTrades_ZEC', json_fetchMyTrades, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
 # print("open this file for json returned: ", printed2)
-# ------- json------------------------------------------------------------------
-# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_250305_055408.csv')
+# ------- csv-------------------------------------------------------------------
+df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_2250315_210320.csv')
 #endregion
 
 df_trades['createdAt'] = df_trades['createdAt'].apply(fn_epochIso)
