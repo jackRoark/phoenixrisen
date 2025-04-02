@@ -5,8 +5,10 @@ db = firestore.Client()
 
 timeName = '250322_2203' # ||||||||||||||||||||||||||||||||||||
 setBothTo6 = False       # ||||||||||||||||||||||||||||||||||||
-setBothTo0 = True       # ||||||||||||||||||||||||||||||||||||
-setBothTo5 = False       # ||||||||||||||||||||||||||||||||||||
+setBothTo0 = False        # ||||||||||||||||||||||||||||||||||||
+setBothTo5 = True       # ||||||||||||||||||||||||||||||||||||
+setPTo5    = False       # ||||||||||||||||||||||||||||||||||||
+# ^^^choose one only for above
 
 # counter increment for this list
 counter_ref = db.collection('counters').document(timeName)
@@ -37,6 +39,14 @@ if counter_ref.get().exists:
         # set count to 0
         counter_ref.set({'count': 0}, merge=True)
         count = counter_ref.get().to_dict()['count']
+        # set list to empty
+        ref_orders.update({'data': []})
+        list_orderDicts = ref_orders.get().to_dict()['data']
+    elif setPTo5:
+        count = 0
+        # just for prefered:
+        timeName += 'p'
+        ref_orders = db.collection('orderDicts').document(timeName)
         # set list to empty
         ref_orders.update({'data': []})
         list_orderDicts = ref_orders.get().to_dict()['data']
