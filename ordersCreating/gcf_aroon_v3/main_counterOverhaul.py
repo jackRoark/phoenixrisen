@@ -5,7 +5,7 @@ from google.cloud import firestore
 db = firestore.Client()
 
 # 3.) PLACE ORDER LOOP==========================================================
-def trigger_operation(list_toSend, messages, percentOfAccount):  # Add list_data
+def trigger_operation(list_toSend, messages, percentOfAccount=0.03):  
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for orderDict in list_toSend:
@@ -209,7 +209,8 @@ def trigger_operation(list_toSend, messages, percentOfAccount):  # Add list_data
 # 2a.) UPDATE list only, for prefered===========================================
 def handle_secondary_list_update(docRef_prefered, dict_new, messages):
     try:
-        docRef_prefered.update({'data': firestore.ArrayUnion([dict_new])}, merge=True, create=True)
+        docRef_prefered.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
+
         messages += f'$$$ prefered update--success'
     except Exception as e:
         messages += f'$$$ prefered update--fail::{e}'
@@ -217,34 +218,40 @@ def handle_secondary_list_update(docRef_prefered, dict_new, messages):
 
 # 2.) UPDATE counter+list=======================================================
 # infamous count-7 block; wait, or send to PLACE ORDER LOOP
-def handle_counter_and_primary_list_update(docRef, list_ref, new_item):  # new_item
+def handle_counter_and_primary_list_update(docRef_counter, docRef_primary, dict_new, messages):
     # """Handles counter and list updates."""
     transaction = db.transaction()
 
     @firestore.transactional
-    def update_and_check(transaction, docRef, list_ref, new_item):  # new_item
-        snapshot = docRef.get(transaction=transaction)
+    def update_and_check(transaction, docRef_counter, docRef_primary, dict_new, messages):
+        snapshot = docRef_counter.get(transaction=transaction)
         if snapshot.exists:
-            transaction.update(docRef, {'count': firestore.Increment(1)})
+            transaction.update(docRef_counter, {'count': firestore.Increment(1)})
             count = snapshot.get('count') + 1
         else:
-            transaction.set(docRef, {'count': 1})
+            transaction.set(docRef_counter, {'count': 1})
             count = 1
 
         # Update the list within the transaction
-        transaction.update(list_ref, {'items': firestore.ArrayUnion([new_item])}, merge=True)
 
         if count == 7:
-            list_snapshot = list_ref.get(transaction=transaction)  # Read list in transaction
-            list_data = list_snapshot.get('items') or []
-            trigger_operation(docRef, "Counter reached 7", list_data)  # Pass list_data
+            primary_list_snapshot = docRef_primary.get(transaction=transaction)  # Read list in transaction
+            list_toSend = primary_list_snapshot.get('items') or []
+            messages += f'$$$ count == 7::{list_toSend}\n'
+            trigger_operation(list_toSend, messages) # Pass the message
+        elif count > 7:
+            messages += f"$$$ count > 7, count::{count})"
+            trigger_operation(list_toSend, messages)
 
-    update_and_check(transaction, docRef, list_ref, new_item)  # new_item
+        return messages
+    
+    messages = update_and_check(transaction, docRef_counter, docRef_primary, dict_new, messages)
+    return messages
 
 # 1.) ENTRANCE get params, build timeName=======================================
 # check prefered; if not, send to counter+list update
 #                 if yes, send to special list-only update
-@functions_framework.cloud_event
+# @functions_framework.cloud_event # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||uncomment in production
 def fn_orderCreate_response(request):
     messages = '$$$ gcf start--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n'
     # tradingview vars 
@@ -267,17 +274,19 @@ def fn_orderCreate_response(request):
         # separate different spaceTime for prefered, in case other, non-prefered come in
         timeName += 'p' # p for prefered, not p.m.
         docRef_prefered = db.collection('orderDicts').document(timeName)
-        percentOfAccount = 0.03 * (2 if newCoinExistsInPrefered else 1)
+        percentOfAccount = 0.03 * 2 # * (2 if newCoinExistsInPrefered else 1)
         
         messages += f'$$$ {timeName} prefered if/else--found in prefered::{dict_new["coin"]}\n'
         messages += f'$$$ {timeName} prefered if/else--no count increment\n'
         # place order now...(send list_toSend mit single dict)
-        messages += trigger_operation(docRef_prefered, list_toSend, messages, percentOfAccount)
+        messages += trigger_operation(list_toSend, messages, percentOfAccount)
         # ...then add to prefered list (send single dict)
-        messages += handle_secondary_list_update(docRef_prefered, dict_new)
+        messages += handle_secondary_list_update(docRef_prefered, dict_new, messages)
     else:
-        percentOfAccount = 0.03 # not
         messages += f'$$$ {timeName} prefered if/else--not prefered, count will increment\n'
+        docRef_counter  = db.collection('counters').document(timeName)
+        docRef_primary = db.collection('orderDicts').document(timeName)
+        messages += handle_counter_and_primary_list_update(docRef_counter, docRef_primary, dict_new, messages)
         
 
     return messages
