@@ -1,29 +1,234 @@
+from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import functions_framework
 from google.cloud import firestore
 
 db = firestore.Client()
 
-# 3.) PLACE ORDER LOOP----------------------------------------------------------
-def trigger_operation(document_ref, message, list_data):  # Add list_data
-    # """Triggers the specific operation."""
-    print(f"Triggering operation: {message} for document: {document_ref.id}")
-    print(f"List data: {list_data}")
-    # Replace with your actual operation
+# 3.) PLACE ORDER LOOP==========================================================
+def trigger_operation(list_toSend, messages, percentOfAccount):  # Add list_data
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$
+    # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    for orderDict in list_toSend:
+        tv_side       = orderDict["side"]
+        processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
+        thisSubAcct   = 'sieben'
+        
+        symbol_phemex = processedCoin
+        tv_close      = fn_markPrice(symbol_phemex)['markPrice']
 
-# 2.) update counter+list-------------------------------------------------------
+        messages += f'$$$ just inside PLACE ORDER LOOP thisSubAcct:::::::{thisSubAcct}\n'
+        messages += f'$$$ just inside PLACE ORDER LOOP coin::::::::::::::{processedCoin}\n'
+        messages += f'$$$ just inside PLACE ORDER LOOP makr::::::::::::::{tv_side}\n'
+        messages += f'$$$ just inside PLACE ORDER LOOP percentOfAccount::{percentOfAccount}\n'
+
+        # the gates (tv_side will determine if order goes through)======================================================
+
+        #region: not accepting long or not accepting shorts---------------------------------------
+        dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
+        accepting_longs  = dict_acceptingLongsShorts.get("acceptingLong" , False)  # Default to False if missing
+        accepting_shorts = dict_acceptingLongsShorts.get("acceptingShort", False)  # Default to False if missing
+        if not accepting_longs and tv_side == 'long':
+            tv_side = 'no_longs_today'
+        elif not accepting_shorts and tv_side == 'short':
+            tv_side = 'no_shorts_today '
+        messages = (messages + f'$$$ just inside PLACE ORDER LOOP accepting_longs:::{accepting_longs}\n'
+                               f'$$$ just inside PLACE ORDER LOOP accepting_shorts::{accepting_shorts}\n'
+                               f'$$$ just inside PLACE ORDER LOOP NEW tv_side:::::::{tv_side}\n')
+        #endregion
+
+        #region: don't open additional position if one already exists----------------------
+        # (moot with counterTxt--not if it's not closed by next immediate timeframe)
+        ##if tv_side == 'long' or tv_side == 'short':
+        ##    b_positionAlreadyOpen = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct) 
+        ##    if b_positionAlreadyOpen: 
+        ##        tv_side = 'positionAlreadyOpen'
+        ##    messages = (messages + f'b_positionAlreadyOpen:::{b_positionAlreadyOpen}\n'
+        ##                           f'tv_side:::::::::::::::::{tv_side}\n')
+        #endregion
+
+        # can't open order without enough funds (and amount sent in order)------------------
+        if tv_side == 'long' or tv_side == 'short':
+            int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
+            if int_amountContracts <= 0: # off switch
+                tv_side = 'amountContracts <= 0'
+            messages += f'$$$ just inside PLACE ORDER LOOP int_amountContracts::{int_amountContracts}\n'
+
+        # only if we're going through with the order do we you get/set the following-------
+        if tv_side == 'long' or tv_side == 'short':
+            # remember that the tp/sl are reversded because of how highest v1 was set up-->fuck that,
+            # let just do it right https://shorturl.at/bcTi1
+            priceSell_sl = tv_close * 1.0200 # $1.020	2.00%	sell - sl - highest
+            priceBuy_tp  = tv_close * 1.0060 # $1.006	0.60%	buy  - tp - high
+            priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
+            priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+
+            messages += f'$$$ just inside PLACE ORDER LOOP priceSell_tp::{priceSell_tp}\n'
+            messages += f'$$$ just inside PLACE ORDER LOOP priceSell_sl::{priceSell_sl}\n'
+            messages += f'$$$ just inside PLACE ORDER LOOP priceBuy_tp:::{priceBuy_tp }\n'
+            messages += f'$$$ just inside PLACE ORDER LOOP priceBuy_sl:::{priceBuy_sl }\n'
+            
+            #region: exchange, 1.) hedge, 2.) lev 
+            exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+
+            # 1.) oneway/hedged-------------------------------------------------------------
+            this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setPositionModeResponse::{this_setPositionModeResponse}\n'
+
+            # 2.) leverage (cross and max leverage)-----------------------------------------
+            # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
+            params = {'hedged': True}
+            setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP fn_maxLeverage::{setThisLev}\n'
+            this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setLeverageResponse::{this_setLeverageResponse}\n'
+            #endregion
+
+        # 3.) the long================================entry long==============================================long entry
+        if tv_side == 'long':
+            type   = "Market"
+            side   =  "Buy"
+            amount = int_amountContracts
+            price  = None
+            params = {
+                'posSide': 'Long',
+                'stopLoss': {'triggerPrice': priceBuy_sl},
+                'clOrdID': 'Le ' + signalID # long entry
+            }
+            b_entrySuccessful = False
+            try:
+                thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                # messages = messages + f'\nlong_response::{thisBuyResponse}\n'
+                ordStatus  = thisBuyResponse['info']['ordStatus']
+                orderType  = thisBuyResponse['info']['orderType']
+                side       = thisBuyResponse['info']['side']
+                orderQtyRq = thisBuyResponse['info']['orderQtyRq']
+                stopLossRp = thisBuyResponse['info']['stopLossRp']
+                # use fetchMyTrades for execPriceRp 
+                messages = (messages + f'$$$ long_ordStatus:::{ordStatus }\n'
+                                       f'$$$ long_orderType:::{orderType }\n'
+                                       f'$$$ long_side::::::::{side      }\n'
+                                       f'$$$ long_orderQtyRq::{orderQtyRq}\n'
+                                       f'$$$ long_stopLossRp::{stopLossRp}\n'
+                                       )
+                if ordStatus != 'Suspended':
+                    b_entrySuccessful = True
+            except Exception as e:
+                thisErrorMessage = str(e)
+                messages = messages + f'$$$ long_ERROR_quit::{thisErrorMessage}\n'
+            # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
+            type   = "Limit"
+            side   =  "Sell"
+            amount = int_amountContracts
+            price  = priceBuy_tp
+            params = {
+                'posSide': 'Long',
+                'clOrdID': "Lt " + signalID, # long tp
+                "triggerType": "ByLastPrice", 
+                'closeOnTrigger': True
+            }
+            if b_entrySuccessful == True:
+                try:
+                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                    # messages = messages + f'$$$ long_tp_response::{thisOrderResponse}\n'
+                    orderType  = thisOrderResponse['info']['orderType']
+                    side       = thisOrderResponse['info']['side']
+                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
+                    priceRp    = thisOrderResponse['info']['priceRp']
+                    messages = (messages + f'$$$ long_tp_orderType:::{orderType}\n'
+                                           f'$$$ long_tp_side::::::::{side}\n'
+                                           f'$$$ long_tp_orderQtyRq::{orderQtyRq}\n'
+                                           f'$$$ long_tp_priceRp:::::{priceRp}\n'
+                                           )
+                except Exception as e:
+                    thisErrorMessage = str(e)
+                    messages = messages + f'$$$ long_tp_ERROR::{thisErrorMessage}\n'
+        # 4.) the short==============================entry short=============================================short entry
+        elif tv_side == 'short':
+            type   = "Market"
+            side   =  "Sell"
+            amount = int_amountContracts
+            price  = None
+            params = {
+                'posSide': 'Short',
+                'stopLoss': {'triggerPrice': priceSell_sl},
+                'clOrdID': 'Se ' + signalID # short entry
+            }
+            b_entrySuccessful = False
+            try:
+                thisSellResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                # messages = messages + f'\nshort_response::{thisSellResponse}\n'
+                ordStatus  = thisSellResponse['info']['ordStatus']
+                orderType  = thisSellResponse['info']['orderType']
+                side       = thisSellResponse['info']['side']
+                orderQtyRq = thisSellResponse['info']['orderQtyRq']
+                stopLossRp = thisSellResponse['info']['stopLossRp']
+                messages = (messages + f'$$$ short_ordStatus:::{ordStatus }\n'
+                                       f'$$$ short_orderType:::{orderType }\n'
+                                       f'$$$ short_side::::::::{side      }\n'
+                                       f'$$$ short_orderQtyRq::{orderQtyRq}\n'
+                                       f'$$$ short_stopLossRp::{stopLossRp}\n'
+                                       )
+                if ordStatus != 'Suspended':
+                    b_entrySuccessful = True
+            except Exception as e:
+                thisErrorMessage = str(e)
+                messages = messages + f'short_ERROR::{thisErrorMessage}\n'
+            # ```````````````````````````````````````tp short`````````````````````````````````````````````short tp limit
+            type   = "Limit"
+            side   =  "Buy"
+            amount = int_amountContracts
+            price  = priceSell_tp
+            params = {
+                'posSide': 'Short',
+                'clOrdID': "St " + signalID, # short tp
+                "triggerType": "ByLastPrice", 
+                'closeOnTrigger': True
+            }
+            if b_entrySuccessful == True:
+                try:
+                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                    # messages = messages + f'short_tp_response::{thisOrderResponse}\n'
+                    orderType  = thisOrderResponse['info']['orderType']
+                    side       = thisOrderResponse['info']['side']
+                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
+                    priceRp    = thisOrderResponse['info']['priceRp']
+                    messages = (messages + f'$$$ short_tp_orderType:::{orderType}\n'
+                                           f'$$$ short_tp_side::::::::{side}\n'
+                                           f'$$$ short_tp_orderQtyRq::{orderQtyRq}\n'
+                                           f'$$$ short_tp_priceRp:::::{priceRp}\n'
+                                           )
+                except Exception as e:
+                    thisErrorMessage = str(e)
+                    messages = messages + f'short_tp_ERROR::{thisErrorMessage}\n'
+        # no order creation-------------------------------------------------------------
+        else:
+            messages = messages + f'$$$ no order creation\n'
+            
+    return messages
+
+# 2a.) UPDATE list only, for prefered===========================================
+def handle_secondary_list_update(docRef_prefered, dict_new, messages):
+    try:
+        docRef_prefered.update({'data': firestore.ArrayUnion([dict_new])}, merge=True, create=True)
+        messages += f'$$$ prefered update--success'
+    except Exception as e:
+        messages += f'$$$ prefered update--fail::{e}'
+    return messages
+
+# 2.) UPDATE counter+list=======================================================
 # infamous count-7 block; wait, or send to PLACE ORDER LOOP
-def handle_counter_and_list_update(counter_ref, list_ref, new_item):  # new_item
+def handle_counter_and_primary_list_update(docRef, list_ref, new_item):  # new_item
     # """Handles counter and list updates."""
     transaction = db.transaction()
 
     @firestore.transactional
-    def update_and_check(transaction, counter_ref, list_ref, new_item):  # new_item
-        snapshot = counter_ref.get(transaction=transaction)
+    def update_and_check(transaction, docRef, list_ref, new_item):  # new_item
+        snapshot = docRef.get(transaction=transaction)
         if snapshot.exists:
-            transaction.update(counter_ref, {'count': firestore.Increment(1)})
+            transaction.update(docRef, {'count': firestore.Increment(1)})
             count = snapshot.get('count') + 1
         else:
-            transaction.set(counter_ref, {'count': 1})
+            transaction.set(docRef, {'count': 1})
             count = 1
 
         # Update the list within the transaction
@@ -32,24 +237,47 @@ def handle_counter_and_list_update(counter_ref, list_ref, new_item):  # new_item
         if count == 7:
             list_snapshot = list_ref.get(transaction=transaction)  # Read list in transaction
             list_data = list_snapshot.get('items') or []
-            trigger_operation(counter_ref, "Counter reached 7", list_data)  # Pass list_data
+            trigger_operation(docRef, "Counter reached 7", list_data)  # Pass list_data
 
-    update_and_check(transaction, counter_ref, list_ref, new_item)  # new_item
+    update_and_check(transaction, docRef, list_ref, new_item)  # new_item
 
-# 1.) ENTRANCE get params, build timeName---------------------------------------
-# check prefered/(avoid-DEP); send to counter+list update
+# 1.) ENTRANCE get params, build timeName=======================================
+# check prefered; if not, send to counter+list update
+#                 if yes, send to special list-only update
 @functions_framework.cloud_event
-def process_event(cloud_event):
-    # """Cloud Function triggered by an event."""
+def fn_orderCreate_response(request):
+    messages = '$$$ gcf start--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n'
+    # tradingview vars 
+    jsonFromTV = request.get_json()   
+    tv_ticker       = jsonFromTV.get("ticker")  
+    tv_timeBarClose = jsonFromTV.get("thisTimeBarClose")  
+    tv_side         = jsonFromTV.get("side")  
+    # built vars
+    timeName      = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    dict_new      = {'side': tv_side, 'coin': symbol_phemex}
+    list_toSend   = [dict_new]
+    
+     # check if the coin exists in prefered to send to corresponding next step
+    prefered_ref  = db.collection('preferedAvoid').document('prefered')
+    dict_prefered = prefered_ref.get().to_dict() or {}
+    newCoinExistsInPrefered = dict_new['coin'] in dict_prefered['coins_prefered']
+    
+    if newCoinExistsInPrefered:
+        # separate different spaceTime for prefered, in case other, non-prefered come in
+        timeName += 'p' # p for prefered, not p.m.
+        docRef_prefered = db.collection('orderDicts').document(timeName)
+        percentOfAccount = 0.03 * (2 if newCoinExistsInPrefered else 1)
+        
+        messages += f'$$$ {timeName} prefered if/else--found in prefered::{dict_new["coin"]}\n'
+        messages += f'$$$ {timeName} prefered if/else--no count increment\n'
+        # place order now...(send list_toSend mit single dict)
+        messages += trigger_operation(docRef_prefered, list_toSend, messages, percentOfAccount)
+        # ...then add to prefered list (send single dict)
+        messages += handle_secondary_list_update(docRef_prefered, dict_new)
+    else:
+        percentOfAccount = 0.03 # not
+        messages += f'$$$ {timeName} prefered if/else--not prefered, count will increment\n'
+        
 
-    data = cloud_event.data
-    event_type = data.get("type")
-    document_id = data.get("document_id")
-
-    if event_type == "my_event":  # Example event type
-        counter_ref = db.collection('counters').document(document_id)
-        list_ref = db.collection('my_lists').document(document_id)  # Separate collection
-        new_item = data.get("item_data")  # Get the data to add to the list
-        handle_counter_and_list_update(counter_ref, list_ref, new_item)  # new_item
-
-    return "Event processed."
+    return messages
