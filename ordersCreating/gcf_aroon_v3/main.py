@@ -16,10 +16,10 @@ def fn_orderCreate_response(request):
     tv_ticker       =             jsonFromTV.get("ticker")  
     tv_timeBarClose =             jsonFromTV.get("thisTimeBarClose")  
     tv_side         =             jsonFromTV.get("side")  
-    tv_close        = round(float(jsonFromTV.get("close")), 6) 
-    tv_exit         = round(float(jsonFromTV.get("exit")), 6)
-    tv_tp           = round(float(jsonFromTV.get("tp")), 6)
-    tv_sl           = round(float(jsonFromTV.get("sl")), 6)
+    # tv_close        = round(float(jsonFromTV.get("close")), 6) 
+    # tv_exit         = round(float(jsonFromTV.get("exit")), 6)
+    # tv_tp           = round(float(jsonFromTV.get("tp")), 6)
+    # tv_sl           = round(float(jsonFromTV.get("sl")), 6)
 
     # counterFirestore (ordersCreating\gcf_counterFirestore\main.py)````````````````````````````````````````````````````
     timeName = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
@@ -93,10 +93,9 @@ def fn_orderCreate_response(request):
     # insert coinSide in above spaceTime
     doc_ref.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
 
-    messages = (messages + 
-                            f'$$$ just inside fn--symbol_phemex::{symbol_phemex}\n'
-                            f'$$$ just inside fn--tv_side::::::::{tv_side}\n'
-                            f'$$$ just inside fn--count::::::::::{count} so fars\n'
+    messages = (messages + f'$$$ after newCoinExistsInPrefered--symbol_phemex::{symbol_phemex}\n'
+                           f'$$$ after newCoinExistsInPrefered--tv_side::::::::{tv_side}\n'
+                           f'$$$ after newCoinExistsInPrefered--count::::::::::{count} so fars\n'
     )
     # only need to get() dict of orders if exactly 7-------also prefered/avoid--
     # if len(list_toSend) != 0 because of prefered, this entire if-block will be skipped
