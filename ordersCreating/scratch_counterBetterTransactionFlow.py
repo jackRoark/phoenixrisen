@@ -4,19 +4,20 @@ from google.cloud import firestore
 db = firestore.Client()
 
 
-def trigger_operation(document_ref, message, list_data):  # Add list_data
+def trigger_operation(document_ref, message, list_data):
     """Triggers the specific operation."""
     print(f"Triggering operation: {message} for document: {document_ref.id}")
     print(f"List data: {list_data}")
     # Replace with your actual operation
 
 
-def handle_counter_and_list_update(counter_ref, list_ref, new_item):  # new_item
-    """Handles counter and list updates."""
+def handle_counter_and_primary_list_update(counter_ref, primary_list_ref, new_item):
+    """Handles counter and primary list updates."""
+
     transaction = db.transaction()
 
     @firestore.transactional
-    def update_and_check(transaction, counter_ref, list_ref, new_item):  # new_item
+    def update_and_check(transaction, counter_ref, primary_list_ref, new_item):
         snapshot = counter_ref.get(transaction=transaction)
         if snapshot.exists:
             transaction.update(counter_ref, {'count': firestore.Increment(1)})
@@ -25,15 +26,27 @@ def handle_counter_and_list_update(counter_ref, list_ref, new_item):  # new_item
             transaction.set(counter_ref, {'count': 1})
             count = 1
 
-        # Update the list within the transaction
-        transaction.update(list_ref, {'items': firestore.ArrayUnion([new_item])}, merge=True)
+        # Update the primary list within the transaction
+        transaction.update(primary_list_ref, {'items': firestore.ArrayUnion([new_item])}, merge=True)
 
         if count == 7:
-            list_snapshot = list_ref.get(transaction=transaction)  # Read list in transaction
-            list_data = list_snapshot.get('items') or []
-            trigger_operation(counter_ref, "Counter reached 7", list_data)  # Pass list_data
+            primary_list_snapshot = primary_list_ref.get(transaction=transaction)
+            primary_list_data = primary_list_snapshot.get('items') or []
+            trigger_operation(counter_ref, "Counter reached 7", primary_list_data)
 
-    update_and_check(transaction, counter_ref, list_ref, new_item)  # new_item
+    update_and_check(transaction, counter_ref, primary_list_ref, new_item)
+
+
+def handle_secondary_list_update(secondary_list_ref, new_item):
+    """Handles updating the secondary list (no counter)."""
+
+    transaction = db.transaction()
+
+    @firestore.transactional
+    def update_secondary_list(transaction, secondary_list_ref, new_item):
+        transaction.update(secondary_list_ref, {'items': firestore.ArrayUnion([new_item])}, merge=True)
+
+    update_secondary_list(transaction, secondary_list_ref, new_item)
 
 
 @functions_framework.cloud_event
@@ -44,10 +57,15 @@ def process_event(cloud_event):
     event_type = data.get("type")
     document_id = data.get("document_id")
 
-    if event_type == "my_event":  # Example event type
+    if event_type == "primary_event":  # Example event type
         counter_ref = db.collection('counters').document(document_id)
-        list_ref = db.collection('my_lists').document(document_id)  # Separate collection
-        new_item = data.get("item_data")  # Get the data to add to the list
-        handle_counter_and_list_update(counter_ref, list_ref, new_item)  # new_item
+        primary_list_ref = db.collection('primary_lists').document(document_id)
+        new_item = data.get("item_data")
+        handle_counter_and_primary_list_update(counter_ref, primary_list_ref, new_item)
+
+    elif event_type == "secondary_event":  # New event type
+        secondary_list_ref = db.collection('secondary_lists').document(document_id)
+        new_item = data.get("item_data")
+        handle_secondary_list_update(secondary_list_ref, new_item)
 
     return "Event processed."
