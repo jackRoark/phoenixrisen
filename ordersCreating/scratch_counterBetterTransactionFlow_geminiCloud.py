@@ -11,13 +11,28 @@
 # ~~append to list (do not check if it exists first, create if it doesn't atomically, by using the transaction version of docRef_list_primary.set({'data': firestore.ArrayUnion([dict_new])}, merge=True))
 # ~~increment counter first (do not check if it exists first)
 # ~~then retrieve its value 
-# ~~then check if count == 7
+# ~~then check if count == 7 (if so, get list, pass to trigger)
 # ~~return value of count in update_and_check (iow, I want that acccess to that value by doing this: count = update_in_transaction(transaction, ...)
 # ~~omit "if not isinstance(current_items, list)"
 # ~~do not call any print()s
-
-
 from google.cloud import firestore
+db = firestore.Client()
+dict_new = {'coin': 'BTCUSDT', 'side': 'long'}
+
+timeName = '250404_1306'
+messages = f'$$$ {timeName} prefered if/else--not prefered, count will increment\n'
+docRef_counter  = db.collection('counters').document(timeName)
+docRef_primary = db.collection('orderDicts').document(timeName)
+# messages += handle_counter_and_primary_list_update(docRef_counter, docRef_primary, dict_new, messages)
+
+
+def trigger_operation(count, message, list_data):
+    print(f'''
+count::{count}
+message::{message}
+list_data::{list_data}
+          ''')
+    
 
 def update_and_check(
     db: firestore.Client,
@@ -63,7 +78,9 @@ def update_and_check(
 
             # Check if count == 7 and trigger operation
             if count == 7:
-                trigger_operation(docRef_counter, "Counter reached 7", [])
+                snap_list_primary = docRef_list_primary.get(transaction=transaction)
+                list_data = snap_list_primary.get('data') or []
+                trigger_operation(count, "Counter reached 7", list_data)
 
             return count
 
@@ -76,3 +93,5 @@ def update_and_check(
         print(f"Transaction failed: {e}")
         return -1  # Indicate failure with a sentinel value
 
+
+print(update_and_check(db, docRef_counter, docRef_primary, dict_new))

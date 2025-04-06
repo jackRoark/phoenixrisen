@@ -147,7 +147,7 @@ def fn_orderCreate_response(request):
         messages = (messages + f'$$$ count < 7--list_toSend_HOLDING [{len(list_toSend_HOLDING)}]::{list_toSend_HOLDING}\n'
         )
     elif count > 7 and count <= 50: 
-        # send additional single-order dict 
+        # send additional single-order dict in list
         list_toSend = [dict_new]
         messages = (messages +  f'$$$ count > 7--list_toSend:::::::::::::{list_toSend}\n'
                     )

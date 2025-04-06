@@ -8,6 +8,7 @@ db = firestore.Client()
 def trigger_operation(list_toSend, messages, percentOfAccount=0.03):  
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    messages += messages
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
@@ -210,7 +211,6 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
 def handle_secondary_list_update(docRef_prefered, dict_new, messages):
     try:
         docRef_prefered.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
-
         messages += f'$$$ prefered update--success'
     except Exception as e:
         messages += f'$$$ prefered update--fail::{e}'
@@ -221,22 +221,23 @@ def handle_secondary_list_update(docRef_prefered, dict_new, messages):
 def handle_counter_and_primary_list_update(docRef_counter, docRef_primary, dict_new, messages):
     # """Handles counter and list updates."""
     transaction = db.transaction()
-
     @firestore.transactional
     def update_and_check(transaction, docRef_counter, docRef_primary, dict_new, messages):
-        snapshot = docRef_counter.get(transaction=transaction)
+        snapshot = docRef_counter.get(transaction=transaction) #wrong--outside of if/else
+        
         if snapshot.exists:
             transaction.update(docRef_counter, {'count': firestore.Increment(1)})
-            count = snapshot.get('count') + 1
+            count = snapshot.get('count') + 1 # wrong because you're adding to snapshot's result instead of
         else:
             transaction.set(docRef_counter, {'count': 1})
             count = 1
 
         # Update the list within the transaction
+        transaction.set(docRef_primary, {'data': firestore.ArrayUnion([dict_new])}, merge=True)
 
         if count == 7:
             primary_list_snapshot = docRef_primary.get(transaction=transaction)  # Read list in transaction
-            list_toSend = primary_list_snapshot.get('items') or []
+            list_toSend = primary_list_snapshot.get('data') or []
             messages += f'$$$ count == 7::{list_toSend}\n'
             trigger_operation(list_toSend, messages) # Pass the message
         elif count > 7:
