@@ -5,22 +5,29 @@ from google.cloud import firestore
 db = firestore.Client()
 
 # 3.) PLACE ORDER LOOP==========================================================
-def trigger_operation(list_toSend, messages, percentOfAccount=0.03):  
+def trigger_operation(list_toSend, messages, percentOfAccount=0.03):   
+    if '$$2 count < 7' in messages or '$$2 count > 30' in messages:
+        messages += '$$3 end of the line--NO ORDER CREATOIN^^^^^^^^^^^^^^^^^^^^^^^'
+        print(messages)
+        return
+    # this is the only fn that receives messages, so the ones that send them 
+    # shouldn't print them
+    messages = messages
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-    messages += messages
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
-        thisSubAcct   = 'sieben'
+        thisSubAcct   = 'gift'
         
         symbol_phemex = processedCoin
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
 
-        messages += f'$$$ just inside PLACE ORDER LOOP thisSubAcct:::::::{thisSubAcct}\n'
-        messages += f'$$$ just inside PLACE ORDER LOOP coin::::::::::::::{processedCoin}\n'
-        messages += f'$$$ just inside PLACE ORDER LOOP makr::::::::::::::{tv_side}\n'
-        messages += f'$$$ just inside PLACE ORDER LOOP percentOfAccount::{percentOfAccount}\n'
+        messages += f'$$3 just inside PLACE ORDER LOOP thisSubAcct:::::::{thisSubAcct}\n'
+        messages += f'$$3 just inside PLACE ORDER LOOP coin::::::::::::::{processedCoin}\n'
+        messages += f'$$3 just inside PLACE ORDER LOOP side::::::::::::::{tv_side}\n'
+        messages += f'$$3 just inside PLACE ORDER LOOP makr::::::::::::::{tv_close}\n'
+        messages += f'$$3 just inside PLACE ORDER LOOP percentOfAccount::{percentOfAccount}\n'
 
         # the gates (tv_side will determine if order goes through)======================================================
 
@@ -32,9 +39,9 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             tv_side = 'no_longs_today'
         elif not accepting_shorts and tv_side == 'short':
             tv_side = 'no_shorts_today '
-        messages = (messages + f'$$$ just inside PLACE ORDER LOOP accepting_longs:::{accepting_longs}\n'
-                               f'$$$ just inside PLACE ORDER LOOP accepting_shorts::{accepting_shorts}\n'
-                               f'$$$ just inside PLACE ORDER LOOP NEW tv_side:::::::{tv_side}\n')
+        messages = (messages + f'$$3 just inside PLACE ORDER LOOP accepting_longs:::{accepting_longs}\n'
+                               f'$$3 just inside PLACE ORDER LOOP accepting_shorts::{accepting_shorts}\n'
+                               f'$$3 just inside PLACE ORDER LOOP NEW tv_side:::::::{tv_side}\n')
         #endregion
 
         #region: don't open additional position if one already exists----------------------
@@ -52,7 +59,7 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
             if int_amountContracts <= 0: # off switch
                 tv_side = 'amountContracts <= 0'
-            messages += f'$$$ just inside PLACE ORDER LOOP int_amountContracts::{int_amountContracts}\n'
+            messages += f'$$3 just inside PLACE ORDER LOOP int_amountContracts::{int_amountContracts}\n'
 
         # only if we're going through with the order do we you get/set the following-------
         if tv_side == 'long' or tv_side == 'short':
@@ -63,25 +70,25 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
             priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
 
-            messages += f'$$$ just inside PLACE ORDER LOOP priceSell_tp::{priceSell_tp}\n'
-            messages += f'$$$ just inside PLACE ORDER LOOP priceSell_sl::{priceSell_sl}\n'
-            messages += f'$$$ just inside PLACE ORDER LOOP priceBuy_tp:::{priceBuy_tp }\n'
-            messages += f'$$$ just inside PLACE ORDER LOOP priceBuy_sl:::{priceBuy_sl }\n'
+            messages += f'$$3 just inside PLACE ORDER LOOP priceSell_tp::{priceSell_tp}\n'
+            messages += f'$$3 just inside PLACE ORDER LOOP priceSell_sl::{priceSell_sl}\n'
+            messages += f'$$3 just inside PLACE ORDER LOOP priceBuy_tp:::{priceBuy_tp }\n'
+            messages += f'$$3 just inside PLACE ORDER LOOP priceBuy_sl:::{priceBuy_sl }\n'
             
             #region: exchange, 1.) hedge, 2.) lev 
             exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
             # 1.) oneway/hedged-------------------------------------------------------------
             this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setPositionModeResponse::{this_setPositionModeResponse}\n'
+            messages = messages + f'$$3 just inside PLACE ORDER LOOP this_setPositionModeResponse::{this_setPositionModeResponse}\n'
 
             # 2.) leverage (cross and max leverage)-----------------------------------------
             # params = {'leverageRr': 0} #, 'longLeverageRr'=4, 'shortLeverageRr'=2 # for oneway
             params = {'hedged': True}
             setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
-            messages = messages + f'$$$ just inside PLACE ORDER LOOP fn_maxLeverage::{setThisLev}\n'
+            messages = messages + f'$$3 just inside PLACE ORDER LOOP fn_maxLeverage::{setThisLev}\n'
             this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-            messages = messages + f'$$$ just inside PLACE ORDER LOOP this_setLeverageResponse::{this_setLeverageResponse}\n'
+            messages = messages + f'$$3 just inside PLACE ORDER LOOP this_setLeverageResponse::{this_setLeverageResponse}\n'
             #endregion
 
         # 3.) the long================================entry long==============================================long entry
@@ -92,8 +99,9 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             price  = None
             params = {
                 'posSide': 'Long',
-                'stopLoss': {'triggerPrice': priceBuy_sl},
-                'clOrdID': 'Le ' + signalID # long entry
+                'stopLoss': {'triggerPrice': priceBuy_sl}
+                # ,
+                # 'clOrdID': 'Le ' + signalID # long entry
             }
             b_entrySuccessful = False
             try:
@@ -105,17 +113,17 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
                 orderQtyRq = thisBuyResponse['info']['orderQtyRq']
                 stopLossRp = thisBuyResponse['info']['stopLossRp']
                 # use fetchMyTrades for execPriceRp 
-                messages = (messages + f'$$$ long_ordStatus:::{ordStatus }\n'
-                                       f'$$$ long_orderType:::{orderType }\n'
-                                       f'$$$ long_side::::::::{side      }\n'
-                                       f'$$$ long_orderQtyRq::{orderQtyRq}\n'
-                                       f'$$$ long_stopLossRp::{stopLossRp}\n'
+                messages = (messages + f'$$3 long_ordStatus:::{ordStatus }\n'
+                                       f'$$3 long_orderType:::{orderType }\n'
+                                       f'$$3 long_side::::::::{side      }\n'
+                                       f'$$3 long_orderQtyRq::{orderQtyRq}\n'
+                                       f'$$3 long_stopLossRp::{stopLossRp}\n'
                                        )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
             except Exception as e:
                 thisErrorMessage = str(e)
-                messages = messages + f'$$$ long_ERROR_quit::{thisErrorMessage}\n'
+                messages = messages + f'$$3 long_ERROR_quit::{thisErrorMessage}\n'
             # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
             type   = "Limit"
             side   =  "Sell"
@@ -123,26 +131,26 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             price  = priceBuy_tp
             params = {
                 'posSide': 'Long',
-                'clOrdID': "Lt " + signalID, # long tp
+                # 'clOrdID': "Lt " + signalID, # long tp
                 "triggerType": "ByLastPrice", 
                 'closeOnTrigger': True
             }
             if b_entrySuccessful == True:
                 try:
                     thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    # messages = messages + f'$$$ long_tp_response::{thisOrderResponse}\n'
+                    # messages = messages + f'$$s long_tp_response::{thisOrderResponse}\n'
                     orderType  = thisOrderResponse['info']['orderType']
                     side       = thisOrderResponse['info']['side']
                     orderQtyRq = thisOrderResponse['info']['orderQtyRq']
                     priceRp    = thisOrderResponse['info']['priceRp']
-                    messages = (messages + f'$$$ long_tp_orderType:::{orderType}\n'
-                                           f'$$$ long_tp_side::::::::{side}\n'
-                                           f'$$$ long_tp_orderQtyRq::{orderQtyRq}\n'
-                                           f'$$$ long_tp_priceRp:::::{priceRp}\n'
+                    messages = (messages + f'$$3 long_tp_orderType:::{orderType}\n'
+                                           f'$$3 long_tp_side::::::::{side}\n'
+                                           f'$$3 long_tp_orderQtyRq::{orderQtyRq}\n'
+                                           f'$$3 long_tp_priceRp:::::{priceRp}\n'
                                            )
                 except Exception as e:
                     thisErrorMessage = str(e)
-                    messages = messages + f'$$$ long_tp_ERROR::{thisErrorMessage}\n'
+                    messages = messages + f'$$3 long_tp_ERROR::{thisErrorMessage}\n'
         # 4.) the short==============================entry short=============================================short entry
         elif tv_side == 'short':
             type   = "Market"
@@ -151,8 +159,9 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             price  = None
             params = {
                 'posSide': 'Short',
-                'stopLoss': {'triggerPrice': priceSell_sl},
-                'clOrdID': 'Se ' + signalID # short entry
+                'stopLoss': {'triggerPrice': priceSell_sl}
+                # ,
+                # 'clOrdID': 'Se ' + signalID # short entry
             }
             b_entrySuccessful = False
             try:
@@ -163,11 +172,11 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
                 side       = thisSellResponse['info']['side']
                 orderQtyRq = thisSellResponse['info']['orderQtyRq']
                 stopLossRp = thisSellResponse['info']['stopLossRp']
-                messages = (messages + f'$$$ short_ordStatus:::{ordStatus }\n'
-                                       f'$$$ short_orderType:::{orderType }\n'
-                                       f'$$$ short_side::::::::{side      }\n'
-                                       f'$$$ short_orderQtyRq::{orderQtyRq}\n'
-                                       f'$$$ short_stopLossRp::{stopLossRp}\n'
+                messages = (messages + f'$$3 short_ordStatus:::{ordStatus }\n'
+                                       f'$$3 short_orderType:::{orderType }\n'
+                                       f'$$3 short_side::::::::{side      }\n'
+                                       f'$$3 short_orderQtyRq::{orderQtyRq}\n'
+                                       f'$$3 short_stopLossRp::{stopLossRp}\n'
                                        )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
@@ -181,7 +190,7 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
             price  = priceSell_tp
             params = {
                 'posSide': 'Short',
-                'clOrdID': "St " + signalID, # short tp
+                # 'clOrdID': "St " + signalID, # short tp
                 "triggerType": "ByLastPrice", 
                 'closeOnTrigger': True
             }
@@ -193,28 +202,31 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
                     side       = thisOrderResponse['info']['side']
                     orderQtyRq = thisOrderResponse['info']['orderQtyRq']
                     priceRp    = thisOrderResponse['info']['priceRp']
-                    messages = (messages + f'$$$ short_tp_orderType:::{orderType}\n'
-                                           f'$$$ short_tp_side::::::::{side}\n'
-                                           f'$$$ short_tp_orderQtyRq::{orderQtyRq}\n'
-                                           f'$$$ short_tp_priceRp:::::{priceRp}\n'
+                    messages = (messages + f'$$3 short_tp_orderType:::{orderType}\n'
+                                           f'$$3 short_tp_side::::::::{side}\n'
+                                           f'$$3 short_tp_orderQtyRq::{orderQtyRq}\n'
+                                           f'$$3 short_tp_priceRp:::::{priceRp}\n'
                                            )
                 except Exception as e:
                     thisErrorMessage = str(e)
                     messages = messages + f'short_tp_ERROR::{thisErrorMessage}\n'
         # no order creation-------------------------------------------------------------
         else:
-            messages = messages + f'$$$ no order creation\n'
-            
-    return messages
+            messages = messages + f'$$3 no order creation^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
+    messages += '$$3 end of the line--^^^^after the order loop^^^^^^^^^^^^^^^^^^^^^^^^^^'
 
-# 2a.) UPDATE list only, for prefered===========================================
-def handle_secondary_list_update(docRef_list_prefered, dict_new, messages):
+    print(messages)
+
+
+# 2a.) UPDATE p list only, for prefered===========================================
+def handle_secondary_list_update(docRef_list_prefered, dict_new):
     try:
         docRef_list_prefered.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
-        messages += f'$$$ prefered update--success'
+        messages = f'$$2a prefered update--success\n'
     except Exception as e:
-        messages += f'$$$ prefered update--fail::{e}'
-    return messages
+        messages = f'$$2a prefered update--fail::{e}\n'
+    messages += '$$2a end of the line--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+    print(messages)
 
 # 2.) UPDATE counter+list=======================================================
 # infamous count-7 block; wait, or send to PLACE ORDER LOOP
@@ -246,12 +258,17 @@ def handle_counter_and_primary_list_update(db: firestore.Client,
             # if finally 7, send accumulated list; if > 7, send single dict in list
             if new_count == 7:
                 list_data = snap_list_primary.get('data') 
-                trigger_operation(list_data , f'$$$ count == 7\n')
+                trigger_operation(list_data , f'$$2 count == 7\n')
             elif new_count > 7 and new_count <= 30:
-                trigger_operation([dict_new], f'$$$ count > 7 ({count})\n')
+                trigger_operation([dict_new], f'$$2 count > 7 ({new_count})\n')
+            elif new_count < 7:
+                trigger_operation([dict_new], f'$$2 count < 7 ({new_count})\n')
+            elif new_count > 30:
+                trigger_operation([dict_new], f'$$2 count > 30 ({new_count})\n')
             # else: nothing
+            # return '2.)'
 
-        update_in_transaction( transaction, docRef_counter, docRef_list_primary, dict_new )
+        update_in_transaction(transaction, docRef_counter, docRef_list_primary, dict_new)
 
     except Exception as e:
         print(f"Transaction failed: {e}")
@@ -262,7 +279,7 @@ def handle_counter_and_primary_list_update(db: firestore.Client,
 #                 if yes, send to prefered list(secondary)-only update
 # @functions_framework.cloud_event # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||uncomment in production
 def fn_orderCreate_response(request):
-    messages = '$$$ gcf start--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n'
+    messages = '$$1 gcf start--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n'
     # tradingview vars 
     jsonFromTV = request.get_json()   
     tv_ticker       = jsonFromTV.get("ticker")  
@@ -285,17 +302,19 @@ def fn_orderCreate_response(request):
         docRef_list_prefered = db.collection('orderDicts').document(timeName)
         percentOfAccount = 0.03 * 2 # * (2 if newCoinExistsInPrefered else 1)
         
-        messages += f'$$$ {timeName} prefered if/else--found in prefered::{dict_new["coin"]}\n'
-        messages += f'$$$ {timeName} prefered if/else--no count increment\n'
+        messages += f'$$1 {timeName} prefered if/else--found in prefered::{dict_new["coin"]}\n'
+        messages += f'$$1 {timeName} prefered if/else--no count increment\n'
+        # print(messages)
+        # messages = '$$1 from newCoinExistsInPrefered'
         # place order now...(send list_toSend mit single dict)
-        messages += trigger_operation(list_toSend, messages, percentOfAccount)
+        trigger_operation(list_toSend, messages, percentOfAccount)
         # ...then add to prefered list (send single dict)
-        messages += handle_secondary_list_update(docRef_list_prefered, dict_new, messages)
+        handle_secondary_list_update(docRef_list_prefered, dict_new)
     else:
-        messages += f'$$$ {timeName} prefered if/else--not prefered, count will increment\n'
+        messages += f'$$1 {timeName} prefered if/else--not prefered, count will increment'
+        print(messages)
         docRef_counter      = db.collection('counters').document(timeName)
         docRef_list_primary = db.collection('orderDicts').document(timeName)
-        messages += handle_counter_and_primary_list_update(docRef_counter, docRef_list_primary, dict_new, messages)
-        
-
-    return messages
+        handle_counter_and_primary_list_update(db, docRef_counter, docRef_list_primary, dict_new)
+    
+    return '1.)'
