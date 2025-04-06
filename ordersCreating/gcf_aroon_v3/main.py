@@ -91,7 +91,7 @@ def fn_orderCreate_response(request):
     # insert spaceTime for coin/sides (create if doesn't exist, add either way, ignore if already there)
     doc_ref = db.collection('orderDicts').document(timeName)
     # insert coinSide in above spaceTime
-    doc_ref.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
+    docRef_list_primary.set({'data': firestore.ArrayUnion([dict_new])}, merge=True)
 
     messages = (messages + f'$$$ after newCoinExistsInPrefered--symbol_phemex::{symbol_phemex}\n'
                            f'$$$ after newCoinExistsInPrefered--tv_side::::::::{tv_side}\n'
