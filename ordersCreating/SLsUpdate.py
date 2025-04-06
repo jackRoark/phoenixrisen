@@ -14,7 +14,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import time
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'sechs' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct       = 'sieben' # |||||||||||||||||||||||||||||||||||||||||||||||||||
 priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
@@ -29,50 +29,72 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 tableData = [] # for tabulate
 messages   = 'nuthingYet\n'
 counter = 1
-
+headers = ['c',
+        'symbol'       ,
+        'ordStatus'    ,
+        'posSide',
+        
+        'orderType'    ,
+        'side'         ,
+        # 'priceRp'      ,
+        # 'bestBid',
+        # 'bestAsk',
+        'mark',
+        'stopPxRp'     ,
+        'stopPxRp_new',
+        'doIt',
+        '%', 
+        'newOrderStatus',
+        'stopDirection',
+        'orderID'
+        ]
+# override for just these:
+# symbols_openPositions = ['TLMUSDT', 'DYMUSDT'] # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 # loop through symbols from openPositions---------------------------------------
 for symbol in symbols_openPositions:
-    
-    
     openOrders_symbol = exchange.fetchOpenOrders(symbol)
     stopPxRp_new = 7432
     for openOrder in openOrders_symbol:
         
-        symbol        = openOrder['info']['symbol']
-        ordStatus     = openOrder['info']['ordStatus']
-        orderType     = openOrder['info']['orderType']
-        side          = openOrder['info']['side']
-        priceRp       = openOrder['info']['priceRp']
-        stopPxRp      = openOrder['info']['stopPxRp']
-        stopDirection = openOrder['info']['stopDirection']
-        orderID       = openOrder['info']['orderID']
-        orderBook     = exchange.fetch_order_book(symbol, limit=1)
-        bestBid       = orderBook['bids'][0][0]
-        bestAsk       = orderBook['asks'][0][0]
+        symbol        =       openOrder['info']['symbol']
+        ordStatus     =       openOrder['info']['ordStatus']
+        orderType     =       openOrder['info']['orderType']
+        side          =       openOrder['info']['side']
+        priceRp       =       openOrder['info']['priceRp']
+        stopPxRp      = float(openOrder['info']['stopPxRp'])
+        stopDirection =       openOrder['info']['stopDirection']
+        orderID       =       openOrder['info']['orderID']
+        # orderBook     = exchange.fetch_order_book(symbol, limit=1)
+        # bestBid       = orderBook['bids'][0][0]
+        # bestAsk       = orderBook['asks'][0][0]
+        mark          = fn_markPrice(symbol)['markPrice']
         posSide = 'Long' if side == 'Sell' else 'Short' if side == 'Buy' else 'error'
         
         # if SL-----------------------------------------------------------------
         if orderType == 'Stop':
-            # long, tryna sell, so the SL is just under the ask
             doIt = False
+            # long, so the mark is above current sl, so set new sl just below mark...
             if side == 'Sell':
-                stopPxRp_new = bestAsk * 0.995
-                if stopPxRp_new > float(stopPxRp):
+                stopPxRp_new = mark * (1 - priceDeltaPercent ) # 1.005
+                # ...and only if it's an improvement (higher up, less loss)
+                if stopPxRp_new > stopPxRp:
                     doIt = True
+            # shorting, so the mark is below the sl, set new SL just above mark...
             elif side == 'Buy':
-                stopPxRp_new = bestBid * 1.005
-                if stopPxRp_new < float(stopPxRp):
+                stopPxRp_new = mark * (1 + priceDeltaPercent ) # 0.995
+                # ...but only if it's an improvement (lower than before, less loss)
+                if stopPxRp_new < stopPxRp:
                     doIt = True
             else:
                 stopPxRp_new = 61615
             
-            params_editOrder  =  {
-                'symbol'          : symbol ,       # *    
-                'stopPxRp'        : fn_decimalize(stopPxRp_new, 4),  # *
-                'posSide'         : posSide,          # * "Long" / "Short" for hedge mode
-                'orderID'         : orderID        # *
+            params_editOrder = {
+                'symbol'          :               symbol ,          # *    
+                'stopPxRp'        : fn_decimalize(stopPxRp_new, 4), # *
+                'posSide'         :               posSide,          # * "Long" / "Short" for hedge mode
+                'orderID'         :               orderID           # *
             } 
-            print(params_editOrder)
+            # print(params_editOrder)
             
             newOrderStatus = 'nuthin'
             if doIt:
@@ -85,34 +107,21 @@ for symbol in symbols_openPositions:
                     messages += f'$$$ thisErrorMessage::{thisErrorMessage}\n'
             else:
                 messages = f'$$$ doIt={doIt}, no change\n'
-            print(messages)
-        # else:
-        #     stopPxRp_new = 77777        
-            headers = ['c',
-                    'symbol'       ,
-                    'ordStatus'    ,
-                    'orderType'    ,
-                    'side'         ,
-                    # 'priceRp'      ,
-                    'bestBid',
-                    'bestAsk',
-                    'stopPxRp'     ,
-                    'stopPxRp_new',
-                    'doIt',
-                    '%', 
-                    'newOrderStatus',
-                    'stopDirection',
-                    'orderID'
-                    ]
+            # print(messages)
+            
+            # after both ifs above but still in if stop
             tableData.append([
                 counter,
                 symbol       ,
                 ordStatus    ,
+                posSide,
+                
                 orderType    ,
                 side         ,
                 # priceRp      ,
-                bestBid,
-                bestAsk,
+                # bestBid,
+                # bestAsk,
+                mark, 
                 stopPxRp     ,
                 stopPxRp_new,
                 doIt,
@@ -122,5 +131,7 @@ for symbol in symbols_openPositions:
                 orderID      
             ])
             counter += 1
-    
+        else:
+            pass #do nothing on this other type of order position
+        
 print(tabulate(tableData, headers, tablefmt="pipe"))
