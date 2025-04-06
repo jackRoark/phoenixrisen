@@ -6,12 +6,16 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_ar
 from fns_misc import fn_phemexSymbolFromTVsymbol
 
 prefered_ref = db.collection('preferedAvoid').document('prefered')
-avoid_ref = db.collection('preferedAvoid').document('avoid')
+avoid_ref    = db.collection('preferedAvoid').document('avoid')
 
 # Define coins and their intended actions
-addPreferedRemoveAvoid = []   #|||||||||||||||||||||||||||||||||
-addAvoidRemovePrefered = ['kava', 'degen', 'w', 'flm', 'joe', 'rdnt', 'tnsr', 
-                          'xvs', 'mina', 'lina', 'eos', 'dydx', 'alt']   #|||||||||||||||||||||||||||||||||
+addPreferedRemoveAvoid = [
+    # 'TLMUSDT'#, 'MANTAUSDT', 'STGUSDT', 'DYMUSDT', 'EGLDUSDT', 'UNIUSDT', 'XAIUSDT', 'NTRNUSDT', 'PORTALUSDT', 'BANDUSDT', 'SSVUSDT', 'XVGUSDT', 'XTZUSDT', 'NMRUSDT', 'MYROUSDT', 'AIUSDT'
+    ]   #|||||||||||||||||||||||||||||||||
+addAvoidRemovePrefered = [
+    # 'kava', 'degen', 'w', 'flm', 'joe', 'rdnt', 'tnsr', 
+    #                       'xvs', 'mina', 'lina', 'eos', 'dydx', 'alt'
+                          ]   #|||||||||||||||||||||||||||||||||
 actions = {
     'add_prefered'   : addPreferedRemoveAvoid, 
     'add_avoid'      : addAvoidRemovePrefered, 
@@ -67,5 +71,9 @@ if not (reset_prefered and reset_avoid):
 # Retrieve and print results
 dict_prefered = prefered_ref.get().to_dict() or {}
 dict_avoid = avoid_ref.get().to_dict() or {}
-print("\nPreferred coins:\n", dict_prefered.get('coins_prefered', []))
-print("\nAvoided coins:\n", dict_avoid.get('coins_avoid', []))
+print(f'''
+Preferred coins::[{len(dict_prefered['coins_prefered'])}]::
+{dict_prefered.get('coins_prefered', [])}
+\nAvoided coins::[{len(dict_avoid['coins_avoid'])}]::
+{dict_avoid.get('coins_avoid', [])}
+''')

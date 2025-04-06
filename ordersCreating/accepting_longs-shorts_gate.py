@@ -1,6 +1,7 @@
 # set gate on main from home
 from google.cloud import firestore
 db = firestore.Client()
+import datetime
 
 b_acceptingLong  = False
 b_acceptingShort = False
@@ -10,5 +11,5 @@ boolean_ref.set({'acceptingLong': b_acceptingLong, 'acceptingShort': b_accepting
 dict_acceptingLongsShorts = boolean_ref.get().to_dict()
 
 print(f"acceptingLong ::{dict_acceptingLongsShorts['acceptingLong' ]}\n"
-      f"acceptingShort::{dict_acceptingLongsShorts['acceptingShort']}"
-      )
+      f"acceptingShort::{dict_acceptingLongsShorts['acceptingShort']}\n"
+      f'{datetime.datetime.now()}')

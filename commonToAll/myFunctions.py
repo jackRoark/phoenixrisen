@@ -163,7 +163,7 @@ def fn_epochIso(spacetime):
         return f'errorrrr in epoch::{spacetime}::::'
      
 #region: examples
-# print('1718999672988706533', fn_epochIso(1732111459250797470))
+# print('1743523200012542833', fn_epochIso(1743523200012542833))
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
 # print(fn_epochIso(1705525528289))
 # print(fn_epochIso(1718974381))
