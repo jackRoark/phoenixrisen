@@ -83,11 +83,13 @@ first of all, use MY variable names:
 ~~snap_counter for snapshot of counter we're incrementing
 ~~snap_list_primary for snapshot of list  we're appedning to
 ~~dict_new for the new item coming in
+~~data for the key name that  dict_new will be appended to
 ~~count for the value of the counter
 in the Transaction, do this:
-~~append to list (do not check if it exists first, create if it doesn't atomically)
+~~append to list (do not check if it exists first, create if it doesn't atomically, by using the transaction version of docRef_list_primary.set({'data': firestore.ArrayUnion([dict_new])}, merge=True))
 ~~increment counter first (do not check if it exists first)
 ~~then retrieve its value 
 ~~then check if count == 7
 ~~return value of count in update_and_check (iow, I want that acccess to that value by doing this: count = update_in_transaction(transaction, ...)
 ~~omit "if not isinstance(current_items, list)"
+~~do not call any print()s
