@@ -9,13 +9,13 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion  
-thisSubAcct  = 'sechs' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+thisSubAcct  = 'sieben' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
 side         = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-coin         = 'astr' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-size         = 3500  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceTrig    = 0.03431  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceTrig_tp = 0.03397
-priceTrig_sl = 0.03453
+coin         = 'ondo' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+size         = 112 * 2  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig    = 0.8148 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig_tp = 0.8078
+priceTrig_sl = 0.8267
 exchange       = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages       = 'prefix' 
 symbol_phemex  = fn_phemexSymbolFromTVsymbol(coin)
@@ -75,6 +75,7 @@ print(f"""
           coin        ::{coin       }
           size        ::{size       }
           priceTrig   ::{priceTrig  }
+          priceTrig_tp::{priceTrig_tp}
           priceTrig_sl::{priceTrig_sl}
       """
 )
