@@ -9,22 +9,23 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'sechs'         #||||||||||||||||||||||||||||||||
-coin        = 'rsr'       #||||||||||||||||||||||||||||||||
+thisSubAcct = 'sieben'         #||||||||||||||||||||||||||||||||
+coin        = 'manta'       #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-03-24 16:49:01'), 
+                              'start': fn_epochIso('2025-04-02 20:39:00'), 
                             #   'end'  : fn_epochIso('2025-03-16 00:00:00'), # remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
 
-all_trades = []
-
+all_trades    = []
+list_gottaFix = []
+list_winners  = []
 while True:
     json_fetchMyTrades = exchange.fetch_my_trades(params=params_fetchMyTrades)
     
@@ -227,6 +228,12 @@ for symbol in coins_unique:
                 str(result['roi']) + ' %',
                 "{:.3f} %".format((abs(priceClose - priceOpen) / priceOpen) * 100)
                 ])
+            
+            # send to prefered if a loss, just create list for now
+            if pnl < 0:
+                list_gottaFix.append(symbol)
+            else:
+                list_winners.append(symbol)
             # reset after it's 'recorded' in table
             pnl = 0
     
@@ -285,3 +292,9 @@ print(tabulate(tableDataWithRowNumbersAndRunningTotal, headers=["#",] + headers 
 
 import datetime
 print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
+
+# WINNERS and GOTTA FIX---------------------------------------------------------
+# print(f'list_gottaFix::[{len(list_gottaFix)}]::{list_gottaFix}')
+# print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_gottaFix))
+# print(f'list_winners::[{len(list_winners)}]::{list_winners}')
+# print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_winners))
