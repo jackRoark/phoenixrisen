@@ -18,7 +18,7 @@ show_spaceTimes   = True #                                             |||||||||
 show_watchlist    = True #                                             |||||||||||||||||||||||||||||
 show_coinList     = False #                                             |||||||||||||||||||||||||||||
 show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
-for doc_ref in list_orderDocs:
+for doc_ref in list_orderDocs: # was orderDocuments
     # Define the filter prefix and length dynamically (ie 250310_1910)
     filter_prefix = '250404_1304'  # Change this to your desired prefix |||||||||||||||||||||||||||||
     filter_length = len(filter_prefix)  # Automatically calculate the length
