@@ -10,39 +10,42 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc, fn_con
 # print("time_______Start", timeStart)
 
 #endregion
-thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'sieben' #|||||||||||||||||||||||||||||||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = '' # 'prefix'   
 
 #endregion
 # -------------------------------------------------------------------
-coin = 'trx' # ||||||||||||||||||||||||||||||||||||||||||||||||||||**222222222||||||||||||||||||||||||||||||||||||||||||||
+coin = 'ondo' # ||||||||||||||||||||||||||||||||||||||||||||||||||||**222222222||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 # changing from hardcoding contracts, tp and close to 10%, 2.0% and bestBid respectively
 #endregion
-tv_side   = 'short' # long means the limit will sell # ||||||||||**33333333333||||||||||||||||||||||||||||||||||||||||||||||||
+tv_side   = 'long' # long means the limit will sell # ||||||||||**33333333333||||||||||||||||||||||||||||||||||||||||||||||||
 #region: orderbook
-orderBook = exchange.fetch_order_book(symbol_phemex, limit=1)
-bestBid   = orderBook['bids'][0][0]
-bestAsk   = orderBook['asks'][0][0]
+# orderBook = exchange.fetch_order_book(symbol_phemex, limit=1)
+# bestBid   = orderBook['bids'][0][0]
+# bestAsk   = orderBook['asks'][0][0]
 # print(f'bestBid::{bestBid} bestAsk::{bestAsk}')
 # tv_close            = best_bidfuck tv
+mark = fn_markPrice(symbol)['markPrice']
 #endregion
-percentOfAccount = 0.08 # ||||||||||||||||||||||||||||||||||||||**444444444||||||||||||||||||||||||||||||||||||||||||||||
-size             = 0000
+
+#replace first 0 with number to force size
+percentOfAccount = 0.06 # ||||||||||||||||||||||||||||||||||||||**444444444||||||||||||||||||||||||||||||||||||||||||||||
+size             = 11215 * 2
 # int_amountContracts = 293.4  # get using a fn of openPositions.py
 if percentOfAccount < 1:
-    int_amountContracts = fn_contractQty(symbol_phemex, bestBid, percentOfAccount, thisSubAcct) #bestBid/either one
+    int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
 else:
     int_amountContracts = size
     
-priceSell_sl = bestBid * 1.0200 # $1.020  2.00%	sell - sl - highest
-priceBuy_tp  = bestAsk * 1.0060 # $1.006  0.60%	buy  - tp - high
-priceSell_tp = bestBid * 0.9940 # $0.994 -0.60%	sell - tp - low
-priceBuy_sl  = bestAsk * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+priceSell_sl = mark * 1.0200 # $1.020  2.00%	sell - sl - highest
+priceBuy_tp  = mark * 1.0060 # $1.006  0.60%	buy  - tp - high
+priceSell_tp = mark * 0.9940 # $0.994 -0.60%	sell - tp - low
+priceBuy_sl  = mark * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
 
 signalID = str(fn_epochIso('now_epoch'))
 
@@ -50,14 +53,11 @@ print(f'''
 coin               :: {coin}
 positionSide       :: {tv_side       }
 int_amountContracts:: {int_amountContracts}
-bestBid            :: {bestBid            }
-bestAsk            :: {bestAsk            }
+mark               :: {mark               }
 priceSell_sl       :: {priceSell_sl       }
 priceBuy_tp        :: {priceBuy_tp        }
 priceSell_tp       :: {priceSell_tp       }
 priceBuy_sl        :: {priceBuy_sl        }
-
-
 ''')
 
 # not finished, but why not just do it on the adnin? for bulk reasons?
