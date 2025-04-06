@@ -11,15 +11,16 @@ from google.cloud import firestore
 db = firestore.Client()
 
 orderDocuments = db.collection('orderDicts').list_documents()
-
+list_orderDocs = list(orderDocuments)
+filter_prefix = 'nuthinYet' # to print outside of loop afterwards
 #endregion
 show_spaceTimes   = True #                                             |||||||||||||||||||||||||||||
-show_watchlist    = False #                                             |||||||||||||||||||||||||||||
+show_watchlist    = True #                                             |||||||||||||||||||||||||||||
 show_coinList     = False #                                             |||||||||||||||||||||||||||||
 show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
-for doc_ref in orderDocuments:
+for doc_ref in list_orderDocs:
     # Define the filter prefix and length dynamically (ie 250310_1910)
-    filter_prefix = '250326_2'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_prefix = '250404_1304'  # Change this to your desired prefix |||||||||||||||||||||||||||||
     filter_length = len(filter_prefix)  # Automatically calculate the length
     # Apply the filter
     if str(doc_ref.id)[:filter_length] == filter_prefix:
@@ -43,6 +44,9 @@ for doc_ref in orderDocuments:
             print(coin_list)
 
 dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()        
-print(f"acceptingLong ::{dict_acceptingLongsShorts['acceptingLong' ]}\n"
-    f"acceptingShort::{dict_acceptingLongsShorts['acceptingShort']}"
+print(
+    f"\n"
+    f"filter_prefix ::{filter_prefix}^^^[{len(list_orderDocs)}]^^^^^^^^\n"
+    f"acceptingLong ::{dict_acceptingLongsShorts['acceptingLong' ]}\n"
+    f"acceptingShort::{dict_acceptingLongsShorts['acceptingShort']}\n"
     )
