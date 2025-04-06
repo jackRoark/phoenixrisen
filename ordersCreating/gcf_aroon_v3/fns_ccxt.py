@@ -117,17 +117,47 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
     return maxContractsBuy_coin
 # print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
 
+# import time
 def fn_markPrice(symbol):
-    exchange = fn_getExchangeForThisSubAcct('eins')
-    list_fetchTicker = exchange.fetchTicker(symbol=symbol)   
-    markPrice = float(list_fetchTicker['info'].get('markPriceRp')) # see also 'close', 'last'
-    spacetime = list_fetchTicker['info'].get('timestamp')
-    return {'markPrice' : markPrice, 'spacetime' : spacetime}
-mark_spacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))
+    # start_ns = time.perf_counter_ns()  # Start timestamp in nanoseconds
+    # print(f"Start time (ns): {start_ns}")   
+    
+    # exchange = fn_getExchangeForThisSubAcct('eins')
+    # list_fetchTicker = exchange.fetchTicker(symbol=symbol)   
+    # markPrice = float(list_fetchTicker['info'].get('markPriceRp')) # see also 'close', 'last'
+    # spacetime = list_fetchTicker['info'].get('timestamp')
+    
+    # faster via phemex directly. now < 1s, ccxt > 2s
+    response = requests.get(f'https://api.phemex.com/md/v2/ticker/24hr?symbol={symbol}')
+    data = response.json()
+    phemMarkPrice = data['result']['markPriceRp']
+    phemSpaceTime = data['result']['timestamp']
+    
+    # end_ns = time.perf_counter_ns()  # End timestamp in nanoseconds
+    # print(f"End time (ns): {end_ns}")
+
+    # delta_ns = end_ns - start_ns  # Calculate the time difference
+    # print(f"Elapsed time (ns): {delta_ns}")
+    # print(f"Elapsed time (s): {delta_ns/ 1e9 }")
+    
+    return {
+        # 'markPrice' : markPrice, 
+        # 'spacetime' : spacetime, 
+        # 'phemMarkPrice' : phemMarkPrice,
+        # 'phemSpaceTime' : phemSpaceTime
+        'markPrice' : float(phemMarkPrice), 
+        'spacetime' : phemSpaceTime
+        }
+
+# mark_spacetime = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))
 # print(type(mark_spacetime))
 # print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
 # mark_spacetime__mark = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))['markPrice']
 # print(mark_spacetime__mark)
+# print(fn_markPrice('BTCUSDT'))
+
+
+
 
 # print(fn_positionAlreadyOpen('COREUSDT', 'neun'))
 # passing in an expired sub-acct doesn't crash it if the request is for public data?
