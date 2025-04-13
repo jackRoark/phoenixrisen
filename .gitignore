@@ -4,11 +4,7 @@ config.py
 #*.json
 __pycache__/
 #jsonReturned/
-venv_vectorbt/
-venv_dashboards/
-# venv_aotp/
-# venv_pgsqlFlask/
-venvs
 delete.*
 *.lnk
 closedPNL_ai/
+**/venv*/
