@@ -1,13 +1,26 @@
-# Welcome to Cloud Functions for Firebase for Python!
-# To get started, simply uncomment the below code or create your own.
-# Deploy with `firebase deploy`
+from firebase_functions.firestore_fn import (
+  on_document_updated,
+  Event,
+  Change,
+  DocumentSnapshot,
+)
 
-from firebase_functions import https_fn
-from firebase_admin import initialize_app
+@on_document_updated(document="orderDicts/{documentID}")
+def fn_printTest(event: Event[Change[DocumentSnapshot]]) -> None:
+    print("Function Triggered!")
+    # Get a dictionary representing the document
+    # e.g. {'name': 'Marie', 'age': 66}
+    # Get an object with the current document values.
+    try:
+        new_value = event.data.after.to_dict()
+        old_value = event.data.before.to_dict()
 
-initialize_app()
+        print("New value:", new_value)
+        print("Old value:", old_value)
 
+        # Access a particular field as you would any dictionary
+        # name = new_value["name"]
 
-@https_fn.on_request()
-def on_request_example(req: https_fn.Request) -> https_fn.Response:
-    return https_fn.Response("Hello world!")
+        # Perform more operations ...
+    except Exception as e:
+        print(f"Error in Firestore function: {e}")
