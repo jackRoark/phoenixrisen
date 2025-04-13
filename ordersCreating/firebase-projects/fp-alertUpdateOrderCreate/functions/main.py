@@ -7,20 +7,14 @@ from firebase_functions.firestore_fn import (
 
 @on_document_updated(document="orderDicts/{documentID}")
 def fn_printTest(event: Event[Change[DocumentSnapshot]]) -> None:
-    print("Function Triggered!")
-    # Get a dictionary representing the document
-    # e.g. {'name': 'Marie', 'age': 66}
-    # Get an object with the current document values.
     try:
         new_value = event.data.after.to_dict()
         old_value = event.data.before.to_dict()
+        timeName  = event.params['documentID']
 
-        print("New value:", new_value)
-        print("Old value:", old_value)
+        print(f"{timeName}---new_value['data']::{len(new_value['data'])}::{new_value['data']}\n"
+              f"{timeName}---old_value['data']::{len(old_value['data'])}::{old_value['data']}"
+              )
 
-        # Access a particular field as you would any dictionary
-        # name = new_value["name"]
-
-        # Perform more operations ...
     except Exception as e:
         print(f"Error in Firestore function: {e}")
