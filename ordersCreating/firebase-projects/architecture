@@ -1,0 +1,36 @@
+% current architecture from gcf_aroon_v3:
+
+fn_orderCreate_response
+    if newCoinExistsInPrefered
+        trigger_operation
+            PLACE ORDER LOOP
+        handle_secondary_list_update
+            append
+    else
+        handle_counter_and_primary_list_update
+            counter
+            append
+            if count == 7
+                trigger_operation
+                    PLACE ORDER LOOP
+            if count > 7
+                trigger_operation
+                    PLACE ORDER LOOP
+
+% proposed:
+
+alert_receive_redirect
+    if prefered
+        ++PLACE ORDER LOOP
+        ++append to list_prefered (not monitored for triggers)
+    if primary
+        ++append to list_primary (monitored for triggers)
+            firestoreFunction
+                if count < 7
+                    watchTV
+                if count == 7
+                    list_toSend = 7
+                    ++PLACE ORDER LOOP
+                if count > 7
+                    list_toSend = 1
+                    ++PLACE ORDER LOOP
