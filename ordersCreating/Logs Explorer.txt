@@ -1,0 +1,17 @@
+resource.labels.function_name="gcf--aroon_v3"
+timestamp >= "2025-04-07T01:00:00.000Z"
+timestamp  < "2025-04-07T01:29:00.000Z"
+-- textPayload=~"\$\$1.*"
+-- textPayload=~".*count::.*"
+-- textPayload=~".*priceSell_tp.*" -- show accumulation 
+-- textPayload=~".count == 7*" -- show accumulation 
+-- severity>=ERROR
+-- -protoPayload.serviceName="cloudfunctions.googleapis.com"
+-- textPayload:("prefered if/else--" OR "count::")
+-- labels.execution_id="0q3hzg39cgp6"
+-- labels.execution_id=("owhs3pezn2cr" OR "0q3hzg39cgp6")
+-- textPayload:"list_toSend:"
+-- textPayload:" count::"
+textPayload:" count "
+-- try/except--count::
+-- textPayload:"prefered if/else--"

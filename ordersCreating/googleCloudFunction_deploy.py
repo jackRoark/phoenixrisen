@@ -147,6 +147,7 @@ gcloud functions deploy gcf--highest2-8 ^
 --allow-unauthenticated ^
 --entry-point=fn_orderCreate_response
 --------------------------------------------------------------------------------
+#region: foo
 
 
 ^
@@ -169,3 +170,107 @@ gcloud functions deploy gcf--confirming-steps ^
  ^
 --project pn--tv-ccxt-firebase-phemex
 --------------------------------------------------------------------------------
+
+# so when trigger_processor gets called because a trigger-event occured on trigger-resource, isn't there a chance that trigger_process will get stale data when it gets around to retrieve date from trigger-resource?
+
+
+#endregion
+
+2ndGen
+if I have a GCF that I currently deploy like this:
+
+gcloud functions deploy gcf--aroon_v3 ^
+--runtime python39 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_orderCreate_response
+
+but need to move it to 2nd Gen AND have it trigger when a doc in this collection is updated:
+
+doc_ref = db.collection('orderDicts').document('some_newly_updated_doc')
+
+...how would the windows cmd string look?
+
+
+gcloud functions deploy gcf2g--aroon_v3 ^
+--runtime python39 ^
+--trigger-event providers/cloud.firestore/eventTypes/document.update ^
+--trigger-resource "projects/your-project-id/databases/(default)/documents/orderDicts" ^
+--entry-point=fn_orderCreate_response ^
+--platform=functions-v2 ^
+--allow-unauthenticated
+
+# <!-- --trigger-resource "projects/your-project-id/databases/(default)/documents/orderDicts/some_newly_updated_doc" ^ -->
+
+gcf2g--alert-receive
+    if not prefered no 'p'
+    if prefered yes 'p'
+    gcf2g--alert-update-list
+        triggers this: gcf2g--alert-order-create
+
+
+gcloud functions deploy gcf2g--alert-order-create ^
+--runtime python39 ^
+--trigger-event providers/cloud.firestore/eventTypes/document.update ^
+--trigger-event-filters
+--trigger-resource "projects/pid--mothers-day/databases/(default)/documents/orderDicts" ^
+--entry-point=fn_printTest ^
+--gen2 ^
+--allow-unauthenticated
+
+gcloud functions deploy gcf2g--alert-order-create ^
+--runtime python39 ^
+--trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
+--trigger-event-filters="database=(default)" ^
+--trigger-event-filters-path-pattern="document=orderDicts/{documentId}" ^
+--entry-point=fn_printTest ^
+--gen2 ^
+--allow-unauthenticated ^
+--region=us-central1
+gcloud functions deploy gcf2g--alert-order-create ^
+--runtime python39 ^
+--trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
+--trigger-event-filters="database=(default)" ^
+--trigger-event-filters-path-pattern="document=orderDicts/{documentId}" ^
+--entry-point=fn_printTest ^
+--gen2 ^
+--region=us-central1 ^
+--allow-unauthenticated ^
+--verbosity=debug
+---------------------------------------------------------------
+gcloud functions deploy gcf2g--alert-order-create ^
+--runtime python310 ^
+--trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
+--trigger-event-filters="database=(default)" ^
+--trigger-event-filters-path-pattern="document=orderDicts/{documentId}" ^
+--entry-point=fn_printTest ^
+--gen2 ^
+--region=us-central1 ^
+--trigger-location=nam5 ^
+--allow-unauthenticated ^
+--timeout=540s ^
+--memory=512Mi
+-----------------------------------------------------------------
+ ^
+--min-instances=0 ^
+--max-instances=3 ^
+--set-env-vars=PYTHONUNBUFFERED=TRUE
+# --verbosity=debug
+
+  
+gcloud functions deploy your-function-name ^
+  --gen2 ^
+  --runtime=python311 ^
+  --region=us-central1 ^
+  --entry-point=fn_printTest ^
+  --trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
+  --trigger-resource-filters="database=(default),collection=orderDicts" ^
+  --timeout=540s
+  
+gcloud functions deploy fn_printTest ^
+  --gen2 ^
+  --runtime=python310 ^
+  --trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
+  --trigger-resource-filters="database=(default),collection=orderDicts" ^
+  --region=us-central1 ^
+  --memory=512MB

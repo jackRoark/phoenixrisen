@@ -1,3 +1,13 @@
+# for index.py
+from firebase_functions import https_fn
+from index import hello_world  # Import the decorated function from index.py
+
+# Re-export the function (required for Firebase Functions to recognize it)
+__all__ = ['hello_world']
+
+
+
+
 from firebase_functions.firestore_fn import (
   on_document_updated,
   Event,
@@ -12,8 +22,7 @@ def fn_printTest(event: Event[Change[DocumentSnapshot]]) -> None:
         old_value = event.data.before.to_dict()
         timeName  = event.params['documentID']
 
-        print(f"{timeName}---new_value['data']::{len(new_value['data'])}::{new_value['data']}\n"
-              f"{timeName}---old_value['data']::{len(old_value['data'])}::{old_value['data']}"
+        print(f"{timeName}---data 'after' only::{len(new_value['data'])}::{new_value['data']}"
               )
 
     except Exception as e:

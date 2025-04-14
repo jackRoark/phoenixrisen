@@ -19,7 +19,7 @@ fn_orderCreate_response
 
 % proposed:
 
-alert_receive_redirect
+++alert_receive_redirect
     if prefered
         ++PLACE ORDER LOOP
         ++append to list_prefered (not monitored for triggers)
