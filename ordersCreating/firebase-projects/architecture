@@ -34,3 +34,6 @@ fn_orderCreate_response
                 if count > 7
                     list_toSend = 1
                     ++PLACE ORDER LOOP
+
+gcloud tasks queues list --location us-central1 --project pid--mothers-day
+gcloud tasks queues create my-queue --location us-central1 --project pid--mothers-day

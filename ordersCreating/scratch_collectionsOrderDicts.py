@@ -15,20 +15,23 @@ list_orderDocs = list(orderDocuments)
 filter_prefix = 'nuthinYet' # to print outside of loop afterwards
 #endregion
 show_spaceTimes   = True #                                             |||||||||||||||||||||||||||||
-show_watchlist    = True #                                             |||||||||||||||||||||||||||||
+show_watchlist    = False #                                             |||||||||||||||||||||||||||||
 show_coinList     = False #                                             |||||||||||||||||||||||||||||
 show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
 for doc_ref in list_orderDocs: # was orderDocuments
     # Define the filter prefix and length dynamically (ie 250310_1910)
-    filter_prefix = '250404_1304'  # Change this to your desired prefix |||||||||||||||||||||||||||||
-    filter_length = len(filter_prefix)  # Automatically calculate the length
+    filter_prefix1 = '250413_2'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_prefix2 = '250414'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_length1 = len(filter_prefix1)  # Automatically calculate the length
+    filter_length2 = len(filter_prefix2)  # Automatically calculate the length
     # Apply the filter
-    if str(doc_ref.id)[:filter_length] == filter_prefix:
+    if str(doc_ref.id)[:filter_length1] == filter_prefix1 or str(doc_ref.id)[:filter_length2] == filter_prefix2: 
         dict_orders = doc_ref.get().to_dict()
+        # print(dict_orders);quit()
         list_orders = dict_orders['data']
         coin_list   = []
         list_coinSideDict = []
-        print(f'\n{doc_ref.id} ---[{len(list_orders)}]--------------------------')
+        print(f'\n{doc_ref.id} ---[{len(list_orders)}]----------------------vvvv')
         for orderDict in list_orders:
             if show_spaceTimes:
                 print(f'{orderDict["side"]}::{orderDict["coin"]}')
@@ -46,7 +49,8 @@ for doc_ref in list_orderDocs: # was orderDocuments
 dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()        
 print(
     f"\n"
-    f"filter_prefix ::{filter_prefix}^^^[{len(list_orderDocs)}]^^^^^^^^\n"
-    f"acceptingLong ::{dict_acceptingLongsShorts['acceptingLong' ]}\n"
-    f"acceptingShort::{dict_acceptingLongsShorts['acceptingShort']}\n"
+    f"filter_prefix::::::::::{filter_prefix1}, {filter_prefix2} [{len(list_orderDocs)}]\n"
+    f"acceptingLong::::::::::{dict_acceptingLongsShorts['acceptingLong' ]}\n"
+    f"acceptingShort:::::::::{dict_acceptingLongsShorts['acceptingShort']}\n"
+    f"acceptingPreferedOnly::{dict_acceptingLongsShorts['acceptingPreferedOnly']}\n"
     )

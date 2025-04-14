@@ -18,8 +18,8 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-04-02 20:39:00'), 
-                            #   'end'  : fn_epochIso('2025-03-16 00:00:00'), # remember these are trades so this would be the last close time
+                              'start': fn_epochIso('2025-04-06 19:20:00'), 
+                              'end'  : fn_epochIso('2025-04-06 20:43:00'), # remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
 

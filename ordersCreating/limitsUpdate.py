@@ -9,8 +9,8 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from tabulate import tabulate
 #endregion
 thisSubAcct       = 'sieben' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.001  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
-
+priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+# **********check if off for if >/< current limit
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
 if symbols_openPositions:
@@ -72,14 +72,14 @@ for symbol in symbols_openPositions:
             if side == 'Sell':
                 priceRp_new = mark * (1 + priceDeltaPercent ) # 1.005
                 # ...and only if it's an improvement (lower than before, quicker hit)
-                if priceRp_new < priceRp:
-                    doIt = True
+                # if priceRp_new < priceRp:
+                doIt = True
             # shorting, so the mark is below above limit, so set new limit just below mark...
             elif side == 'Buy':
                 priceRp_new = mark * (1 - priceDeltaPercent ) # 0.995
                 # ...but only if it's an improvement (higher than before, to hit soonly-er)
-                if priceRp_new > priceRp:
-                    doIt = True
+                # if priceRp_new > priceRp:
+                doIt = True
             else:
                 priceRp_new = 61615
             

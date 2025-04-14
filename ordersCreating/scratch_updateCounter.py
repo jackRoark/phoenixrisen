@@ -3,9 +3,9 @@
 from google.cloud import firestore
 db = firestore.Client()
 
-timeName = '250404_1301' # ||||||||||||||||||||||||||||||||||||
+timeName = '250406_0003' # ||||||||||||||||||||||||||||||||||||
 setBothTo6 = False       # ||||||||||||||||||||||||||||||||||||
-setBothTo0 = True        # ||||||||||||||||||||||||||||||||||||
+setBothTo0 = False        # ||||||||||||||||||||||||||||||||||||
 setBothTo5 = False       # ||||||||||||||||||||||||||||||||||||
 setPTo5    = False       # ||||||||||||||||||||||||||||||||||||
 # ^^^choose one only for above

@@ -5,7 +5,7 @@ from google.cloud import firestore
 db = firestore.Client()
 
 # 3.) PLACE ORDER LOOP==========================================================
-def trigger_operation(list_toSend, messages, percentOfAccount=0.03):   
+def trigger_operation(list_toSend, messages, percentOfAccount=0.03, preferedIncoming=False):   
     if '$$2 count < 7' in messages or '$$2 count > 30' in messages:
         messages += '$$3 end of the line--NO ORDER CREATOIN^^^^^^^^^^^^^^^^^^^^^^^'
         print(messages)
@@ -33,15 +33,24 @@ def trigger_operation(list_toSend, messages, percentOfAccount=0.03):
 
         #region: not accepting long or not accepting shorts---------------------------------------
         dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
-        accepting_longs  = dict_acceptingLongsShorts.get("acceptingLong" , False)  # Default to False if missing
-        accepting_shorts = dict_acceptingLongsShorts.get("acceptingShort", False)  # Default to False if missing
-        if not accepting_longs and tv_side == 'long':
-            tv_side = 'no_longs_today'
-        elif not accepting_shorts and tv_side == 'short':
-            tv_side = 'no_shorts_today '
-        messages = (messages + f'$$3 just inside PLACE ORDER LOOP accepting_longs:::{accepting_longs}\n'
-                               f'$$3 just inside PLACE ORDER LOOP accepting_shorts::{accepting_shorts}\n'
-                               f'$$3 just inside PLACE ORDER LOOP NEW tv_side:::::::{tv_side}\n')
+        accepting_longs        = dict_acceptingLongsShorts.get("acceptingLong"        )
+        accepting_shorts       = dict_acceptingLongsShorts.get("acceptingShort"       )
+        accepting_preferedOnly = dict_acceptingLongsShorts.get("acceptingPreferedOnly")
+        
+        if accepting_preferedOnly and preferedIncoming:
+            accepting_longs  == True
+            accepting_shorts == True
+        else:
+            if not accepting_longs and tv_side == 'long':
+                tv_side = 'no_longs_today'
+            elif not accepting_shorts and tv_side == 'short':
+                tv_side = 'no_shorts_today '
+        
+        messages = (messages + f'$$3 just inside PLACE ORDER LOOP preferedIncoming::::::::{preferedIncoming}\n'
+                               f'$$3 just inside PLACE ORDER LOOP accepting_preferedOnly::{accepting_preferedOnly}\n'
+                               f'$$3 just inside PLACE ORDER LOOP accepting_longs:::::::::{accepting_longs}\n'
+                               f'$$3 just inside PLACE ORDER LOOP accepting_shorts::::::::{accepting_shorts}\n'
+                               f'$$3 just inside PLACE ORDER LOOP NEW tv_side:::::::::::::{tv_side}\n')
         #endregion
 
         #region: don't open additional position if one already exists----------------------
@@ -307,7 +316,7 @@ def fn_orderCreate_response(request):
         # print(messages)
         # messages = '$$1 from newCoinExistsInPrefered'
         # place order now...(send list_toSend mit single dict)
-        trigger_operation(list_toSend, messages, percentOfAccount)
+        trigger_operation(list_toSend, messages, percentOfAccount, preferedIncoming=True)
         # ...then add to prefered list (send single dict)
         handle_secondary_list_update(docRef_list_prefered, dict_new)
     else:
