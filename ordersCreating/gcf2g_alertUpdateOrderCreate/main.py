@@ -2,6 +2,7 @@
 # run local for testing, don't deploy like this
 #################################################
 from google.cloud import tasks_v2
+import json
 
 def create_task(project, location, queue, payload, url):
     """Creates a Cloud Tasks task."""
@@ -34,10 +35,16 @@ def create_task(project, location, queue, payload, url):
 
 # Example Usage (replace with your actual values)
 project_id = "pid--mothers-day"
-location = "us-central1"
-queue_name = "my-queue"
-tv_alert = '{"ticker":"PHEMEX:AVAXUSDT.P","side":"long","thisTimeBarClose":"2025.04.14 00:01:00"}'
-payload = tv_alert
+location   = "us-central1"
+queue_name = "queue--append-either"
+# tv_alert = '{"ticker":"PHEMEX:AVAXUSDT.P","side":"long","thisTimeBarClose":"2025.04.16 00:01:00"}'
+payload_dict = {
+    "docRefPath" : "orderDicts/240416_0002",
+    "dict_new"   : "{'side': short, 'coin': DOGEUSDT}"
+}
+payload_str = json.dumps(payload_dict)
+payload_encoded = payload_str.encode()
+
 url = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
 
-create_task(project_id, location, queue_name, payload, url)
+create_task(project_id, location, queue_name, payload_encoded, url)
