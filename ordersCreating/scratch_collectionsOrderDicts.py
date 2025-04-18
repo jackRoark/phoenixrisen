@@ -15,17 +15,17 @@ orderDocumentsP = db.collection('orderDictsP').list_documents()
 list_orderDocs  = list(orderDocuments)
 list_orderDocsP = list(orderDocumentsP)
 # Combine both lists into one
-combined_orderDocs = list_orderDocs + list_orderDocsP
 combined_orderDocs = list(orderDocuments) + list(orderDocumentsP)
+combined_orderDocs = list_orderDocs + list_orderDocsP
 filter_prefix = 'nuthinYet' # to print outside of loop afterwards
 #endregion
-show_spaceTimes   = True #                                             |||||||||||||||||||||||||||||
-show_watchlist    = False #                                             |||||||||||||||||||||||||||||
-show_coinList     = False #                                             |||||||||||||||||||||||||||||
-show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
+show_spaceTimes   = True #      |||||||||||||||||||||||||||||
+show_watchlist    = False #      |||||||||||||||||||||||||||||
+show_coinList     = False #      |||||||||||||||||||||||||||||
+show_coinSideDict = False #      |||||||||||||||||||||||||||||
 # Define the filter prefix and length dynamically (ie 250310_1910)
-filter_prefix1 = '240418_0007'  # Change this to your desired prefix |||||||||||||||||||||||||||||
-filter_prefix2 = '240418_0007'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+filter_prefix1 = '250418_'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+filter_prefix2 = '250418_'  # Change this to your desired prefix |||||||||||||||||||||||||||||
 filter_length1 = len(filter_prefix1)  # Automatically calculate the length
 filter_length2 = len(filter_prefix2)  # Automatically calculate the length
 for doc_ref in combined_orderDocs: # was orderDocuments
@@ -36,7 +36,8 @@ for doc_ref in combined_orderDocs: # was orderDocuments
         list_orders = dict_orders['data']
         coin_list   = []
         list_coinSideDict = []
-        print(f'\n{doc_ref.id} ---[{len(list_orders)}]----------------------vvvv')
+        counter = 1
+        print(f'\n{doc_ref.id} ---[{len(list_orders)}]----------------------vvvv{counter}')
         for orderDict in list_orders:
             if show_spaceTimes:
                 print(f'{orderDict["side"]}::{orderDict["coin"]}')
@@ -44,6 +45,7 @@ for doc_ref in combined_orderDocs: # was orderDocuments
                 coin_list.append(orderDict["coin"])
             if show_coinSideDict: 
                 list_coinSideDict.append(orderDict)
+            counter += 1
         if show_watchlist:
             print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in coin_list))
         if show_coinSideDict:
