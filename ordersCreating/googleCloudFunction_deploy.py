@@ -239,7 +239,7 @@ gcloud functions deploy gcf2g--alert-order-create ^
 --verbosity=debug
 ---------------------------------------------------------------
 gcloud functions deploy gcf2g--alert-order-create ^
---runtime python310 ^
+--runtime python311 ^
 --trigger-event-filters="type=google.cloud.firestore.document.v1.written" ^
 --trigger-event-filters="database=(default)" ^
 --trigger-event-filters-path-pattern="document=orderDicts/{documentId}" ^
@@ -274,3 +274,14 @@ gcloud functions deploy fn_printTest ^
   --trigger-resource-filters="database=(default),collection=orderDicts" ^
   --region=us-central1 ^
   --memory=512MB
+---------------------------------------------------------------
+gcloud functions deploy gcf2g--alert-order-create ^
+--runtime python311 ^
+--trigger-http ^
+--entry-point=fn_orderCreate_response ^
+--gen2 ^
+--region=us-central1 ^
+--allow-unauthenticated ^
+--timeout=540s ^
+--memory=512Mi ^
+--source D:\_\gitRepos\phoenixRisen\ordersCreating\gcf2g_alertUpdateOrderCreate
