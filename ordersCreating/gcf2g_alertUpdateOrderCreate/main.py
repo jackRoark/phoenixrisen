@@ -22,7 +22,8 @@ def create_task(project, location, queue, payload, url):
     }
     if payload is not None:
         # The API expects a payload of type bytes.
-        converted_payload = payload.encode()
+        # converted_payload = payload.encode()
+        converted_payload = payload # (I already enccoded it below)
 
         # Add the payload to the request.
         task["http_request"]["body"] = converted_payload
@@ -40,9 +41,9 @@ queue_name = "queue--append-either"
 # tv_alert = '{"ticker":"PHEMEX:AVAXUSDT.P","side":"long","thisTimeBarClose":"2025.04.16 00:01:00"}'
 payload_dict = {
     "docRefPath" : "orderDicts/240416_0002",
-    "dict_new"   : "{'side': short, 'coin': DOGEUSDT}"
+    "dict_new"   : {'side': 'short', 'coin': 'DOGEUSDT'}
 }
-payload_str = json.dumps(payload_dict)
+payload_str     = json.dumps(payload_dict)
 payload_encoded = payload_str.encode()
 
 url = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
