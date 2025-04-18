@@ -1,12 +1,6 @@
-# for index.py
-from firebase_functions import https_fn
-from index import hello_world  # Import the decorated function from index.py
-
-# Re-export the function (required for Firebase Functions to recognize it)
-__all__ = ['hello_world']
-
-
-
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+# main.py in fp-receive-triggered/functions/main.py
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 from firebase_functions.firestore_fn import (
   on_document_updated,

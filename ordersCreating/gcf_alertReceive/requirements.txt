@@ -1,2 +1,2 @@
 google-cloud-firestore==2.20.1
-google-cloud-tasks # for create_tasks()
+google-cloud-tasks # for create_tasks() 2192

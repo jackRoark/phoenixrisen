@@ -1,24 +1,40 @@
-import sys
-sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_mothersDay')
-from fn_firestoreInsert import *
+from google.cloud import firestore
+from google.cloud.firestore_v1 import FieldFilter
+import time
 
-longIsOpen        = False            
-shortIsOpen       = True             
-timeBarCloseUnix  = 1655967900001                  
-coin              = "BUB"      
-cross21200        = False            
-cameFrom          = "ordersCreate"          
+# db = firestore.Client()
+# coin = "TLMUSDT"
+# prefered_ref = db.collection('preferedAvoid')
+# results = query.get()
+# print(len(results) > 0)
+# from google.cloud import firestore
+# import time
 
-updateResponse = fn_updateCoinStatus(longIsOpen, shortIsOpen, timeBarCloseUnix, coin, cross21200, cameFrom)
+db = firestore.Client()
+coin = "symbol_phemex"  # Using your value from dict_new['coin']
 
-print(updateResponse)
+# --- Timing the Collection Query ---
+start_time_collection = time.time()  # Start timer
+prefered_ref = db.collection('preferedAvoid')
+# query = prefered_ref.where("coins_prefered", "array_contains", coin)
+query = prefered_ref.where(filter=FieldFilter("coins_prefered", "array_contains", coin)).limit(1)
+results = query.get()
+collection_result = len(results) > 0
+end_time_collection = time.time()  # End timer
+collection_duration = end_time_collection - start_time_collection
 
+# --- Timing the Single Document Fetch ---
+start_time_document = time.time()  # Start timer
+doc_ref = db.collection('preferedAvoid').document('prefered')
+dict_prefered = doc_ref.get().to_dict() or {}
+coins_prefered = dict_prefered.get('coins_prefered', [])
+document_result = coin in coins_prefered
+end_time_document = time.time()  # End timer
+document_duration = end_time_document - start_time_document
 
-# 1 {
-#     "longIsOpen": true,
-#     "timeBarCloseUnix": 1655967900001,
-#     "shortIsOpen": true,
-#     "cameFrom": "orderCreate",
-#     "cross21200": true,
-#     "serverTimestamp": "2022-06-27 10:20:24.747000+00:00"
-# }
+# --- Print Results ---
+print(f"Collection Query Result: {collection_result}")
+print(f"Collection Query Time: {collection_duration:.6f} seconds")
+print(f"Document Fetch Result: {document_result}")
+print(f"Document Fetch Time: {document_duration:.6f} seconds")
+print(f"Time Difference (Collection - Document): {(collection_duration - document_duration):.6f} seconds")

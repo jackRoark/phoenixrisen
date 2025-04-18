@@ -20,8 +20,8 @@ show_coinList     = False #                                             ||||||||
 show_coinSideDict = False #                                             |||||||||||||||||||||||||||||
 for doc_ref in list_orderDocs: # was orderDocuments
     # Define the filter prefix and length dynamically (ie 250310_1910)
-    filter_prefix1 = '250413_2'  # Change this to your desired prefix |||||||||||||||||||||||||||||
-    filter_prefix2 = '250414'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_prefix1 = '240416_17'  # Change this to your desired prefix |||||||||||||||||||||||||||||
+    filter_prefix2 = '240416_0002'  # Change this to your desired prefix |||||||||||||||||||||||||||||
     filter_length1 = len(filter_prefix1)  # Automatically calculate the length
     filter_length2 = len(filter_prefix2)  # Automatically calculate the length
     # Apply the filter

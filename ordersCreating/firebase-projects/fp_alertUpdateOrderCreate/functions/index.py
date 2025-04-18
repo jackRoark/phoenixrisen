@@ -24,3 +24,6 @@ def hello_world(req: CallableRequest) -> https_fn.Response:
     else:
         print("where data, ser")
     return https_fn.Response("Hello from Firebase!::fp_alertUpdateOrderCreate\functions\index.py")
+{'docRefPath': 'orderDictsP/240622_2031p', 'dict_new': {'side': 'long', 'coin': 'TLMUSDT'}, 'destination': 'preferedqueue--append-either'}
+{'list_toSend': [{'side': 'long', 'coin': 'TLMUSDT'}], 'destination': 'preferedqueue--place-order-loop'}
+{'docRefPath': 'orderDicts/240622_2031', 'dict_new': {'side': 'long', 'coin': 'DOTUSDT'}, 'destination': 'primaryqueue--append-either'}
