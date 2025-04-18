@@ -1,4 +1,4 @@
-% current architecture from gcf_aroon_v3:
+% current architecture from gcf_aroon_v3:---------------------------------------
 
 fn_orderCreate_response
     if newCoinExistsInPrefered
@@ -17,7 +17,7 @@ fn_orderCreate_response
                 trigger_operation
                     PLACE ORDER LOOP
 
-% proposed:
+% proposed:---------------------------------------------------------------------
 
 ++alert_receive_redirect
     if prefered
@@ -37,3 +37,5 @@ fn_orderCreate_response
 
 gcloud tasks queues list --location us-central1 --project pid--mothers-day
 gcloud tasks queues create my-queue --location us-central1 --project pid--mothers-day
+queue--append-either
+queue--place-order-loop

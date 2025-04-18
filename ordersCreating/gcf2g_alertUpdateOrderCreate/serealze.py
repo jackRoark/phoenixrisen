@@ -1,7 +1,6 @@
 #################################################
 # just for future reference
 #################################################
-import blackboxprotobuf
 
 data = b'\n\xc6\x04\nNprojects/pid--mothers-day/databases/(default)/documents/orderDicts/250406_0003\x12\xd8\x03\n\x04data\x12\xcf\x03J\xcc\x03\n)2\'\n\x10\n\x04side\x12\x08'
 
@@ -11,6 +10,24 @@ data = b'\n\xc6\x04\nNprojects/pid--mothers-day/databases/(default)/documents/or
 
 
 # Deserialize the data
-message, message_type = blackboxprotobuf.decode_message(data)
-print(message)
-print(message_type)
+# message, message_type = blackboxprotobuf.decode_message(data)
+# print(message)
+# print(message_type)
+
+
+
+print(bytes_to_strQ = data.decode())
+
+# try also
+from google.cloud.firestore_v1.types import Document
+from google.protobuf.json_format import MessageToDict
+
+# Replace this with actual protobuf data from Firestore
+with open("firestore_event.bin", "rb") as f:
+    data = f.read()
+
+doc = Document()
+doc.ParseFromString(data)  # Decode protobuf
+parsed = MessageToDict(doc)
+
+print(parsed)
