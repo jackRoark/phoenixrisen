@@ -19,11 +19,23 @@ def hello_world(req: CallableRequest) -> https_fn.Response:
         # print(f"Received payload BYTES:: {req.data}")
         # print(f"Received payload STR:: {req.data.decode()}")
         # print(f"Received payload DICT, docRefPath only:: {json.loads(req.data.decode())['docRefPath']}")
-        print(f"Received payload DICT,:: {json.loads(req.data.decode())}")
+        # decode and dictify----------------------------------------------------
+        dict_data = json.loads(req.data.decode())
+        docRefPath  = dict_data.get('docRefPath')
+        dict_new    = dict_data.get('dict_new')
+        list_toSend = dict_data.get('list_toSend')
+        destination = dict_data.get('destination')
+        print(f"""
+docRefPath:::{docRefPath }
+dict_new:::::{dict_new   }
+list_toSend::{list_toSend   }
+destination::{destination}
+""")
         print(f"this is::fp_alertUpdateOrderCreate\\functions\index.py")
     else:
         print("where data, ser")
     return https_fn.Response("Hello from Firebase!::fp_alertUpdateOrderCreate\functions\index.py")
-{'docRefPath': 'orderDictsP/240622_2031p', 'dict_new': {'side': 'long', 'coin': 'TLMUSDT'}, 'destination': 'preferedqueue--append-either'}
-{'list_toSend': [{'side': 'long', 'coin': 'TLMUSDT'}], 'destination': 'preferedqueue--place-order-loop'}
-{'docRefPath': 'orderDicts/240622_2031', 'dict_new': {'side': 'long', 'coin': 'DOTUSDT'}, 'destination': 'primaryqueue--append-either'}
+dict_one = {'docRefPath': 'orderDictsP/240622_2031p', 'dict_new': {'side': 'long', 'coin': 'TLMUSDT'}, 'destination': 'preferedqueue--append-either'}
+dict_two = {'list_toSend': [{'side': 'long', 'coin': 'TLMUSDT'}], 'destination': 'preferedqueue--place-order-loop'}
+dict_tri = {'docRefPath': 'orderDicts/240622_2031', 'dict_new': {'side': 'long', 'coin': 'DOTUSDT'}, 'destination': 'primaryqueue--append-either'}
+docRefPath = dict_one.get('docRefPath') if 'docRefPath' in dict_one else dict_two.get('docRefPath')
