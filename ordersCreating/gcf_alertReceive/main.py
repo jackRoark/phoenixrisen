@@ -19,11 +19,10 @@ def create_task(project, location, queue, payload, url):
         }
     }
     response = client.create_task(parent=parent, task=task)
-    print("Created task {}".format(response.name))
+    print("$$--alertReceived::Created task {}".format(response.name))
     return response
 
 def fn__alert_receive(request):
-    messages = '$$1 fn__alert_receive start--vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n'
     # tradingview vars 
     jsonFromTV = request.get_json()   
     tv_ticker       = jsonFromTV.get("ticker")  
@@ -34,7 +33,6 @@ def fn__alert_receive(request):
     symbol_phemex = fn_phemexSymbolFromTVsymbol(tv_ticker)
     dict_new      = {'side': tv_side, 'coin': symbol_phemex}
     list_toSend   = [dict_new]
-    messages += f'$$1 {dict_new["coin"]}\n'
 
     # check if the coin exists in prefered to send to corresponding next step
     prefered_ref  = db.collection('preferedAvoid').document('prefered')
@@ -53,22 +51,22 @@ def fn__alert_receive(request):
         # params for create_task, placeOrderLoop-specific --------------------------------------------
         queue_name      = "queue--place-order-loop"
         payload_dict    = {"list_toSend": list_toSend}
-        payload_dict['destination'] = 'prefered' + queue_name
+        payload_dict['destination'] = 'prefered_' + queue_name
         payload_str     = json.dumps(payload_dict)
         payload_encoded = payload_str.encode()
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loopr"
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
+        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
+        # url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
 
         create_task(project_id, location, queue_name, payload_encoded, url)
         
         # params for create_task, appendEither-specific --------------------------------------------
         queue_name      = "queue--append-either"
         payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
-        payload_dict['destination'] = 'prefered' + queue_name
+        payload_dict['destination'] = 'prefered_' + queue_name
         payload_str     = json.dumps(payload_dict)
         payload_encoded = payload_str.encode()
         url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
+        # url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
         create_task(project_id, location, queue_name, payload_encoded, url)
     else:
         docRef_list_either = db.collection('orderDicts').document(timeName)
@@ -76,12 +74,11 @@ def fn__alert_receive(request):
         # params for create_task, appendEither-specific --------------------------------------------
         queue_name      = "queue--append-either"
         payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
-        payload_dict['destination'] = 'primary' + queue_name
+        payload_dict['destination'] = 'PRIMARY_' + queue_name
         payload_str     = json.dumps(payload_dict)
         payload_encoded = payload_str.encode()
         url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
+        # url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/hello_world"
         create_task(project_id, location, queue_name, payload_encoded, url)
     
     return 'fn__alert_receive returned'
-    # return messages
