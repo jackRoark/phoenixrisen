@@ -3,25 +3,33 @@
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 from google.cloud import firestore
 db = firestore.Client()
+import json 
 
 def fn_appendEither(request):
     try:
-
-        jsonFrom_alertReceive = request.get_json()  
-        docRefPath = jsonFrom_alertReceive.get("docRefPath")
-        docRef     = db.document(docRefPath)
-        dict_new   = jsonFrom_alertReceive.get("dict_new")  
+        
+        dict_data = json.loads(request.data.decode())
+        
+        # docRefPath = 'orderDictsP/240418_0007p'
+        docRefPath = dict_data.get('docRefPath')
+        docRef_fix = db.document(docRefPath)
+        
+        # dict_new   = {'side': 'long', 'coin': 'TUSDT'}
+        dict_new   = dict_data.get('dict_new')
+        
 
         transaction = db.transaction()
 
         @firestore.transactional
-        def update_in_transaction(txn, docRef, dict_new):
+        def update_in_transaction(txn, docRef, dictNew):
             # Append to list (creates the list if it doesn't exist)
-            txn.set(docRef, {'data': firestore.ArrayUnion([dict_new])}, merge=True)
+            txn.set(docRef, {'data': firestore.ArrayUnion([dictNew])}, merge=True)
 
-        update_in_transaction(transaction, docRef, dict_new)
+        update_in_transaction(transaction, docRef_fix, dict_new)
         
-        print(f"$$2 Transaction succeeded: {dict_new} appended to {docRefPath}")
+        print(f"$$--appendEither::Transaction succeeded: {dict_new} appended to {docRefPath}")
 
     except Exception as e:
-        print(f"$$2 Transaction failed1: {e}")
+        print(f"$$--appendEither::Transaction failed1: {e}")
+
+    return 'fn_appendEither returned'
