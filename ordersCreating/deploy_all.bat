@@ -1,46 +1,32 @@
-gcloud functions deploy gcf--append-either ^
---runtime python311 ^
---trigger-http ^
---allow-unauthenticated ^
---entry-point=fn_appendEither ^
---source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_appendEither
-
-gcloud functions deploy gcf--place-order-loop ^
---runtime python311 ^
---trigger-http ^
---allow-unauthenticated ^
---entry-point=fn_placeOrderLoop ^
---source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_placeOrderLoop
-
-gcloud functions deploy gcf--alert-receive ^
---runtime python311 ^
---trigger-http ^
---allow-unauthenticated ^
---entry-point=fn__alert_receive ^
---source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_alertReceive
-
 @echo off
-:: Batch script to deploy 3 Google Cloud Functions in separate admin windows
+:: Check for admin privileges
+net session >nul 2>&1
+if %errorLevel% neq 0 (
+    echo.
+    echo [!] This script requires administrator privileges.
+    echo [>] Prompting for elevation...
+    powershell -Command "Start-Process '%~f0' -Verb RunAs"
+    exit /b
+)
 
-:: Function 1
-start "" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--append-either --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_appendEither' -Verb RunAs"
+echo.
+echo [✓] Running as Administrator
+echo.
 
-:: Function 2
-start "" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--place-order-loop --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_placeOrderLoop' -Verb RunAs"
+:: Deploy gcf--append-either in a new elevated window
+echo [1/3] Starting deployment for gcf--append-either...
+start "Deploy gcf--append-either" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--append-either --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_appendEither --source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_appendEither & echo. & echo [✓] Deployment complete for gcf--append-either & pause' -Verb RunAs"
+echo.
 
-:: Function 3
-start "" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--alert-receive --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn__alert_receive' -Verb RunAs"
+:: Deploy gcf--place-order-loop in a new elevated window
+echo [2/3] Starting deployment for gcf--place-order-loop...
+start "Deploy gcf--place-order-loop" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--place-order-loop --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_placeOrderLoop --source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_placeOrderLoop & echo. & echo [✓] Deployment complete for gcf--place-order-loop & pause' -Verb RunAs"
+echo.
 
+:: Deploy gcf--alert-receive in a new elevated window
+echo [3/3] Starting deployment for gcf--alert-receive...
+start "Deploy gcf--alert-receive" powershell -Command "Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--alert-receive --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn__alert_receive --source=D:\_\gitRepos\phoenixRisen\ordersCreating\gcf_alertReceive & echo. & echo [✓] Deployment complete for gcf--alert-receive & pause' -Verb RunAs"
+echo.
 
-@echo off
-echo Deploying gcf--append-either in a new window...
-start "" /wait cmd /c "powershell -Command \"Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--append-either --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_appendEither' -Verb RunAs\""
-
-echo Deploying gcf--place-order-loop in a new window...
-start "" /wait cmd /c "powershell -Command \"Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--place-order-loop --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn_placeOrderLoop' -Verb RunAs\""
-
-echo Deploying gcf--alert-receive in a new window...
-start "" /wait cmd /c "powershell -Command \"Start-Process cmd -ArgumentList '/c gcloud functions deploy gcf--alert-receive --runtime python311 --trigger-http --allow-unauthenticated --entry-point=fn__alert_receive' -Verb RunAs\""
-
-echo All deployments initiated.  Check individual windows for progress.
+echo [✓] All deployment commands started in separate elevated windows.
 pause
