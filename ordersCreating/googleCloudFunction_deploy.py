@@ -285,3 +285,37 @@ gcloud functions deploy gcf2g--alert-order-create ^
 --timeout=540s ^
 --memory=512Mi ^
 --source D:\_\gitRepos\phoenixRisen\ordersCreating\gcf2g_alertUpdateOrderCreate
+
+
+
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
+gcloud functions deploy gcf--append-either ^
+--runtime python311 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_appendEither
+--------------------------------------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
+gcloud functions deploy gcf--place-order-loop ^
+--runtime python311 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn_placeOrderLoop
+--------------------------------------------------------------------------------
+---- gcloud function deploy ---{***remember to always cd to correct dir***}----- <<=========================
+gcloud functions deploy gcf--alert-receive ^
+--runtime python311 ^
+--trigger-http ^
+--allow-unauthenticated ^
+--entry-point=fn__alert_receive
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+goto deploy_all.bat
