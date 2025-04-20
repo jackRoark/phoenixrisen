@@ -30,7 +30,7 @@ echo.
 
 :: Deploy fn_receiveTriggered in a new elevated window
 echo [4/4] Starting deployment for fn_receiveTriggered...
-start "Deploy fn_receiveTriggered" powershell -Command "Start-Process cmd -ArgumentList '/c title fn_receiveTriggered & firebase deploy --only functions:fn_receiveTriggered --project pid--mothers-day --config D:\_\gitRepos\phoenixRisen\ordersCreating\firebase-projects\fp_receiveTriggered\firebase.json & echo. & echo [✓] Deployment complete for fn_receiveTriggered & pause' -Verb RunAs"
+start "Deploy fn_receiveTriggered" powershell -Command "Start-Process cmd -ArgumentList '/c title fn_receiveTriggered & firebase deploy --only functions:fn_receiveTriggered --project pid--mothers-day --config D:\_\gitRepos\phoenixRisen\ordersCreating\firebase-projects\fp_receiveTriggered\firebase.json & title fn_receiveTriggered & echo. & echo [✓] Deployment complete for fn_receiveTriggered & pause' -Verb RunAs"
 echo.
 
 echo [✓] All deployment commands started in separate elevated windows.
