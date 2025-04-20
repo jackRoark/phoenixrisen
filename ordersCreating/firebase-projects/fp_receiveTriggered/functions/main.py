@@ -9,6 +9,7 @@ from firebase_functions.firestore_fn import (
   DocumentSnapshot,
 )
 from google.cloud import tasks_v2
+import json
 
 def create_task(project, location, queue, payload, url):
     client = tasks_v2.CloudTasksClient()
@@ -34,12 +35,34 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
         list_orderDicts    = new_value['data']
         dict_lastOrderDict = list_orderDicts[-1]
         list_lastOrderDict = [dict_lastOrderDict]
+        len_listOrderDicts = len(list_orderDicts)
+        print(f'$$--fn_receiveTriggered::{timeName}[{len_listOrderDicts}]')
 
-        print(f"""$$--fn_receiveTriggered::{timeName}
-$$--fn_receiveTriggered::len:::{len(list_orderDicts)}
-$$--fn_receiveTriggered::all:::{list_orderDicts}
-$$--fn_receiveTriggered::last::{list_lastOrderDict}"""
-              )
+        # params for create_task, common to all -------------------------------------------------------------
+        project_id = "pid--mothers-day"
+        location   = "us-central1"
+        # params for create_task, placeOrderLoop-specific --------------------------------------------
+        queue_name      = "queue--place-order-loop"
+        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
+        
+        if len_listOrderDicts < 7:
+            # do nothing yet
+            print('watchTV')
+        elif len_listOrderDicts == 7:
+            # params for this specific condition--------------------------------
+            payload_dict    = {"list_toSend": list_orderDicts} # the whole list
+            payload_str     = json.dumps(payload_dict)
+            payload_encoded = payload_str.encode()
+            create_task(project_id, location, queue_name, payload_encoded, url)
+        elif len_listOrderDicts <= 30:
+            # params for this specific condition--------------------------------
+            payload_dict    = {"list_toSend": list_lastOrderDict} # just the last
+            payload_str     = json.dumps(payload_dict)
+            payload_encoded = payload_str.encode()
+            create_task(project_id, location, queue_name, payload_encoded, url)
+        else:
+            print('over 30')
+        
 
     except Exception as e:
         print(f"$$--fn_receiveTriggered::Error in Firestore function: {e}")
