@@ -1,17 +1,46 @@
 resource.labels.function_name="gcf--aroon_v3"
-timestamp >= "2025-04-07T01:00:00.000Z"
-timestamp  < "2025-04-07T01:29:00.000Z"
--- textPayload=~"\$\$1.*"
--- textPayload=~".*count::.*"
--- textPayload=~".*priceSell_tp.*" -- show accumulation 
--- textPayload=~".count == 7*" -- show accumulation 
--- severity>=ERROR
--- -protoPayload.serviceName="cloudfunctions.googleapis.com"
--- textPayload:("prefered if/else--" OR "count::")
--- labels.execution_id="0q3hzg39cgp6"
--- labels.execution_id=("owhs3pezn2cr" OR "0q3hzg39cgp6")
--- textPayload:"list_toSend:"
--- textPayload:" count::"
+timestamp >= "2025-04-07T04:20:00.000Z"
+timestamp  < "2025-04-07T04:29:00.000Z"
+textPayload=~".count == 7*" -- show accumulation 
+textPayload:"count == 7"
+textPayload:("failed" or "$$2 count")
+textPayload:"$$2 count"
+labels.execution_id="t887ddfyt1c4"
+textPayload:"$$2 count"
+textPayload:"PHEMEX:AVAXUSDT.P"
+
+textPayload=~"\$\$1.*"
+textPayload=~".*count::.*"
+textPayload=~".*priceSell_tp.*" -- show accumulation 
+textPayload=~".count == 7*" -- show accumulation 
+severity>=ERROR
+-protoPayload.serviceName="cloudfunctions.googleapis.com"
+textPayload:("prefered if/else--" OR "count::")
+labels.execution_id="0q3hzg39cgp6"
+labels.execution_id=("owhs3pezn2cr" OR "0q3hzg39cgp6")
+textPayload:"list_toSend:"
+textPayload:" count::"
 textPayload:" count "
--- try/except--count::
--- textPayload:"prefered if/else--"
+try/except--count::
+textPayload:"$$2 count"
+textPayload:("$$2 count" OR "failed")
+
+resource.type="cloud_function" 
+ esource.labels.service_name=("fn-printtest") 
+
+resource.labels.configuration_name="gcf2g--alert-order-create"
+resource.type="cloud_tasks_queue"
+resource.type = "cloud_run_revision"
+resource.labels.service_name = "hello-world"
+ severity>=DEFAULT
+
+resource.labels.function_name:"*" 
+resource.labels.function_name:"*" 
+resource.labels.function_name:"*" 
+NOT textPayload="Default STARTUP TCP probe succeeded after 1 attempt for container \\"worker\\" on port 8080."
+-- textPayload:"fn_receiveTriggered"
+-textPayload="Default STARTUP TCP probe succeeded after 1 attempt for container \"worker\" on port 8080."
+NOT labels.build_step:"*"
+-resource.labels.function_name:"gcf--aroon_v3"
+-protoPayload.@type: "type.googleapis.com/google.cloud.audit.AuditLog"
+-httpRequest.remoteIp: "74.125.212.110"

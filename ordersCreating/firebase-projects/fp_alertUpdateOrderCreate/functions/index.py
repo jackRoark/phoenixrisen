@@ -31,10 +31,10 @@ dict_new:::::{dict_new   }
 list_toSend::{list_toSend   }
 destination::{destination}
 """)
-        print(f"this is::fp_alertUpdateOrderCreate\\functions\index.py")
+        print(f"$$--hello_world::this is::fp_alertUpdateOrderCreate\\functions\\index.py")
     else:
         print("where data, ser")
-    return https_fn.Response("Hello from Firebase!::fp_alertUpdateOrderCreate\functions\index.py")
+    return https_fn.Response("Hello from Firebase!::fp_alertUpdateOrderCreate\functions\\index.py")
 dict_one = {'docRefPath': 'orderDictsP/240622_2031p', 'dict_new': {'side': 'long', 'coin': 'TLMUSDT'}, 'destination': 'preferedqueue--append-either'}
 dict_two = {'list_toSend': [{'side': 'long', 'coin': 'TLMUSDT'}], 'destination': 'preferedqueue--place-order-loop'}
 dict_tri = {'docRefPath': 'orderDicts/240622_2031', 'dict_new': {'side': 'long', 'coin': 'DOTUSDT'}, 'destination': 'primaryqueue--append-either'}
