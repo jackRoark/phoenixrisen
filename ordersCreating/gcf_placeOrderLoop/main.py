@@ -39,7 +39,7 @@ def fn_placeOrderLoop(request):
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
 
         # messages += f'$$--fn_placeOrderLoop::thisSubAcct:::::::{thisSubAcct}\n'
-        messages += f'$$--fn_placeOrderLoop::coin::::::::::::::{processedCoin}\n'
+        # messages += f'$$--fn_placeOrderLoop::coin::::::::::::::{processedCoin}\n'
         # messages += f'$$--fn_placeOrderLoop::side::::::::::::::{tv_side}\n'
         # messages += f'$$--fn_placeOrderLoop::makr::::::::::::::{tv_close}\n'
         # messages += f'$$--fn_placeOrderLoop::percentOfAccount::{percentOfAccount}\n'
@@ -139,12 +139,12 @@ def fn_placeOrderLoop(request):
                 orderQtyRq = thisBuyResponse['info']['orderQtyRq']
                 stopLossRp = thisBuyResponse['info']['stopLossRp']
                 # use fetchMyTrades for execPriceRp 
-                # messages = (messages + f'$$--fn_placeOrderLoop::long_ordStatus:::{ordStatus }\n'
+                messages = (messages + f'$$--fn_placeOrderLoop::long_ordStatus:::{ordStatus }\n'
                 #                        f'$$--fn_placeOrderLoop::long_orderType:::{orderType }\n'
                 #                        f'$$--fn_placeOrderLoop::long_side::::::::{side      }\n'
                 #                        f'$$--fn_placeOrderLoop::long_orderQtyRq::{orderQtyRq}\n'
                 #                        f'$$--fn_placeOrderLoop::long_stopLossRp::{stopLossRp}\n'
-                #                        )
+                                       )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
             except Exception as e:
@@ -169,11 +169,11 @@ def fn_placeOrderLoop(request):
                     side       = thisOrderResponse['info']['side']
                     orderQtyRq = thisOrderResponse['info']['orderQtyRq']
                     priceRp    = thisOrderResponse['info']['priceRp']
-                    # messages = (messages + f'$$--fn_placeOrderLoop::long_tp_orderType:::{orderType}\n'
+                    messages = (messages + f'$$--fn_placeOrderLoop::long_tp_orderType:::{orderType}\n'
                     #                        f'$$--fn_placeOrderLoop::long_tp_side::::::::{side}\n'
                     #                        f'$$--fn_placeOrderLoop::long_tp_orderQtyRq::{orderQtyRq}\n'
                     #                        f'$$--fn_placeOrderLoop::long_tp_priceRp:::::{priceRp}\n'
-                    #                        )
+                                           )
                 except Exception as e:
                     thisErrorMessage = str(e)
                     messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage}\n'
@@ -198,12 +198,12 @@ def fn_placeOrderLoop(request):
                 side       = thisSellResponse['info']['side']
                 orderQtyRq = thisSellResponse['info']['orderQtyRq']
                 stopLossRp = thisSellResponse['info']['stopLossRp']
-                # messages = (messages + f'$$--fn_placeOrderLoop::short_ordStatus:::{ordStatus }\n'
+                messages = (messages + f'$$--fn_placeOrderLoop::short_ordStatus:::{ordStatus }\n'
                 #                        f'$$--fn_placeOrderLoop::short_orderType:::{orderType }\n'
                 #                        f'$$--fn_placeOrderLoop::short_side::::::::{side      }\n'
                 #                        f'$$--fn_placeOrderLoop::short_orderQtyRq::{orderQtyRq}\n'
                 #                        f'$$--fn_placeOrderLoop::short_stopLossRp::{stopLossRp}\n'
-                #                        )
+                                       )
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
             except Exception as e:
@@ -228,11 +228,11 @@ def fn_placeOrderLoop(request):
                     side       = thisOrderResponse['info']['side']
                     orderQtyRq = thisOrderResponse['info']['orderQtyRq']
                     priceRp    = thisOrderResponse['info']['priceRp']
-                    # messages = (messages + f'$$--fn_placeOrderLoop::short_tp_orderType:::{orderType}\n'
+                    messages = (messages + f'$$--fn_placeOrderLoop::short_tp_orderType:::{orderType}\n'
                     #                        f'$$--fn_placeOrderLoop::short_tp_side::::::::{side}\n'
                     #                        f'$$--fn_placeOrderLoop::short_tp_orderQtyRq::{orderQtyRq}\n'
                     #                        f'$$--fn_placeOrderLoop::short_tp_priceRp:::::{priceRp}\n'
-                    #                        )
+                                           )
                 except Exception as e:
                     thisErrorMessage = str(e)
                     messages = messages + f'short_tp_ERROR::{thisErrorMessage}\n'
