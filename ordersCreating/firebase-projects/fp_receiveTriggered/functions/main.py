@@ -59,8 +59,8 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
         project_id = "pid--mothers-day"
         location   = "us-central1"
         # params for create_task, placeOrderLoop-specific --------------------------------------------
-        queue_name      = "queue--place-order-loop"
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
+        queue_name = "queue--place-order-loop"
+        url        = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
         
         if len_listOrderDicts < 7:
             # do nothing yet

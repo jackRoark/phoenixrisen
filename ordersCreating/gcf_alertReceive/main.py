@@ -54,6 +54,8 @@ def fn__alert_receive(request):
         payload_dict    = {"list_toSend": list_toSend}
         # payload_dict['destination'] = 'prefered_' + queue_name
         payload_dict['preferedIncoming'] = True
+        # still sending a dict but complex (dict, in a list, is a dict):
+        # {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
         payload_str     = json.dumps(payload_dict)
         payload_encoded = payload_str.encode()
         url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
@@ -64,6 +66,8 @@ def fn__alert_receive(request):
         queue_name      = "queue--append-either"
         payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
         # payload_dict['destination'] = 'prefered_' + queue_name
+        # also still sending a dict but complex (dict, in a dict):
+        # {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
         payload_str     = json.dumps(payload_dict)
         payload_encoded = payload_str.encode()
         url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"

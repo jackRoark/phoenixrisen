@@ -1,11 +1,20 @@
-dict_new = {'data': [{'coin': 'CETUSUSDT', 'side': 'short'}, {'coin': 'SUIUSDT', 'side': 'short'}]}
-dict_old = {'data': [{'coin': 'CETUSUSDT', 'side': 'short'}]}
-
-print(len(dict_new['data']))
+all = [{'side': 'short', 'coin': 'MTLUSDT'}, {'side': 'short', 'coin': 'AVAXUSDT'}, {'side': 'short', 'coin': 'JTOUSDT'}, {'side': 'long', 'coin': 'METISUSDT'}] 
 
 
-new_dicts = [item for item in dict_new['data'] if item not in dict_old['data']]
+last = {'side': 'long', 'coin': 'METISUSDT'}
 
-list_toSend =[dict_coinSide for dict_coinSide in dict_new['data'] if dict_coinSide not in dict_old['data']]
 
-print(list_toSend)
+list_orderDicts = all
+dict_lastOrderDict = list_orderDicts[-1]
+
+print(list_orderDicts)
+print(dict_lastOrderDict)
+
+new_value = event.data.after.to_dict()
+
+list_orderDicts = [new_value['data']]
+dict_lastOrderDict = list_orderDicts[-1]
+list_lastOrderDict = [dict_lastOrderDict]
+
+
+list_orderDicts = [{'side': 'short', 'coin': 'MTLUSDT'}, {'side': 'short', 'coin': 'AVAXUSDT'}, {'side': 'short', 'coin': 'JTOUSDT'}, {'side': 'long', 'coin': 'METISUSDT'}] 
