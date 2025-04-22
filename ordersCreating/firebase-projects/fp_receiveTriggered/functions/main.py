@@ -25,6 +25,23 @@ def create_task(project, location, queue, payload, url):
     print(f"$$--fn_receiveTriggered::Created task {response.name}")
     return response
 
+# https://x.com/i/grok?conversation=1914375481941508258
+def enqueue_individual_tasks(project, location, queue, key_value_pairs, url):
+    """
+    Enqueue a separate Cloud Task for each key-value pair.
+    """
+    for pair in key_value_pairs:
+        try:
+            payload_listPair= [pair] # single dict, like dict_new, in list
+            # this is the format placeOrderLoop is expecting: {"list_toSend": [{'side': 'long', 'coin': 'btcusdt'}]}
+            payload_dict    = {"list_toSend": payload_listPair} 
+            payload_str     = json.dumps(payload_dict)
+            payload_encoded = payload_str.encode()
+            create_task(project, location, queue, payload_encoded, url)
+
+        except Exception as e:
+            print(f"$$--enqueue_individual_tasks::Failed to enqueue task for pair {pair}: {e}")
+            
 @on_document_updated(document="orderDicts/{documentID}")
 def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
     try:
@@ -32,9 +49,9 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
         old_value = event.data.before.to_dict()
         timeName  = event.params['documentID']
         
-        list_orderDicts    = new_value['data']
-        dict_lastOrderDict = list_orderDicts[-1]
-        list_lastOrderDict = [dict_lastOrderDict]
+        list_orderDicts    = new_value['data'] # list of coin/side dict pairs
+        dict_lastOrderDict = list_orderDicts[-1]  # the last coin/side dict pair
+        list_lastOrderDict = [dict_lastOrderDict] # the last coin/side dict pair, in a list
         len_listOrderDicts = len(list_orderDicts)
         print(f'$$--fn_receiveTriggered::{timeName}[{len_listOrderDicts}]')
 
@@ -50,11 +67,13 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             # print('watchTV')
             pass
         elif len_listOrderDicts == 7:
-            # params for this specific condition--------------------------------
-            payload_dict    = {"list_toSend": list_orderDicts} # the whole list
-            payload_str     = json.dumps(payload_dict)
-            payload_encoded = payload_str.encode()
-            create_task(project_id, location, queue_name, payload_encoded, url)
+            ## params for this specific condition--------------------------------
+            ## payload_dict    = {"list_toSend": list_orderDicts} # the whole list
+            ## payload_str     = json.dumps(payload_dict)
+            ## payload_encoded = payload_str.encode()
+            ## create_task(project_id, location, queue_name, payload_encoded, url)
+            # now we're sending a list of dicts first
+            enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
         elif len_listOrderDicts <= 30:
             # params for this specific condition--------------------------------
             payload_dict    = {"list_toSend": list_lastOrderDict} # just the last
