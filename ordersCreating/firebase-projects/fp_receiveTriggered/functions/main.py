@@ -22,7 +22,7 @@ def create_task(project, location, queue, payload, url):
         }
     }
     response = client.create_task(parent=parent, task=task)
-    print(f"$$--fn_receiveTriggered::Created task {response.name} for {queue}")
+    print(f"$$--fn_receiveTriggered::Created task {response.name}")
     return response
 
 @on_document_updated(document="orderDicts/{documentID}")
@@ -47,7 +47,8 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
         
         if len_listOrderDicts < 7:
             # do nothing yet
-            print('watchTV')
+            # print('watchTV')
+            pass
         elif len_listOrderDicts == 7:
             # params for this specific condition--------------------------------
             payload_dict    = {"list_toSend": list_orderDicts} # the whole list
@@ -61,7 +62,8 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             payload_encoded = payload_str.encode()
             create_task(project_id, location, queue_name, payload_encoded, url)
         else:
-            print('over 30')
+            # print('over 30')
+            pass
         
 
     except Exception as e:

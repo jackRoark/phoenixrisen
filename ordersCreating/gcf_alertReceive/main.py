@@ -20,7 +20,7 @@ def create_task(project, location, queue, payload, url):
     }
     response = client.create_task(parent=parent, task=task)
     # print("$$--alertReceived::Created task {}".format(response.name))
-    print(f"$$--alertReceived::Created task {response.name} for {queue}")
+    print(f"$$--alertReceived::Created task {response.name}")
     return response
 
 def fn__alert_receive(request):
