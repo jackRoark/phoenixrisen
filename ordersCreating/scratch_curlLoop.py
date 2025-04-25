@@ -5,43 +5,7 @@ import json
 CLOUD_RUN_URL = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--alert-receive"
 
 # JSON orders
-json_orders = [
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "avax",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "mtl",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "jto",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "metis",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "swell",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "sol",
-        "side": "long"
-    },
-    {
-        "thisTimeBarClose": "2025.04.21 12:01:00",
-        "ticker": "dot",
-        "side": "long"
-    }
-]
+json_orders = [{'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': '1000SHIBUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'SUIUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ARBUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ETCUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'POLUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'NEARUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'WUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'HIGHUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'LINKUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'GLMUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ATAUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ONGUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': '1000FLOKIUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ARKMUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'WIFUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'LTCUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'POPCATUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'BCHUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'MKRUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'PENDLEUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'HBARUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ONDOUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'AVAXUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'LEVERUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'HIFIUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ENAUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'TRBUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'GALAUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ZETAUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'FETUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'NEOUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'ARUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'SEIUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'STXUSDT', 'side': 'short'}, {'thisTimeBarClose': '2025.04.21 12:01:00', 'ticker': 'DOTUSDT', 'side': 'short'}]
 
 # Headers
 headers = {

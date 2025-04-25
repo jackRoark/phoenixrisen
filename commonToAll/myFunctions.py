@@ -74,9 +74,9 @@ def fn_decimalize(string, decimalPlaces, descale=False):
             return "nope"
     else:
         return "none"
-# print('decimalize:::', fn_decimalize('0.06109394999999999', 3, descale=False))
-# print('decimalize:::', Decimal(0.06109394999999999))
-# print('decimalize:::', type((fn_decimalize('0.06109394999999999', 3, descale=False))))
+# print('decimalize:::', fn_decimalize('0.6000000000000001', 3, descale=False))
+# print('decimalize:::', Decimal(0.6000000000000001))
+# print('decimalize:::', type((fn_decimalize('0.6000000000000001', 3, descale=False))))
 
 # see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
 # used in signals_aa.py

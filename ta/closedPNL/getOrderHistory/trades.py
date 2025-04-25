@@ -16,7 +16,7 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'sieben' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -30,8 +30,8 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '2', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
-                              'start': fn_epochIso('2025-04-06 20:00:00'),   # these 3 aren't even in the docs --this one is obviously working
-                              'end'  : fn_epochIso('2025-04-06 20:10:00'),   # these 3 aren't even in the docs
+                              'start': fn_epochIso('2025-04-23 16:11:00'),   # these 3 aren't even in the docs --this one is obviously working
+                              'end'  : fn_epochIso('2025-04-23 16:43:00'),   # these 3 aren't even in the docs
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 

@@ -36,52 +36,52 @@ def alert_handler(request):
     print(f"Created task {response.name}")
 
     return "Alert received and task enqueued", 200
---------------------------------------------------------------
-from google.cloud import tasks_v2
-import datetime
-import time
+# --------------------------------------------------------------
+# from google.cloud import tasks_v2
+# import datetime
+# import time
 
 
-def create_task(project, location, queue, payload, delay):
-    """Creates a Cloud Tasks task."""
+# def create_task(project, location, queue, payload, delay):
+#     """Creates a Cloud Tasks task."""
 
-    # Create a client.
-    client = tasks_v2.CloudTasksClient()
+#     # Create a client.
+#     client = tasks_v2.CloudTasksClient()
 
-    # Construct the fully qualified queue name.
-    parent = client.queue_path(project, location, queue)
+#     # Construct the fully qualified queue name.
+#     parent = client.queue_path(project, location, queue)
 
-    # Construct the request body.
-    task = {
-        "http_request": {  # Specify the type of request.
-            "http_method": tasks_v2.HttpMethod.POST,
-            "url": "YOUR_HTTP_ENDPOINT",  # Replace with your HTTP endpoint
-        }
-    }
-    if payload is not None:
-        # The API expects a payload of type bytes.
-        converted_payload = payload.encode()
+#     # Construct the request body.
+#     task = {
+#         "http_request": {  # Specify the type of request.
+#             "http_method": tasks_v2.HttpMethod.POST,
+#             "url": "YOUR_HTTP_ENDPOINT",  # Replace with your HTTP endpoint
+#         }
+#     }
+#     if payload is not None:
+#         # The API expects a payload of type bytes.
+#         converted_payload = payload.encode()
 
-        # Add the payload to the request.
-        task["http_request"]["body"] = converted_payload
+#         # Add the payload to the request.
+#         task["http_request"]["body"] = converted_payload
 
-    if delay:
-        # Convert "delay" from seconds to nanoseconds.
-        timestamp = time.time() + delay
-        timestamp = datetime.datetime.fromtimestamp(timestamp)
-        task["schedule_time"] = timestamp
+#     if delay:
+#         # Convert "delay" from seconds to nanoseconds.
+#         timestamp = time.time() + delay
+#         timestamp = datetime.datetime.fromtimestamp(timestamp)
+#         task["schedule_time"] = timestamp
 
-    # Use the client to build and send the task.
-    response = client.create_task(parent=parent, task=task)
+#     # Use the client to build and send the task.
+#     response = client.create_task(parent=parent, task=task)
 
-    print("Created task {}".format(response.name))
-    return response
+#     print("Created task {}".format(response.name))
+#     return response
 
-# Example Usage (replace with your actual values)
-project_id = "your-project-id"
-location = "us-central1"
-queue_name = "my-queue"
-payload = "Hello, Cloud Tasks!"
-delay_in_seconds = 10
+# # Example Usage (replace with your actual values)
+# project_id = "your-project-id"
+# location = "us-central1"
+# queue_name = "my-queue"
+# payload = "Hello, Cloud Tasks!"
+# delay_in_seconds = 10
 
-create_task(project_id, location, queue_name, payload, delay_in_seconds)
+# create_task(project_id, location, queue_name, payload, delay_in_seconds)

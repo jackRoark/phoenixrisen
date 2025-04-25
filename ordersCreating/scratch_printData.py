@@ -19,6 +19,7 @@
 # list_lastOrderDict::{list_lastOrderDict}
 # ''')
 # -----------------------------------
+# receiveTriggered
 key_value_pairs = [{'side': 'long', 'coin': 'AVAXUSDT'}, {'side': 'long', 'coin': 'MTLUSDT'}, {'side': 'long', 'coin': 'JTOUSDT'}, {'side': 'long', 'coin': 'METISUSDT'}, {'side': 'long', 'coin': 'SWELLUSDT'}, {'side': 'long', 'coin': 'SOLUSDT'}, {'side': 'long', 'coin': 'DOTUSDT'}]
 # for pair in key_value_pairs:
 #     try:

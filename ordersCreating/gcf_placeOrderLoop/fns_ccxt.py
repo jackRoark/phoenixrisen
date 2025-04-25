@@ -160,7 +160,7 @@ def fn_markPrice(symbol):
 # print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
 # mark_spacetime__mark = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))['markPrice']
 # print(mark_spacetime__mark)
-print(fn_markPrice('PENDLEUSDT'))
+# print(fn_markPrice('PENDLEUSDT'))
 
 
 

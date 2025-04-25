@@ -21,10 +21,13 @@ import json
 def fn_placeOrderLoop(request):
     dict_data = json.loads(request.data.decode())
     # list_toSend      = dict_data.get('list_toSend')
+    print(f'$$--fn_placeOrderLoop::just in::dict_data::{dict_data}')
+    
     try:
-        list_toSend      = dict_data.get('list_toSend')
+        list_toSend = dict_data.get('list_toSend')
+        messages  = f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
     except Exception as e:
-        messages += f"$$--fn_placeOrderLoop::ERROR, message::::::{e}\n"
+        messages  = f"$$--fn_placeOrderLoop::ERROR, message::::::{e}\n"
         messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
         messages += f"$$--fn_placeOrderLoop::dict_data received::{dict_data}\n"
         list_toSend =['error']
@@ -33,8 +36,8 @@ def fn_placeOrderLoop(request):
     preferedIncoming = dict_data.get('preferedIncoming', False)
     percentOfAccount = 0.03 if not preferedIncoming else 0.06
 
-    messages =  f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}\n"
-    messages += f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
+    messages += f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}\n"
+    # messages += f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
 
     try:
         list_toSend      = dict_data.get('list_toSend')

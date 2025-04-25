@@ -1,4 +1,13 @@
-response={"message": "250413_2020---new_value['data']::3::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}, {'coin': 'HFTUSDT', 'side': 'long'}]\n250413_2020---old_value['data']::2::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}]", "logging.googleapis.com/labels": {"execution_id": "ASEiD9AnsaOL"}}{"message": "250413_2020---new_value['data']::2::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}]\n250413_2020---old_value['data']::1::[{'coin': 'CAKEUSDT', 'side': 'long'}]",}
+response={"message": "250413_2020---new_value['data']::3::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}, {'coin': 'HFTUSDT', 'side': 'long'}]
+          
+"\n250413_2020---old_value['data']::2::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}]", 
+"logging.googleapis.com/labels": {"execution_id": "ASEiD9AnsaOL"}}
+
+{"message": "250413_2020---new_value['data']::2::[{'coin': 'CAKEUSDT', 'side': 'long'}, {'coin': 'WOOUSDT', 'side': 'long'}]
+                                                                                                                                                                                        
+
+'\n250413_2020---old_value['data']::1::[{'coin': 'CAKEUSDT', 'side': 'long'}]", 
+"logging.googleapis.com/labels": {"execution_id": "XixF3MjdapTS"}}
 
 # {'actionTimeNs': '1743251435157667374',
 #            'bizError': '0',

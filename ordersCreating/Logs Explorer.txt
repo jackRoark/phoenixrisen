@@ -1,6 +1,6 @@
 resource.labels.function_name="gcf--aroon_v3"
-timestamp >= "2025-04-07T04:20:00.000Z"
-timestamp  < "2025-04-07T04:29:00.000Z"
+timestamp >= "2025-03-24T00:40:00.000Z"
+timestamp  < "2025-03-24T00:42:00.000Z"
 textPayload=~".count == 7*" -- show accumulation 
 textPayload:"count == 7"
 textPayload:("failed" or "$$2 count")
@@ -33,14 +33,45 @@ resource.type="cloud_tasks_queue"
 resource.type = "cloud_run_revision"
 resource.labels.service_name = "hello-world"
  severity>=DEFAULT
-
 resource.labels.function_name:"*" 
-resource.labels.function_name:"*" 
-resource.labels.function_name:"*" 
-NOT textPayload="Default STARTUP TCP probe succeeded after 1 attempt for container \\"worker\\" on port 8080."
 -- textPayload:"fn_receiveTriggered"
 -textPayload="Default STARTUP TCP probe succeeded after 1 attempt for container \"worker\" on port 8080."
 NOT labels.build_step:"*"
 -resource.labels.function_name:"gcf--aroon_v3"
--protoPayload.@type: "type.googleapis.com/google.cloud.audit.AuditLog"
 -httpRequest.remoteIp: "74.125.212.110"
+-resource: {
+labels: {
+build_id: "e199856b-63d3-4a8a-be17-90e37e5b5772"
+build_trigger_id: ""
+project_id: "pid--mothers-day"
+}
+-type:"build"
+
+resource.type="cloud_function" AND
+log_id("cloudfunctions.googleapis.com/cloud-functions") AND
+severity>=ERROR 
+----------------------------------------------
+((
+-textPayload="Default STARTUP TCP probe succeeded after 1 attempt for container \"worker\" on port 8080."
+-protoPayload.@type: "type.googleapis.com/google.cloud.audit.AuditLog"
+-httpRequest.requestUrl:"67ska4rolq-uc.a.run.app"
+-httpRequest.requestUrl="https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
+-httpRequest.requestUrl="https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--alert-receive"
+https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop
+resource.labels.service_name:"*") 
+OR 
+(
+severity>"NOTICE"
+AND
+-httpRequest.requestUrl:"67ska4rolq-uc.a.run.app"
+-httpRequest.requestUrl="https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
+))
+----------------------------------------------
+
+resource.labels.service_name=("fn-receivetriggered")
+(resource.type="cloud_function" resource.labels.function_name=("fn_receiveTriggered") resource.labels.region="us-central1") OR resource.labels.service_name=("fn-receivetriggered")
+
+resource: {
+labels: {
+resource.labels.configuration_name="fn-receivetriggered"
+configuration_name: "fn-receivetriggered"
