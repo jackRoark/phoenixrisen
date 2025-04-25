@@ -22,7 +22,19 @@ def create_task(project, location, queue, payload, url):
         }
     }
     response = client.create_task(parent=parent, task=task)
-    print(f"$$--fn_receiveTriggered::Created task {response.name}")
+    print(f"$$--fn_receiveTriggered::Created task::name::{response.name}")
+    # response.http_request 
+    # response.http_request.http_method 
+    # response.http_request.url 
+    # response.schedule_time 
+    # response.create_time                          most/all of these won't be
+    # response.dispatch_deadline                    available yet, and by the 
+    # response.dispatch_count                       time you go check, they're
+    # response.response_count                       gone
+    # response.first_attempt 
+    # response.last_attempt 
+    # response.app_engine_http_request
+
     return response
 
 # https://x.com/i/grok?conversation=1914375481941508258
@@ -72,7 +84,7 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             ## payload_str     = json.dumps(payload_dict)
             ## payload_encoded = payload_str.encode()
             ## create_task(project_id, location, queue_name, payload_encoded, url)
-            # now we're sending a list of dicts first
+            # now we're sending a list of dicts first, to break up individually
             enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
         elif len_listOrderDicts <= 30:
             # params for this specific condition--------------------------------
@@ -86,4 +98,5 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
         
 
     except Exception as e:
-        print(f"$$--fn_receiveTriggered::Error in Firestore function: {e}")
+        print(f"$$--fn_receiveTriggered::Error::::::{e}")
+        print(f"$$--fn_receiveTriggered::new_value::{new_value}")
