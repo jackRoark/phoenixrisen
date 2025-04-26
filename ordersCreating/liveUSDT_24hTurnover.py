@@ -18,6 +18,7 @@ base_url = "https://api.phemex.com"
 endpoint = "/md/v2/ticker/24hr"
 turnovers = {}
 
+counter = 1
 for symbol in fn_liveSymbolsUSDT():
     url = f"{base_url}{endpoint}?symbol={symbol}"
     response = requests.get(url)
@@ -28,7 +29,8 @@ for symbol in fn_liveSymbolsUSDT():
         turnovers[symbol] = turnover
     else:
         turnovers[symbol] = None  # or you can handle the error differently
-    print(symbol, turnover)
+    print(counter, symbol, turnover)
+    counter += 1
     sleep(1)
     
     # return turnovers
