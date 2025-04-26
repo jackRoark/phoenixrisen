@@ -1,0 +1,19 @@
+{
+    "error": null,
+    "id": 0,
+    "result": {
+        "closeRp": "0.012",
+        "fundingRateRr": "0.0001",
+        "highRp": "0.01404",
+        "indexPriceRp": "0.01201185",
+        "lowRp": "0.0096",
+        "markPriceRp": "0.01201199",
+        "openInterestRv": "2561019",
+        "openRp": "0.0097",
+        "predFundingRateRr": "0.0001",
+        "symbol": "DOGEAIUSDT",
+        "timestamp": 1745682333256264818,
+        "turnoverRv": "6610.90258",
+        "volumeRq": "623530"
+    }
+}
