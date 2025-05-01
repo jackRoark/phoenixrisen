@@ -20,8 +20,7 @@ import json
 
 def fn_placeOrderLoop(request):
     dict_data = json.loads(request.data.decode())
-    # list_toSend      = dict_data.get('list_toSend')
-    print(f'$$--fn_placeOrderLoop::just in::dict_data::{dict_data}')
+    # print(f'$$--fn_placeOrderLoop::just in::dict_data::{dict_data}') # debug
     
     try:
         list_toSend = dict_data.get('list_toSend')
@@ -37,24 +36,13 @@ def fn_placeOrderLoop(request):
     percentOfAccount = 0.03 if not preferedIncoming else 0.06
 
     messages += f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}\n"
-    # messages += f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
-
-    try:
-        list_toSend      = dict_data.get('list_toSend')
-    except Exception as e:
-        messages += f"$$--fn_placeOrderLoop::ERROR, message::::::{e}\n"
-        messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
-        messages += f"$$--fn_placeOrderLoop::dict_data received::{dict_data}\n"
-        list_toSend = []
-        
-
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
-        thisSubAcct   = 'gift'
+        thisSubAcct   = 'neun'
         
         symbol_phemex = processedCoin
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
@@ -106,7 +94,7 @@ def fn_placeOrderLoop(request):
             int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
             if int_amountContracts <= 0: # off switch
                 tv_side = 'amountContracts <= 0'
-            # messages += f'$$--fn_placeOrderLoop::int_amountContracts::{int_amountContracts}\n'
+            messages += f'$$--fn_placeOrderLoop::int_amountContracts::{int_amountContracts}\n'
 
         # only if we're going through with the order do we you get/set the following-------
         if tv_side == 'long' or tv_side == 'short':
