@@ -6,8 +6,8 @@ db = firestore.Client()
 import json 
 
 def fn_appendEither(request):
+    print(f"$$--appendEither::Request Data: {request.data}") # debug
     try:
-        
         dict_data = json.loads(request.data.decode())
         
         # docRefPath = 'orderDictsP/240418_0007p'
@@ -17,7 +17,6 @@ def fn_appendEither(request):
         # dict_new   = {'side': 'long', 'coin': 'TUSDT'}
         dict_new   = dict_data.get('dict_new')
         
-
         transaction = db.transaction()
 
         @firestore.transactional
@@ -31,5 +30,6 @@ def fn_appendEither(request):
 
     except Exception as e:
         print(f"$$--appendEither::Transaction failed1: {e}")
+        print(f"$$--appendEither::Transaction failed2::dict_data::{dict_data}")
 
     return 'fn_appendEither returned'
