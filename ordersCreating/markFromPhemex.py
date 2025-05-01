@@ -8,7 +8,7 @@ from myFunctions import *
 base_url = "https://api.phemex.com"
 
 # Specify the symbol (e.g., BTC/USDT perpetual futures)
-symbol = "DOGEAIUSDT"  # Use Phemex's native symbol format
+symbol = "u10000000AIDOGEUSDT"  # Use Phemex's native symbol format
 
 # Endpoint for 24hr ticker data
 endpoint = "/md/v2/ticker/24hr"

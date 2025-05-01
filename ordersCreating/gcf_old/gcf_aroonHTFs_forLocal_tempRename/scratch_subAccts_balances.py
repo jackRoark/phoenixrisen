@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroon_v3')) #sql includes
+sys.path.append(str(Path(__file__).resolve().parents[3] / 'ordersCreating/gcf_aroon_v3')) #sql includes
 
 from fns_ccxt import *
 import datetime
@@ -14,9 +14,10 @@ tuples_tpSlSubaccts =[
     # (10, 3  , 'drei' ),
     # (5 , 1.5, 'fier' ),
     # (5 , 2  , 'five' ),
-    (5 , 3  , 'sechs'),
-    # (5 , 3  , 'sieben'),
-    # (5 , 3  , 'acht')
+    # (5 , 3  , 'sechs'),
+    (5 , 3  , 'sieben'),
+    (5 , 3  , 'acht'),
+    (5 , 3  , 'neun')
     ]
 
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

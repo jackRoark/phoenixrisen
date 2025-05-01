@@ -22,8 +22,8 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'PENDLEUSDT' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'lpt' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange    = fn_getExchangeForThisSubAcct(thisSubAcct)
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
@@ -38,13 +38,13 @@ if coin == 'all':
 
 #endregion
 params_fetchedClosedOrders = {
-                              'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
+                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
                               'currency': 'USDT', 
                               'ordStatus': '', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
-                              'ordType'  : '', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                              'ordType'  : '2', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                        # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
-                              'start': fn_epochIso('2025-04-23 16:11:00'), #   
-                              'end'  : fn_epochIso('2025-04-23 16:43:00'), 
+                              'start': fn_epochIso('2025-04-28 08:00:00'), 
+                            #   'end'  : fn_epochIso('2025-04-23 16:43:00'), 
                               'offset': 0, 'limit': '200', 'withCount':'true' } # currency*, start*, end*, offset*, limit*
 #region: ast.literal_eval
 # test_ = f"{{'symbol': '{symbol_phemex}',}}"
@@ -57,7 +57,7 @@ params_fetchedClosedOrders = {
 # quit()
 #endregion
 json_orderHistory = exchange.fetchClosedOrders(
-                                                symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
                                                 params=params_fetchedClosedOrders)
 #region:  csv-------------------------------------------------------------------
 # printed2 = fn_jsonResultsToFile('fetchClosedOrders_ZEC', json_orderHistory, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
@@ -209,7 +209,7 @@ for order in json_orderHistory:
 
 if len(list_orderHistoryVars) != 0:
     # df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['symbol', 'Time', 'updatedAt'], ascending=[True, True, True])
-    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['symbol', 'updatedAt'], ascending=[True, True])
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['updatedAt', 'symbol'], ascending=[False, True])
     # df_orderHistory = df_orderHistory.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
 
     # shorten Time: convert to str, then slice

@@ -8,7 +8,7 @@ sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct       = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||
 priceDeltaPercent = 0.001  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 # **********check if off for if >/< current limit
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
@@ -132,4 +132,7 @@ for symbol in symbols_openPositions:
             pass # print('orderType NEQ Limit')
 
 print(tabulate(tableData, headers, tablefmt="pipe"))
-print(messages)
+# print(messages)
+
+import datetime
+print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')

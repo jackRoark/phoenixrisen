@@ -29,12 +29,12 @@ autoFilter = get_formatted_datetime(1)
 autoFilte2 = get_formatted_datetime(2)
 
 show_spaceTimes   = True #      |||||||||||||||||||||||||||||
-show_watchlist    = False #      |||||||||||||||||||||||||||||
+show_watchlist    = True #      |||||||||||||||||||||||||||||
 show_coinList     = False #      |||||||||||||||||||||||||||||
 show_coinSideDict = False #      |||||||||||||||||||||||||||||
 # Define the filter prefix and length dynamically (ie 250310_1910)
-filter_prefix1 = '250421_1201'      # |||||||||||||||||||||||||||||
-filter_prefix2 = '250421_1201'     #  |||||||||||||||||||||||||||||
+filter_prefix1 = '250427_0220'      # |||||||||||||||||||||||||||||
+filter_prefix2 = '250427_0230'     #  |||||||||||||||||||||||||||||
 filter_length1 = len(filter_prefix1)  # Automatically calculate the length
 filter_length2 = len(filter_prefix2)  # Automatically calculate the length
 for doc_ref in combined_orderDocs: # was orderDocuments

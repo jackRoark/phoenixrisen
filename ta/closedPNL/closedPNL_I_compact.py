@@ -9,8 +9,8 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'gift'         #||||||||||||||||||||||||||||||||
-coin        = 'manta'       #||||||||||||||||||||||||||||||||
+thisSubAcct = 'neun'         #||||||||||||||||||||||||||||||||
+coin        = 'red'       #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,8 +18,8 @@ params_fetchMyTrades = {
                             #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-04-23 16:11:00'), 
-                              'end'  : fn_epochIso('2025-04-23 16:43:00'), # remember these are trades so this would be the last close time
+                              'start': fn_epochIso('2025-04-28 08:50:00'), 
+                            #   'end'  : fn_epochIso('2025-04-27 02:39:00'), # remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
 
@@ -294,7 +294,8 @@ import datetime
 print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
 
 # WINNERS and GOTTA FIX---------------------------------------------------------
-# print(f'list_gottaFix::[{len(list_gottaFix)}]::{list_gottaFix}')
+list_gottaFix.sort()
+print(f'list_gottaFix::[{len(list_gottaFix)}]::{list_gottaFix}')
 # print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_gottaFix))
 # print(f'list_winners::[{len(list_winners)}]::{list_winners}')
 # print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_winners))

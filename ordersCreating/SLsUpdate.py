@@ -14,7 +14,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import time
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct       = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||
 priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))

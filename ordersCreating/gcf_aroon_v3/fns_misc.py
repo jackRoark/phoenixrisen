@@ -55,8 +55,9 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print('id'  , fn_phemexSymbolFromTVsymbol('id'))
 # print('dusk'  , fn_phemexSymbolFromTVsymbol('dUsk'))
 # print('PYTHUSDT.P'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT.P'))
-# print('1000FLOKIUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PYTHUSDT'))
-# print('PHEMEX:GRTUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PHEMEX:GRTUSDT.P'))
+# print('mubarak.P:::'  , fn_phemexSymbolFromTVsymbol('mUbarak'))
+# print('PHEMEX:u10000000AIDOGEUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PHEMEX:u10000000AIDOGEUSDT.P'))
+# print('PHEMEX:10000000AIDOGEUSDT.P:::'  , fn_phemexSymbolFromTVsymbol('PHEMEX:10000000AIDOGEUSDT.P'))
 
 
 #endregion
@@ -241,7 +242,6 @@ def fn_liveSymbolsUSDT():
     return list_liveCoins
 # print(fn_liveSymbolsUSDT())
 # print(len(fn_liveSymbolsUSDT()))
-# print(fn_liveSymbolsUSDT(True))
 
 # convert from '2022-10-28T15:05:32+00:00' to 221028_1505 (for boxes)
 def fn_nameFromDate(dateString):
