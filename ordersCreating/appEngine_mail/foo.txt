@@ -1,0 +1,2 @@
+This is a test file for email attachment.
+Hello from foo.txt!

@@ -10,6 +10,9 @@ from firebase_functions.firestore_fn import (
 )
 from google.cloud import tasks_v2
 import json
+import requests
+import smtplib
+from email.mime.text import MIMEText
 
 def create_task(project, location, queue, payload, url):
     client = tasks_v2.CloudTasksClient()
@@ -40,7 +43,7 @@ def create_task(project, location, queue, payload, url):
 # https://x.com/i/grok?conversation=1914375481941508258
 def enqueue_individual_tasks(project, location, queue, key_value_pairs, url):
     """
-    Enqueue a separate Cloud Task for each key-value pair.
+    Enqueue a """"separate"""" Cloud Task for each key-value pair.
     """
     for pair in key_value_pairs:
         try:
@@ -53,7 +56,24 @@ def enqueue_individual_tasks(project, location, queue, key_value_pairs, url):
 
         except Exception as e:
             print(f"$$--enqueue_individual_tasks::Failed to enqueue task for pair {pair}: {e}")
-            
+
+def send_sms_email(subject_f):
+    # Replace with your phone number and carrier's SMS gateway
+    sms_address   = "16179708111@tmomail.net"  # for moto 617 text shostakovich
+    email_address = "tbilbao@gmail.com"        # for samsung gmail shoenberg
+
+    msg = MIMEText("🚨 Your condition was triggered! at least 7 hit!")
+    msg["Subject"] = subject_f  # Subject is usually ignored in SMS
+    msg["From"] = "trader@phoenixrisen.com"
+    msg["To"] = sms_address + ',' + email_address
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        server.starttls()
+        server.login("trader@phoenixrisen.com", "gtnmipopqyllwpyr")
+        result = server.send_message(msg)
+        print("result::", result)
+        print(f"$$--fn_receiveTriggered::sent_trader::result::{result}::{subject_f}")
+
 @on_document_updated(document="orderDicts/{documentID}")
 def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
     try:
@@ -86,6 +106,13 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             ## create_task(project_id, location, queue_name, payload_encoded, url)
             # now we're sending a list of dicts first, to break up individually
             enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
+            # ifttt-------------------------------------------------------------
+            headers = {"Content-Type": "text/plain"}
+            url = f'https://maker.ifttt.com/trigger/no_json/with/key/WuCCAeXtwBRSnOx5aLQqv?value1={timeName}'
+            response = requests.post(url, headers=headers)
+            print(f"$$--fn_receiveTriggered::sent_ifttt:::{response.status_code, response.text}")
+            # trader gmail------------------------------------------------------
+            send_sms_email(timeName)
         elif len_listOrderDicts <= 30:
             # params for this specific condition--------------------------------
             payload_dict    = {"list_toSend": list_lastOrderDict} # just the last
