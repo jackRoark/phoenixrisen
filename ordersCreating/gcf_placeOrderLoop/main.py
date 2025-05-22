@@ -17,7 +17,7 @@ import json
 ##     # this is the only fn that receives messages, so the ones that send them 
 ##     # shouldn't print them
     
-
+# expecting: {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
 def fn_placeOrderLoop(request):
     dict_data = json.loads(request.data.decode())
     # print(f'$$--fn_placeOrderLoop::just in::dict_data::{dict_data}') # debug
@@ -42,7 +42,7 @@ def fn_placeOrderLoop(request):
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
-        thisSubAcct   = 'neun'
+        thisSubAcct   = 'gift'
         
         symbol_phemex = processedCoin
         tv_close      = fn_markPrice(symbol_phemex)['markPrice']
@@ -134,7 +134,7 @@ def fn_placeOrderLoop(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                'stopLoss': {'triggerPrice': priceBuy_sl}
+                # 'stopLoss': {'triggerPrice': priceBuy_sl}
                 # ,
                 # 'clOrdID': 'Le ' + signalID # long entry
             }
@@ -154,8 +154,16 @@ def fn_placeOrderLoop(request):
                 #                        f'$$--fn_placeOrderLoop::long_orderQtyRq::{orderQtyRq}\n'
                 #                        f'$$--fn_placeOrderLoop::long_stopLossRp::{stopLossRp}\n'
                                        )
+                
+                # no, get see if the response is successful and has exec
+
+
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
+                    
+
+
+
             except Exception as e:
                 thisErrorMessage = str(e)
                 messages = messages + f'$$--fn_placeOrderLoop::long_ERROR_quit::{thisErrorMessage}\n'
@@ -186,6 +194,57 @@ def fn_placeOrderLoop(request):
                 except Exception as e:
                     thisErrorMessage = str(e)
                     messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage}\n'
+                    
+
+            # `````````````````````````````````````````sl long`````````````````````````````````````````````long sl limit
+            type   = "StopLimit"
+            side   =  "Sell"
+            amount = int_amountContracts
+            price  = priceBuy_sl
+            params = {
+                'ordType': type,     
+                'posSide': 'Long',
+                # 'clOrdID': "Lt " + signalID, # long tp
+                "triggerType": "ByLastPrice", 
+                
+                'stopPxRp': str(price),  # trigger price
+                'priceRp':  str(price), # limit price once triggered
+                
+                'timeInForce':   'PostOnly', 
+                'closeOnTrigger': True,
+                'reduceOnly': True
+            }
+            if b_entrySuccessful == True:
+                try:
+                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                    # messages = messages + f'$$s long_tp_response::{thisOrderResponse}\n'
+                    orderType  = thisOrderResponse['info']['orderType']
+                    side       = thisOrderResponse['info']['side']
+                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
+                    priceRp    = thisOrderResponse['info']['priceRp']
+                    messages = (messages + f'$$--fn_placeOrderLoop::long_tp_orderType:::{orderType}\n'
+                    #                        f'$$--fn_placeOrderLoop::long_tp_side::::::::{side}\n'
+                    #                        f'$$--fn_placeOrderLoop::long_tp_orderQtyRq::{orderQtyRq}\n'
+                    #                        f'$$--fn_placeOrderLoop::long_tp_priceRp:::::{priceRp}\n'
+                                           )
+                except Exception as e:
+                    thisErrorMessage = str(e)
+                    messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage}\n'
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         # 4.) the short==============================entry short=============================================short entry
         elif tv_side == 'short':
             type   = "Market"
