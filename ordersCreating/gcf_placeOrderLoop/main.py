@@ -5,8 +5,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from google.cloud import firestore
 db = firestore.Client()
 import json 
-
-
+from decimal import Decimal
 
 # 3.) PLACE ORDER LOOP==========================================================
 ## def trigger_operation(list_toSend, messages, percentOfAccount=0.03, preferedIncoming=False):
@@ -17,20 +16,23 @@ import json
 ##     # this is the only fn that receives messages, so the ones that send them 
 ##     # shouldn't print them
     
-# expecting: {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
+
 def fn_placeOrderLoop(request):
     dict_data = json.loads(request.data.decode())
     # print(f'$$--fn_placeOrderLoop::just in::dict_data::{dict_data}') # debug
     
     try:
         list_toSend = dict_data.get('list_toSend')
-        messages  = f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
+        messages  = f"$$--fn_placeOrderLoop::dict_data received::{dict_data}\n"
+        messages += f"$$--fn_placeOrderLoop::list_toSend::[{len(list_toSend)}]::{list_toSend}\n"
     except Exception as e:
         messages  = f"$$--fn_placeOrderLoop::ERROR, message::::::{e}\n"
-        messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
-        messages += f"$$--fn_placeOrderLoop::dict_data received::{dict_data}\n"
+        # messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
+
+        messages += f"$$--fn_placeOrderLoop::ERRORdict_data received::{dict_data}\n"
         list_toSend =['error']
         dict_data = []
+        print(messages)
         
     preferedIncoming = dict_data.get('preferedIncoming', False)
     percentOfAccount = 0.03 if not preferedIncoming else 0.06
@@ -42,17 +44,19 @@ def fn_placeOrderLoop(request):
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
+        greenLine     = orderDict['tp']
         thisSubAcct   = 'gift'
-        
         symbol_phemex = processedCoin
-        tv_close      = fn_markPrice(symbol_phemex)['markPrice']
-
+        tv_close      = fn_markPrice(symbol_phemex)['markPrice'] # still needed for contractQty
+        #region: print debug
+        
         # messages += f'$$--fn_placeOrderLoop::thisSubAcct:::::::{thisSubAcct}\n'
         # messages += f'$$--fn_placeOrderLoop::coin::::::::::::::{processedCoin}\n'
         # messages += f'$$--fn_placeOrderLoop::side::::::::::::::{tv_side}\n'
         # messages += f'$$--fn_placeOrderLoop::makr::::::::::::::{tv_close}\n'
         # messages += f'$$--fn_placeOrderLoop::percentOfAccount::{percentOfAccount}\n'
-
+        
+        #endregion
         # the gates (tv_side will determine if order goes through)======================================================
 
         #region: not accepting long or not accepting shorts---------------------------------------
@@ -77,8 +81,8 @@ def fn_placeOrderLoop(request):
                                f'$$--fn_placeOrderLoop::accepting_shorts::::::::{accepting_shorts}\n'
                             #    f'$$--fn_placeOrderLoop::NEW tv_side:::::::::::::{tv_side}\n'
                             )
+        
         #endregion
-
         #region: don't open additional position if one already exists----------------------
         # (moot with counterTxt--not if it's not closed by next immediate timeframe)
         ##if tv_side == 'long' or tv_side == 'short':
@@ -95,21 +99,28 @@ def fn_placeOrderLoop(request):
             if int_amountContracts <= 0: # off switch
                 tv_side = 'amountContracts <= 0'
             messages += f'$$--fn_placeOrderLoop::int_amountContracts::{int_amountContracts}\n'
-
+        
         # only if we're going through with the order do we you get/set the following-------
         if tv_side == 'long' or tv_side == 'short':
+            #region: old tp/sl
             # remember that the tp/sl are reversded because of how highest v1 was set up-->fuck that,
             # let just do it right https://shorturl.at/bcTi1
-            priceSell_sl = tv_close * 1.0200 # $1.020	2.00%	sell - sl - highest
-            priceBuy_tp  = tv_close * 1.0060 # $1.006	0.60%	buy  - tp - high
-            priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
-            priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+            # priceSell_sl = tv_close * 1.0200 # $1.020	2.00%	sell - sl - highest
+            # priceBuy_tp  = tv_close * 1.0060 # $1.006	0.60%	buy  - tp - high
+            # priceSell_tp = tv_close * 0.9940 # $0.994 -0.60%	sell - tp - low
+            # priceBuy_sl  = tv_close * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
+
+            priceSell_sl = greenLine
+            # priceBuy_tp  = tp
+            # priceSell_tp = tp
+            priceBuy_sl  = greenLine
 
             # messages += f'$$--fn_placeOrderLoop::priceSell_tp::{priceSell_tp}\n'
             # messages += f'$$--fn_placeOrderLoop::priceSell_sl::{priceSell_sl}\n'
             # messages += f'$$--fn_placeOrderLoop::priceBuy_tp:::{priceBuy_tp }\n'
             # messages += f'$$--fn_placeOrderLoop::priceBuy_sl:::{priceBuy_sl }\n'
             
+            #endregion
             #region: exchange, 1.) hedge, 2.) lev 
             exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -125,8 +136,39 @@ def fn_placeOrderLoop(request):
             this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
             # messages = messages + f'$$--fn_placeOrderLoop::this_setLeverageResponse::{this_setLeverageResponse}\n'
             #endregion
+        
+        def fn_getTpFromExecPriceAndGreenLine(orderID_createResponse, symbol_phemex, dateStartEpoch, greenLine):
+            # execPriceRp = '7432'
+            # messages = messages + f'$$--fn_placeOrderLoop::fn_getTpFromExecPriceAndGreenLine::{dateStartEpoch}\n'
 
+            params_fetchedClosedOrders = {
+                'symbol'   : symbol_phemex, 
+                'currency' : 'USDT', 
+                'ordStatus': '7', #1 New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                'ordType'  : '1', #3 Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfT...
+                'start'    : dateStartEpoch, # 'end': fn_epochIso('2025-04-23 16:43:00'), 
+                'offset'   : 0, 
+                'limit'    : '200', # change this
+                'withCount': 'true'}
+            # messages = messages + f'$$--fn_placeOrderLoop::dateStartEpoch::{dateStartEpoch}\n'
+
+            json_orderHistory = exchange.fetchClosedOrders(params=params_fetchedClosedOrders)
+
+            for order in json_orderHistory:
+                orderID_closedOrder = order['info'].get('orderId')
+                if orderID_closedOrder == orderID_createResponse:
+                    execPriceRp = order['info'].get("execPriceRp")
+
+            execPrice = Decimal(execPriceRp)
+            # =e + ( (e-sl) * r)  # entry, sl, rr (0.60_)
+            sl = Decimal(greenLine)
+            rr = Decimal('0.60')
+            tp = execPrice + ( (execPrice-sl) * rr)
+            print(f'execPrice::{execPrice}, sl::{sl}, tp::{tp}')
+            return tp
+        # ==============================================================================================================
         # 3.) the long================================entry long==============================================long entry
+        # ==============================================================================================================
         if tv_side == 'long':
             type   = "Market"
             side   =  "Buy"
@@ -134,7 +176,7 @@ def fn_placeOrderLoop(request):
             price  = None
             params = {
                 'posSide': 'Long',
-                # 'stopLoss': {'triggerPrice': priceBuy_sl}
+                'stopLoss': {'triggerPrice': priceBuy_sl}
                 # ,
                 # 'clOrdID': 'Le ' + signalID # long entry
             }
@@ -154,19 +196,21 @@ def fn_placeOrderLoop(request):
                 #                        f'$$--fn_placeOrderLoop::long_orderQtyRq::{orderQtyRq}\n'
                 #                        f'$$--fn_placeOrderLoop::long_stopLossRp::{stopLossRp}\n'
                                        )
-                
-                # no, get see if the response is successful and has exec
-
-
                 if ordStatus != 'Suspended':
                     b_entrySuccessful = True
+                    # this is was you need from resonse get the tp.....................................................|
+                    orderID        = thisBuyResponse['info']['orderID']
+                    dateStartEpoch = thisBuyResponse['info']['transactTimeNs'][:13]
+                    messages = messages + f'$$--fn_placeOrderLoop::orderID:::::::::{orderID}\n'
+                    messages = messages + f'$$--fn_placeOrderLoop::dateStartEpoch::{dateStartEpoch}\n'
+                    tp = fn_getTpFromExecPriceAndGreenLine(orderID, symbol_phemex, dateStartEpoch, greenLine)
+                    messages = messages + f'$$--fn_placeOrderLoop::tp::::::::::::::{tp}\n'
+                    priceBuy_tp = tp
+                    priceBuy_sl = greenLine # passed in from alertReceived/receiveTriggered 
                     
-
-
-
             except Exception as e:
-                thisErrorMessage = str(e)
-                messages = messages + f'$$--fn_placeOrderLoop::long_ERROR_quit::{thisErrorMessage}\n'
+                thisErrorMessage_longCreate = str(e)
+                messages = messages + f'$$--fn_placeOrderLoop::long_create_ERROR_quit::{thisErrorMessage_longCreate}\n'
             # `````````````````````````````````````````tp long`````````````````````````````````````````````long tp limit
             type   = "Limit"
             side   =  "Sell"
@@ -192,60 +236,26 @@ def fn_placeOrderLoop(request):
                     #                        f'$$--fn_placeOrderLoop::long_tp_priceRp:::::{priceRp}\n'
                                            )
                 except Exception as e:
-                    thisErrorMessage = str(e)
-                    messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage}\n'
-                    
-
-            # `````````````````````````````````````````sl long`````````````````````````````````````````````long sl limit
-            type   = "StopLimit"
-            side   =  "Sell"
-            amount = int_amountContracts
-            price  = priceBuy_sl
-            params = {
-                'ordType': type,     
-                'posSide': 'Long',
-                # 'clOrdID': "Lt " + signalID, # long tp
-                "triggerType": "ByLastPrice", 
-                
-                'stopPxRp': str(price),  # trigger price
-                'priceRp':  str(price), # limit price once triggered
-                
-                'timeInForce':   'PostOnly', 
-                'closeOnTrigger': True,
-                'reduceOnly': True
-            }
-            if b_entrySuccessful == True:
-                try:
-                    thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-                    # messages = messages + f'$$s long_tp_response::{thisOrderResponse}\n'
-                    orderType  = thisOrderResponse['info']['orderType']
-                    side       = thisOrderResponse['info']['side']
-                    orderQtyRq = thisOrderResponse['info']['orderQtyRq']
-                    priceRp    = thisOrderResponse['info']['priceRp']
-                    messages = (messages + f'$$--fn_placeOrderLoop::long_tp_orderType:::{orderType}\n'
-                    #                        f'$$--fn_placeOrderLoop::long_tp_side::::::::{side}\n'
-                    #                        f'$$--fn_placeOrderLoop::long_tp_orderQtyRq::{orderQtyRq}\n'
-                    #                        f'$$--fn_placeOrderLoop::long_tp_priceRp:::::{priceRp}\n'
-                                           )
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage}\n'
-                    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                    thisErrorMessage_longTp = str(e)
+                    messages = messages + f'$$--fn_placeOrderLoop::long_tp_ERROR::{thisErrorMessage_longTp}\n'
+            # # `````````````````````````````````````````sl long````````````````````````````````````````````long sl market
+            # params_editOrder = {
+            #     'symbol'          : symbol_phemex, # *    
+            #     'stopPxRp'        : priceBuy_sl  , 
+            #     'posSide'         : side         , # * "Long" / "Short" for hedge mode
+            #     'orderID'         : orderID        # *
+            # } 
+            # messages = messages + f'$$--fn_placeOrderLoop::long_sl_params_editOrder::{params_editOrder}\n'
+            # try:
+            #     reponse_editOrder = exchange.editOrder(orderID, symbol_phemex, params=params_editOrder)
+            #     editOrder_orderStatus = reponse_editOrder['info']['ordStatus']
+            #     messages += f'$$--fn_placeOrderLoop::long_sl_editOrder_orderStatus::{editOrder_orderStatus}\n'
+            # except Exception as e:
+            #     thisErrorMessage_longSl = str(e)
+            #     messages += f'$$--fn_placeOrderLoop::long_sl_ERROR::{thisErrorMessage_longSl}\n'
+        # ==============================================================================================================
         # 4.) the short==============================entry short=============================================short entry
+        # ==============================================================================================================
         elif tv_side == 'short':
             type   = "Market"
             side   =  "Sell"
