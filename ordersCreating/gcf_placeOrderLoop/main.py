@@ -7,6 +7,7 @@ db = firestore.Client()
 import json 
 from decimal import Decimal
 import time
+# https://chatgpt.com/g/g-cKXjWStaE-python/c/683261de-d62c-8002-8fa8-96efb86e52eb
 from contextlib import contextmanager
 @contextmanager
 def time_block(label):
@@ -16,13 +17,8 @@ def time_block(label):
     print(f"[{label}] Took: {end - start:.4f} sec")
 
 # 3.) PLACE ORDER LOOP==========================================================
-## def trigger_operation(list_toSend, messages, percentOfAccount=0.03, preferedIncoming=False):
-##     if '$$2 count < 7' in messages or '$$2 count > 30' in messages:
-##         messages += '$$--fn_placeOrderLoop::end of the line--NO ORDER CREATOIN^^^^^^^^^^^^^^^^^^^^^^^'
-##         print(messages)
-##         return
-##     # this is the only fn that receives messages, so the ones that send them 
-##     # shouldn't print them
+# this is the only fn that receives messages, so the ones that send them 
+# shouldn't print them
     
 
 def fn_placeOrderLoop(request):
@@ -170,17 +166,18 @@ def fn_placeOrderLoop(request):
             #     orderID_closedOrder = order['info'].get('orderId')
             #     if orderID_closedOrder == orderID_createResponse:
             #         execPriceRp = order['info'].get("execPriceRp")
-
-            for attempt in range(3):  # Try up to 3 times
+            # https://chatgpt.com/g/g-cKXjWStaE-python/c/68326898-b268-8002-8043-4e3f386ccf40
+            for attempt in range(3):  # Try up to 3 times (0, 1, 2)
                 for order in json_orderHistory:
                     orderID_closedOrder = order['info'].get('orderId')
                     if orderID_closedOrder == orderID_createResponse:
                         execPriceRp = order['info'].get("execPriceRp")
-                        if execPriceRp is not None:
+                        if execPriceRp is not None: # (found it, stop looking (even though this list is small or just one))
                             break  # Found value
                 if execPriceRp is not None:
+                    print(f"Attempt {attempt + 1} success::{execPriceRp}")
                     break  # Exit retry loop if value was found
-                print(f"Attempt {attempt + 1} failed: execPriceRp is None. Retrying...")
+                print(f"Attempt {attempt + 1} failed: execPriceRp is None. Retrying in 2 sec...")
                 time.sleep(2)  # Wait before next attempt
 
             execPrice = Decimal(execPriceRp)
@@ -189,6 +186,7 @@ def fn_placeOrderLoop(request):
             rr = Decimal('0.60')
             tp = execPrice + ( (execPrice-sl) * rr)
             print(f'execPrice::{execPrice}, sl::{sl}, tp::{tp}')
+            # after math, convert back to float
             return float(tp)
         # ==============================================================================================================
         # 3.) the long================================entry long==============================================long entry
