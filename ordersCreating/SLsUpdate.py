@@ -15,7 +15,7 @@ import time
 from tabulate import tabulate
 #endregion
 thisSubAcct       = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+priceDeltaPercent = 0.006  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
@@ -43,7 +43,7 @@ headers = ['c',
         'stopPxRp'     ,
         'stopPxRp_new',
         'doIt',
-        '%', 
+        '*100=%', 
         'newOrderStatus',
         'stopDirection',
         'orderID'
