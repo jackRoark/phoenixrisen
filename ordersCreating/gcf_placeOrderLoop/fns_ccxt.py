@@ -130,13 +130,7 @@ def fn_markPrice(symbol):
     # faster via phemex directly. now < 1s, ccxt > 2s
     response = requests.get(f'https://api.phemex.com/md/v2/ticker/24hr?symbol={symbol}')
     data = response.json()
-    try:
-        phemMarkPrice = data['result']['markPriceRp']
-    except Exception as e:
-        print(f'$$--fns_ccxt::except::{e}')
-        print(f'$$--fns_ccxt::symbol::{symbol}')
-        print(f'$$--fns_ccxt::data::::{data}')
-        
+    phemMarkPrice = data['result']['markPriceRp']
     phemSpaceTime = data['result']['timestamp']
     
     # end_ns = time.perf_counter_ns()  # End timestamp in nanoseconds
@@ -160,7 +154,7 @@ def fn_markPrice(symbol):
 # print(mark_spacetime['spacetime'], mark_spacetime['markPrice'])
 # mark_spacetime__mark = fn_markPrice(fn_phemexSymbolFromTVsymbol('aUction'))['markPrice']
 # print(mark_spacetime__mark)
-# print(fn_markPrice('PENDLEUSDT'))
+# print(fn_markPrice('BTCUSDT'))
 
 
 
