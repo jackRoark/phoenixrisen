@@ -6,20 +6,22 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+# sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_placeOrderLoop'))
+# it's pulling from aroon
+# see https://chat.deepseek.com/a/chat/s/1de4cfdc-a2c9-4162-b15e-9620bf4a51f6
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion  
-thisSubAcct  = 'sieben' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-side         = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-coin         = 'ondo' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
-size         = 112 * 2  #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceTrig    = 0.8148 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceTrig_tp = 0.8078
-priceTrig_sl = 0.8267
-exchange       = fn_getExchangeForThisSubAcct(thisSubAcct)
+thisSubAcct   = 'neun' #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+side          = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||
+coin          = 's' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+size          = 183 *2#fn_positionAlreadyOpen(symbol_phemex, thisSubAcct, return_contracts=True) * 10
+priceTrig     = 0.5475 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig_tp  = 0.5448 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceTrig_sl  = 0.5626 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+# exchange       = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages       = 'prefix' 
-symbol_phemex  = fn_phemexSymbolFromTVsymbol(coin)
-
+# symbol_phemex  = fn_phemexSymbolFromTVsymbol(coin)
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
@@ -36,7 +38,10 @@ messages = messages + f'this_setLeverageResponse::{this_setLeverageResponse}<BR>
 # print(messages)
 #endregion
 #region: foo
-
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_placeOrderLoop'))
+from fns_ccxt import *
 if side == 'short':
     # 4.) the short-----------------------------------------------------------------
     type   = "Stop"
