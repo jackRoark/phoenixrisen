@@ -10,15 +10,15 @@ from tabulate import tabulate
 from decimal import Decimal
 
 thisSubAcct = 'neun'         #||||||||||||||||||||||||||||||||
-coin        = 'red'       #||||||||||||||||||||||||||||||||
+coin        = 'foxy'       #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-04-28 08:50:00'), 
+                              'start': fn_epochIso('2025-05-08 12:40:00'), 
                             #   'end'  : fn_epochIso('2025-04-27 02:39:00'), # remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
@@ -65,7 +65,10 @@ print(f'coins_unique:: {len(coins_unique)}')
 pnl = 0
 tableData = [] # for tabulate
 
+# thisList_gottaFix = ['AVAAIUSDT', 'AVAAIUSDT', 'FHEUSDT', 'MOODENGUSDT', 'RAREUSDT', 'REXUSDT', 'STOUSDT']
+
 for symbol in coins_unique:    
+# for symbol in thisList_gottaFix:    
     # this coin's trades
     trades_thiscoin = [trade for trade in list_justInfo if trade['symbol'] == symbol]
     # because pagination ruins the sort somewhere
@@ -294,8 +297,7 @@ import datetime
 print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
 
 # WINNERS and GOTTA FIX---------------------------------------------------------
-list_gottaFix.sort()
-print(f'list_gottaFix::[{len(list_gottaFix)}]::{list_gottaFix}')
-# print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_gottaFix))
+list_gottaFix_sortUniques = sorted(list(set(list_gottaFix)))
+print(f'list_gottaFix_sortUniques::[{len(list_gottaFix_sortUniques)}]::{list_gottaFix_sortUniques}')
 # print(f'list_winners::[{len(list_winners)}]::{list_winners}')
 # print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_winners))
