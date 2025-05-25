@@ -22,42 +22,29 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'lpt' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'sol' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange    = fn_getExchangeForThisSubAcct(thisSubAcct)
-symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-
-
-# omit symbol param for all coins
-allOrOne = f"'symbol': {symbol_phemex},"
-allOrOne2 = f'{symbol_phemex},'
-if coin == 'all':
-    allOrOne = ''
-    allOrOne2 = ''
-
 #endregion
 params_fetchedClosedOrders = {
-                            #   'symbol': symbol_phemex, # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
+                              'symbol': 'nuthinYet', # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
                               'currency': 'USDT', 
-                              'ordStatus': '', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
-                              'ordType'  : '2', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                              'ordStatus': '7', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                              'ordType'  : '1', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                        # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
-                              'start': fn_epochIso('2025-04-28 08:00:00'), 
+                            #   'start': fn_epochIso('2025-05-06 12:40:00'), 
+                              'start': '1748121406090', 
                             #   'end'  : fn_epochIso('2025-04-23 16:43:00'), 
                               'offset': 0, 'limit': '200', 'withCount':'true' } # currency*, start*, end*, offset*, limit*
-#region: ast.literal_eval
-# test_ = f"{{'symbol': '{symbol_phemex}',}}"
-# test2 = json.loads(test_)
-# print('type::', type(test_))
-# print('type::', type(test2))
-# import ast
-# test3 = ast.literal_eval(test_)
-# print(type(test3))
-# quit()
-#endregion
+if coin == '':
+    del params_fetchedClosedOrders['symbol']
+else:
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+    params_fetchedClosedOrders['symbol'] = symbol_phemex
+    
 json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||
+                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||-->turns out it's not needed either way
                                                 params=params_fetchedClosedOrders)
 #region:  csv-------------------------------------------------------------------
 # printed2 = fn_jsonResultsToFile('fetchClosedOrders_ZEC', json_orderHistory, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
@@ -185,8 +172,8 @@ for order in json_orderHistory:
                 'Status'        : ordStatus     ,
                 'execStatus '   : execStatus    ,
 
-                # 'ID'      : ID     , 
-                'age_min' : age_min, # for ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
+                'ID'      : ID     , 
+                # 'age_min' : age_min, # for ordersCreating\aroonV3_followUp\conditionalPositions_loopCheck.py
                 'posSide' : posSide, # for ordersCreating\aroonV3_followUp\scratch_fn_updateSL.py
 
                 'actionBy'  : actionBy, 
@@ -209,7 +196,7 @@ for order in json_orderHistory:
 
 if len(list_orderHistoryVars) != 0:
     # df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['symbol', 'Time', 'updatedAt'], ascending=[True, True, True])
-    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['updatedAt', 'symbol'], ascending=[False, True])
+    df_orderHistory = pd.DataFrame(list_orderHistoryVars).sort_values(by=['updatedAt', 'symbol'], ascending=[True, True])
     # df_orderHistory = df_orderHistory.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
 
     # shorten Time: convert to str, then slice
