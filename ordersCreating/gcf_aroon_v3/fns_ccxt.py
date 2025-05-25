@@ -52,24 +52,30 @@ def fn_getExchangeForThisSubAcct(subAcct):
 # apparently phemex doesn't have accountPosition (no 's') for ccxt to make a
 # fetch_position with, so do list way
 # add condition to return the whole list
-def fn_positionAlreadyOpen(phemexSymbol, subAcct):
+def fn_positionAlreadyOpen(phemexSymbol, subAcct, return_contracts=False):
     params = {'settle': 'USDT'}
     exchange = fn_getExchangeForThisSubAcct(subAcct)
     positions = exchange.fetch_positions(params=params)
     openPositions_list = []
+    contracts = 0  # Default value for contracts
     for position in positions:
         if position.get("contracts") > 0:
-            openPositions_list.append(position['info'].get("symbol"))    
+            openPositions_list.append(position['info'].get("symbol"))
+            # Store contracts if the symbol matches phemexSymbol
+            if position['info'].get("symbol") == phemexSymbol:
+                contracts = position.get("contracts")
     # print(openPositions_list)
     if phemexSymbol == 'all':
         return openPositions_list
     elif phemexSymbol in openPositions_list:
-        return True
+        if return_contracts:
+            return contracts  # Return contracts if return_contracts is True
+        return True # else, just True
     else:
         return False
-# phemSymbol = fn_phemexSymbolFromTVsymbol('lever')
+# phemSymbol = fn_phemexSymbolFromTVsymbol('foxy')
 # print(phemSymbol)
-# print(fn_positionAlreadyOpen(phemSymbol, 'sechs'))
+# print(fn_positionAlreadyOpen(phemSymbol, 'neun', True))
 # print(fn_positionAlreadyOpen('all', 'five'))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
