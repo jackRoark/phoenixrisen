@@ -74,9 +74,7 @@ def fn_decimalize(string, decimalPlaces, descale=False):
             return "nope"
     else:
         return "none"
-# print('decimalize:::', fn_decimalize('0.6000000000000001', 3, descale=False))
-# print('decimalize:::', Decimal(0.6000000000000001))
-# print('decimalize:::', type((fn_decimalize('0.6000000000000001', 3, descale=False))))
+
 
 # see jupyter: epoch to hhmm ss milli micro #nano; rquests url json
 # used in signals_aa.py
@@ -146,6 +144,8 @@ def fn_epochIso(spacetime):
         return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp() * 1e3)
     # 'now' in epochMilli 
     elif str_spacetime == 'now_epoch':
+        # Status: Recommended approach in modern Python (Python 3.5+) (vs. datetime.utcnow())
+        # https://x.com/i/grok?conversation=1917844752134975503
         return int(datetime.datetime.now(timezone.utc).timestamp())
     # 'now' in iso 
     elif str_spacetime == 'now_iso':
@@ -165,9 +165,11 @@ def fn_epochIso(spacetime):
 #region: examples
 # print('1743523200012542833', fn_epochIso(1743523200012542833))
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
-# print(fn_epochIso(1705525528289))
+print(fn_epochIso(1746714000000))
+print(fn_epochIso(1746715000000))
 # print(fn_epochIso(1718974381))
-# print(fn_epochIso('2024-01-10 23:59:15'))
+print(fn_epochIso('2025-05-08 14:25:00'))
+print(fn_epochIso('2025-05-06 12:40:00'))
 # print(type(fn_epochIso('2024-03-25')))
 # print(fn_epochIso('2024-01-0'))
 # print(fn_epochIso('2024-03-25'))
