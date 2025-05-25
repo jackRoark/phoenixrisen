@@ -66,6 +66,6 @@ def fn_getTpSlFromExecPrice(orderID_createResponse, symbol_phemex, dateStartEpoc
         
 dictFromFn = fn_getTpSlFromExecPrice("d53108e4-1659-479d-8ebd-36da35c80ccd", "REXUSDT", "1746535200000", "0.0997")
 
-print(dictFromFn)
+print(dictFromFn[tp])
 
 # on a buy, if the price kept falling below the greenLine, abort altogether
