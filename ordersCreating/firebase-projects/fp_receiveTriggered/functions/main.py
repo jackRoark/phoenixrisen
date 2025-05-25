@@ -63,7 +63,7 @@ def send_sms_email(subject_f):
     email_address = "tbilbao@gmail.com"        # for samsung gmail shoenberg
 
     msg = MIMEText("🚨 Your condition was triggered! at least 7 hit!")
-    msg["Subject"] = subject_f  # Subject is usually ignored in SMS
+    msg["Subject"] = subject_f  # Subject is usually ignored in SMS-->not for me
     msg["From"] = "trader@phoenixrisen.com"
     msg["To"] = sms_address + ',' + email_address
 
@@ -71,7 +71,6 @@ def send_sms_email(subject_f):
         server.starttls()
         server.login("trader@phoenixrisen.com", "gtnmipopqyllwpyr")
         result = server.send_message(msg)
-        print("result::", result)
         print(f"$$--fn_receiveTriggered::sent_trader::result::{result}::{subject_f}")
 
 @on_document_updated(document="orderDicts/{documentID}")
