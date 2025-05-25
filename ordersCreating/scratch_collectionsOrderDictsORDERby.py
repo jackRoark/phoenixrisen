@@ -8,10 +8,10 @@ ref_orderDictsP = db.collection('orderDictsP')
 
 
 # Optional override: define a single doc ID to debug
-debug_doc_id = ''  # e.g. '250421_1207' to inspect just one
+debug_doc_id = ''  # e.g. '250501_0001' to inspect just one
 debug_doc_idP = debug_doc_id + 'p'
 
-howManyBack = 300 # |||||||||||||||||||||||||||||
+howManyBack = 100 # |||||||||||||||||||||||||||||
 
 if debug_doc_id != '':
     doc  = ref_orderDicts.document(debug_doc_id  ).get()

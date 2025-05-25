@@ -8,8 +8,8 @@ sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_aroon_v3'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.001  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+thisSubAcct       = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+priceDeltaPercent = 0.002  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 # **********check if off for if >/< current limit
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
@@ -39,7 +39,7 @@ for symbol in symbols_openPositions:
         
         'orderType'    ,
         'side'         ,
-        # 'priceRp'      ,
+        'priceRp'      ,
         # 'bestBid',
         # 'bestAsk',
         'mark',
@@ -47,9 +47,9 @@ for symbol in symbols_openPositions:
         'priceRp_new',
         'doIt',
         '%', 
-        'new_ordStatus',
+        # 'new_ordStatus',
         # 'stopDirection',
-        'new_execStatus',
+        # 'new_execStatus',
         'orderID'
         ]
     for openOrder in openOrders_symbol:
@@ -92,18 +92,18 @@ for symbol in symbols_openPositions:
             # print(params_editOrder)
             
             newOrderStatus = 'nuthin'
-            if doIt:
-                try:
-                    list_responseEditOrder = exchange.editOrder(orderID, symbol, params=params_editOrder)
-                    # print(list_responseEditOrder)
-                    new_ordStatus  = list_responseEditOrder['info']['ordStatus']
-                    new_execStatus = list_responseEditOrder['info']['execStatus']
-                    messages += f'$$$ {symbol} newOrderStatus::{newOrderStatus}\n'
-                except Exception as e:
-                    thisErrorMessage = str(e)
-                    messages += f'$$$ {symbol} thisErrorMessage::{thisErrorMessage}\n'
-            else:
-                messages = f'$$$ {symbol} doIt={doIt}, no change\n'
+##            if doIt:
+##                try:
+##                    list_responseEditOrder = exchange.editOrder(orderID, symbol, params=params_editOrder)
+##                    # print(list_responseEditOrder)
+##                    new_ordStatus  = list_responseEditOrder['info']['ordStatus']
+##                    new_execStatus = list_responseEditOrder['info']['execStatus']
+##                    messages += f'$$$ {symbol} newOrderStatus::{newOrderStatus}\n'
+##                except Exception as e:
+##                    thisErrorMessage = str(e)
+##                    messages += f'$$$ {symbol} thisErrorMessage::{thisErrorMessage}\n'
+##            else:
+##                messages = f'$$$ {symbol} doIt={doIt}, no change\n'
             # print(messages)
  
             tableData.append([
@@ -114,7 +114,7 @@ for symbol in symbols_openPositions:
                 
                 orderType    ,
                 side         ,
-                # priceRp      ,
+                priceRp      ,
                 # bestBid,
                 # bestAsk,
                 mark, 
@@ -122,9 +122,9 @@ for symbol in symbols_openPositions:
                 priceRp_new,
                 doIt,
                     priceDeltaPercent, 
-                    new_ordStatus,
+                    # new_ordStatus,
                 # stopDirection,
-                    new_execStatus,
+                    # new_execStatus, 
                 orderID      
             ])
             counter += 1

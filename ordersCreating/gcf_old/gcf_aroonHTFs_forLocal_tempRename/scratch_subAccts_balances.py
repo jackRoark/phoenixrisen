@@ -8,16 +8,17 @@ from fns_ccxt import *
 import datetime
 
 tuples_tpSlSubaccts =[
-    (10, 1.5, 'gift' ),
+    # (10, 1.5, 'gift' ),
     # (10, 1.5, 'eins' ),
     # (10, 2  , 'zwei' ),
     # (10, 3  , 'drei' ),
     # (5 , 1.5, 'fier' ),
     # (5 , 2  , 'five' ),
     # (5 , 3  , 'sechs'),
-    (5 , 3  , 'sieben'),
-    (5 , 3  , 'acht'),
-    (5 , 3  , 'neun')
+    # (5 , 3  , 'sieben'),
+    # (5 , 3  , 'acht'),
+    # (5 , 3  , 'neun'),
+    (5 , 3  , 'zehn')
     ]
 
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

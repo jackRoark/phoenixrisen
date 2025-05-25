@@ -6,7 +6,7 @@ db = firestore.Client()
 import json 
 
 def fn_appendEither(request):
-    print(f"$$--appendEither::Request Data: {request.data}") # debug
+    # print(f"$$--appendEither::Request Data: {request.data}") # debug
     try:
         dict_data = json.loads(request.data.decode())
         

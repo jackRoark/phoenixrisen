@@ -14,4 +14,4 @@ if accepting_preferedOnly == True:
     accepting_longs  = True
     accepting_shorts = True
 else:
-    
+    pass

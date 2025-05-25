@@ -21,22 +21,22 @@ thisSubAcct = 'neun' #||||||||||||||||||||||||||||||||
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin          = 'pixel' #||||||||||||||||||||||||||||||||
+coin          = 'foxy' #||||||||||||||||||||||||||||||||
 #region: foo
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 #endregion
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
-                              'ordType'  : '1', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
-                              'start': fn_epochIso('2025-04-27 10:00:00'),  # these 3 aren't even in the docs --this one is obviously working
+                              'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
+                              'start': fn_epochIso('2025-05-08 12:40:00'),  # these 3 aren't even in the docs --this one is obviously working
                             #   'end'  : fn_epochIso('2025-04-23 16:43:00'),   # these 3 aren't even in the docs
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
 json_fetchMyTrades = exchange.fetchMyTrades(
-                                                symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
+                                                # symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
                                                 params=params_fetchMyTrades)
 #region: see ta\closedPNL\closedPNL_I_compact.py
 all_trades = []

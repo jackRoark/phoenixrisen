@@ -12,7 +12,7 @@ AND
 -httpRequest.requestUrl:"*"
 ))'''
 
-hoursBack = 10/60  # Change this value to adjust how many hours back you want
+hoursBack = 5/60  # Change this value to adjust how many hours back you want
 
 print(f'\ntimestamp > "{(datetime.utcnow() - timedelta(hours=hoursBack)).strftime("%Y-%m-%dT%H:%M:%S.000000Z")}"\n{more}')
 

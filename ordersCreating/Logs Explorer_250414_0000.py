@@ -19,6 +19,14 @@ def format_timestamps(input_string):
     return result
 
 # Test the function
-test_string = "250426_2110"
+test_string = "250523_0410"
 output = format_timestamps(test_string)
 print(output)
+
+# timestamp >= "2025-04-27T13:36:00.000Z"
+# timestamp <= "2025-04-28T13:27:00.000Z" 
+
+
+
+# raw_coordinates = input.string(defval='
+# | 2025-05-08 12:40:21 | 2025-05-08 13:20:25 | Short  |    0.5474      |    0.5606      |', title='Raw Coordinates')

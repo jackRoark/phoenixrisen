@@ -33,8 +33,8 @@ show_watchlist    = True #      |||||||||||||||||||||||||||||
 show_coinList     = False #      |||||||||||||||||||||||||||||
 show_coinSideDict = False #      |||||||||||||||||||||||||||||
 # Define the filter prefix and length dynamically (ie 250310_1910)
-filter_prefix1 = '250427_0220'      # |||||||||||||||||||||||||||||
-filter_prefix2 = '250427_0230'     #  |||||||||||||||||||||||||||||
+filter_prefix1 = '250508_1240'      # |||||||||||||||||||||||||||||
+filter_prefix2 = '250508_1240'     #  |||||||||||||||||||||||||||||
 filter_length1 = len(filter_prefix1)  # Automatically calculate the length
 filter_length2 = len(filter_prefix2)  # Automatically calculate the length
 for doc_ref in combined_orderDocs: # was orderDocuments
