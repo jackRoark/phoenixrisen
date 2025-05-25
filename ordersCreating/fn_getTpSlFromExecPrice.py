@@ -32,7 +32,9 @@ def fn_getTpSlFromExecPrice(orderID_createResponse, symbol_phemex, dateStartEpoc
         if orderID_closedOrder == orderID_createResponse:
             execPriceRp = order['info'].get("execPriceRp")
 
-    execPrice = Decimal(execPriceRp)      
+    execPrice = Decimal(execPriceRp)
+    execPrice = Decimal("0.1009")
+    
 
     # debug````````````````````````````````````````````````````````````````````  
     print('execPriceRp::', execPriceRp)
@@ -62,7 +64,8 @@ def fn_getTpSlFromExecPrice(orderID_createResponse, symbol_phemex, dateStartEpoc
 
     return dict_tpSlExec
         
-dictFromFn = fn_getTpSlFromExecPrice("d53108e4-1659-479d-8ebd-36da35c80ccd", "REXUSDT", "1746535200000", "0.02363")
+dictFromFn = fn_getTpSlFromExecPrice("d53108e4-1659-479d-8ebd-36da35c80ccd", "REXUSDT", "1746535200000", "0.0997")
 
 print(dictFromFn)
 
+# on a buy, if the price kept falling below the greenLine, abort altogether
