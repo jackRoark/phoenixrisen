@@ -16,27 +16,33 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'neun' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'eins' #|||||||||||||||||||||||||||||||| 
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin          = 'foxy' #||||||||||||||||||||||||||||||||
+coin       = 'w' #||||||||||||||||||||||||||||||||
 #region: foo
-symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 
 #endregion
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                            #   'symbol': symbol_phemex, # comment out for all (1of2) #|||||||||||||||||||||||||||||||| DEP
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
-                              'start': fn_epochIso('2025-05-08 12:40:00'),  # these 3 aren't even in the docs --this one is obviously working
-                            #   'end'  : fn_epochIso('2025-04-23 16:43:00'),   # these 3 aren't even in the docs
+                              # these 3 aren't even in the docs --this one is obviously working
+'start': fn_epochIso('2025-05-27 13:00:00'),
+'end'  : fn_epochIso('2025-05-28 07:59:00'),
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
+if coin == '':
+    del params_fetchMyTrades['symbol']
+else:
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+    params_fetchMyTrades['symbol'] = symbol_phemex
+    
 json_fetchMyTrades = exchange.fetchMyTrades(
-                                                # symbol_phemex,  # comment out for all (2of2) #||||||||||||||||||||||||||||||||
+                                                # symbol_phemex,  # comment out for all (2of2) #|||||||||||||||||||||||||||||||| DEP
                                                 params=params_fetchMyTrades)
 #region: see ta\closedPNL\closedPNL_I_compact.py
 all_trades = []
@@ -48,7 +54,8 @@ while True:
     params_fetchMyTrades['offset'] += 200  # Move to the next batch
     if len(trades) < 200:
         break # this would be the last one
-print(f'all_trades running total :: {len(all_trades)}')
+totalTrades = len(all_trades);print(f'all_trades running total::{totalTrades}')
+quit() if totalTrades == 0 else None
 
 #endregion
 # region just info key, which is phemex's--don't need/want ccxt's
@@ -63,7 +70,7 @@ df_trades = pd.DataFrame(list_justInfo)
 # printed2 = fn_jsonResultsToFile('fetchMyTrades_ZEC', json_fetchMyTrades, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
 # print("open this file for json returned: ", printed2)
 # ------- csv-------------------------------------------------------------------
-df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_2250315_210320.csv')
+# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_2250315_210320.csv')
 #endregion
 
 df_trades['createdAt'] = df_trades['createdAt'].apply(fn_epochIso)
