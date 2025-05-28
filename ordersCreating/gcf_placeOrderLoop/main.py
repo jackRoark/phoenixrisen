@@ -40,9 +40,9 @@ def fn_placeOrderLoop(request):
         # messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
         messages += f"$$--fn_placeOrderLoop::ERRORdict_data received::{dict_data}\n"
         # print(messages)
-    print(messages) # just wanna see this right away during debug
+    # print(messages) # just wanna see this right away during debug
     preferedIncoming = dict_data.get('preferedIncoming', False)
-    percentOfAccount = 0.03 if not preferedIncoming else 0.01
+    percentOfAccount = 0.03 if not preferedIncoming else 0.06
     messages += f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}\n"
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -51,7 +51,7 @@ def fn_placeOrderLoop(request):
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
         greenLine     = orderDict['tp']
-        thisSubAcct   = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+        thisSubAcct   = 'eins' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
         symbol_phemex = processedCoin
         with time_block("fn_markPrice"):
             tv_close      = fn_markPrice(symbol_phemex)['markPrice'] # still needed for contractQty
@@ -334,5 +334,5 @@ def fn_placeOrderLoop(request):
             pass
     messages += '$$--fn_placeOrderLoop::end of the line--^^^^after the order loop^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n'
 
-    # print(messages)
+    print(messages)
     return 'fn_placeOrderLoop returned' 
