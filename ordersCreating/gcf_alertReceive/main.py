@@ -29,10 +29,11 @@ def fn__alert_receive(request):
     tv_ticker       = jsonFromTV.get("ticker")  
     tv_timeBarClose = jsonFromTV.get("thisTimeBarClose")  
     tv_side         = jsonFromTV.get("side")  
+    tv_tp           = jsonFromTV.get("tp")  
     # build vars
     timeName      = tv_timeBarClose.replace('.','').replace(':','').replace(' ', '_')[2:13:1]
     symbol_phemex = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    dict_new      = {'side': tv_side, 'coin': symbol_phemex}
+    dict_new      = {'side': tv_side, 'coin': symbol_phemex, 'tp': tv_tp}
     list_toSend   = [dict_new]
 
     # check if the coin exists in prefered to send to corresponding next step
