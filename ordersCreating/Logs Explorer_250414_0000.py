@@ -11,15 +11,22 @@ def format_timestamps(input_string):
     
     # Format the output in the desired ISO 8601 format
     formatted_start = start_timestamp.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    formatted_end = end_timestamp.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    formatted_end   =   end_timestamp.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    tradesClosedS   = start_timestamp.strftime("%Y-%m-%d %H:%M:%S")  
+    tradesClosedE   =   end_timestamp.strftime("%Y-%m-%d %H:%M:%S")  
     
     # Create the final output strings
-    result = f'timestamp >= "{formatted_start}"\ntimestamp  <= "{formatted_end}"'
+    result = (
+        f'timestamp >= "{formatted_start}"\n'
+        f'timestamp <= "{formatted_end}"\n'
+        f"'start': fn_epochIso('{tradesClosedS}'),\n"
+        f"'end'  : fn_epochIso('{tradesClosedE}'),"
+    )
     
     return result
 
 # Test the function
-test_string = "250523_0410"
+test_string = "250527_1700"
 output = format_timestamps(test_string)
 print(output)
 
@@ -30,3 +37,4 @@ print(output)
 
 # raw_coordinates = input.string(defval='
 # | 2025-05-08 12:40:21 | 2025-05-08 13:20:25 | Short  |    0.5474      |    0.5606      |', title='Raw Coordinates')
+# timestamp >= "2025-05-27T17:00:00.000Z"
