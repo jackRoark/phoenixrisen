@@ -9,8 +9,8 @@ import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'neun'         #||||||||||||||||||||||||||||||||
-coin        = 'foxy'       #||||||||||||||||||||||||||||||||
+thisSubAcct = 'eins'         #||||||||||||||||||||||||||||||||
+coin        = 'SPXUSDT'       #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,11 +18,17 @@ params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-05-08 12:40:00'), 
-                            #   'end'  : fn_epochIso('2025-04-27 02:39:00'), # remember these are trades so this would be the last close time
+'start': fn_epochIso('2025-05-27 13:00:00'),
+'end'  : fn_epochIso('2025-05-27 16:59:00'),
+                            # ^^^remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
-
+if coin == '':
+    del params_fetchMyTrades['symbol']
+else:
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+    params_fetchMyTrades['symbol'] = symbol_phemex
+    
 all_trades    = []
 list_gottaFix = []
 list_winners  = []
