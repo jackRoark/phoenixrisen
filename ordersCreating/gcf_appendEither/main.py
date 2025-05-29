@@ -14,7 +14,7 @@ def fn_appendEither(request):
         docRefPath = dict_data.get('docRefPath')
         docRef_fix = db.document(docRefPath)
         
-        # dict_new   = {'side': 'long', 'coin': 'TUSDT', tp...}
+        # dict_new   = {'side': 'long', 'coin': 'TUSDT', tp..., close...}
         dict_new   = dict_data.get('dict_new')
         
         transaction = db.transaction()
