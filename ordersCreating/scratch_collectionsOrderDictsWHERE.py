@@ -3,7 +3,7 @@ db = firestore.Client()
 
 ref_orderDicts = db.collection('orderDicts')
 
-start_id = '250523_2120'
+start_id = '250529_0000'
 enddd_id = ''
 show_len = True
 start_doc_ref = ref_orderDicts.document(start_id)
@@ -53,3 +53,5 @@ for orderDict in filtered_orderDicts:
             f'###{timeName}, {justWatchlist}'
             f'{", ###{timeName}-winners, ###{timeName}-gotta fix, " if show_watchlistMitWinnersFix else ""}'
         )
+    if show_coinList:
+        print(coin_list)        
