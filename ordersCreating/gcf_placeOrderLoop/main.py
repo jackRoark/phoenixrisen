@@ -40,10 +40,21 @@ def fn_placeOrderLoop(request):
         # messages += f"$$--fn_placeOrderLoop::ERROR, type:::::::::{type(e).__name__}\n"
         messages += f"$$--fn_placeOrderLoop::ERRORdict_data received::{dict_data}\n"
         # print(messages)
-    # print(messages) # just wanna see this right away during debug
+    print(messages) # just wanna see this right away during debug
     preferedIncoming = dict_data.get('preferedIncoming', False)
-    percentOfAccount = 0.03 if not preferedIncoming else 0.06
-    messages += f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}\n"
+    
+    dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
+    accepting_longs            = dict_acceptingLongsShorts.get("acceptingLong"        )
+    accepting_shorts           = dict_acceptingLongsShorts.get("acceptingShort"       )
+    accepting_preferedOnly     = dict_acceptingLongsShorts.get("acceptingPreferedOnly")
+    accepting_subAcct              = dict_acceptingLongsShorts.get("acceptingSubAcct"              )
+    accepting_percentOfAccount     = dict_acceptingLongsShorts.get("acceptingPercentOfAccount"     )
+    accepting_preferedIncomingPref = dict_acceptingLongsShorts.get("acceptingPercentOfAccount_pref")
+
+
+
+    percentOfAccount = accepting_percentOfAccount/100 if not preferedIncoming else accepting_preferedIncomingPref/100
+    messages += f"$$--fn_placeOrderLoop::preferedIncoming::{preferedIncoming}::{percentOfAccount}::\n"
 
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ PLACE ORDER LOOP $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -51,25 +62,26 @@ def fn_placeOrderLoop(request):
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
         greenLine     = orderDict['tp']
-        thisSubAcct   = 'eins' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+        tv_close      = orderDict['close']
+        thisSubAcct   = accepting_subAcct # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
         symbol_phemex = processedCoin
-        with time_block("fn_markPrice"):
-            tv_close      = fn_markPrice(symbol_phemex)['markPrice'] # still needed for contractQty
+        # with time_block("fn_markPrice"):
+        #     tv_close      = fn_markPrice(symbol_phemex)['markPrice'] # still needed for contractQty
         #region: print debug
         
         messages += f'$$--fn_placeOrderLoop::thisSubAcct:::::::{thisSubAcct}\n'
         # messages += f'$$--fn_placeOrderLoop::coin::::::::::::::{processedCoin}\n'
         # messages += f'$$--fn_placeOrderLoop::side::::::::::::::{tv_side}\n'
         # messages += f'$$--fn_placeOrderLoop::makr::::::::::::::{tv_close}\n'
-        messages += f'$$--fn_placeOrderLoop::percentOfAccount::{percentOfAccount}\n'
+        # messages += f'$$--fn_placeOrderLoop::percentOfAccount::{percentOfAccount}\n'
         
         #endregion
         # the gates (tv_side will determine if order goes through)======================================================
         #region: not accepting long or not accepting shorts---------------------------------------
-        dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
-        accepting_longs        = dict_acceptingLongsShorts.get("acceptingLong"        )
-        accepting_shorts       = dict_acceptingLongsShorts.get("acceptingShort"       )
-        accepting_preferedOnly = dict_acceptingLongsShorts.get("acceptingPreferedOnly")
+        # dict_acceptingLongsShorts = db.collection('booleans').document('acceptingLongsShorts').get().to_dict()
+        # accepting_longs        = dict_acceptingLongsShorts.get("acceptingLong"        )
+        # accepting_shorts       = dict_acceptingLongsShorts.get("acceptingShort"       )
+        # accepting_preferedOnly = dict_acceptingLongsShorts.get("acceptingPreferedOnly")
         
         if accepting_preferedOnly and preferedIncoming:
             accepting_longs  == True
