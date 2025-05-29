@@ -99,7 +99,7 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
     
     # print('tv_close::::::::::::::::::::', tv_close)
 
-    contractCost_USDT   = contractSize_ * tv_close
+    contractCost_USDT   = contractSize_ * float(tv_close)
     # print('contractCost_USDT:::::::::::', contractCost_USDT)
 
     # now see how many om in USDT you can buy with your leveragedPower------3of3
