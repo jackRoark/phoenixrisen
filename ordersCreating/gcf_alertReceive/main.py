@@ -6,7 +6,8 @@ from google.cloud import firestore
 db = firestore.Client()
 from google.cloud import tasks_v2
 import json
-
+import smtplib
+from email.mime.text import MIMEText
 
 def create_task(project, location, queue, payload, url):
     client = tasks_v2.CloudTasksClient()
@@ -23,6 +24,22 @@ def create_task(project, location, queue, payload, url):
     print(f"$$--alertReceived::Created task {response.name}")
     return response
 
+def send_sms_email(subject_f):
+    # Replace with your phone number and carrier's SMS gateway
+    sms_address   = "16179708111@tmomail.net"  # for moto 617 text shostakovich
+    email_address = "tbilbao@gmail.com"        # for samsung gmail shoenberg
+
+    msg = MIMEText("🚨 Your condition was triggered! at least 7 hit!")
+    msg["Subject"] = subject_f  # Subject is usually ignored in SMS-->not for me
+    msg["From"] = "trader@phoenixrisen.com"
+    msg["To"] = sms_address + ',' + email_address
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        server.starttls()
+        server.login("trader@phoenixrisen.com", "gtnmipopqyllwpyr")
+        result = server.send_message(msg)
+        print(f"$$--fn_receiveTriggered::sent_trader::result::{result}::{subject_f}")
+
 def fn__alert_receive(request):
     # tradingview vars 
     jsonFromTV = request.get_json()   
@@ -37,6 +54,9 @@ def fn__alert_receive(request):
     dict_new      = {'side': tv_side, 'coin': symbol_phemex, 'tp': tv_tp, 'close': tv_close}
     list_toSend   = [dict_new]
 
+    # trader gmail------------------------------------------------------
+    send_sms_email(timeName)
+    
     # check if the coin exists in prefered to send to corresponding next step
     prefered_ref  = db.collection('preferedAvoid').document('prefered')
     dict_prefered = prefered_ref.get().to_dict()
@@ -46,44 +66,31 @@ def fn__alert_receive(request):
     project_id = "pid--mothers-day"
     location   = "us-central1"
 
+    payload_dict    = {"list_toSend": list_toSend}
+    
     if newCoinExistsInPrefered:
         timeName += 'p' # p for prefered, not p.m.
         docRef_list_either = db.collection('orderDictsP').document(timeName)
-        docRefPath = docRef_list_either.path
-        
-        # params for create_task, placeOrderLoop-specific --------------------------------------------
-        queue_name      = "queue--place-order-loop"
-        payload_dict    = {"list_toSend": list_toSend}
-        # payload_dict['destination'] = 'prefered_' + queue_name
         payload_dict['preferedIncoming'] = True
-        # still sending a dict but complex (dict, in a list, is a dict):
-        # {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
-        payload_str     = json.dumps(payload_dict)
-        payload_encoded = payload_str.encode()
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
-
-        create_task(project_id, location, queue_name, payload_encoded, url)
-        
-        # params for create_task, appendEither-specific --------------------------------------------
-        queue_name      = "queue--append-either"
-        payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
-        # payload_dict['destination'] = 'prefered_' + queue_name
-        # also still sending a dict but complex (dict, in a dict):
-        # {'list_toSend': [{'side': 'long', 'coin': 'btcusdt'}], 'preferedIncoming': True}
-        payload_str     = json.dumps(payload_dict)
-        payload_encoded = payload_str.encode()
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
-        create_task(project_id, location, queue_name, payload_encoded, url)
     else:
         docRef_list_either = db.collection('orderDicts').document(timeName)
-        docRefPath = docRef_list_either.path
-        # params for create_task, appendEither-specific --------------------------------------------
-        queue_name      = "queue--append-either"
-        payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
-        # payload_dict['destination'] = 'PRIMARY_' + queue_name
-        payload_str     = json.dumps(payload_dict)
-        payload_encoded = payload_str.encode()
-        url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
-        create_task(project_id, location, queue_name, payload_encoded, url)
+
+    docRefPath = docRef_list_either.path
+        
+    # params for create_task, placeOrderLoop-specific --------------------------------------------
+    queue_name      = "queue--place-order-loop"
+    payload_str     = json.dumps(payload_dict)
+    payload_encoded = payload_str.encode()
+    url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
+
+    create_task(project_id, location, queue_name, payload_encoded, url)
+        
+    # params for create_task, appendEither-specific --------------------------------------------
+    queue_name      = "queue--append-either"
+    payload_dict    = {"docRefPath": docRefPath, "dict_new": dict_new}
+    payload_str     = json.dumps(payload_dict)
+    payload_encoded = payload_str.encode()
+    url             = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--append-either"
+    create_task(project_id, location, queue_name, payload_encoded, url)
     
     return 'fn__alert_receive returned'
