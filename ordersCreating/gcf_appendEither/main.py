@@ -6,7 +6,7 @@ db = firestore.Client()
 import json 
 
 def fn_appendEither(request):
-    # print(f"$$--appendEither::Request Data: {request.data}") # debug
+    print(f"$$--appendEither::Request Data: {request}") # debug
     try:
         dict_data = json.loads(request.data.decode())
         
@@ -29,7 +29,9 @@ def fn_appendEither(request):
         print(f"$$--appendEither::Transaction succeeded: {dict_new} appended to {docRefPath}")
 
     except Exception as e:
-        print(f"$$--appendEither::Transaction failed1: {e}")
-        print(f"$$--appendEither::Transaction failed2::dict_data::{dict_data}")
+        print(f"$$--appendEither::Transaction failed1 e: {e}")
+        # print(f"$$--appendEither::Transaction failed2::dict_data::{dict_data}")
+        # ^^^ can't print dict_data if it fucked up in the first place
+        print(f"$$--appendEither::Transaction failed2 request: {request}") # debug
 
     return 'fn_appendEither returned'
