@@ -105,11 +105,11 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             ## create_task(project_id, location, queue_name, payload_encoded, url)
             # now we're sending a list of dicts first, to break up individually
             enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
-            # ifttt-------------------------------------------------------------
-            headers = {"Content-Type": "text/plain"}
-            url = f'https://maker.ifttt.com/trigger/no_json/with/key/WuCCAeXtwBRSnOx5aLQqv?value1={timeName}'
-            response = requests.post(url, headers=headers)
-            print(f"$$--fn_receiveTriggered::sent_ifttt:::{response.status_code, response.text}")
+            ## # ifttt-------------------------------------------------------------
+            ## headers = {"Content-Type": "text/plain"}
+            ## url = f'https://maker.ifttt.com/trigger/no_json/with/key/WuCCAeXtwBRSnOx5aLQqv?value1={timeName}'
+            ## response = requests.post(url, headers=headers)
+            ## print(f"$$--fn_receiveTriggered::sent_ifttt:::{response.status_code, response.text}")
             # trader gmail------------------------------------------------------
             send_sms_email(timeName)
         elif len_listOrderDicts <= 30:
