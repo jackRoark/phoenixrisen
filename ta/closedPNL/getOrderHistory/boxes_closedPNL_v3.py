@@ -10,6 +10,13 @@
 # 3.) open existing "box" pine script in tv and turn off
 # 4.) replace that code with this output in /phoenixRisen/ta/boxFiles/
 # 5.) to view, adjust scale manually first, then turn on
+# # and now v3 will be directly from api
+
+####
+# wait, I'm moving this to compact, so ABORT
+see bottom of ta\closedPNL\closedPNL_I_compact.py
+#### 
+
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
