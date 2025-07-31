@@ -3,14 +3,15 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_placeOrderLoop'))
 from fns_ccxt import *
-import pandas as pd
+# import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'eins'         #||||||||||||||||||||||||||||||||
-coin        = 'SPXUSDT'       #||||||||||||||||||||||||||||||||
+thisSubAcct = 'gift'         #||||||||||||||||||||||||||||||||
+coin        = ''             #||||||||||||||||||||||||||||||||
+dateStart   = '250729_0950'  #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,8 +19,8 @@ params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-'start': fn_epochIso('2025-05-27 13:00:00'),
-'end'  : fn_epochIso('2025-05-27 16:59:00'),
+'start': fn_epochIso(dateStart),
+# 'end'  : fn_epochIso('250605_0000'),
                             # ^^^remember these are trades so this would be the last close time
                               'offset': 0, 'limit': 200, 'withCount': True
                               }
@@ -28,7 +29,7 @@ if coin == '':
 else:
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     params_fetchMyTrades['symbol'] = symbol_phemex
-    
+
 all_trades    = []
 list_gottaFix = []
 list_winners  = []
@@ -106,6 +107,7 @@ for symbol in coins_unique:
         shortLong    = {'1': 'Long', '2': 'Short', '3': 'Merged'}.get(trade['posSide'], 'error_posSide') 
         createdAt    = trade['createdAt']
         execId       = trade['execId']
+        feeRateRr    = trade['feeRateRr']
         
         
         # OPEN -- if sell-the-short or buy-the-long (opening a pos)=====================================================
@@ -235,7 +237,8 @@ for symbol in coins_unique:
                 priceOpen ,
                 priceClose,
                 str(result['roi']) + ' %',
-                "{:.3f} %".format((abs(priceClose - priceOpen) / priceOpen) * 100)
+                "{:.3f} %".format((abs(priceClose - priceOpen) / priceOpen) * 100),
+                feeRateRr
                 ])
             
             # send to prefered if a loss, just create list for now
@@ -261,7 +264,8 @@ headers=[
     "side", 
     'priceOpen ',
     'priceClose',
-    'delta'
+    'delta',
+    'feeRateRr'
 
 ]
 # Sort the data
@@ -270,6 +274,21 @@ tableData.sort(key=lambda x: x[3], reverse=False) # -->reverse it after you get 
 # Add row numbers and running total
 runningTotal = 0
 tableDataWithRowNumbersAndRunningTotal = []
+
+# for boxes 1of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+# filenames and indicator top
+spaceTime                 =  dateStart
+thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + spaceTime + '_closedPNL_v3.pine'
+thisIndicatorTitle_box_as = "boxes-" + dateStart
+# create pine file
+print(    
+    f'//@version=6\n'
+    f'indicator("{thisIndicatorTitle_box_as}", "{thisIndicatorTitle_box_as}", true, max_boxes_count=500)'
+    , file=open(thisFileName_box_as, 'w')
+)
+# for boxes 1of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+counter_s = 1
 for i, row in enumerate(tableData):
     runningTotal += row[1]
     # tableDataWithRowNumbersAndRunningTotal.append([i + 1, *row, runningTotal])
@@ -286,10 +305,106 @@ for i, row in enumerate(tableData):
                                                    
                                                    row[5],       #  "side", # "posSide",
                                                    row[7],       #  'priceOpen ',
-                                                   row[8],        #  'priceClose',
-                                                   row[10]
+                                                   row[8],        # 'priceClose',
+                                                   row[10],      # 'delta',
+                                                #    row[11]       # 'feeRateRr'
+                                                   (lambda x: x + " sl" if x == "0.0006" else (x + " limit" if x == "0.0001" else x))(row[11])
                                                    ]                                                
                                                    )
+    # for boxes 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    dateEntered = row[2] # 'timeOpen  ',
+    dateExited  = row[3] # 'timeClose ',
+    priceUpper  = row[7] # 'priceOpen ',
+    priceLower  = row[8] # 'priceClose',
+    outcomeWon  = (row[5] == "Long" and row[8] > row[7]) or (row[5] == "Short" and row[8] < row[7])
+    outcomeLost = not outcomeWon
+    sideLong    = row[5] == "Long"
+    sideShort   = not sideLong
+    coin        = row[0]
+    roiP        = row[9]
+    pnl         = f'{row[1]:.2f}'
+    coin_tv     = f"{coin.replace('u1', '1')}.P"
+#     print(f'''
+# dateEntered::{dateEntered}
+# dateExited ::{dateExited }
+# priceUpper ::{priceUpper }
+# priceLower ::{priceLower }
+# outcomeWon ::{outcomeWon }
+# outcomeLost::{outcomeLost}
+# sideLong   ::{sideLong   }
+# sideShort  ::{sideShort  }
+# coin       ::{coin       }
+# roiP       ::{roiP       }
+# pnl        ::{pnl}
+# coin_tv    ::{coin_tv}
+# ''')
+    bLeft        = fn_epochIso(dateEntered)
+    bTop         = priceUpper
+    bRight       = fn_epochIso(dateExited)
+    bBottom      = priceLower
+#     print(f'''
+# bLeft  {bLeft  }
+# bTop   {bTop   }
+# bRight {bRight }
+# bBottom{bBottom}
+# ''')
+
+    # # if "passedLong" in this_m_sr:           
+    if outcomeWon and sideLong:
+        bBorderColor = "color.lime"
+        bBorderStyle = "line.style_dashed"
+        thisLabelStyle = "label.style_label_upper_right"
+        thisY          = bBottom
+    # elif "passedShort" in this_m_sr:         
+    elif outcomeWon and sideShort:
+        bBorderColor = "color.red"
+        bBorderStyle = "line.style_dashed"
+        thisLabelStyle = "label.style_label_lower_right"
+        thisY          = bTop
+    # elif "failedLong" in this_m_sr:
+    elif  outcomeLost and sideLong:
+        bBorderColor = "color.blue"
+        bBorderStyle = "line.style_dotted"
+        thisLabelStyle = "label.style_label_upper_right"
+        thisY          = bBottom
+    # elif "failedShort" in this_m_sr:
+    elif outcomeLost and sideShort:
+        bBorderColor = "color.fuchsia"
+        bBorderStyle = "line.style_dotted"
+        thisLabelStyle = "label.style_label_lower_right"
+        thisY          = bTop
+    else:
+        a = "WTF"   
+    print(
+        # f'box_{coin}_{fn_nameFromDate(str(fn_epochIso(dateEntered)))} = '
+        f'if syminfo.ticker == "{coin_tv}"'
+        f'\n    box_{coin}_{dateStart} = '
+        f'box.new('
+        f'{bLeft},{bTop},{bRight},{bBottom},'
+        f'border_color={bBorderColor},border_width=1,'
+        f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,'
+        f'bgcolor=color.new({bBorderColor}, 99),' 
+        f'text_color=color.white,'
+        f'text="{coin}\\n{roiP}\\n{pnl}"'
+        f')'
+        , 
+        file=open(thisFileName_box_as, 'a')
+         )
+    counter_s += 1  
+
+
+
+
+
+    # for boxes 2of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+
+
+
+
+
 
 ## # no need for sort again, just exactly backwards after it was sorted above
 ## tableDataWithRowNumbersAndRunningTotal.sort(key=lambda x: x[3], reverse=True) # -->reverse it after you get the runningTotal
