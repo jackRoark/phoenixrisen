@@ -22,20 +22,20 @@ pd.set_option('display.max_colwidth', 150)
 import json
 
 #endregion
-thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'sol' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'eins' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'pepe' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange    = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 params_fetchedClosedOrders = {
                               'symbol': 'nuthinYet', # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
                               'currency': 'USDT', 
-                              'ordStatus': '7', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
-                              'ordType'  : '1', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                              'ordStatus': '', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) 
+                              'ordType'  : '3', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                        # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
-                            #   'start': fn_epochIso('2025-05-06 12:40:00'), 
-                              'start': '1748121406090', 
-                            #   'end'  : fn_epochIso('2025-04-23 16:43:00'), 
+                            #   'start': fn_epochIso('2024-03-26 00:00:00'), 
+'start': fn_epochIso('2025-07-02 17:40:00'),
+# 'end'  : fn_epochIso('2025-06-28 16:39:00'),
                               'offset': 0, 'limit': '200', 'withCount':'true' } # currency*, start*, end*, offset*, limit*
 if coin == '':
     del params_fetchedClosedOrders['symbol']

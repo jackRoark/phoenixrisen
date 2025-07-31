@@ -16,22 +16,25 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'eins' #|||||||||||||||||||||||||||||||| 
+thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
+dateStart   = '250729_0950'  #||||||||||||||||||||||||||||||||
+
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin       = 'w' #||||||||||||||||||||||||||||||||
+coin       = 'vine' #||||||||||||||||||||||||||||||||
+symbol_phemex = None
 #region: foo
 
 #endregion
 params_fetchMyTrades = {
-                            #   'symbol': symbol_phemex, # comment out for all (1of2) #|||||||||||||||||||||||||||||||| DEP
+                              'symbol': symbol_phemex, # comment out for all (1of2) #|||||||||||||||||||||||||||||||| DEP
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
                               # these 3 aren't even in the docs --this one is obviously working
-'start': fn_epochIso('2025-05-27 13:00:00'),
-'end'  : fn_epochIso('2025-05-28 07:59:00'),
+'start': fn_epochIso(dateStart),
+# 'end'  : fn_epochIso('2025-05-30 14:49:00'),
                               'offset': 0, 'limit': 200, 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 
