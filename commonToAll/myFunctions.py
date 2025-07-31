@@ -17,8 +17,8 @@ from datetime import timezone
 import json
 import re
 import requests
-import pandas as pd
-import talib
+# import pandas as pd
+# import talib
 phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
 from pathlib import Path
 import sys
@@ -142,6 +142,8 @@ def fn_epochIso(spacetime):
             return 'error in iso'
         # return int(datetime.datetime.fromisoformat(spacetime).timestamp()* 1e3)
         return int(datetime.datetime.strptime(str_spacetime,'%Y-%m-%d %H:%M:%S+00:00').replace(tzinfo=timezone.utc).timestamp() * 1e3)
+    elif str_spacetime[6] == '_':
+        return int(datetime.datetime.strptime(str_spacetime,'%y%m%d_%H%M').replace(tzinfo=timezone.utc).timestamp() * 1e3)
     # 'now' in epochMilli 
     elif str_spacetime == 'now_epoch':
         # Status: Recommended approach in modern Python (Python 3.5+) (vs. datetime.utcnow())
@@ -163,13 +165,13 @@ def fn_epochIso(spacetime):
         return f'errorrrr in epoch::{spacetime}::::'
      
 #region: examples
-# print('1743523200012542833', fn_epochIso(1743523200012542833))
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
-print(fn_epochIso(1746714000000))
-print(fn_epochIso(1746715000000))
-# print(fn_epochIso(1718974381))
-print(fn_epochIso('2025-05-08 14:25:00'))
-print(fn_epochIso('2025-05-06 12:40:00'))
+# print(fn_epochIso(1748184112992))
+# print(fn_epochIso(1746715000000))
+# print('250519_0000', fn_epochIso('250519_0010'))
+# print('2025-05-08 14:25:00', fn_epochIso('2025-05-08 14:25:00'))
+# print('1747612800000', fn_epochIso(1747612800000))
+# print(fn_epochIso('2025-05-06 12:40:00'))
 # print(type(fn_epochIso('2024-03-25')))
 # print(fn_epochIso('2024-01-0'))
 # print(fn_epochIso('2024-03-25'))
@@ -190,6 +192,7 @@ print(fn_epochIso('2025-05-06 12:40:00'))
 # print('now in epoch', fn_epochIso('now_epoch'))
 # print('now in iso', fn_epochIso('now_iso'))
 # print(fn_epochIso('2025-02-26 00:00:00'))
+# print(fn_epochIso('2025-06-28 16:31:17'))
 #endregion
 
 # atr and close for manual order to main.py
