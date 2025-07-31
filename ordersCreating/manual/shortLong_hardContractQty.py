@@ -15,7 +15,7 @@ thisSubAcct   = 'neun' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 side          = 'short' # short long #|||||||||||||||||||||||||||||||||||||||||||
 coin          = 's' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-size          = 183 *2#fn_positionAlreadyOpen(symbol_phemex, thisSubAcct, return_contracts=True) * 10
+size          = 183 * 2 # fn_positionAlreadyOpen(symbol_phemex, thisSubAcct, return_contracts=True) * 10
 priceTrig     = 0.5475 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceTrig_tp  = 0.5448 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceTrig_sl  = 0.5626 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
