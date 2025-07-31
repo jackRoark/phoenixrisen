@@ -1,4 +1,4 @@
-//@version=5
+//@version=6
 indicator("box-cPNL-250107_164937", "box-cPNL-250107_164937", true, max_boxes_count=500)
 box_ONE_241122_2000 = box.new(1732305643000,0.02257459,1733104188000,0.03048,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),text_color=color.white,text="ONE\n-1743.32%\n-113.90875710 USDT")
 box_MKR_241122_1200 = box.new(1732276839000,1774.71875,1733104188000,1881.9,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color(na),text_color=color.white,text="MKR\n-299.35%\n-17.00040240 USDT")

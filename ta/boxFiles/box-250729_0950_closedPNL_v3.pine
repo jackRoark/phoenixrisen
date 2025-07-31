@@ -1,0 +1,14 @@
+//@version=6
+indicator("boxes-250729_0950", "boxes-250729_0950", true, max_boxes_count=500)
+if syminfo.ticker == "CYBERUSDT.P"
+    box_CYBERUSDT_250729_0950 = box.new(1753783241000,1.883,1753783319000,1.858,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="CYBERUSDT\n63.31 %\n1.42")
+if syminfo.ticker == "REDUSDT.P"
+    box_REDUSDT_250729_0950 = box.new(1753784585000,0.3972215753,1753784914000,0.3935,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="REDUSDT\n43.55 %\n1.01")
+if syminfo.ticker == "CYBERUSDT.P"
+    box_CYBERUSDT_250729_0950 = box.new(1753785703000,1.768,1753786212000,1.766227273,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="CYBERUSDT\n-11.02 %\n-0.26")
+if syminfo.ticker == "BIOUSDT.P"
+    box_BIOUSDT_250729_0950 = box.new(1753790179000,0.07854348121,1753790995000,0.07749627497,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="BIOUSDT\n63.59 %\n2.93")
+if syminfo.ticker == "REDUSDT.P"
+    box_REDUSDT_250729_0950 = box.new(1753790362000,0.4113929254,1753793525000,0.4091849904,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="REDUSDT\n23.24 %\n2.00")
+if syminfo.ticker == "VINEUSDT.P"
+    box_VINEUSDT_250729_0950 = box.new(1753790674000,0.1206331141,1753798496000,0.1213421099,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="VINEUSDT\n25.28 %\n7.72")

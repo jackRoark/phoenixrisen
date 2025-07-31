@@ -1,0 +1,2 @@
+//@version=6
+indicator("box-cPNL-250107_164937", "box-cPNL-250107_164937", true, max_boxes_count=500)

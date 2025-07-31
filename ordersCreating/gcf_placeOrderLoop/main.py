@@ -61,8 +61,8 @@ def fn_placeOrderLoop(request):
     for orderDict in list_toSend:
         tv_side       = orderDict["side"]
         processedCoin = orderDict["coin"] # already went through fn_phemexSymbolFromTVsymbol before put in dict
-        greenLine     = orderDict['tp']
-        tv_close      = orderDict['close']
+        greenLine     = orderDict['tp'] # this is SL and is used to get TP in fn_getTpFromExecPriceAndGreenLine (high/low*buffer)
+        tv_close      = orderDict['close'] # this is just for getting contractQty (no need for exact mark or execPriceRp)
         thisSubAcct   = accepting_subAcct # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
         symbol_phemex = processedCoin
         # with time_block("fn_markPrice"):
@@ -149,7 +149,8 @@ def fn_placeOrderLoop(request):
             setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
             # messages += f'$$--fn_placeOrderLoop::fn_maxLeverage::{setThisLev}\n'
             this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-            # messages += f'$$--fn_placeOrderLoop::this_setLeverageResponse::{this_setLeverageResponse}\n'
+            messages += f'$$--fn_placeOrderLoop::this_setLeverageResponse::{this_setLeverageResponse}\n'
+            print(messages)
             #endregion
         
         def fn_getTpFromExecPriceAndGreenLine(orderID_createResponse, symbol_phemex, dateStartEpoch, greenLine):

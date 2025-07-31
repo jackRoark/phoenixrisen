@@ -13,13 +13,13 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 
-thisSubAcct = 'zwei' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
+thisSubAcct = 'gift' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 #endregion
 # quick entry-------------------------------------------------------------------
-coin        = 'btc' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'jto' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)

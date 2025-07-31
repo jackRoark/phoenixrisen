@@ -34,6 +34,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
 # print("('1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
+# print("('cheems'))", fn_phemexSymbolFromTVsymbol('cheems'))
 # print("('1000SHIBUSDT.P'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
 # print("('shib'))", fn_phemexSymbolFromTVsymbol('shib'))
 # print("('1000shib'))", fn_phemexSymbolFromTVsymbol('shib'))

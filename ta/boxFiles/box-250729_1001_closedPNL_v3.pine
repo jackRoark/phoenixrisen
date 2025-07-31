@@ -1,0 +1,2 @@
+//@version=6
+indicator("boxes-250729_1001", "boxes-250729_1001", true, max_boxes_count=500)

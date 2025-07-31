@@ -13,13 +13,13 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 #endregion  
-thisSubAcct = 'five' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
+thisSubAcct = 'zwei' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
 #region: fn sub mess
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix' 
 #endregion  
 # quick entry-------------------------------------------------------------------
-coin        = 'alpaca' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+coin        = 'mbox' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
@@ -44,7 +44,7 @@ int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |
 
 # in the order of tv's long/short position tools 
 #endregion
-priceSell_limTrig = 1.0991 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+priceSell_limTrig = 0.0479 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 priceSell_tp      = priceSell_limTrig - 3 * float_atr
 priceSell_sl      = priceSell_limTrig + 3 * float_atr
 

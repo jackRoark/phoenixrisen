@@ -1,0 +1,50 @@
+//@version=6
+indicator("boxes-250725_0440", "boxes-250725_0440", true, max_boxes_count=500)
+if syminfo.ticker == "LAYERUSDT.P"
+    box_LAYERUSDT_250725_0440 = box.new(1753419015000,0.6859,1753422921000,0.6679,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="LAYERUSDT\n-138.96 %\n-3.24")
+if syminfo.ticker == "AIXBTUSDT.P"
+    box_AIXBTUSDT_250725_0440 = box.new(1753418989000,0.1393923881,1753423018000,0.1357804757,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="AIXBTUSDT\n-137.26 %\n-4.05")
+if syminfo.ticker == "FHEUSDT.P"
+    box_FHEUSDT_250725_0440 = box.new(1753419004000,0.0544,1753426140000,0.05538,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="FHEUSDT\n85.79 %\n0.87")
+if syminfo.ticker == "VANRYUSDT.P"
+    box_VANRYUSDT_250725_0440 = box.new(1753419033000,0.03445753597,1753427798000,0.03493,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="VANRYUSDT\n64.61 %\n1.25")
+if syminfo.ticker == "BTCUSDT.P"
+    box_BTCUSDT_250725_0440 = box.new(1753418999000,116091.9,1753429987000,114783.4,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="BTCUSDT\n-62.68 %\n-3.33")
+if syminfo.ticker == "BERAUSDT.P"
+    box_BERAUSDT_250725_0440 = box.new(1753418991000,2.14,1753431574000,2.179,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="BERAUSDT\n86.82 %\n2.55")
+if syminfo.ticker == "YFIUSDT.P"
+    box_YFIUSDT_250725_0440 = box.new(1753419044000,5373,1753431652000,5429,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="YFIUSDT\n48.36 %\n0.84")
+if syminfo.ticker == "XTZUSDT.P"
+    box_XTZUSDT_250725_0440 = box.new(1753419041000,0.853,1753431659000,0.863,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="XTZUSDT\n54.79 %\n1.03")
+if syminfo.ticker == "TSTUSDT.P"
+    box_TSTUSDT_250725_0440 = box.new(1753419029000,0.0385,1753431756000,0.0391,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="TSTUSDT\n73.84 %\n1.54")
+if syminfo.ticker == "HEIUSDT.P"
+    box_HEIUSDT_250725_0440 = box.new(1753419012000,0.3548060870,1753434241000,0.3614,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="HEIUSDT\n88.59 %\n2.19")
+if syminfo.ticker == "BELUSDT.P"
+    box_BELUSDT_250725_0440 = box.new(1753418993000,0.2683,1753435687000,0.2697163993,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="BELUSDT\n20.33 %\n0.61")
+if syminfo.ticker == "COOKIEUSDT.P"
+    box_COOKIEUSDT_250725_0440 = box.new(1753418995000,0.1718,1753435687000,0.1735546239,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="COOKIEUSDT\n44.81 %\n1.25")
+if syminfo.ticker == "PTUSDT.P"
+    box_PTUSDT_250725_0440 = box.new(1753419019000,0.8580962406,1753435687000,0.8551210526,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="PTUSDT\n-23.37 %\n-0.53")
+if syminfo.ticker == "ACHUSDT.P"
+    box_ACHUSDT_250725_0440 = box.new(1753418986000,0.02155215824,1753435687000,0.02181789920,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="ACHUSDT\n55.27 %\n1.67")
+if syminfo.ticker == "FORMUSDT.P"
+    box_FORMUSDT_250725_0440 = box.new(1753419009000,3.361242149,1753435687000,3.365457025,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="FORMUSDT\n0.27 %\n0.01")
+if syminfo.ticker == "WALUSDT.P"
+    box_WALUSDT_250725_0440 = box.new(1753419037000,0.4236361872,1753435687000,0.4279615297,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="WALUSDT\n44.79 %\n0.33")
+if syminfo.ticker == "STEEMUSDT.P"
+    box_STEEMUSDT_250725_0440 = box.new(1753419022000,0.1431,1753435687000,0.1442,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="STEEMUSDT\n32.29 %\n0.72")
+if syminfo.ticker == "STXUSDT.P"
+    box_STXUSDT_250725_0440 = box.new(1753419025000,0.7627,1753435687000,0.7704,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="STXUSDT\n44.23 %\n0.94")
+if syminfo.ticker == "WALUSDT.P"
+    box_WALUSDT_250725_0440 = box.new(1753435867000,0.43,1753437619000,0.4331,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="WALUSDT\n32.43 %\n0.36")
+if syminfo.ticker == "STEEMUSDT.P"
+    box_STEEMUSDT_250725_0440 = box.new(1753435857000,0.1447494172,1753437619000,0.1453570513,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="STEEMUSDT\n16.45 %\n0.82")
+if syminfo.ticker == "BELUSDT.P"
+    box_BELUSDT_250725_0440 = box.new(1753435851000,0.2714,1753437620000,0.2733,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="BELUSDT\n31.39 %\n1.00")
+if syminfo.ticker == "FORMUSDT.P"
+    box_FORMUSDT_250725_0440 = box.new(1753435855000,3.370997002,1753437625000,3.3804,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="FORMUSDT\n10.43 %\n0.33")
+if syminfo.ticker == "STXUSDT.P"
+    box_STXUSDT_250725_0440 = box.new(1753435864000,0.7757270270,1753437668000,0.7804,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="STXUSDT\n26.54 %\n0.76")
+if syminfo.ticker == "ACHUSDT.P"
+    box_ACHUSDT_250725_0440 = box.new(1753435851000,0.02184235475,1753437798000,0.02200409610,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="ACHUSDT\n33.40 %\n1.81")

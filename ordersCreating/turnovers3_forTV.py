@@ -1,4 +1,5 @@
 import json
+import datetime
 
 # Read the sorted JSON file
 with open('D:\_\gitRepos\phoenixRisen\jsonReturned\\turnovers_sorted.json', 'r') as f:
@@ -41,7 +42,7 @@ print(", ".join(formatted_assets))
 counter2 = 1
 for asset, value in data.items():
     if value >= minTurnover and value <= maxTurnover:  # Using underscore for readability
-        print(f'f_checkThisCoin(\"PHEMEX:{asset.replace("u1", "1")}.P") //{counter2} ({value:,.0f}) 4/26/25 12:56P Saturday')
+        print(f'f_checkThisCoin(\"PHEMEX:{asset.replace("u1", "1")}.P") //{counter2} ({value:,.0f}) {datetime.datetime.now().strftime("%Y-%m-%d")}')
         counter2 += 1
 
 print("-" * 40)

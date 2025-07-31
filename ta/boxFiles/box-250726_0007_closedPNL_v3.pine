@@ -1,0 +1,76 @@
+//@version=6
+indicator("boxes-250726_0007", "boxes-250726_0007", true, max_boxes_count=500)
+if syminfo.ticker == "1000000MOGUSDT.P"
+    box_u1000000MOGUSDT_250726_0007 = box.new(1753488445000,1.5141,1753488684000,1.5061,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="u1000000MOGUSDT\n22.98 %\n0.73")
+if syminfo.ticker == "PHBUSDT.P"
+    box_PHBUSDT_250726_0007 = box.new(1753488684000,0.6155,1753489363000,0.6216,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="PHBUSDT\n-55.31 %\n-1.01")
+if syminfo.ticker == "BIOUSDT.P"
+    box_BIOUSDT_250726_0007 = box.new(1753488679000,0.06272360465,1753489582000,0.0633,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="BIOUSDT\n-51.74 %\n-1.12")
+if syminfo.ticker == "ACEUSDT.P"
+    box_ACEUSDT_250726_0007 = box.new(1753488676000,0.5794,1753490094000,0.5865391892,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="ACEUSDT\n-67.23 %\n-0.58")
+if syminfo.ticker == "ARKMUSDT.P"
+    box_ARKMUSDT_250726_0007 = box.new(1753488495000,0.5493,1753490122000,0.5521,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="ARKMUSDT\n-31.42 %\n-0.85")
+if syminfo.ticker == "DUSDT.P"
+    box_DUSDT_250726_0007 = box.new(1753488677000,0.03859228623,1753490151000,0.03900769589,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="DUSDT\n-59.53 %\n-1.29")
+if syminfo.ticker == "JUPUSDT.P"
+    box_JUPUSDT_250726_0007 = box.new(1753488475000,0.5517,1753491004000,0.5489,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="JUPUSDT\n21.93 %\n0.63")
+if syminfo.ticker == "TIAUSDT.P"
+    box_TIAUSDT_250726_0007 = box.new(1753488680000,1.934,1753492113000,1.958,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="TIAUSDT\n-67.66 %\n-1.42")
+if syminfo.ticker == "KASUSDT.P"
+    box_KASUSDT_250726_0007 = box.new(1753488455000,0.1001873910,1753493868000,0.0996,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="KASUSDT\n25.89 %\n0.80")
+if syminfo.ticker == "ACEUSDT.P"
+    box_ACEUSDT_250726_0007 = box.new(1753493419000,0.5821,1753493981000,0.5794,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="ACEUSDT\n19.74 %\n0.31")
+if syminfo.ticker == "THETAUSDT.P"
+    box_THETAUSDT_250726_0007 = box.new(1753488485000,0.8813919294,1753494246000,0.8759,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="THETAUSDT\n27.74 %\n0.77")
+if syminfo.ticker == "1INCHUSDT.P"
+    box_1INCHUSDT_250726_0007 = box.new(1753488552000,0.2785,1753494295000,0.2769,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="1INCHUSDT\n25.30 %\n0.22")
+if syminfo.ticker == "JASMYUSDT.P"
+    box_JASMYUSDT_250726_0007 = box.new(1753488504000,0.01720411071,1753494794000,0.01711558699,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="JASMYUSDT\n22.29 %\n1.15")
+if syminfo.ticker == "NMRUSDT.P"
+    box_NMRUSDT_250726_0007 = box.new(1753488682000,8.853,1753496424000,8.942333333,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="NMRUSDT\n-56.20 %\n-0.42")
+if syminfo.ticker == "PHBUSDT.P"
+    box_PHBUSDT_250726_0007 = box.new(1753492874000,0.6210625731,1753496449000,0.6278,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="PHBUSDT\n-59.95 %\n-2.56")
+if syminfo.ticker == "SANDUSDT.P"
+    box_SANDUSDT_250726_0007 = box.new(1753488465000,0.3035,1753496568000,0.3055,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="SANDUSDT\n-38.84 %\n-1.16")
+if syminfo.ticker == "LUNA2USDT.P"
+    box_LUNA2USDT_250726_0007 = box.new(1753495096000,0.1707,1753496569000,0.172,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="LUNA2USDT\n-43.93 %\n-1.11")
+if syminfo.ticker == "UNIUSDT.P"
+    box_UNIUSDT_250726_0007 = box.new(1753495169000,10.34330423,1753496695000,10.49602347,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="UNIUSDT\n-79.28 %\n-1.76")
+if syminfo.ticker == "GLMUSDT.P"
+    box_GLMUSDT_250726_0007 = box.new(1753488533000,0.2676679584,1753496781000,0.2701734529,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="GLMUSDT\n-52.58 %\n-4.89")
+if syminfo.ticker == "GRTUSDT.P"
+    box_GRTUSDT_250726_0007 = box.new(1753495208000,0.10411,1753496923000,0.10558,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="GRTUSDT\n-76.10 %\n-1.64")
+if syminfo.ticker == "XLMUSDT.P"
+    box_XLMUSDT_250726_0007 = box.new(1753495136000,0.4329018081,1753497052000,0.43653,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="XLMUSDT\n-47.73 %\n-1.12")
+if syminfo.ticker == "ONEUSDT.P"
+    box_ONEUSDT_250726_0007 = box.new(1753496654000,0.01171,1753497059000,0.01175,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="ONEUSDT\n-23.05 %\n-0.41")
+if syminfo.ticker == "TIAUSDT.P"
+    box_TIAUSDT_250726_0007 = box.new(1753495845000,1.941,1753497178000,1.961,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="TIAUSDT\n-57.26 %\n-2.37")
+if syminfo.ticker == "HBARUSDT.P"
+    box_HBARUSDT_250726_0007 = box.new(1753496518000,0.26479,1753497483000,0.2675,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="HBARUSDT\n-56.91 %\n-1.05")
+if syminfo.ticker == "GLMUSDT.P"
+    box_GLMUSDT_250726_0007 = box.new(1753497276000,0.2712654833,1753497720000,0.2701384333,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="GLMUSDT\n-26.82 %\n-8.71")
+if syminfo.ticker == "ALGOUSDT.P"
+    box_ALGOUSDT_250726_0007 = box.new(1753496606000,0.2684,1753498291000,0.2697,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="ALGOUSDT\n-30.16 %\n-0.55")
+if syminfo.ticker == "INJUSDT.P"
+    box_INJUSDT_250726_0007 = box.new(1753496460000,14.075,1753504612000,14.19947222,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="INJUSDT\n-50.02 %\n-1.02")
+if syminfo.ticker == "IMXUSDT.P"
+    box_IMXUSDT_250726_0007 = box.new(1753496592000,0.5667,1753515887000,0.5703,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="IMXUSDT\n-37.66 %\n-0.28")
+if syminfo.ticker == "1000SHIBUSDT.P"
+    box_u1000SHIBUSDT_250726_0007 = box.new(1753488677000,0.01397221270,1753517927000,0.014119,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="u1000SHIBUSDT\n-58.25 %\n-1.27")
+if syminfo.ticker == "APTUSDT.P"
+    box_APTUSDT_250726_0007 = box.new(1753496469000,4.761112821,1753518474000,4.79,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="APTUSDT\n-36.24 %\n-1.35")
+if syminfo.ticker == "LAYERUSDT.P"
+    box_LAYERUSDT_250726_0007 = box.new(1753488524000,0.6952,1753523587000,0.7052,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="LAYERUSDT\n-77.41 %\n-1.91")
+if syminfo.ticker == "SEIUSDT.P"
+    box_SEIUSDT_250726_0007 = box.new(1753488684000,0.3297567518,1753525011000,0.3325981752,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="SEIUSDT\n-48.90 %\n-1.77")
+if syminfo.ticker == "GLMUSDT.P"
+    box_GLMUSDT_250726_0007 = box.new(1753500569000,0.2686390756,1753526333000,0.2732,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="GLMUSDT\n-90.17 %\n-1.16")
+if syminfo.ticker == "RAREUSDT.P"
+    box_RAREUSDT_250726_0007 = box.new(1753496479000,0.06034998412,1753526374000,0.0606,border_color=color.fuchsia,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.fuchsia, 99),text_color=color.white,text="RAREUSDT\n-26.67 %\n-1.02")
+if syminfo.ticker == "ETHUSDT.P"
+    box_ETHUSDT_250726_0007 = box.new(1753531267000,3739.57,1753531909000,3733.67,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="ETHUSDT\n-13.89 %\n-0.31")
+if syminfo.ticker == "BTCUSDT.P"
+    box_BTCUSDT_250726_0007 = box.new(1753530835000,117830.3,1753532777000,117931.65,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="BTCUSDT\n-1.70 %\n-0.05")
+if syminfo.ticker == "PONKEUSDT.P"
+    box_PONKEUSDT_250726_0007 = box.new(1753495153000,0.1419522846,1753532845000,0.1391,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="PONKEUSDT\n97.96 %\n2.21")

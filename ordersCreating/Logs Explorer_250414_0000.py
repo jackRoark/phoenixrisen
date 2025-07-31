@@ -26,7 +26,7 @@ def format_timestamps(input_string):
     return result
 
 # Test the function
-test_string = "250527_1700"
+test_string = "250725_1230" # ||||||||||||||||||||||||||||||||||||||||||||||||||||
 output = format_timestamps(test_string)
 print(output)
 

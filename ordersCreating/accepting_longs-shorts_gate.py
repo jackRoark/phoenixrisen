@@ -9,10 +9,10 @@ from myFunctions import *
 # *****************
 # # you have to RUN IT!!! after you repaace
 # !!!!!!!!!!!!!!RUN IT!!! RUN IT!!! 
-b_acceptingLong          = True # *RUN IT!!! FUCK*********
-b_acceptingShort         = True # RUN IT!!! you have to RUN IT!!! after you replace
-b_accepting_preferedOnly = False
-str_subAcct              = "eins"
+b_acceptingLong          = False # *RUN IT!!! FUCK*********
+b_acceptingShort         = False # RUN IT!!! you have to RUN IT!!! after you replace
+b_accepting_preferedOnly = False #LOOK AT THE %
+str_subAcct              = "vier" # eins zwei drei vier****************
 int_percentOfAccount     = 3 # 3 is 3% and will be converted to 0.03
 int_percentOfAccountPref = 6 # 6 is 6% and will be converted to 0.06
 boolean_ref = db.collection('booleans').document('acceptingLongsShorts')

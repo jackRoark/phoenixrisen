@@ -1,0 +1,12 @@
+//@version=6
+indicator("boxes-250728_1824", "boxes-250728_1824", true, max_boxes_count=500)
+if syminfo.ticker == "MUBARAKUSDT.P"
+    box_MUBARAKUSDT_250728_1824 = box.new(1753729455000,0.05019,1753729761000,0.049475,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="MUBARAKUSDT\n68.22 %\n1.43")
+if syminfo.ticker == "FARTCOINUSDT.P"
+    box_FARTCOINUSDT_250728_1824 = box.new(1753731203000,1.239086047,1753732001000,1.23395,border_color=color.red,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.red, 99),text_color=color.white,text="FARTCOINUSDT\n17.26 %\n0.37")
+if syminfo.ticker == "TUTUSDT.P"
+    box_TUTUSDT_250728_1824 = box.new(1753734001000,0.06954647112,1753736198000,0.06948696300,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="TUTUSDT\n-10.28 %\n-0.63")
+if syminfo.ticker == "TUTUSDT.P"
+    box_TUTUSDT_250728_1824 = box.new(1753736693000,0.06978952446,1753736750000,0.07071667799,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="TUTUSDT\n59.99 %\n1.24")
+if syminfo.ticker == "1000000BABYDOGEUSDT.P"
+    box_u1000000BABYDOGEUSDT_250728_1824 = box.new(1753727765000,0.001446231130,1753738994000,0.001453418274,border_color=color.lime,border_width=1,border_style=line.style_dashed,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.lime, 99),text_color=color.white,text="u1000000BABYDOGEUSDT\n21.29 %\n2.73")

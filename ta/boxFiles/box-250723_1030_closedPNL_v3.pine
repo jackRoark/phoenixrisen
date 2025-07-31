@@ -1,0 +1,4 @@
+//@version=6
+indicator("boxes-250723_1030", "boxes-250723_1030", true, max_boxes_count=500)
+if syminfo.ticker == "AEROUSDT.P"
+    box_AEROUSDT_250723_1030 = box.new(1753267340000,0.9373597122,1753275283000,0.9235402878,border_color=color.blue,border_width=1,border_style=line.style_dotted,extend=extend.none,xloc=xloc.bar_time,bgcolor=color.new(color.blue, 99),text_color=color.white,text="AEROUSDT\n-80.26 %\n-2.08")

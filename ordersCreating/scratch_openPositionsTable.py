@@ -6,7 +6,7 @@ from fns_ccxt import *
 from tabulate import tabulate
 
 
-exchange = fn_getExchangeForThisSubAcct('sieben')
+exchange = fn_getExchangeForThisSubAcct('gift')
 
 params = {'settle': 'USDT'}
 positions = exchange.fetch_positions(params=params)
