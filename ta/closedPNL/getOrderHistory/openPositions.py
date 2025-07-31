@@ -17,13 +17,13 @@ import pandas as pd
 params_fetchedPositions = {'settle': 'USDT'} 
 # params_fetchedPositions = {'settle': 'USDT', 'symbol': 'CRVUSDT'} 
 tuples_tpSlSubaccts =[
-    # ('10, 1.5', 'eins' )
-    # ,
+    ('10, 1.5', 'gift' ),
+    # ('10, 1.5', 'eins' ),
     # ('10, 2  ', 'zwei' ),
     # ('10, 3  ', 'drei' ),
-    # ('5 , 1.5', 'fier' ),
+    # ('5 , 1.5', 'vier' ),
     # ('5 , 2  ', 'five' ),
-    ('5 , 3  ', 'neun')
+    # ('5 , 3  ', 'sieben')
     ]
 
 list_openPositions = []
@@ -40,8 +40,8 @@ for tup in tuples_tpSlSubaccts:
     pnl_cumSum = 0
     for position in list_fetchedPositions:
         # print(position.get('contracts'))
-        if position['contracts'] != 0: # or position['info'].get('size') #open
-        # if position['contracts'] == 0: # or position['info'].get('size')   #closed
+        if position['contracts'] != 0: # or position['info'].get('size') #open   |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+        # if position['contracts'] == 0: # or position['info'].get('size')   #closed |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
             symbol              = position['info'].get('symbol')
             # symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
             size                = float(position['info'].get('size'))
@@ -55,8 +55,8 @@ for tup in tuples_tpSlSubaccts:
             mark_float          = mark_spacetime
             mark_formatted      = f'{mark_float:.4f}'
             # transactTimeNs      = fn_epochIso(int(mark_spacetime['spacetime']))
-            transactTimeNs      = 7432
-            # transactTimeNs      = fn_epochIso(position['info'].get('transactTimeNs'))
+            # transactTimeNs      = 7432
+            transactTimeNs      = type(fn_epochIso(position['info'].get('transactTimeNs')))
             realizedPNL         = float(position['info'].get('curTermRealisedPnlRv'))
             # unrealizedPNL       = float(position['unrealizedPnl']) # this one IS correct #open
             unrealizedPNL       = 'none (closed pos)'                                      #closed
@@ -72,10 +72,22 @@ for tup in tuples_tpSlSubaccts:
             pnl_cumSum         = pnl_cumSum + pnl_lineSum
 
             list_openPositions.append((
-                thisSubAcct, thisTpSl, symbol, side, 
-                size, entry, mark_formatted, mark_stale,
-                unrealizedPNL_mine, unrealizedPNL, realizedPNL, 
-                pnl_lineSum, pnl_cumSum, transactTimeNs
+                thisSubAcct, 
+                # thisTpSl, 
+                symbol, 
+                side, 
+
+                size, 
+                # entry, 
+                # mark_formatted, 
+                # mark_stale,
+                # unrealizedPNL_mine, 
+                # unrealizedPNL, 
+                # realizedPNL, 
+
+                # pnl_lineSum, 
+                # pnl_cumSum, 
+                transactTimeNs
             ))
 
 #region: debug and extra headers column
@@ -96,10 +108,22 @@ for tup in tuples_tpSlSubaccts:
 #endregion
     
 df_openPositions = pd.DataFrame(list_openPositions, columns=(
-                'thisSubAcct', 'thisTpSl', 'symbol', 'side', 
-                'size', 'entry', 'mark', 'mark_stale',
-                'unrealizedPNL_mine', 'unrealizedPNL', 'realizedPNL', 
-                'pnl_lineSum', 'pnl_cumSum', 'transactTimeNs')).tail(20)
+                'thisSubAcct', 
+                # 'thisTpSl', 
+                'symbol', 
+                'side', 
+                
+                'size', 
+                # 'entry', 
+                # 'mark', 
+                # 'mark_stale',
+                # 'unrealizedPNL_mine', 
+                # 'unrealizedPNL', 
+                # 'realizedPNL', 
+
+                # 'pnl_lineSum', 
+                # 'pnl_cumSum', 
+                'transactTimeNs')).tail(20)
 print(df_openPositions);quit()
 sr_openPositions_coins = df_openPositions['symbol']
 
