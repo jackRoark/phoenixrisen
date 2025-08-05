@@ -20,9 +20,13 @@ sorted_data = dict(sorted(
     reverse=True
 ))
 
-# Write the sorted data to a new file
-with open('D:\_\gitRepos\phoenixRisen\jsonReturned\\turnovers_sorted.json', 'w') as f:
-    json.dump(sorted_data, f, indent=4)  # indent=4 for pretty formatting
+# https://chatgpt.com/share/6867b0b6-8a1c-8002-810a-048780dbe9db
+commaSeparated_data = {
+    key: f"{int(float(value)):,}" for key, value in sorted_data.items()
+}
 
-print("Processing complete. Results written to turnovers_sorted.json")
-print(f'click: D:\_\gitRepos\phoenixRisen\jsonReturned\\turnovers.json')
+# Write the sorted data to a new file
+with open('D:\_\gitRepos\phoenixRisen\jsonReturned\\turnovers_sortedCommaSeparated.json', 'w') as f:
+    json.dump(commaSeparated_data, f, indent=4)  # indent=4 for pretty formatting
+
+print(f'ctrl-click: D:\_\gitRepos\phoenixRisen\jsonReturned\\turnovers_sortedCommaSeparated.json')
