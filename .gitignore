@@ -4,7 +4,7 @@ config.py
 #*.json
 __pycache__/
 #jsonReturned/
-delete.*
+# delete.*
 *.lnk
 closedPNL_ai/
 **/venv*/
