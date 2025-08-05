@@ -3,62 +3,61 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_placeOrderLoop'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc, fn_contractQty
 # import datetime
 # timeStart = datetime.datetime.utcnow()
 # print("time_______Start", timeStart)
 
 #endregion
-thisSubAcct = 'sieben' #|||||||||||||||||||||||||||||||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||||||||||
+thisSubAcct = 'gift' #||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = '' # 'prefix'   
 
 #endregion
 # -------------------------------------------------------------------
-coin = 'ondo' # ||||||||||||||||||||||||||||||||||||||||||||||||||||**222222222||||||||||||||||||||||||||||||||||||||||||||
-#region: foo
+coin    =  ('tree').upper() # |||||**222222222||||||||||||||||||||||||||||||||||||
+tv_side = 'short'          # |||||**33333333333||||||||||||||||||||||||||||||||||||||||
+percentOfAccount = 0.03 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
+size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
+#region: symbo, orderbook, mark
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-
-# changing from hardcoding contracts, tp and close to 10%, 2.0% and bestBid respectively
-#endregion
-tv_side   = 'long' # long means the limit will sell # ||||||||||**33333333333||||||||||||||||||||||||||||||||||||||||||||||||
-#region: orderbook
 # orderBook = exchange.fetch_order_book(symbol_phemex, limit=1)
 # bestBid   = orderBook['bids'][0][0]
 # bestAsk   = orderBook['asks'][0][0]
 # print(f'bestBid::{bestBid} bestAsk::{bestAsk}')
 # tv_close            = best_bidfuck tv
-mark = fn_markPrice(symbol)['markPrice']
+mark = fn_markPrice(symbol_phemex)['markPrice']
 #endregion
-
-#replace first 0 with number to force size
-percentOfAccount = 0.06 # ||||||||||||||||||||||||||||||||||||||**444444444||||||||||||||||||||||||||||||||||||||||||||||
-size             = 11215 * 2
+# just prefix percentOfAccount with number to force size. ex 70.06
 # int_amountContracts = 293.4  # get using a fn of openPositions.py
 if percentOfAccount < 1:
     int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
 else:
     int_amountContracts = size
-    
-priceSell_sl = mark * 1.0200 # $1.020  2.00%	sell - sl - highest
-priceBuy_tp  = mark * 1.0060 # $1.006  0.60%	buy  - tp - high
-priceSell_tp = mark * 0.9940 # $0.994 -0.60%	sell - tp - low
-priceBuy_sl  = mark * 0.9800 # $0.980 -2.00%	buy  - sl - lowest
-
+# 0.60/2.00
+# priceSell_sl = mark * 1.0200 # $1.020 +2.00%	sell - sl - highest |  1.26  = * 0.0126
+priceBuy_tp  = mark * 1.0060 # $1.006 +0.60%	buy  - tp - high    |  1.26  = * 0.0126
+priceSell_tp = mark * 0.9940 # $0.994 -0.60%	sell - tp - low     | -1.26  = * 0.9874
+# priceBuy_sl  = mark * 0.9800 # $0.980 -2.00%	buy  - sl - lowest  | -1.26  = * 0.9874
+# 1.26
+# priceSell_sl = mark * 1.0126 # $1.020 +1.26%	sell - sl - highest 
+priceBuy_tp  = mark * 1.0126 # $1.006 +1.26%	buy  - tp - high    
+priceSell_tp = mark * 0.9874 # $0.994 -1.26%	sell - tp - low     
+# priceBuy_sl  = mark * 0.9874 # $0.980 -1.26%	buy  - sl - lowest  
 signalID = str(fn_epochIso('now_epoch'))
 
-print(f'''
-coin               :: {coin}
-positionSide       :: {tv_side       }
-int_amountContracts:: {int_amountContracts}
-mark               :: {mark               }
-priceSell_sl       :: {priceSell_sl       }
-priceBuy_tp        :: {priceBuy_tp        }
-priceSell_tp       :: {priceSell_tp       }
-priceBuy_sl        :: {priceBuy_sl        }
-''')
+# print(f'''
+# coin               :: {coin}
+# positionSide       :: {tv_side       }
+# int_amountContracts:: {int_amountContracts}
+# mark               :: {mark               }
+# priceSell_sl       :: {priceSell_sl       }
+# priceBuy_tp        :: {priceBuy_tp        }
+# priceSell_tp       :: {priceSell_tp       }
+# priceBuy_sl        :: {priceBuy_sl        }
+# ''')
 
 # not finished, but why not just do it on the adnin? for bulk reasons?
 #region: hedge & lev
@@ -84,7 +83,7 @@ if tv_side == 'long':
     price  = None
     params = {
         'posSide': 'Long',
-        'stopLoss': {'triggerPrice': priceBuy_sl},
+        # 'stopLoss': {'triggerPrice': priceBuy_sl},
         'clOrdID': 'Le ' + signalID # long entry
     }
     b_entrySuccessful = False
@@ -95,7 +94,7 @@ if tv_side == 'long':
             orderType::::{thisBuyResponse['info']['orderType']}
             priceRp::::::{thisBuyResponse['info']['priceRp']}
             side:::::::::{thisBuyResponse['info']['side']}
-            priceBuy_sl::{priceBuy_sl}
+            priceBuy_sl::
             stopLossRp:::{thisBuyResponse['info']['stopLossRp']}
             symbol:::::::{thisBuyResponse['info']['symbol']}
             '''
@@ -141,7 +140,7 @@ elif tv_side == 'short':
     price  = None
     params = {
         'posSide': 'Short',
-        'stopLoss': {'triggerPrice': priceSell_sl},
+        # 'stopLoss': {'triggerPrice': priceSell_sl},
         'clOrdID': 'Se ' + signalID # short entry
     }
     b_entrySuccessful = False
@@ -152,7 +151,6 @@ elif tv_side == 'short':
             orderType:::::{thisSellResponse['info']['orderType']}
             priceRp:::::::{thisSellResponse['info']['priceRp']}
             side::::::::::{thisSellResponse['info']['side']}
-            priceSell_sl::{priceSell_sl}
             stopLossRp::::{thisSellResponse['info']['stopLossRp']}
             symbol::::::::{thisSellResponse['info']['symbol']}
             '''
@@ -174,7 +172,8 @@ elif tv_side == 'short':
         'posSide': 'Short',
         'clOrdID': "St " + signalID, # short tp
         "triggerType": "ByLastPrice", 
-        'closeOnTrigger': True
+        'closeOnTrigger': True,
+        'reduceOnly': True,
     }
     if b_entrySuccessful == True:
         try:
