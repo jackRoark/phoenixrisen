@@ -1,3 +1,5 @@
 # tickers_config.py
-TICKERS = ["btc", "eth", "dot", "esports", ".MXRPUSDT", ".METHUSDT", ".MBTCUSDT"]
+from scratch_readyTickersForWebsocket import processed_tickers
+
+TICKERS = processed_tickers
 TICKER_INDEX = {ticker: idx for idx, ticker in enumerate(TICKERS)}
