@@ -42,7 +42,7 @@ if (
                    if tv_side == "long" else 
                    str_price_limPrice + " > " + str_price_limTrig + " > " + str_mark)
     print(f'check coin, side and trigger; is this true?::{compare_str}')
-    quit()
+    # quit() let it go in case you want taker by putting price on other side of current for immediate fill
 
 
 if percentOfAccount < 1:
