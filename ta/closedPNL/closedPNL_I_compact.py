@@ -11,7 +11,7 @@ from decimal import Decimal
 
 thisSubAcct = 'gift'         #||||||||||||||||||||||||||||||||
 coin        = ''             #||||||||||||||||||||||||||||||||
-dateStart   = '250729_0950'  #||||||||||||||||||||||||||||||||
+dateStart   = '250802_2100'  #||||||||||||||||||||||||||||||||
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 

@@ -4,12 +4,13 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
+import datetime
 
 prefered_ref = db.collection('preferedAvoid').document('prefered')
 avoid_ref    = db.collection('preferedAvoid').document('avoid')
 
 # Define coins and their intended actions
-addPreferedRemoveAvoid = ['sol']
+addPreferedRemoveAvoid = ['ACEUSDT', 'ARKMUSDT', 'BIOUSDT', 'DUSDT', 'PHBUSDT', 'TIAUSDT']
 #|||||||||||||||||||||||||||||||||
 addAvoidRemovePrefered = [
     # 'kava', 'degen', 'w', 'flm', 'joe', 'rdnt', 'tnsr', 
@@ -76,3 +77,10 @@ Preferred coins::[{len(dict_prefered['coins_prefered'])}]::
 \nAvoided coins::[{len(dict_avoid['coins_avoid'])}]::
 {dict_avoid.get('coins_avoid', [])}
 ''')
+print(f"{datetime.datetime.utcnow()} \
+UTC, Preferred coins::{dict_prefered.get('coins_prefered', [])}\
+:: \
+Avoided coins::{dict_avoid.get('coins_avoid', [])} \
+:: \
+"\
+      ) 

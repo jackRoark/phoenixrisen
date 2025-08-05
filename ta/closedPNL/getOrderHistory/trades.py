@@ -16,14 +16,14 @@ import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
-dateStart   = '250729_0950'  #||||||||||||||||||||||||||||||||
+thisSubAcct = 'five' #|||||||||||||||||||||||||||||||| 
+dateStart   = '250804_0840'  #||||||||||||||||||||||||||||||||
 
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 #endregion
-coin       = 'vine' #||||||||||||||||||||||||||||||||
+coin       = '' #||||||||||||||||||||||||||||||||
 symbol_phemex = None
 #region: foo
 
@@ -96,4 +96,6 @@ df_trades['ordType']    = df_trades['ordType'].apply(lambda ordType: 'Market'   
 # df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
 df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'execQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp', 'execFeeRv', 'feeRateRr', 'execStatus', 'ordType']]
 print(df_trades)
-# df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_250228_201933.csv')
+# fullPath = 'D:/_/gitRepos/phoenixRisen/ta/f_write/' + 'fetchMyTrades_' + dateStart + '.csv'
+# df_trades.to_csv(fullPath)
+# print(f'printed to csv::{fullPath}')

@@ -14,8 +14,11 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import time
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'neun' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.006  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+thisSubAcct       = 'vier' # |||||||||||||||||||||||||||||||||||||||||||||||||||
+priceDeltaPercent = 0.001  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+breakEven           = False
+setFromCurrentMark  = False
+setFromEntry        = False
 
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
@@ -52,6 +55,7 @@ headers = ['c',
 # symbols_openPositions = ['TLMUSDT', 'DYMUSDT'] # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 # loop through symbols from openPositions---------------------------------------
 for symbol in symbols_openPositions:
+    # print(f'symbol in symbols_openPositions::{symbol}')
     openOrders_symbol = exchange.fetchOpenOrders(symbol)
     stopPxRp_new = 7432
     for openOrder in openOrders_symbol:
@@ -133,5 +137,9 @@ for symbol in symbols_openPositions:
             counter += 1
         else:
             pass #do nothing on this other type of order position
+            # print(f'no stop existed for {symbol}')
         
 print(tabulate(tableData, headers, tablefmt="pipe"))
+
+import datetime
+print(f'SLsUpdate to [{priceDeltaPercent}] local time: thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
