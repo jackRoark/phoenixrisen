@@ -6,8 +6,8 @@ import math
 phemexEndpoint          = "https://api.phemex.com/exchange/public/cfg/v2/products"
 phemexEndpointNewer     = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
+json_phemex = requests.get(phemexEndpoint).json()
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
-    json_phemex = requests.get(phemexEndpoint).json()
     # capitalize "u" to keep it in name
     symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '').replace("PHEMEX:", "")
     foundSymbol = "dunnoYet"
@@ -31,13 +31,13 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
 #region: tests
-print("('AI16ZUSDT.P'))", fn_phemexSymbolFromTVsymbol('AI16ZUSDT.P'))
+# print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
 # print("('1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))
 # print("('1000SHIBUSDT.P'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT.P'))
 # print("('shib'))", fn_phemexSymbolFromTVsymbol('shib'))
-# print("('1000shib'))", fn_phemexSymbolFromTVsymbol('shib'))DOGEUSDT
+# print("('1000shib'))", fn_phemexSymbolFromTVsymbol('shib'))
 # print("('100JASMY'))", fn_phemexSymbolFromTVsymbol('100JASMY'))
 # print("('JASMY'))", fn_phemexSymbolFromTVsymbol('JASMY'))
 # print("('vet'))", fn_phemexSymbolFromTVsymbol('vet'))
