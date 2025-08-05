@@ -152,6 +152,9 @@ def fn_epochIso(spacetime):
     # 'now' in iso 
     elif str_spacetime == 'now_iso':
         return datetime.datetime.now(timezone.utc)
+    # 'now' in YYMMDD_HHMM 
+    elif str_spacetime == 'now_okada':
+        return datetime.datetime.now(timezone.utc).strftime('%y%m%d_%H%M')
     # epoch10 to iso
     elif len(str_spacetime) == 10:
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e0, tz=timezone.utc)
@@ -168,7 +171,6 @@ def fn_epochIso(spacetime):
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
 # print(fn_epochIso(1748184112992))
 # print(fn_epochIso(1746715000000))
-# print('250519_0000', fn_epochIso('250519_0010'))
 # print('2025-05-08 14:25:00', fn_epochIso('2025-05-08 14:25:00'))
 # print('1747612800000', fn_epochIso(1747612800000))
 # print(fn_epochIso('2025-05-06 12:40:00'))
@@ -189,10 +191,13 @@ def fn_epochIso(spacetime):
 # print('transactTimeNs   ', fn_epochIso(1715760000010094271))
 # print('lastTermEndTimeNs', fn_epochIso(1715122938203531180))
 # print('lastFundingTimeNs', fn_epochIso(1715862607874))
-# print('now in epoch', fn_epochIso('now_epoch'))
-# print('now in iso', fn_epochIso('now_iso'))
 # print(fn_epochIso('2025-02-26 00:00:00'))
 # print(fn_epochIso('2025-06-28 16:31:17'))
+# print('now in epoch', fn_epochIso('now_epoch'))
+# print('now in iso', fn_epochIso('now_iso'))
+# print('250519_0000', fn_epochIso('250519_0010'))
+# print('now_okada', fn_epochIso('now_okada'))
+
 #endregion
 
 # atr and close for manual order to main.py

@@ -29,10 +29,15 @@ def format_timestamps(input_string):
 test_string = "250725_1230" # ||||||||||||||||||||||||||||||||||||||||||||||||||||
 output = format_timestamps(test_string)
 print(output)
-
 # timestamp >= "2025-04-27T13:36:00.000Z"
 # timestamp <= "2025-04-28T13:27:00.000Z" 
 
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'commonToAll'))
+from myFunctions import *
+print()
+print('now_okada::', fn_epochIso('now_okada'))
 
 
 # raw_coordinates = input.string(defval='
