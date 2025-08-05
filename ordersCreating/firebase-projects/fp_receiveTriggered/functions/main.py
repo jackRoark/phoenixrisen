@@ -105,11 +105,11 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
             ## create_task(project_id, location, queue_name, payload_encoded, url)
             # now we're sending a list of dicts first, to break up individually
             enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
-            ## # ifttt-------------------------------------------------------------
-            ## headers = {"Content-Type": "text/plain"}
-            ## url = f'https://maker.ifttt.com/trigger/no_json/with/key/WuCCAeXtwBRSnOx5aLQqv?value1={timeName}'
-            ## response = requests.post(url, headers=headers)
-            ## print(f"$$--fn_receiveTriggered::sent_ifttt:::{response.status_code, response.text}")
+            # ifttt-------------------------------------------------------------
+            headers = {"Content-Type": "text/plain"}
+            url = f'https://maker.ifttt.com/trigger/no_json/with/key/WuCCAeXtwBRSnOx5aLQqv?value1={timeName}'
+            response = requests.post(url, headers=headers)
+            print(f"$$--fn_receiveTriggered::sent_ifttt:::{response.status_code, response.text}")
             # trader gmail------------------------------------------------------
             send_sms_email(timeName)
         elif len_listOrderDicts <= 30:
@@ -126,3 +126,49 @@ def fn_receiveTriggered(event: Event[Change[DocumentSnapshot]]) -> None:
     except Exception as e:
         print(f"$$--fn_receiveTriggered::Error::::::{e}")
         print(f"$$--fn_receiveTriggered::new_value::{new_value}")
+
+# params for create_task, common to all -------------------------------------------------------------
+project_id = "pid--mothers-day"
+location   = "us-central1"
+# params for create_task, placeOrderLoop-specific --------------------------------------------
+queue_name = "queue--place-order-loop"
+url        = "https://us-central1-pid--mothers-day.cloudfunctions.net/gcf--place-order-loop"
+    
+# list_orderDicts    = new_value['data'] # list of coin/side dict pairs
+# TURN ON ACCEPTING FIRST!!!!!!!!!!!!!!!!
+# TURN ON ACCEPTING FIRST!!!!!!!!!!!!!!!!
+# TURN ON ACCEPTING FIRST!!!!!!!!!!!!!!!!
+# TURN ON ACCEPTING FIRST!!!!!!!!!!!!!!!!
+# TURN ON ACCEPTING FIRST!!!!!!!!!!!!!!!!
+list_orderDicts = [
+  {"tp": "0.048205008", "close": "0.04759", "coin": "ACTUSDT", "side": "short"},
+  {"tp": "0.115299", "close": "0.1138", "coin": "AEVOUSDT", "side": "short"},
+  {"tp": "0.015921288", "close": "0.01571", "coin": "ALPHAUSDT", "side": "short"},
+  {"tp": "0.46731186", "close": "0.4577", "coin": "ARBUSDT", "side": "short"},
+  {"tp": "4.9207608", "close": "4.873", "coin": "ATOMUSDT", "side": "short"},
+  {"tp": "0.10657638", "close": "0.1049", "coin": "BAKEUSDT", "side": "short"},
+  {"tp": "3.25223388", "close": "3.1326", "coin": "CAKEUSDT", "side": "short"},
+  {"tp": "0.106285626", "close": "0.10506", "coin": "CGPTUSDT", "side": "short"},
+  {"tp": "0.062151174", "close": "0.0614", "coin": "COTIUSDT", "side": "short"},
+  {"tp": "0.08341632", "close": "0.0825", "coin": "ENJUSDT", "side": "short"},
+  {"tp": "0.05233572", "close": "0.0517", "coin": "GMTUSDT", "side": "short"},
+  {"tp": "0.17866332", "close": "0.1769", "coin": "LUNA2USDT", "side": "short"},
+  {"tp": "0.0000648582", "close": "0.00006425", "coin": "LUNCUSDT", "side": "short"},
+  {"tp": "0.06536952", "close": "0.064", "coin": "MBOXUSDT", "side": "short"},
+  {"tp": "3.0017844", "close": "2.947", "coin": "NEARUSDT", "side": "short"},
+  {"tp": "0.08141112", "close": "0.0798", "coin": "NFPUSDT", "side": "short"},
+  {"tp": "9.2750526", "close": "9.16", "coin": "NMRUSDT", "side": "short"},
+  {"tp": "0.012412188", "close": "0.01219", "coin": "ONEUSDT", "side": "short"},
+  {"tp": "0.06125886", "close": "0.0607", "coin": "RAREUSDT", "side": "short"},
+  {"tp": "0.03849984", "close": "0.03797", "coin": "VANRYUSDT", "side": "short"},
+  {"tp": "0.18568152", "close": "0.1836", "coin": "YGGUSDT", "side": "short"},
+  {"tp": "0.0000479243", "close": "0.0000468", "coin": "u1000SATSUSDT", "side": "short"},
+]
+
+# now we're sending a list of dicts first, to break up individually
+enqueue_individual_tasks(project_id, location, queue_name, list_orderDicts, url)
+print('TURN OFF ACCEPTING NOW', '#'*40)
+print('UNCOMMENT "TURN OFF ACCEPTING NOW"', '#'*40)
+
+import datetime
+print(f'len(list_orderDicts)::[{len(list_orderDicts)}] local time now::{datetime.datetime.now()}')
