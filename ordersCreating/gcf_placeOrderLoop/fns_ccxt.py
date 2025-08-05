@@ -1,5 +1,7 @@
 # functions that query ccxt
 # # first one from openOrdersPositions.py
+if __name__ == "__main__":
+    pass
 
 import ccxt
 from fns_misc import *

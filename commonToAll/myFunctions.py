@@ -166,7 +166,9 @@ def fn_epochIso(spacetime):
         return datetime.datetime.fromtimestamp(int(spacetime)/ 1e9, tz=timezone.utc)
     else:
         return f'errorrrr in epoch::{spacetime}::::'
-     
+
+if __name__ == "__main__":
+    pass     
 #region: examples
 # print('1718999672988706533', fn_epochIso(1732111459255055547))
 # print(fn_epochIso(1748184112992))

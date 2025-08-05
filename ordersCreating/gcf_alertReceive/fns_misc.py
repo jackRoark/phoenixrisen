@@ -31,6 +31,8 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
 #region: tests
+if __name__ == "__main__":
+    pass
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
