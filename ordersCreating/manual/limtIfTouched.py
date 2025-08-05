@@ -11,7 +11,7 @@ messages = '' # 'prefix'
 thisSubAcct   = 'five' #||||||||||||||**11111111111
 coin          = ('tree').upper() # ||||**22222222222
 tv_side       = 'long' # |||||||||||||**33333333333
-price_limTrig = '0.0.0.0.0.0.0.0.0.0.0.4775' # |||||||||||||**3.5 3.5 3.5 
+price_limTrig = '0.0.0.0.0.0.0.0.0.0.0.4705' # |||||||||||||**3.5 3.5 3.5 
 # just prefix percentOfAccount with number to force size. ex 70.06
 percentOfAccount = 0.01 # ||||||||||||**44444444444
 size             = 0 # ||||||||||||||**44444444444
@@ -25,17 +25,26 @@ exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 mark = fn_markPrice(symbol_phemex)['markPrice']
 # price entry validation--------------------------------------------------------
-if not (tv_side == 'long' and
+if (
+    (tv_side == 'long' and not (
         mark > 
-        price_limTrig  >
-        price_limPrice) or not (
-        tv_side == 'short' and
+        price_limTrig > 
+        price_limPrice)
+        )
+    or
+    (tv_side == 'short' and not (
         price_limPrice > 
-        price_limTrig  >
-        mark):
-    print(f'check coin, side and trigger; is this true?:{mark + " > " + price_limTrig + " > " + price_limPrice if tv_side == 'long' 
-                                                         else price_limPrice + " > " + price_limTrig + " > " + mark }')
+        price_limTrig > 
+        mark))
+):
+    str_mark, str_price_limTrig, str_price_limPrice = str(mark), str(price_limTrig), str(price_limPrice)
+    compare_str = (mark::str_mark + " > " + str_price_limTrig + " > " + str_price_limPrice
+                   if tv_side == "long" else 
+                   str_price_limPrice + " > " + str_price_limTrig + " > " + str_mark)
+    print(f'check coin, side and trigger; is this true?::{compare_str}')
     quit()
+
+
 if percentOfAccount < 1:
     int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
 else:
