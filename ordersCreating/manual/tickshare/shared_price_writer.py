@@ -5,12 +5,12 @@ from tickers_config import TICKER_INDEX
 
 def upsert_price(ticker: str, price: float):
     if ticker not in TICKER_INDEX:
-        raise ValueError(f"Unknown ticker: {ticker}")
+        raise ValueError(f"ticker not in TICKER_INDEX::{ticker}")
 
     try:
         shm = shared_memory.SharedMemory(name="ticker_prices")
     except FileNotFoundError as e:
-        print(f"Error: Shared memory 'ticker_prices' not found. Ensure init_shared_prices.py was run successfully. Details: {e}")
+        print(f"Error: Shared memory 'ticker_prices' not found. Ensure init_shared_prices.py was run successfully. e::{e}")
         return
 
     index = TICKER_INDEX[ticker]
@@ -20,4 +20,4 @@ def upsert_price(ticker: str, price: float):
     print(f"✅ Updated {ticker} to {price}")
 
 if __name__ == "__main__":
-    upsert_price("esports", 0.26511)
+    upsert_price("esports", 0.5)

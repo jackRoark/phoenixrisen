@@ -17,5 +17,5 @@ def get_price(ticker: str) -> float:
 
 # Example usage
 if __name__ == "__main__":
-    ticker = "esports"
+    ticker = ".METHUSDT"
     print(f"{ticker} price is {get_price(ticker)}")
