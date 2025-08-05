@@ -8,17 +8,15 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc, fn_con
 import re
 messages = '' # 'prefix'   
 #endregion
-thisSubAcct   = 'gift' #|||||||||||||||||||||||||||||||||||||||||||||||**111111111
-coin          = ('ena').upper() # ||||||||||||||||||||||||||||||||||||||||||**222222222
-tv_side       = 'short' # ||||||||||||||**333333333
-price_limTrig = '0.0.6712' # ||||||||||||||||||
-# price_limTrig = float(re.sub(r'^(0\.)+', '0.', price_limTrig))
-# price_limTrig = float(re.sub(r'^((.)\2*\.)+', r'\2.', price_limTrig))
+thisSubAcct   = 'gift' #||||||||||||||**11111111111
+coin          = ('tree').upper() # ||||**22222222222
+tv_side       = 'short' # |||||||||||||**33333333333
+price_limTrig = '0.0.00.0.0.0.0.0.0.0.4615' # |||||||||||||**3.5 3.5 3.5 
+# just prefix percentOfAccount with number to force size. ex 70.06
+percentOfAccount = 2500.03 # ||||||||||||**44444444444
+size             = 2500 # ||||||||||||||**44444444444
 price_limTrig = float((m.group(1) if (m := re.match(r'^.*?\.([^\.]*\.[^\.]*)$', price_limTrig)) else price_limTrig))
 price_tp      = price_limTrig * (1.0126 if tv_side == 'long' else 0.9874)
-# just prefix percentOfAccount with number to force size. ex 70.06
-percentOfAccount = 0.03 # |||||||||||||||||||||||||||||||||||||||||||**444444444
-size             = 00 # |||||||||||||||||||||||||||||||||||||||||||**444444444
 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
@@ -58,12 +56,13 @@ params = {
     'closeOnTrigger': False, 
     'reduceOnly'    : False,
     
-    'takeProfit': {'triggerPrice': price_tp},
+    # 'takeProfit': {'triggerPrice': price_tp},
     'stopPrice' : price_limTrig,    
     # 'stopLoss'  : {'triggerPrice': priceBuy_sl}
 }
-# import pprint
-# pprint.pprint(params)
+import pprint
+pprint.pprint(params)
+# print();quit()
 try:
     thisOrderResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
     messages = messages + f'''
@@ -73,9 +72,9 @@ price_tp:::::{thisOrderResponse['info']['orderQtyRq']}
 priceRp::::::{thisOrderResponse['info']['priceRp']}
 side:::::::::{thisOrderResponse['info']['side']}
 symbol:::::::{thisOrderResponse['info']['symbol']}
-stopPx:::::::{thisOrderResponse['info']['stopPx']}
+stopPx:::::::{thisOrderResponse['info'].get('stopPx')}
 trigger::::::{thisOrderResponse['info']['trigger']}
-reduceOnly:::{thisOrderResponse['info']['reduceOnly']}
+reduceOnly:::{thisOrderResponse['info'].get('reduceOnly')}
 timeInForce::{thisOrderResponse['info']['timeInForce']}
   '''
 except Exception as e:
