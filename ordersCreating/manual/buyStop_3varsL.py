@@ -6,45 +6,53 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
+import re
 #endregion
-thisSubAcct = 'sechs' #|}|}|}}|}|}|}}|}|}|}|}|}|}|}|}|}|}|}|}|}|}||}|}|}}|}|}|}}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}$}|}|$}-----
+thisSubAcct      = 'gift' #||||||||||||||1of3||||LONG|||||||||||||||||||||||
+coin             = ('zora').upper() #|||||2of3||||LONG|||||||||||||||||||||||
+priceBuy_limTrig = '0.0.0.0.0.0.250.0.0.05555' #|||||||||3of3|||LONG||||||||||||||||||||||||
+percentOfAccount = 0.09 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
+size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
 messages = 'prefix'   
 
 #endregion
 # quick entry-------------------------------------------------------------------
-coin        = 'gmx' #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 #region: foo
 
 symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
 # atr for tp/sl-----------------------------------------------------------------
-json_atrClose       = fn_atrClose(symbol_phemex)
-float_atr           = round(json_atrClose['atr'], 6)
+# json_atrClose       = fn_atrClose(symbol_phemex)
+# float_atr           = round(json_atrClose['atr'], 6)
 
 # mark for contractQty and price entry validation-------------------------------
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 mark_spacetime = fn_markPrice(symbol_phemex)
 mark = mark_spacetime['markPrice']
-int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
-
+# int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
+if percentOfAccount < 1:
+    int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
+else:
+    int_amountContracts = size
 #endregion
-priceBuy_limTrig  = 27.54 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceBuy_tp       = 28.23 ### priceBuy_limTrig * 1.0126 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-priceBuy_sl       = 26.82 ### priceBuy_limTrig * 0.9874 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+# ********** this is LONG ********************
+priceBuy_limTrig = float((m.group(1) if (m := re.match(r'^.*?\.([^\.]*\.[^\.]*)$', priceBuy_limTrig)) else priceBuy_limTrig))
+priceBuy_tp       = priceBuy_limTrig * 1.0126 
+# priceBuy_sl     = priceBuy_limTrig * 0.9874 
  #region: foo
 
 # price entry validation--------------------------------------------------------
-if not (priceBuy_tp       > 
-        priceBuy_limTrig  > 
-        priceBuy_sl       
-        ) and (
-        priceBuy_limTrig  > 
-        mark 
-        ) :
-    print('check prices')
-    quit()
+# if not (priceBuy_tp       > 
+#         priceBuy_limTrig  > 
+#         priceBuy_sl       
+#         ) and (
+#         priceBuy_limTrig  > 
+#         mark 
+#         ) :
+#     print('check prices')
+#     quit()
 
 #region: hedge & lev
 # 1.) oneway/hedged-------------------------------------------------------------
@@ -70,12 +78,13 @@ params = {
     'posSide': 'Long',
     'takeProfit': {'triggerPrice': priceBuy_tp},
     'stopPrice': priceBuy_limTrig,    
-    'stopLoss': {'triggerPrice': priceBuy_sl}
+    # 'stopLoss': {'triggerPrice': priceBuy_sl}
 }
 thisBuyResponse = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
 
 written = fn_jsonResultsToFile('thisBuyResponse', thisBuyResponse, inboundIsJSON=True, appendDateSuffix=False, sort_keys=False)
-print('success!, ctrl-click: ', written)
+print('success!, ctrl-click: L@@K *L*', written)
 
-print(f'{symbol_phemex}; float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
+# print(f'{symbol_phemex}; float_atr::{float_atr} mark::{mark} int_amountContracts::{int_amountContracts}')
 #endregion
+print(f'{symbol_phemex}; mark::{mark} int_amountContracts::{int_amountContracts}')
