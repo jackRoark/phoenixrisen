@@ -12,14 +12,16 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_placeOrderLoop'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import re
+sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
+from shared_price_reader import get_price
 
 #endregion
 thisSubAcct       = 'gift' #|||||||||||1of3||||SHORT|||||||||||||||||||||||||||
-coin              = ('tree').upper() #||2of3||||SHORT|||||||||||||||||||||||||||
-priceSell_limTrig = '0.0.0.0.00.0.4549' #||||||3of3|SHORT|||||||||||||||||||||||||||
+coin              = ('zk').upper() #||2of3||||SHORT|||||||||||||||||||||||||||
+priceSell_limTrig = '0.0.0.0.0.0.0.22.0.790.0.0682' #||||||3of3|SHORT|||||||||||||||||||||||||||
 percentOfAccount = 0.03 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 #region: fn, message
@@ -38,8 +40,9 @@ symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
 # mark for contractQty and price entry validation-------------------------------
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
-mark_spacetime = fn_markPrice(symbol_phemex)
-mark = mark_spacetime['markPrice']
+# mark = mark_spacetime['markPrice']
+mark = get_price(symbol_phemex)
+# mark_spacetime = fn_markPrice(symbol_phemex)
 # int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
 if percentOfAccount < 1:
     int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
