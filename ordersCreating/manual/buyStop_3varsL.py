@@ -4,14 +4,16 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_placeOrderLoop'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import re
+sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
+from shared_price_reader import get_price
 #endregion
-thisSubAcct      = 'gift' #||||||||||||||1of3||||LONG|||||||||||||||||||||||
-coin             = ('zora').upper() #|||||2of3||||LONG|||||||||||||||||||||||
-priceBuy_limTrig = '0.0.0.0.0.0.250.0.0.05555' #|||||||||3of3|||LONG||||||||||||||||||||||||
-percentOfAccount = 0.09 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
+thisSubAcct      = 'sechs' #||||||||||||||1of3||||LONG|||||||||||||||||||||||
+coin             = ('memefi').upper() #|||||2of3||||LONG|||||||||||||||||||||||
+priceBuy_limTrig = '0..0.0.0.003262' #|||||||||3of3|||LONG||||||||||||||||||||||||
+percentOfAccount = 0.03 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 #region: foo
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -29,8 +31,9 @@ symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 
 # mark for contractQty and price entry validation-------------------------------
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
+# mark = mark_spacetime['markPrice']
+# mark = get_price(symbol_phemex)
 mark_spacetime = fn_markPrice(symbol_phemex)
-mark = mark_spacetime['markPrice']
 # int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
 if percentOfAccount < 1:
     int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
@@ -76,7 +79,7 @@ amount = int_amountContracts
 price  = priceBuy_limTrig
 params = {
     'posSide': 'Long',
-    'takeProfit': {'triggerPrice': priceBuy_tp},
+    # 'takeProfit': {'triggerPrice': priceBuy_tp},
     'stopPrice': priceBuy_limTrig,    
     # 'stopLoss': {'triggerPrice': priceBuy_sl}
 }
