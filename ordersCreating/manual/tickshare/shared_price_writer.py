@@ -20,4 +20,4 @@ def upsert_price(ticker: str, price: float):
     print(f"✅ Updated {ticker} to {price}")
 
 if __name__ == "__main__":
-    upsert_price("esports", 0.5)
+    upsert_price(".MESPORTSUSDT", 0.5)

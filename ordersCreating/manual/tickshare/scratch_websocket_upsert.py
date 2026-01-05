@@ -23,13 +23,13 @@ async def subscribe_to_mark_price():
         while True:
             response = await websocket.recv()
             data = json.loads(response)
-            # print("Received:", data)
+            print("Received:", data)
 
             if "tick_p" in data:
                 symbol     = data["tick_p"]["symbol"]
                 last_price = data["tick_p"]["last"]
                 # Cache latest price in Redis
-                # print(f"Updated Redis: {symbol} = {last_price}")
+                print(f"Updated Redis: {symbol} = {last_price}")
                 upsert_price(symbol, last_price)
             else:
                 print("tick_p wasn't in data")

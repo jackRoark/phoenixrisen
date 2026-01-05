@@ -37,14 +37,17 @@ tickshare/
 |  ├── tickers_config.py      |  # Shared config of ticker symbols and indexes
 |  ├── init_shared_prices.py  |  # Initializes (and resizes if needed) shared memory
 |  ├── shared_price_writer.py |  # Upserts a single ticker/price
-|  ├── shared_price_reader.py |  # Gets a price for a single ticker
+|  ├── shared_price_reader.py |  # Gets a price for a single ticker (appends 'M prefix first)
 
 ## at the start... :
 
 | File                    | Role                                      | Why You Need It                                          |
 | ----------------------- | ----------------------------------------- | -------------------------------------------------------- |
-| `tickers_config.py`     | Defines fixed structure (tickers + index) | Ensures readers and writers use consistent array indices |
-| `init_shared_prices.py` | Initializes the shared memory             | Allocates memory for prices and sets default values      |
+| `scratch_readyTickersForWebsocket.py`     | enter coins | does  fn_phemexSymbolFromTVsymbol() and "params": [".M..."]|
+| `init_shared_prices.py` | kill first Ctrl-C, then run             | Allocates memory for prices and sets default values      |
+| `websocket_mark.py`     | kill and rerun | so that it updates new coins |
 
 ## see origin:
 https://chatgpt.com/g/g-tNwCg2vYv-python/c/68910663-ddcc-8002-8586-6b3b91c51599
+
+

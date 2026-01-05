@@ -4,6 +4,8 @@ from multiprocessing import shared_memory
 from tickers_config import TICKER_INDEX
 
 def get_price(ticker: str) -> float:
+    ticker = f".M{ticker}"
+    # print('ticker:::::', ticker)
     if ticker not in TICKER_INDEX:
         raise ValueError(f"Unknown ticker: {ticker}")
 
@@ -17,5 +19,5 @@ def get_price(ticker: str) -> float:
 
 # Example usage
 if __name__ == "__main__":
-    ticker = ".METHUSDT"
+    ticker = "GUNUSDT"
     print(f"{ticker} price is {get_price(ticker)}")
