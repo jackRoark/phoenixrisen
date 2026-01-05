@@ -30,6 +30,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         else:
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
+print('OLDDDD:::this is fns_misc from gcf_aroon_v3')
 #region: tests
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
