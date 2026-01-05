@@ -1,0 +1,15 @@
+# Ignore the virtual environment (any folder starting with venv)
+venv*
+
+# Ignore any .pyc files (compiled Python files)
+*.pyc
+
+# Ignore any temporary files
+*.tmp
+
+# Ignore any IDE-specific files
+.idea/
+.vscode/
+
+# Ignore any OS-specific files
+.DS_Store
