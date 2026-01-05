@@ -22,3 +22,5 @@ ta/boxFiles/box-250802_1040_closedPNL_v3.pine
 ta/boxFiles/box-250802_2100_closedPNL_v3.pine
 jsonReturned/thisBuyResponse.json
 jsonReturned/thisSellResponse.json
+jsonReturned/
+ta/boxFiles/
