@@ -119,18 +119,15 @@ def fn_pSAR_openClose(request):
             except Exception as e:
                 thisErrorMessage = str(e)
                 someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
+    # close================================================================close
     elif tv_orderAction == "order_close":
         try:
-            someSTring += f'''
-                _side_market:::{_side_market}
-                _posSide:::::::{_posSide}
-                '''
-            # kill position
+            # kill position (opposite of the market that was created above)
             r1 = exchange.createOrder(symbol_phemex, 'Market', _side_market, int_amountContracts, None, 
                                       {'posSide': _posSide, 'reduceOnly': True})
-            # kill active
+            # kill active # no longer needed--above takes care of it
             # r2 = exchange.cancel_all_orders(symbol_phemex, params={'untriggered': False, 'posSide': _posSide})
-            # kill conditional
+            # kill conditional # no longer needed--above takes care of it
             # r3 = exchange.cancel_all_orders(symbol_phemex, params={'untriggered': True, 'posSide': _posSide})
             someSTring += f'''
                 r_cancel:::::::{r1}
