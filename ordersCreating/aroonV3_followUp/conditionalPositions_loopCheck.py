@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import * 
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'gcf_placeOrderLoop'))
 thisFolderPath = str(Path(__file__).resolve().parents[0]) 
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
@@ -21,18 +21,19 @@ import time
 while 1 == 1:
 
     tuples_tpSlSubaccts = [
-        (1, 1, 'zwei'),
-        (2, 1, 'drei'),
-        (3, 1, 'fier')
+        # (1, 1, 'zwei'),
+        # (2, 1, 'drei'),
+        (3, 1, 'sieben')
         ]
 
     for tup in tuples_tpSlSubaccts:
 
         thisSubAcct   = tup[2]
-        thisStartDate = '2024-06-05 00:00:00'
+        # thisStartDate = '2024-06-05 00:00:00'
+        thisStartDate = fn_epochIso('250814_1106')
         ageMin_max    = 11
 
-        thisFileName = 'log_26_' + thisSubAcct + '_' + thisStartDate[:10] + '.txt'
+        thisFileName = 'log_26_' + thisSubAcct + '_' + str(thisStartDate)[:10] + '.txt'
         thisFilePath = thisFolderPath + '\\' + thisFileName
 
         exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -40,7 +41,7 @@ while 1 == 1:
         params_fetchedClosedOrders = {
                                     #   'symbol': symbol_phemex, # comment out for all 1of2 #|||
                                     'currency': 'USDT', 
-                                    'ordStatus': '1', # see below for number  
+                                    'ordStatus': '', # see below for number  
                                     'ordType'  : '', # see below for number
                                     'start': fn_epochIso(thisStartDate), 
                                     #   'end'  : fn_epochIso('2024-03-25 12:59:59'), 
@@ -136,12 +137,12 @@ while 1 == 1:
                 ageMin_now = int((nowEpoch_sec - createdAt_sec) / 60)
                 # cancel order``````````````````````````
                 canceledQ = 'no '
-                if ageMin_now > ageMin_max:
-                    # Deactivate/Cancel
-                    params = {'posSide': posSide_cancel}
-                    response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
-                    # print('response_cancelOrder::', response_cancelOrder)
-                    canceledQ = 'yes'
+                # if ageMin_now > ageMin_max:
+                #     # Deactivate/Cancel
+                #     params = {'posSide': posSide_cancel}
+                #     response_cancelOrder = exchange.cancelOrder(ID, symbol, params)
+                #     # print('response_cancelOrder::', response_cancelOrder)
+                #     canceledQ = 'yes'
                 # log ``````````````````````````````````
                 now_utc_iso =  str(fn_epochIso('now_iso'))[:23]
                 blurb = f'\n{now_utc_iso} canceledQ::{canceledQ} ageMin_now::{ageMin_now} ageMin_max::{ageMin_max} {symbol} '
@@ -185,4 +186,5 @@ while 1 == 1:
         else:
                 print(str(fn_epochIso('now_iso'))[:23], thisSubAcct, 'empty')#;quit()
 
+    print('sleeping...')
     time.sleep(5.5*60)
