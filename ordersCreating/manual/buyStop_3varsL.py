@@ -10,9 +10,9 @@ import re
 sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
 from shared_price_reader import get_price
 #endregion
-thisSubAcct      = 'sechs' #||||||||||||||1of3||||LONG|||||||||||||||||||||||
-coin             = ('memefi').upper() #|||||2of3||||LONG|||||||||||||||||||||||
-priceBuy_limTrig = '0..0.0.0.003262' #|||||||||3of3|||LONG||||||||||||||||||||||||
+thisSubAcct      = 'gift' #||||||||||||||1of3||||LONG|||||||||||||||||||||||
+coin             = ('pippin.P.P.P').upper() #|||||2of3||||LONG|||||||||||||||||||||||
+priceBuy_limTrig = '0.0.0.0.8.3.0.0.0.0.0.0.0.0.34037' #|||||||||3of3|||LONG||||||||||||||||||||||||
 percentOfAccount = 0.03 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
 #region: foo
@@ -32,8 +32,9 @@ symbol_phemex       = fn_phemexSymbolFromTVsymbol(coin)
 # mark for contractQty and price entry validation-------------------------------
 # def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 # mark = mark_spacetime['markPrice']
-# mark = get_price(symbol_phemex)
-mark_spacetime = fn_markPrice(symbol_phemex)
+# mark_spacetime = fn_markPrice(symbol_phemex)
+# mark = fn_markPrice(symbol_phemex)['markPrice']
+mark = get_price(symbol_phemex)
 # int_amountContracts = fn_contractQty(symbol_phemex, mark, 0.03, thisSubAcct) # |}|}$|}|}|$}|}|$}|}|$}|}}$|}|}$|}}|$}}|$}-----
 if percentOfAccount < 1:
     int_amountContracts = fn_contractQty(symbol_phemex, mark, percentOfAccount, thisSubAcct) #bestBid/either one
