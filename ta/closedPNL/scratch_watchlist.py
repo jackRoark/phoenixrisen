@@ -16,4 +16,5 @@ gottaFix = [
 'AIUSDT',
 'STGUSDT',
 'SSVUSDT']
-print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in gottaFix))
+if __name__ == "__main__":
+    print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in gottaFix))
