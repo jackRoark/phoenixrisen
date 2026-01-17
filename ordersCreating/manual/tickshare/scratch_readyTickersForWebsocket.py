@@ -3,13 +3,7 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_placeOrderLoop'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 group1 = """
-CYSUSDT.P
-HUSDT.P
-LUNA2USDT.P
-bob
-core
-AVAAIUSDT.P
-swarms
+portal
 """
 
 # turn into list ---------------------------------------------

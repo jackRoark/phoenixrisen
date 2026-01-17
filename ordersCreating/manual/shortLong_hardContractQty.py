@@ -1,3 +1,4 @@
+DEP
 #region: foo
 ################################################  
 # enter sub-acct, side, coin, size, priceTrig
