@@ -10,34 +10,28 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[3] / 'ordersCreating/gcf_aroonHTFs_v2'))
+sys.path.append(str(Path(__file__).resolve().parents[3] / 'ordersCreating/gcf_placeOrderLoop'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import pandas as pd
 import json
 
 #endregion
-thisSubAcct = 'five' #|||||||||||||||||||||||||||||||| 
-dateStart   = '250804_0840'  #||||||||||||||||||||||||||||||||
+thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
+coin        = 'nmr' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '250827_1200'  #||||||||||||||||||||||||||||||||
+dateEnd     = ''  #|||||||||||||| leave empty when not needed
+dateStart_epoch = fn_epochIso(dateStart)
+dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
+exchange        = fn_getExchangeForThisSubAcct(thisSubAcct)
 
-#region: foo
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
-
-#endregion
-coin       = '' #||||||||||||||||||||||||||||||||
-symbol_phemex = None
-#region: foo
-
-#endregion
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #|||||||||||||||||||||||||||||||| DEP
-                              'currency': 'USDT', 
-                              'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
-                              # these 3 aren't even in the docs --this one is obviously working
-'start': fn_epochIso(dateStart),
-# 'end'  : fn_epochIso('2025-05-30 14:49:00'),
-                              'offset': 0, 'limit': 200, 'withCount':''
-                              } # currency*, start*, end*, offset*, limit*
-
+                        'symbol': 'deleteOrReplaceBelow', # comment out for all (1of2) #|||||||||||||||||||||||||||||||| DEP
+                        'currency': 'USDT', 
+                        'ordType'  : '', # see below for number          # these 3 aren't even in the docs --this one seems to be ignored if I enter a value-->4/08/25 9:57A Tuesday:yep
+                        # these 3 aren't even in the docs --this one is obviously working
+                        'start': dateStart_epoch,
+                        'end'  : dateEnd_epoch,
+                        'offset': 0, 'limit': '200', 'withCount':'true' } # currency*, start*, end*, offset*, limit*
 if coin == '':
     del params_fetchMyTrades['symbol']
 else:
@@ -86,16 +80,18 @@ df_trades['posSide']    = df_trades['posSide'].apply(lambda posSide: 'Long'   if
                                                                      'Short'  if posSide == '2' else                   # 'Short (merged)'  
                                                                      'Merged' if posSide == '3' else 'error_posSide')  # 'Merged (onewway)'
 df_trades['execStatus'] = df_trades['execStatus'].apply(lambda execStatus: 'Maker' if execStatus == '6' else    
-                                                                           'Taker' if execStatus == '7' else  'execStatus is other, see https://phemex-docs.github.io/#overview')  
+                                                                           'Taker' if execStatus == '7' else  'other::'+execStatus) # , see phemex-docs.github.io/#overview'
 df_trades['ordType']    = df_trades['ordType'].apply(lambda ordType: 'Market'          if ordType == '1' else                   
                                                                      'Limit'           if ordType == '2' else                   
                                                                      'Stop'            if ordType == '3' else                    
                                                                      'StopLimit'       if ordType == '4' else                    
                                                                      'MarketIfTouched' if ordType == '5' else                    
-                                                                     'LimitIfTouched'  if ordType == '6' else 'error_ordType')
+                                                                     'LimitIfTouched'  if ordType == '6' else 'error_ordType::'+ordType)
 # df_trades = df_trades.sort_values(by=['symbol', 'createdAt'], ascending=[True, True])
 df_trades = df_trades[['createdAt', 'symbol', 'orderQtyRq', 'execQtyRq', 'side', 'posSide', 'priceRp', 'execPriceRp', 'execFeeRv', 'feeRateRr', 'execStatus', 'ordType']]
 print(df_trades)
-# fullPath = 'D:/_/gitRepos/phoenixRisen/ta/f_write/' + 'fetchMyTrades_' + dateStart + '.csv'
-# df_trades.to_csv(fullPath)
-# print(f'printed to csv::{fullPath}')
+
+# csv---------------------------------------------------------------------------
+fullPath = 'D:/_/gitRepos/phoenixRisen/ta/f_write/' + 'fetchMyTrades_' + dateStart + '.csv'
+df_trades.to_csv(fullPath)
+print(f'printed to csv::{fullPath}')
