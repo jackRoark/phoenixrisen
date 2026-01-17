@@ -23,33 +23,42 @@ def fn_pSAR_openClose(request):
                  )
 
     # some manual vars
-    thisSubAcct         = 'gift' 
-    symbol_phemex       = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    percentOfAccount    = 0.03 # of the amount hardcoded in fns_ccxt
-    deltaPNL            = 5.26   
-    int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
+    thisSubAcct      = 'gift' 
+    symbol_phemex    = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    percentOfAccount = 0.01 # of the amount hardcoded in fns_ccxt; 1% for each third * 3 for market entry
+    deltaTP1 = 1.26
+    deltaTP2 = 2.52
+    deltaSL1 = 5.00
+    if tv_orderAction == "order_close":
+        int_amountContracts = 1_000_000
+    else:
+        int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
     #region: exchange, tp/sl
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
     # tp/sl just ballpark, to have something to manipulate
-    sign     = 1 if tv_side == 'long' else -1
-    price_tp = tv_close * (1 + sign * (deltaPNL / 100)) # increase if long
-    price_sl = tv_close * (1 - sign * (deltaPNL / 100))
+    sign      = 1 if tv_side == 'long' else -1
+    price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
+    price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
+    price_sl  = tv_close * (1 - sign * (deltaSL1 / 100))
     #endregion
     someSTring += (f"thisSubAcct::::{thisSubAcct}\n" +
-                   f"deltaPNL:::::::{deltaPNL}\n" +
+                   f"deltaTP1:::::::{deltaTP1}\n" +
+                   f"deltaTP2:::::::{deltaTP2}\n" +
                    f"symbol_phemex::{symbol_phemex}\n" +
-                   f"price_tp:::::::{price_tp}\n" +
+                   f"price_tp:::::::{price_tp1}\n" +
+                   f"price_tp:::::::{price_tp2}\n" +
                    f"price_sl:::::::{price_sl}\n" +
                    f"int_amountContracts:::::::{int_amountContracts}\n"
                    )
     #region: hedge & lev
-    # 1.) oneway/hedged-------------------------------------------------------------
-    this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
-    # 2.) leverage (cross and max leverage)-----------------------------------------
-    params = {'hedged': True}
-    setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
-    this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-    someSTring += f'setThisLev:::::{str(setThisLev)}'
+    if tv_orderAction == "order_open":
+        # 1.) oneway/hedged-------------------------------------------------------------
+        this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
+        # 2.) leverage (cross and max leverage)-----------------------------------------
+        params = {'hedged': True}
+        setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
+        this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
+        someSTring += f'setThisLev:::::{str(setThisLev)}'
     #endregion
 
     # close/open; short/long ===================================================
@@ -66,11 +75,11 @@ def fn_pSAR_openClose(request):
             someSTring += (f"error in tv_side::::{tv_side}\n") 
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
-            _side_market = "Sell" # opposite to close
-            _posSide     = 'Long'# not opposite to close
+            _side_market = "Sell" # opposite from order_open to close the position
+            _posSide     = 'Long' # not opposite 
         elif tv_side == 'short':
-            _side_market = "Buy" # opposite to close
-            _posSide     = 'Short'# not opposite to close
+            _side_market = "Buy"  # opposite from order_open to close the position 
+            _posSide     = 'Short'# not opposite 
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
     else:
@@ -80,18 +89,19 @@ def fn_pSAR_openClose(request):
     if tv_orderAction == 'order_open':
         type   = "Market"
         side   = _side_market
-        amount = int_amountContracts
+        amount = int_amountContracts * 3
         price  = None
         params = {
             'posSide': _posSide,
             'stopLoss': {'triggerPrice': price_sl},
-            'clOrdID': 'M' + _side_market[:1] + 'e' + symbol_phemex, # [M]arket [B]uy [e]ntry
+            'clOrdID': 'M' + _side_market[:1] + 'e' + symbol_phemex + tv_timeBarClose, # [M]arket [B]uy [e]ntry
         }
         b_entrySuccessful = False
         try:
             r_cO_market = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
             someSTring += f'''
-                clOrdID_entry:::::::{r_cO_market['info']['clOrdID']}
+r_cO_market__clOrdID::::{r_cO_market['info']['clOrdID']}
+r_cO_market__ordStatus::{r_cO_market['info']['ordStatus']}'
                 '''
             ordStatus  = r_cO_market['info']['ordStatus']
             if ordStatus != 'Suspended':
@@ -102,23 +112,36 @@ def fn_pSAR_openClose(request):
     # tp======================================================================tp
         type   = "Limit"
         side   = _side_limit
-        amount = int_amountContracts
-        price  = price_tp
-        params = {
+        amount = int_amountContracts * 1
+        price1 = price_tp1
+        price2 = price_tp2
+        params1 = {
             'posSide': _posSide,
-            'clOrdID': 'L' + side[:1] + 'tp' + symbol_phemex, # [L]imit [B]uy 
+            'clOrdID': 'L1' + side[:1] + 'tp' + symbol_phemex + tv_timeBarClose, # [L]imit [B]uy 
+            "triggerType": "ByLastPrice", 
+            'closeOnTrigger': True
+        }
+        params2 = {
+            'posSide': _posSide,
+            'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + tv_timeBarClose, # [L]imit [B]uy 
             "triggerType": "ByLastPrice", 
             'closeOnTrigger': True
         }
         if b_entrySuccessful == True:
             try:
-                r_cO_limitTP = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+                r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount, price1, params1)
+                r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount, price2, params2)
                 someSTring += f'''
-                    r_cO_limitTP::::OK
+r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['clOrdID']}
+r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['ordStatus']}'
+r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['clOrdID']}
+r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['ordStatus']}'
                     '''
             except Exception as e:
                 thisErrorMessage = str(e)
                 someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
+        else:
+            someSTring += f'b_entrySuccessful::{b_entrySuccessful}"\n'
     # close================================================================close
     elif tv_orderAction == "order_close":
         try:
@@ -130,16 +153,13 @@ def fn_pSAR_openClose(request):
             # kill conditional # no longer needed--above takes care of it
             # r3 = exchange.cancel_all_orders(symbol_phemex, params={'untriggered': True, 'posSide': _posSide})
             someSTring += f'''
-                r_cancel:::::::{r1}
+                r1:::::::{r1}
                 '''
         except Exception as e:
             thisErrorMessage = str(e)
-            someSTring += f'r_cancel::{thisErrorMessage}\n'
+            someSTring += f'r1::{thisErrorMessage}\n'
     else:
         someSTring += (f"error in tv_orderAction::::{tv_orderAction}\n") 
-
-
-
 
     return someSTring
 
