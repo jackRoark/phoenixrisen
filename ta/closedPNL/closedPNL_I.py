@@ -3,14 +3,14 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_placeOrderLoop'))
 from fns_ccxt import *
 import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'gift'
-coin        = 'vine' 
+thisSubAcct = 'gift' 
+coin        = 'flm' 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
 
@@ -18,8 +18,8 @@ params_fetchMyTrades = {
                               'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
                               'currency': 'USDT', 
                               'ordType'  : '', # see below for number
-                              'start': fn_epochIso('2025-07-29 02:20:00'), 
-                            #   'end'  : fn_epochIso('2025-03-17 00:00:00'), 
+                              'start': fn_epochIso('2025-10-30 00:00:00'), 
+                            #   'end'  : fn_epochIso('2025-09-08 07:39:00'), 
                               'offset': 0, 'limit': '200', 'withCount':''
                               } # currency*, start*, end*, offset*, limit*
 all_trades = []
@@ -47,7 +47,7 @@ while True:
         break # this would be the last one
 
 print(f'all_trades running total :: {len(all_trades)}')
-print(all_trades)
+# print(all_trades)
 # region just info key, which is phemex's--don't need/want ccxt's
 list_justInfo = []
 for infoKey in all_trades:
@@ -104,9 +104,9 @@ for symbol in coins_unique:
 #region: ok
     counter = 1
     for trade in trades_thiscoin:
-        print(trade['createdAt'],trade['symbol'])
+        # print(trade['createdAt'],trade['symbol'])
         counter += 1
-    print('---------------------------------------------')
+    # print('---------------------------------------------')
 #endregion
 
 
