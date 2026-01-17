@@ -1,3 +1,4 @@
+DEP, use websocket
 # fetchPositions ***************************************************************
 #   open or closed
 #   position['contracts'] [!= 0|== 0]:
@@ -17,7 +18,7 @@ import pandas as pd
 params_fetchedPositions = {'settle': 'USDT'} 
 # params_fetchedPositions = {'settle': 'USDT', 'symbol': 'CRVUSDT'} 
 tuples_tpSlSubaccts =[
-    ('10, 1.5', 'gift' ),
+    ('10, 1.5', 'sechs' ),
     # ('10, 1.5', 'eins' ),
     # ('10, 2  ', 'zwei' ),
     # ('10, 3  ', 'drei' ),
@@ -32,7 +33,8 @@ for tup in tuples_tpSlSubaccts:
     # thisTP      = tup[0]
     # thisSL      = tup[1]
     thisTpSl    = tup[0]
-    thisSubAcct = tup[1]
+    # thisSubAcct_old = tup[1]
+    thisSubAcct = 'gift' 
     # ********************************************************
     exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
     # ********************************************************  
@@ -44,7 +46,7 @@ for tup in tuples_tpSlSubaccts:
         # if position['contracts'] == 0: # or position['info'].get('size')   #closed |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
             symbol              = position['info'].get('symbol')
             # symbol              = 'PHEMEX:' + position['info'].get('symbol') + '.P,'
-            size                = float(position['info'].get('size'))
+            size_                = float(position['info'].get('size')) #added underscore to not get replaced when updating dash
             side                = position['info'].get('side')
             entry               = float(position['info'].get('avgEntryPrice'))
             mark_stale          = float(position['info'].get('markPriceRp'))
