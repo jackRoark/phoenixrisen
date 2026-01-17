@@ -4,6 +4,7 @@
 import ccxt
 from fns_misc import *
 import math
+print('OLDDDD:::this is fns_ccxt from gcf_aroon_v3')
 
 # exchange is now called each time to get the right api key
 def fn_getExchangeForThisSubAcct(subAcct):
@@ -84,7 +85,7 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 
     # first see how much money you gonna bet--------------------------------1of3
     params  = {"code":"USDT"}
-    exchange = fn_getExchangeForThisSubAcct(subAcct)
+    # exchange = fn_getExchangeForThisSubAcct(subAcct)
     balance = exchange.fetchBalance(params)
     balanceFree  = balance['USDT'].get('free')
     # print('balanceFree:::::::::::::::::', balanceFree)

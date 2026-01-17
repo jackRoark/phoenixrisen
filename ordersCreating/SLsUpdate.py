@@ -9,13 +9,13 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 import time
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'vier' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.001  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+thisSubAcct       = 'gift' #|||||||||||||||||||||||||||||||||||||||||||||||||||
+priceDeltaPercent = 0.0025  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 breakEven           = False
 setFromCurrentMark  = False
 setFromEntry        = False
@@ -74,7 +74,7 @@ for symbol in symbols_openPositions:
         mark          = fn_markPrice(symbol)['markPrice']
         posSide = 'Long' if side == 'Sell' else 'Short' if side == 'Buy' else 'error'
         
-        # if SL-----------------------------------------------------------------
+        # if sl EXISTS-----------------------------------------------------------------
         if orderType == 'Stop':
             doIt = False
             # long, so the mark is above current sl, so set new sl just below mark...
@@ -135,9 +135,9 @@ for symbol in symbols_openPositions:
                 orderID      
             ])
             counter += 1
-        else:
-            pass #do nothing on this other type of order position
-            # print(f'no stop existed for {symbol}')
+###        else:
+###            pass #do nothing on this other type of order position
+###            # print(f'no stop existed for {symbol}')
         
 print(tabulate(tableData, headers, tablefmt="pipe"))
 

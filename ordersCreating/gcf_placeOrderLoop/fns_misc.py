@@ -2,14 +2,14 @@
 # primarily phemex
 
 import requests
-import math
+# import math
 phemexEndpoint          = "https://api.phemex.com/exchange/public/cfg/v2/products"
 phemexEndpointNewer     = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
+json_phemex = requests.get(phemexEndpoint).json()
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
-    json_phemex = requests.get(phemexEndpoint).json()
-    # capitalize "u" to keep it in name
     symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '').replace("PHEMEX:", "")
+    # capitalize "u" to keep it in name
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -30,7 +30,10 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         else:
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
+print('this is fns_misc from gcf_placeOrderLoop')
 #region: tests
+if __name__ == "__main__":
+    print("('USELESSUSDT.P.P'))", fn_phemexSymbolFromTVsymbol('USELESSUSDT.P.P'))
 # print("('u1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('u1000SHIBUSDT'))
 # print("('DOGEUSDT.P'))", fn_phemexSymbolFromTVsymbol('DOGEUSDT.P'))
 # print("('1000SHIBUSDT'))", fn_phemexSymbolFromTVsymbol('1000SHIBUSDT'))

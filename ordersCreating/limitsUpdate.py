@@ -4,12 +4,12 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'commonToAll'))
 from myFunctions import *
-sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from tabulate import tabulate
 #endregion
-thisSubAcct       = 'vier' # |||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.001 # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+thisSubAcct       = 'gift' #|||||||||||||||||||||||||||||||||||||||||||||||||||
+priceDeltaPercent = 0.005 # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 # **********check if off for if >/< current limit
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
@@ -20,6 +20,7 @@ else:
     quit()
 
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+# ^^ already called in fn_positionAlreadyOpen
 tableData = [] # for tabulate
 messages   = 'nuthingYet\n'
 counter = 1

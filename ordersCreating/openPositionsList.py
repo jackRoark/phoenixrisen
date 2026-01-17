@@ -1,10 +1,10 @@
 
 from pathlib import Path
 import sys
-sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_aroon_v3'))
+sys.path.append(str(Path(__file__).resolve().parents[0] / 'gcf_pSAR'))
 from fns_ccxt import * 
 
-list_openPositions = fn_positionAlreadyOpen('all', 'vier') # ||||||||||||||||||||||||
+list_openPositions = fn_positionAlreadyOpen('all', 'gift') # ||||||||||||||||||||||||
 # list_openPositions = ['ONDOUSDT', 'XRPUSDT', 'DOTUSDT', 'LINKUSDT', 'JTOUSDT', 'ADAUSDT', 'KASUSDT', 'RSRUSDT', 'BTCUSDT', 'LDOUSDT', 'SNXUSDT', 'SUIUSDT', 'RUNEUSDT', 
 # 'ETHUSDT', 'ENAUSDT', 'POLUSDT', 'BCHUSDT', 'ALGOUSDT', 'CETUSUSDT', 'XLMUSDT', 'TAOUSDT', 'ICPUSDT', 'BADGERUSDT']
 

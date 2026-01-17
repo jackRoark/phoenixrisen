@@ -6,6 +6,7 @@ if __name__ == "__main__":
 import ccxt
 from fns_misc import *
 import math
+print('this is fns_ccxt from gcf_placeOrderLoop)
 
 # exchange is now called each time to get the right api key
 def fn_getExchangeForThisSubAcct(subAcct):
@@ -45,7 +46,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
             'verbose': True
         }
     })
-    markets = exchange.load_markets()
+    # markets = exchange.load_markets()
     return exchange
 # test = fn_getExchangeForThisSubAcct('five')
 # test = fn_getExchangeForThisSubAcct('asdf')
@@ -56,8 +57,9 @@ def fn_getExchangeForThisSubAcct(subAcct):
 # add condition to return the whole list
 def fn_positionAlreadyOpen(phemexSymbol, subAcct):
     params = {'settle': 'USDT'}
-    exchange = fn_getExchangeForThisSubAcct(subAcct)
-    positions = exchange.fetch_positions(params=params)
+    # exchange = fn_getExchangeForThisSubAcct(subAcct)
+    # ^^ already called in SLsUpdate.py
+    positions = exchange.fetch_positions(params=params) # tag fetchPositions
     openPositions_list = []
     for position in positions:
         if position.get("contracts") > 0:
@@ -79,10 +81,11 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
 def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 
     # first see how much money you gonna bet--------------------------------1of3
-    params  = {"code":"USDT"}
-    exchange = fn_getExchangeForThisSubAcct(subAcct)
-    balance = exchange.fetchBalance(params)
-    balanceFree  = balance['USDT'].get('free')
+    # params  = {"code":"USDT"}
+    # exchange = fn_getExchangeForThisSubAcct(subAcct)
+    # balance = exchange.fetchBalance(params)
+    # balanceFree = balance['USDT'].get('free')
+    balanceFree = 100 # hardcoded until I save a period check in shared memory
     # print('balanceFree:::::::::::::::::', balanceFree)
 
     balance3p = balanceFree * percentOfAccount
@@ -118,6 +121,7 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 
     return maxContractsBuy_coin
 # print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
+print('fn_contractQty::', fn_contractQty(fn_phemexSymbolFromTVsymbol('pippin'), 0.48989, 0.03, 'gift'))
 
 # import time
 def fn_markPrice(symbol):

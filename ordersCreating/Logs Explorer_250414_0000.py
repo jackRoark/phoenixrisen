@@ -26,7 +26,7 @@ def format_timestamps(input_string):
     return result
 
 # Test the function
-test_string = "250725_1230" # ||||||||||||||||||||||||||||||||||||||||||||||||||||
+test_string = "260116_1837" # ||||||||||||||||||||||||||||||||||||||||||||||||||||
 output = format_timestamps(test_string)
 print(output)
 # timestamp >= "2025-04-27T13:36:00.000Z"

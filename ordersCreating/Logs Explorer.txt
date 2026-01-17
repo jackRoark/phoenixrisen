@@ -75,3 +75,31 @@ resource: {
 labels: {
 resource.labels.configuration_name="fn-receivetriggered"
 configuration_name: "fn-receivetriggered"
+
+(timestamp > "2025-04-23T16:13:00.000000Z" AND timestamp < "2025-04-23T16:19:00.000000Z")
+
+-- textPayload:"$$--appendEither::Transaction succeeded:" --35
+-- textPayload:"$--fn_receiveTriggered::Created task" --30
+-- textPayload:"$--fn_placeOrderLoop" --30
+-- textPayload:"PENDLEUSDT" --2
+-- textPayload:"t_ordStatus:::" --29
+-- textPayload:"$$--fn_placeOrderLoop::short_tp_orderType:::Limit" --29
+-- textPayload:"short_ordStatus" --29
+-- textPayload:"short_tp_orderType" --29
+-- textPayload:"placeOrderLoop::dict_data received" --
+
+
+resource.type="cloud_tasks_queue"
+-- jsonPayload.attemptResponseLog.dispatchCount:"1" -- OR 
+-- jsonPayload.attemptResponseLog.responseCount != "1"
+-- jsonPayload.attemptResponseLog.status:"*"  --
+-- jsonPayload.taskCreationLog.status:"*"
+jsonPayload.attemptDispatchLog.responseCount:"*"
+jsonPayload.task="projects/pid--mothers-day/locations/us-central1/queues/queue--place-order-loop/tasks/6782074265522262695"
+
+-- textPayload:"$$--fn_receiveTriggered::sent::"
+-- textPayload:"$$--appendEither::Request Data"
+textPayload:"BBUSDT"
+-- timestamp >= "2025-04-27T13:36:00.000Z"
+-- timestamp <= "2025-04-28T13:27:00.000Z" 
+-- textPayload:"ordStatus:::Created"

@@ -5,7 +5,7 @@ import json
 
 ref_orderDicts = db.collection('orderDicts')
 
-start_id = '250802_2100' # |||||||||||||||||||||||||||||||||||||||||||
+start_id = '250821_0841' # |||||||||||||||||||||||||||||||||||||||||||
 enddd_id = '' # |||||||||||||||||||||||||||||||||||||||||||
 show_len = True
 start_doc_ref = ref_orderDicts.document(start_id)

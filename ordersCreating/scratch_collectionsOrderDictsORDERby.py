@@ -36,7 +36,7 @@ else:
 show_spaceTimes   = True #  |||||||||||||||||||||||||||
 show_watchlist    = True # ||||||||||||||||||||||||||||
 show_coinList     = False # ||||||||||||||||||||||||||||
-show_coinSideDict = False # ||||||||||||||||||||||||||||
+show_coinSideDict = True # ||||||||||||||||||||||||||||
 
 counter = 1
 for doc in reversed(list_docsRecentB):

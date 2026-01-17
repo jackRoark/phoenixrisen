@@ -20,10 +20,10 @@ import requests
 # import pandas as pd
 # import talib
 phemexEndpointKlineLast = "https://api.phemex.com/exchange/public/md/v2/kline/last?symbol="
-from pathlib import Path
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
-from fns_misc import fn_phemexSymbolFromTVsymbol
+# from pathlib import Path
+# import sys
+# sys.path.append(str(Path(__file__).resolve().parents[1] / 'ordersCreating/gcf_aroon_v3'))
+# from fns_misc import fn_phemexSymbolFromTVsymbol
 # from supertrend-bot2/morePhemexOrderStuff/writeVariableValueOrJsonToFile.py
 
 from decimal import Decimal, getcontext
@@ -167,11 +167,16 @@ def fn_epochIso(spacetime):
     else:
         return f'errorrrr in epoch::{spacetime}::::'
 
-if __name__ == "__main__":
     pass     
 #region: examples
-# print('1718999672988706533', fn_epochIso(1732111459255055547))
-# print(fn_epochIso(1748184112992))
+if __name__ == "__main__":
+    # print('1754681902273385311', fn_epochIso(1754681902273385311))
+    # print('1754681899', fn_epochIso(1754681899))
+    print('1762339132000', fn_epochIso(1762339132000))
+    print('1755860319000', fn_epochIso(1755860319000))
+    print('now_epoch::',  fn_epochIso('now_epoch'))
+    print('now_iso::'  ,  fn_epochIso('now_iso'))
+    print('now_okada::',  fn_epochIso('now_okada'))
 # print(fn_epochIso(1746715000000))
 # print('2025-05-08 14:25:00', fn_epochIso('2025-05-08 14:25:00'))
 # print('1747612800000', fn_epochIso(1747612800000))

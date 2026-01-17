@@ -8,8 +8,8 @@ phemexEndpointNewer     = "https://api.phemex.com/public/products"
 # see git log/previous versions for old notes
 json_phemex = requests.get(phemexEndpoint).json()
 def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):    
-    # capitalize "u" to keep it in name
     symbolRoot = tvSymbol.replace(".P", "").replace("u", "").upper().replace('USDT', '').replace('1', '').replace('0', '').replace("PHEMEX:", "")
+    # capitalize "u" to keep it in name
     foundSymbol = "dunnoYet"
 
     for product in json_phemex["data"]["products"]:
@@ -30,6 +30,7 @@ def fn_phemexSymbolFromTVsymbol(tvSymbol, andMargins=False):
         else:
             foundSymbol = f"'{symbolRoot} not found!"
     return foundSymbol
+print('WRONG this is fns_misc from gcf_alertReceive')
 #region: tests
 if __name__ == "__main__":
     pass
