@@ -9,26 +9,31 @@ from fns_ccxt import *
 from tabulate import tabulate
 from decimal import Decimal
 
-thisSubAcct = 'gift'         #||||||||||||||||||||||||||||||||
-coin        = ''             #||||||||||||||||||||||||||||||||
-dateStart   = '250802_2100'  #||||||||||||||||||||||||||||||||
-symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
-exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
+#endregion
+thisSubAcct = 'gift'       #||||||||||||||||||||||||||||||||
+coin        = 'xvg'             #||||||||||||||||||||||||||||||||
+dateStart   = '260111_1837'  #||||||||||||||||||||||||||||||||
+dateEnd     = '260116_1837'  #|||||||||||||| leave empty when not needed
+dateStart_epoch = fn_epochIso(dateStart)
+dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
+exchange        = fn_getExchangeForThisSubAcct(thisSubAcct)
 
 params_fetchMyTrades = {
-                              'symbol': symbol_phemex, # comment out for all (1of2) #||||||||||||||||||||||||||||||||
-                              'currency': 'USDT', 
-                              'ordType'  : '', # see below for number
-'start': fn_epochIso(dateStart),
-# 'end'  : fn_epochIso('250605_0000'),
-                            # ^^^remember these are trades so this would be the last close time
-                              'offset': 0, 'limit': 200, 'withCount': True
-                              }
+                        'symbol': 'deleteOrReplaceBelow', # comment out for all (1of2) #||||||||||||||||||||||||||||||||
+                        'currency': 'USDT', 
+                        'ordType'  : '', # see below for number
+                        'start': dateStart_epoch,
+                        'end'  : dateEnd_epoch,
+                        # ^^^remember these are trades so this would be the last close time
+                        'offset': 0, 'limit': 200, 'withCount': True
+                        }
 if coin == '':
     del params_fetchMyTrades['symbol']
 else:
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     params_fetchMyTrades['symbol'] = symbol_phemex
+if dateEnd == '':
+    del params_fetchMyTrades['end']
 
 all_trades    = []
 list_gottaFix = []
@@ -224,7 +229,9 @@ for symbol in coins_unique:
                 symbol,          
                 pnl,          
                 str(fn_epochIso(result['timeOpen' ]))[:-13],
-                str(fn_epochIso(result['timeClose']))[:-13],              
+                str(fn_epochIso(result['timeClose']))[:-13],
+                # result['timeOpen' ], I used this when a messed up spacetime was turned--shorter 1762339132000
+                # result['timeClose'], I used this when a messed up spacetime was turned--shorter 1762339132000
                 buySell         ,
                 shortLong       ,
                 size_ordered    ,
@@ -275,18 +282,21 @@ tableData.sort(key=lambda x: x[3], reverse=False) # -->reverse it after you get 
 runningTotal = 0
 tableDataWithRowNumbersAndRunningTotal = []
 
-# for boxes 1of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+#region: for boxes 1of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 # filenames and indicator top
 spaceTime                 =  dateStart
-thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-'   + spaceTime + '_closedPNL_v3.pine'
-thisIndicatorTitle_box_as = "boxes-" + dateStart
+thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/box-' + spaceTime + '_closedPNL_v3.pine'
+thisFileName_box_as       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/closedPNL_I_compact.pine'
+thisIndicatorTitle_box_as = "boxes-" + (dateStart)
+thisIndicatorTitle_box_as = "closedPNL_I_compact"
 # create pine file
 print(    
     f'//@version=6\n'
     f'indicator("{thisIndicatorTitle_box_as}", "{thisIndicatorTitle_box_as}", true, max_boxes_count=500)'
     , file=open(thisFileName_box_as, 'w')
 )
-# for boxes 1of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#endregion for boxes 1of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 
 counter_s = 1
 for i, row in enumerate(tableData):
@@ -311,12 +321,13 @@ for i, row in enumerate(tableData):
                                                    (lambda x: x + " sl" if x == "0.0006" else (x + " limit" if x == "0.0001" else x))(row[11])
                                                    ]                                                
                                                    )
-    # for boxes 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    #region for boxes 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     dateEntered = row[2] # 'timeOpen  ',
     dateExited  = row[3] # 'timeClose ',
     priceUpper  = row[7] # 'priceOpen ',
     priceLower  = row[8] # 'priceClose',
     outcomeWon  = (row[5] == "Long" and row[8] > row[7]) or (row[5] == "Short" and row[8] < row[7])
+    outcomeWon  = (row[1] > 0)
     outcomeLost = not outcomeWon
     sideLong    = row[5] == "Long"
     sideShort   = not sideLong
@@ -351,25 +362,25 @@ for i, row in enumerate(tableData):
 
     # # if "passedLong" in this_m_sr:           
     if outcomeWon and sideLong:
-        bBorderColor = "color.lime"
+        bBorderColor = "#077741" # green
         bBorderStyle = "line.style_dashed"
         thisLabelStyle = "label.style_label_upper_right"
         thisY          = bBottom
     # elif "passedShort" in this_m_sr:         
     elif outcomeWon and sideShort:
-        bBorderColor = "color.red"
+        bBorderColor = "#531818" # red
         bBorderStyle = "line.style_dashed"
         thisLabelStyle = "label.style_label_lower_right"
         thisY          = bTop
     # elif "failedLong" in this_m_sr:
     elif  outcomeLost and sideLong:
-        bBorderColor = "color.blue"
+        bBorderColor = "#075697" # blue
         bBorderStyle = "line.style_dotted"
         thisLabelStyle = "label.style_label_upper_right"
         thisY          = bBottom
     # elif "failedShort" in this_m_sr:
     elif outcomeLost and sideShort:
-        bBorderColor = "color.fuchsia"
+        bBorderColor = "#491b52" # fuchsia
         bBorderStyle = "line.style_dotted"
         thisLabelStyle = "label.style_label_lower_right"
         thisY          = bTop
@@ -385,7 +396,7 @@ for i, row in enumerate(tableData):
         f'border_style={bBorderStyle},extend=extend.none,xloc=xloc.bar_time,'
         f'bgcolor=color.new({bBorderColor}, 99),' 
         f'text_color=color.white,'
-        f'text="{coin}\\n{roiP}\\n{pnl}"'
+        f'text="{coin}\\n{roiP}\\n${pnl}", text_size = size.normal'
         f')'
         , 
         file=open(thisFileName_box_as, 'a')
@@ -396,14 +407,7 @@ for i, row in enumerate(tableData):
 
 
 
-    # for boxes 2of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-
-
-
-
-
+    #endregion for boxes 2of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 ## # no need for sort again, just exactly backwards after it was sorted above
@@ -419,6 +423,21 @@ print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
 
 # WINNERS and GOTTA FIX---------------------------------------------------------
 list_gottaFix_sortUniques = sorted(list(set(list_gottaFix)))
-print(f'list_gottaFix_sortUniques::[{len(list_gottaFix_sortUniques)}]::{list_gottaFix_sortUniques}')
+# print(f'list_gottaFix_sortUniques::[{len(list_gottaFix_sortUniques)}]::{list_gottaFix_sortUniques}')
 # print(f'list_winners::[{len(list_winners)}]::{list_winners}')
 # print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_winners))
+
+# watchlist all
+# Extract the second column (coin names) from tableDataWithRowNumbersAndRunningTotal
+watchlist = [row[1] for row in tableDataWithRowNumbersAndRunningTotal]
+print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in watchlist))
+
+
+# Write to CSV -------------
+import csv
+with open('D:\_\gitRepos\phoenixRisen\\ta\closedPNL\closedPNL_I_compact.csv', 'w', newline='') as file:
+    writer = csv.writer(file)
+    headers=["#",] + headers                                 # tabulate's headers
+    writer.writerow(headers)
+    writer.writerows(tableDataWithRowNumbersAndRunningTotal) # tabulate's list of lists
+print(f'ctrl-click: D:\_\gitRepos\phoenixRisen\\ta\closedPNL\closedPNL_I_compact.csv')
