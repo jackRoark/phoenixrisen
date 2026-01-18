@@ -67,7 +67,7 @@ def handle_position_update(msg):
                      str(fn_epochIso(actionTimeNs_))[2:26:1], 
                      addedSeq_])
         
-    data.sort(key=lambda x: x[2], reverse=True)
+    data.sort(key=lambda x: (x[4], x[3], x[1]), reverse=True)
     headers_ = ["action_", "actionBy_", "actionTimeNs_", "addedSeq_"]
     print(tabulate(data, headers_, tablefmt="pipe"))
     

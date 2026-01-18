@@ -45,8 +45,8 @@ def fn_pSAR_openClose(request):
                    f"deltaTP1:::::::{deltaTP1}\n" +
                    f"deltaTP2:::::::{deltaTP2}\n" +
                    f"symbol_phemex::{symbol_phemex}\n" +
-                   f"price_tp:::::::{price_tp1}\n" +
-                   f"price_tp:::::::{price_tp2}\n" +
+                   f"price_tp1::::::{price_tp1}\n" +
+                   f"price_tp2::::::{price_tp2}\n" +
                    f"price_sl:::::::{price_sl}\n" +
                    f"int_amountContracts:::::::{int_amountContracts}\n"
                    )

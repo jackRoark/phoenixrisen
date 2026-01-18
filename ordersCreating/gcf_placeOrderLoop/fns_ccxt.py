@@ -6,7 +6,7 @@ if __name__ == "__main__":
 import ccxt
 from fns_misc import *
 import math
-print('this is fns_ccxt from gcf_placeOrderLoop)
+print('this is fns_ccxt from gcf_placeOrderLoop')
 
 # exchange is now called each time to get the right api key
 def fn_getExchangeForThisSubAcct(subAcct):
