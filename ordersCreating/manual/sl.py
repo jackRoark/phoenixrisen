@@ -59,32 +59,24 @@ someSTring += (f"thisSubAcct:::::{thisSubAcct}\n" +
                 f"size2::::::::::{size2}\n"
                 )
 # tp======================================================================tp
-# print(someSTring)
+print(someSTring)
 # quit()
-type    = "Market"
-side    = _side_market
-amount1 = size1
-amount2 = size2
-# price1  = price_tp1
-price1  = price_sl1
+type    = "Stop"
+side    = "Buy"
+amount1 = 11.8
 price1  = None
-# price2  = price_tp2
 spacetime = str(fn_epochIso('now_epoch'))
 params1 = {
-    'posSide': _posSide,
+    'posSide': "Short",
     'clOrdID': 'SL1' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
-    "triggerType": "ByLastPrice", 
-    # 'closeOnTrigger': True,    
-    'stopPx': price1,
-    'reduceOnly': True,
+    # "triggerType": "ByLastPrice", who cares
+    # 'closeOnTrigger': True, # even when commented,   all other active orders (e.g., take-profits, other stops, or limits) got canceled
+    'stopPx': 0.01102,
+    # 'reduceOnly': True, rdundant, won't go through if size > size
+    # "ordType": "Stop", 
     
 }
-params2 = {
-    'posSide': _posSide,
-    'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
-    "triggerType": "ByLastPrice", 
-    'closeOnTrigger': True
-}
+
 
 try:
     r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount1, price1, params1)
