@@ -12,12 +12,13 @@ sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
 from shared_price_reader import get_price
 #endregion
 thisSubAcct      = 'gift' #||||||||||||**111111111||||||||||||||||||||||||||||||||||||||
-coin             = ('hana').upper() # |||||**222222222||||||||||||||||||||||||||||||||||
+coin             = ('dusk').upper() # |||||**222222222||||||||||||||||||||||||||||||||||
 tv_side          = 'short'          # |||||**33333333333||||||||||||||||||||||||||||||||
-size             = 91.1  # this will be from websocket_positions  |||||**4444444444444||||||
+size             = 40  # this will be from websocket_positions  |||||**4444444444444||||||
 deltaTP1         = 1.26
 deltaTP2         = 2.52
-deltaSL1         = 5.36
+deltaSL1         = 1.0
+deltaSL2         = 1.50
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 mark          = get_price(symbol_phemex)
@@ -28,10 +29,11 @@ someSTring = (f"coin   ::{symbol_phemex}\n" +
               )
 #region: tp/sl based on mark--------------------------------------------
 sign     = 1 if tv_side == 'long' else -1
-price_tp1 = mark * (1 + sign * (deltaTP1 / 100)) # increase if long
-price_tp2 = mark * (1 + sign * (deltaTP2 / 100)) # increase if long
-# price_sl1 = mark * (1 + -sign * (deltaSL1 / 100)) # increase if long
-price_sl1 = 1200
+price_tp1 = mark * (1 +  sign * (deltaTP1 / 100)) # increase if long
+price_tp2 = mark * (1 +  sign * (deltaTP2 / 100)) # increase if long
+price_sl1 = mark * (1 + -sign * (deltaSL1 / 100)) # 
+price_sl2 = mark * (1 + -sign * (deltaSL2 / 100)) # 
+# price_sl1 = 0.7456
 #endregion
 #region close/open; short/long, tp1/tp2=========================================
 if tv_side == 'long':
@@ -45,8 +47,8 @@ elif tv_side == 'short':
 else:
     someSTring += (f"error in tv_side::::{tv_side}\n") 
     
-size1 = size * 0.5 * 1.00001  # 50% + 10% buffer
-size2 = size * 0.5 * 1.00001
+size1 = size * 0.5 * 1.01  # 50% + 10% buffer
+size2 = size * 0.5 * 1.01
 
 someSTring += (f"thisSubAcct:::::{thisSubAcct}\n" +
                 f"_side_market:::{_side_market}\n" +
@@ -63,27 +65,35 @@ print(someSTring)
 # quit()
 type    = "Stop"
 side    = "Buy"
-amount1 = 11.8
-price1  = None
+amount1 = size1
+amount2 = size2
+price   = None
 spacetime = str(fn_epochIso('now_epoch'))
 params1 = {
     'posSide': "Short",
-    'clOrdID': 'SL1' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
+    'clOrdID': 'S1' + side[:1] + 'sl' + symbol_phemex + spacetime, # [S]top [B]uy 
     # "triggerType": "ByLastPrice", who cares
     # 'closeOnTrigger': True, # even when commented,   all other active orders (e.g., take-profits, other stops, or limits) got canceled
-    'stopPx': 0.01102,
+    'stopPx': price_sl1,
     # 'reduceOnly': True, rdundant, won't go through if size > size
     # "ordType": "Stop", 
     
 }
+params2 = {
+    'posSide': "Short",
+    'clOrdID': 'S2' + side[:1] + 'sl' + symbol_phemex + spacetime, # [S]top [B]uy 
+    'stopPx': price_sl2
+}
 
 
 try:
-    r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount1, price1, params1)
-    # r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount2, price2, params2)
+    r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount1, price, params1)
+    r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount2, price, params2)
     someSTring += f'''
 r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['clOrdID']}
 r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['ordStatus']}'
+r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['clOrdID']}
+r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['ordStatus']}'
         '''
 except Exception as e:
     thisErrorMessage = str(e)
