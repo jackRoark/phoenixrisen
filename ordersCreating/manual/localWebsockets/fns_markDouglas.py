@@ -1,0 +1,114 @@
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+# functions that will be used by
+# ordersCreating\manual\localWebsockets\websocket_entryCurrentLive.py
+# etc
+# originals:
+#    tp1,tp2: ordersCreating\manual\tp1_t2_limits.py
+#    sl1,sl2: ordersCreating\manual\sl.py
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
+from myFunctions import * 
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
+from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fn_contractQty, fns_misc (fn_phemexSymbolFromTVsymbol)
+
+def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
+    thisSubAcct= 'gift' #||||||||||||**111111111||||||||||||||||||||||||||||||||||||||
+    coin       = (f_coin).upper() # |||||**222222222||||||||||||||||||||||||||||||||||
+    tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
+    size       = f_size        # this will be from websocket_  |||||**4444444444444||||||
+    execPrice  = f_execPrice  # this will be from websocket_  |||||**4444444444444||||||
+    deltaTP1   = 3.4
+    deltaTP2   = 3.2
+
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
+    # mark          = get_price(symbol_phemex)
+    exchange      = fn_getExchangeForThisSubAcct(thisSubAcct)
+
+    someSTring = (
+        f"thisSubAcct::::{thisSubAcct}  \n" +
+        f"symbol_phemex::{symbol_phemex} \n" +
+        f"tv_side::::::::{tv_side}       \n" +
+        f"size:::::::::::{size}          \n" +
+        f"execPrice::::::{execPrice}      \n" +
+        f"deltaTP1:::::::{deltaTP1}      \n" +
+        f"deltaTP2:::::::{deltaTP2}      \n" 
+                )
+    #region: tp/sl based on mark--------------------------------------------
+    sign      = 1 if tv_side == 'long' else -1
+    price_tp1 = execPrice * (1 + sign * (deltaTP1 / 100)) # increase if long
+    price_tp2 = execPrice * (1 + sign * (deltaTP2 / 100)) # increase if long
+    #endregion
+    #region close/open; short/long, tp1/tp2=========================================
+    if tv_side == 'long':
+        _side_market = "Buy"
+        _posSide     = 'Long'
+        _side_limit  = "Sell"
+    elif tv_side == 'short':
+        _side_market = "Sell"
+        _posSide     = 'Short'
+        _side_limit  = "Buy"
+    else:
+        someSTring += (f"error in tv_side::::{tv_side}\n") 
+        
+    size1 = size * 0.5 * 1.01  # 50% + 10% buffer
+    size2 = size * 0.5 * 1.01
+
+    someSTring += (
+        f"execPrice::{execPrice}\n" +
+        f"price_tp1::{price_tp1}\n" +
+        f"price_tp2::{price_tp2}\n" +
+        f"size:::::::{size}     \n" +
+        f"size1::::::{size1}    \n" +
+        f"size2::::::{size2}    \n"
+    )
+                   
+    # tp======================================================================tp
+    type    = "Limit"
+    side    = _side_limit
+    amount1 = size1
+    amount2 = size2
+    price1  = price_tp1
+    price2  = price_tp2
+    spacetime = str(fn_epochIso('now_epoch'))
+    params1 = {
+        'posSide': _posSide,
+        'clOrdID': 'L1' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
+        "triggerType": "ByLastPrice", 
+        'closeOnTrigger': True
+    }
+    params2 = {
+        'posSide': _posSide,
+        'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
+        "triggerType": "ByLastPrice", 
+        'closeOnTrigger': True
+    }
+
+    try:
+        r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount1, price1, params1)
+        r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount2, price2, params2)
+        someSTring += (
+            f"r_cO_limitTP1::{r_cO_limitTP1['info']['clOrdID']}\n"   +
+            f"r_cO_limitTP1::{r_cO_limitTP1['info']['ordStatus']}\n" +
+            f"r_cO_limitTP2::{r_cO_limitTP2['info']['clOrdID']}\n"   +
+            f"r_cO_limitTP2::{r_cO_limitTP2['info']['ordStatus']}\n"
+            )
+        string_for_log  = f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log += f"{r_cO_limitTP1['info']['ordStatus']}, "
+        string_for_log += f"{f_coin}, {f_side}, {f_size}, {size1}, {size2}, {f_execPrice}, {price_tp1}, {price_tp2}"
+    except Exception as e:
+        thisErrorMessage = str(e)
+        someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
+        string_for_log = f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log += f"{thisErrorMessage}, "
+        string_for_log += f"{str(fn_epochIso('now_iso'))}, "
+    
+    return someSTring, string_for_log
+
+if __name__ == "__main__":
+  # fn_addTPs("f_coin", "f_side", f_size, f_execPrice)
+    fn_addTPs("dusk", "long", 93, 0.21475)
+    someSTring_, string_for_log_ = fn_addTPs("dusk", "long", 93, 0.21475)
+    # print("someSTring_::", someSTring_)
+    print("string_for_log_::", string_for_log_)
