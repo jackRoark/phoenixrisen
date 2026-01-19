@@ -29,7 +29,15 @@ console = Console()
 
 def generate_table(orders_data) -> Table:
     """Creates a new Table object from the current data state."""
-    table = Table(title="Phemex Private Order Stream", style="bold cyan")
+    
+    title_ =  (f'''Phemex Private Order Stream -- ordersCreating\manual\localWebsockets\websocket_entryCurrentLive.py
+                ¹ - capbRv¹ (curAssignedPosBalanceRv)
+                ² - priceRp² -- for limit trigger; when market, this is garbage
+                ³ - cabRv³ (curAccBalanceRv) -- Balance (without Unrealized PNL; iow: Total Equity - Unrealized PNL)''')
+
+    table = Table(title=title_, 
+                  style="bold cyan", 
+                  show_footer=True)
     
     # table.add_column("execSeq")
     # table.add_column("addedSeq")
@@ -98,9 +106,36 @@ async def private_ws():
                 msg = json.loads(raw)
 
                 if 'orders_p' in msg:
-                    # Process the data just like before
-                    processed_rows = []
+                    processed_rows = [] # for rich
+                    
                     for order in msg["orders_p"]:
+                        # for tp1/2=====================================================================================
+                        # 1. Grab the value you need
+                        symbol_      = order.get("symbol")
+                        side_        = order.get("side")
+                        ordStatus_   = order.get("ordStatus")
+                        execQty_     = order.get("execQty")
+                        execPriceRp_ = order.get("execPriceRp")
+                        addTPs       = ordStatus_ == "Filled"
+                        if ordStatus_ == "Filled":
+                            # 2. Pass it to your other function immediately
+                            fn_addTPs(symbol_,side_,ordStatus_,execQty_,execPriceRp_)
+                            # print(f'''
+                            #     symbol_     {symbol_     }
+                            #     side_       {side_       }
+                            #     posSide_    {posSide_    }
+                            #     ordStatus_  {ordStatus_  }
+                            #     execQty_    {execQty_    }
+                            #     execPriceRp_{execPriceRp_}
+                            #     ''')
+                            pass
+
+                        # for RICH only: Process the data just like before==============================================
+                        forTPadd_symbol      = f"[yellow]{symbol_     }[/]" if addTPs else symbol_     
+                        forTPadd_side        = f"[yellow]{side_       }[/]" if addTPs else side_       
+                        forTPadd_ordStatus   = f"[yellow]{ordStatus_  }[/]" if addTPs else ordStatus_  
+                        forTPadd_execQty     = f"[yellow]{execQty_    }[/]" if addTPs else execQty_    
+                        forTPadd_execPriceRp = f"[yellow]{execPriceRp_}[/]" if addTPs else execPriceRp_
                         processed_rows.append([
                             # order.get("execSeq"),
                             # order.get("addedSeq"),
@@ -110,16 +145,20 @@ async def private_ws():
 
                             order.get("action"),
                             order.get("actionBy"),
-                            order.get("symbol"),
-                            order.get("side"),
+                            # order.get("symbol"),
+                            forTPadd_symbol,
+                            # order.get("side"),
+                            forTPadd_side,
                             order.get("posSide"),
                             order.get("ordType"),
-                            order.get("ordStatus"),
+                            # order.get("ordStatus"),
+                            forTPadd_ordStatus,
                             order.get("execStatus"),
                             f"{float(order.get('curAssignedPosBalanceRv')):.2f}",
 
                             order.get("orderQty"),
-                            order.get("execQty"),
+                            # order.get("execQty"),
+                            forTPadd_execQty,
                             order.get("closedSize"),
                             order.get("cumQty"),
 
@@ -130,7 +169,8 @@ async def private_ws():
 
                             order.get("stopPxRp"),
                             order.get("priceRp"),
-                            order.get("execPriceRp"),
+                            # order.get("execPriceRp"),
+                            forTPadd_execPriceRp,
 
                             order.get("feeRateRr"),
                             f"{float(order.get('execFeeRv')):.2f}",
@@ -140,15 +180,8 @@ async def private_ws():
                             f"{float(order.get('closedPnlRv')):.2f}",
                             f"{float(order.get('curAccBalanceRv')):.2f}"
                         ])
-                    # processed_rows.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-                    
+                        
                     # Instead of printing, we update the Live object
                     live.update(generate_table(processed_rows))
-
-                    print(f'''
-                    ¹ - capbRv¹ (curAssignedPosBalanceRv)
-                    ² - priceRp² -- for limit trigger; when market, this is garbage
-                    ³ - cabRv³ (curAccBalanceRv) -- Balance (without Unrealized PNL; iow: Total Equity - Unrealized PNL)
-                    ''')
 
 asyncio.run(private_ws())
