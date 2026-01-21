@@ -13,14 +13,25 @@ from myFunctions import *
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fn_contractQty, fns_misc (fn_phemexSymbolFromTVsymbol)
 
-def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
+log_file = open("log_fn_addTPs.txt", "a")
+import time
+def fn_logResult(result):
+    timestamp = time.strftime("%H:%M:%S")
+    if result:
+        log_file.write(f"{result}\n")
+        log_file.flush()  # Instant write, no buffering delay
+    else:
+        log_file.write(f"{timestamp} ❌ TP FAILED\n")
+        log_file.flush()
+
+async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     thisSubAcct= 'gift' #||||||||||||**111111111||||||||||||||||||||||||||||||||||||||
     coin       = (f_coin).upper() # |||||**222222222||||||||||||||||||||||||||||||||||
     tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
-    size       = f_size        # this will be from websocket_  |||||**4444444444444||||||
-    execPrice  = f_execPrice  # this will be from websocket_  |||||**4444444444444||||||
-    deltaTP1   = 3.4
-    deltaTP2   = 3.2
+    size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
+    execPrice  = float(f_execPrice)  # this will be from websocket_  |||||**4444444444444||||||
+    deltaTP1   = 1.26
+    deltaTP2   = 2.52
 
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
@@ -41,16 +52,20 @@ def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     price_tp2 = execPrice * (1 + sign * (deltaTP2 / 100)) # increase if long
     #endregion
     #region close/open; short/long, tp1/tp2=========================================
-    if tv_side == 'long':
+    if tv_side == 'Buy':
         _side_market = "Buy"
         _posSide     = 'Long'
         _side_limit  = "Sell"
-    elif tv_side == 'short':
+    elif tv_side == 'Sell':
         _side_market = "Sell"
         _posSide     = 'Short'
         _side_limit  = "Buy"
     else:
         someSTring += (f"error in tv_side::::{tv_side}\n") 
+        print(someSTring)
+        _side_market = "foo"
+        _posSide     = "bar"
+        _side_limit  = "arch"
         
     size1 = size * 0.5 * 1.01  # 50% + 10% buffer
     size2 = size * 0.5 * 1.01
@@ -100,15 +115,22 @@ def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     except Exception as e:
         thisErrorMessage = str(e)
         someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
-        string_for_log = f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log  = f"{str(fn_epochIso('now_iso'))}, "
         string_for_log += f"{thisErrorMessage}, "
-        string_for_log += f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log += f"{f_coin}, {f_side}, {f_size}, {size1}, {size2}, {f_execPrice}, {price_tp1}, {price_tp2}"
     
     return someSTring, string_for_log
 
+
+
+import asyncio
 if __name__ == "__main__":
-  # fn_addTPs("f_coin", "f_side", f_size, f_execPrice)
-    fn_addTPs("dusk", "long", 93, 0.21475)
-    someSTring_, string_for_log_ = fn_addTPs("dusk", "long", 93, 0.21475)
-    # print("someSTring_::", someSTring_)
-    print("string_for_log_::", string_for_log_)
+    async def main():
+        print(f"DEBUG - symbol_: {symbol_}, side_: {side_}, execQty_: {execQty_}, execPriceRp_: {execPriceRp_}")
+        someSTring_, string_for_log_ = await fn_addTPs("METUSDT", "long", 70, 0.2820)
+        fn_logResult(string_for_log_ + ", TESTING")
+    
+    asyncio.run(main())
+    
+
+
