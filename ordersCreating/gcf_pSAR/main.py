@@ -34,7 +34,7 @@ def fn_pSAR_openClose(request):
     else:
         int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
     #region: exchange, tp/sl
-    exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+    exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
     # tp/sl just ballpark, to have something to manipulate
     sign      = 1 if tv_side == 'long' else -1
     price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
