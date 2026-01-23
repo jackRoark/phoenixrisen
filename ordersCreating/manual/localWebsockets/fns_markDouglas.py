@@ -14,14 +14,14 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fn_contractQty, fns_misc (fn_phemexSymbolFromTVsymbol)
 
 #region: log_file---------------------------------------------------------------
-log_file = open("log_fn_addTPs.txt", "a")
+log_file = open("ordersCreating\manual\localWebsockets\log_fn_addTPs.txt", "a")
 import time
 def fn_logResult(result):
-    timestamp = time.strftime("%H:%M:%S")
     if result:
         log_file.write(f"{result}\n")
         log_file.flush()  # Instant write, no buffering delay
     else:
+        timestamp = time.strftime("%H:%M:%S")
         log_file.write(f"{timestamp} ❌ TP FAILED\n")
         log_file.flush()
 #endregion
@@ -32,8 +32,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
     size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
     execPrice  = float(f_execPrice)  # this will be from websocket_  |||||**4444444444444||||||
-    deltaTP1   = 1.26
-    deltaTP2   = 2.52
+    deltaTP1   = 0.48 # 1.26
+    deltaTP2   = 1.20 # 2.52
 
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
@@ -94,13 +94,13 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     spacetime = str(fn_epochIso('now_epoch'))
     params1 = {
         'posSide': _posSide,
-        'clOrdID': 'L1' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
+        'clOrdID': 'L1' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [1|2] [B]uy 
         "triggerType": "ByLastPrice", 
         'closeOnTrigger': True
     }
     params2 = {
         'posSide': _posSide,
-        'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [B]uy 
+        'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + spacetime, # [L]imit [1|2] [B]uy 
         "triggerType": "ByLastPrice", 
         'closeOnTrigger': True
     }
