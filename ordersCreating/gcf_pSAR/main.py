@@ -93,15 +93,15 @@ def fn_pSAR_openClose(request):
         price  = None
         params = {
             'posSide': _posSide,
-            'stopLoss': {'triggerPrice': price_sl},
+            # 'stopLoss': {'triggerPrice': price_sl},  now coming from websocket
             'clOrdID': 'M' + _side_market[:1] + 'e' + symbol_phemex + tv_timeBarClose, # [M]arket [B]uy [e]ntry
         }
         b_entrySuccessful = False
         try:
             r_cO_market = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
             someSTring += f'''
-r_cO_market__clOrdID::::{r_cO_market['info']['clOrdID']}
-r_cO_market__ordStatus::{r_cO_market['info']['ordStatus']}'
+            r_cO_market__clOrdID::::{r_cO_market['info']['clOrdID']}
+            r_cO_market__ordStatus::{r_cO_market['info']['ordStatus']}'
                 '''
             ordStatus  = r_cO_market['info']['ordStatus']
             if ordStatus != 'Suspended':
@@ -110,38 +110,7 @@ r_cO_market__ordStatus::{r_cO_market['info']['ordStatus']}'
             thisErrorMessage = str(e)
             someSTring += f'r_cO_market_ERROR::{thisErrorMessage}\n'
     # tp======================================================================tp
-        type   = "Limit"
-        side   = _side_limit
-        amount = int_amountContracts * 1
-        price1 = price_tp1
-        price2 = price_tp2
-        params1 = {
-            'posSide': _posSide,
-            'clOrdID': 'L1' + side[:1] + 'tp' + symbol_phemex + tv_timeBarClose, # [L]imit [B]uy 
-            "triggerType": "ByLastPrice", 
-            'closeOnTrigger': True
-        }
-        params2 = {
-            'posSide': _posSide,
-            'clOrdID': 'L2' + side[:1] + 'tp' + symbol_phemex + tv_timeBarClose, # [L]imit [B]uy 
-            "triggerType": "ByLastPrice", 
-            'closeOnTrigger': True
-        }
-        if b_entrySuccessful == True:
-            try:
-                r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount, price1, params1)
-                r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount, price2, params2)
-                someSTring += f'''
-r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['clOrdID']}
-r_cO_limitTP1:::::::::::{r_cO_limitTP1['info']['ordStatus']}'
-r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['clOrdID']}
-r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['ordStatus']}'
-                    '''
-            except Exception as e:
-                thisErrorMessage = str(e)
-                someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
-        else:
-            someSTring += f'b_entrySuccessful::{b_entrySuccessful}"\n'
+        # now coming from websocket
     # close================================================================close
     elif tv_orderAction == "order_close":
         try:
