@@ -68,45 +68,103 @@ def is_within_last_Q_minutes(Q: int, actionTimeNs: int)-> bool:
 
 async def handle_position_update(msg):
     # print(json.dumps(msg, indent=2))
-    
-    
 
     # DISPLAY 1of2 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     print("$$$$$$$$$$$$$$$$$$ UPDATE FROM PHEMEX $$$$$$$$$$$$$$$$$$$$$$$$$$$$:")
     data = []
-    
 
     for order in msg["orders_p"]:
         # handle position update inside display loop, here at the top
         # 1. Grab the value you need
-        actionTimeNs_ = order.get("actionTimeNs")
-        actionBy_ = order.get("actionBy")
+        transactTimeNs_ = order.get("transactTimeNs")
+        actionBy_     = order.get("actionBy")
         symbol_       = order.get("symbol")
         side_         = order.get("side")
-        posSide_         = order.get("posSide")
+        posSide_      = order.get("posSide")
+        clOrdID_      = order.get("clOrdID")
+        ordType_      = order.get("ordType")
         ordStatus_    = order.get("ordStatus")
         execQty_      = order.get("execQty")
+        closedSize_   = float(order.get("closedSize"))
         execPriceRp_  = order.get("execPriceRp")
         
-        if (is_within_last_Q_minutes(1, actionTimeNs_)
+        # insert TP1, TP2 when market enters -----------------------------------
+        if (
+            is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
             and ordStatus_ == "Filled" 
             and actionBy_ == "ByUser"
             # and closedSize_ == 0
             and (
-            (posSide_ == "Long"  and side_ == "Buy") or
-            (posSide_ == "Short" and side_ == "Sell")
+            (side_ == "Buy"  and posSide_ == "Long" )  or
+            (side_ == "Sell" and posSide_ == "Short")
             )
+            # now I know it could've just been 
+            # if clOrdID[0:3:1] == '[MBe|MSe]' # [M]arket [B]uy/[S]ell [e]ntry
+            # and ordStatus_ == "Filled" 
         ):
-            # 2. Pass it to your other function immediately
+            # 2. Pass it to your other function immediately (then do displaying)
                                         # (f_coin, f_side, f_size, f_execPrice)
             _, result = await fn_addTPs(symbol_, side_, execQty_, execPriceRp_)
             # _, result = await fn_addTPs("bard", "long", asdf, asdf0) 
+            result += "market entry occurred, inserted tp1, tp2--"
             fn_logResult(result)
+            
+        # SL1 [, SL2] when TP1 Limit closes ------------------------------------
+        # *juat log for now*
+        elif (
+            is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
+            and ordStatus_ == "Filled"
+            # and closedSize_ > 0
+            and ordType_ == "Limit"
+            and (
+            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:3:1] == 'L1S' ) or
+            (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:3:1] == 'L1B' )
+            )
+        ):
+                                        # (f_coin, f_side, f_size, f_execPrice)
+            # _, result = await fn_addSLs(symbol_, side_, execQty_, execPriceRp_)
+            result = (
+                        f"{str(fn_epochIso(order.get('actionTimeNs')))[5:26:1]}," +
+                        f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1],}" +
+                        f"{actionBy_}," +
+                        f"{symbol_}," +
+                        f"{side_}," +
+                        f"{posSide_}," +
+                        f"{clOrdID_}," +
+                        f"ordType_::{ordType_}," +
+                        f"ordStatus_::{ordStatus_}," +
+                        f"execQty_::{execQty_}," +
+                        f"closedSize_::{closedSize_}," +
+                        f"execPriceRp_::{execPriceRp_}"
+            )
+            result += "tp1[tp2] hit, insert SL?--"
+            fn_logResult(result)
+        
+        else:
+            # DEBUG
+            # result = (
+            #             f"GIRLS, WHAT JUST HAPPENED?," +
+            #             f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
+            #             f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1]}," +
+            #             f"{actionBy_}," +
+            #             f"{symbol_}," +
+            #             f"{side_}," +
+            #             f"{posSide_}," +
+            #             f"{clOrdID_}," +
+            #             f"ordType_::{ordType_}," +
+            #             f"ordStatus_::{ordStatus_}," +
+            #             f"execQty_::{execQty_}," +
+            #             f"closedSize_::{closedSize_}," +
+            #             f"execPriceRp_::{execPriceRp_}"
+            # )
+            # fn_logResult(result)
+            pass
+
 
     #   DISPLAY 2of2 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         data.append([
                 str(fn_epochIso(order.get("actionTimeNs")))[5:26:1],
-                # ("🕔 " if is_within_last_Q_minutes(1,actionTimeNs_) else "⛔ ") + str(fn_epochIso(order.get("actionTimeNs")))[5:26:1],
+                # ("🕔 " if is_within_last_Q_minutes(1,transactTimeNs_) else "⛔ ") + str(fn_epochIso(order.get("actionTimeNs")))[5:26:1],
                 str(fn_epochIso(order.get("transactTimeNs")))[5:26:1], 
 
                 order.get("action"),
@@ -120,8 +178,10 @@ async def handle_position_update(msg):
                 order.get("ordStatus"),
                 # forTPadd_ordStatus,
                 order.get("execStatus"),
+                order.get("clOrdID"),
                 f"{float(order.get('curAssignedPosBalanceRv')):.2f}",
 
+                order.get("curPosSize"),
                 order.get("orderQty"),
                 order.get("execQty"),
                 # forTPadd_execQty,
@@ -157,21 +217,28 @@ async def handle_position_update(msg):
         "symbol",
         "side",
         "posSide",
+        
         "ordType",
         "ordStatus",
         "execStatus",
+        "clOrdID",
         "capbRv¹", # *curAssignedPosBalanceRv
+        
         "orderQty",
+        "curPosSize",
         "execQty",
         "closedSize",
         "cumQty",
+        
         "tpPxRp",
         "takeProfitRp",
         "slPxRp",
         "stopLossRp",
         "stopPxRp",
+        
         "priceRp²", # priceRp² -- for limit trigger; when market, this is garbage
         "execPriceRp",
+        
         "feeRateRr",
         "execFeeRv",
         "cumFeeRv",
@@ -183,6 +250,7 @@ async def handle_position_update(msg):
     dateWithFooter = data + [headers_]
     print(tabulate(data, headers_, tablefmt="pipe"))
     # DISPLAY end ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    
     # Write to CSV -------------
     import csv
     with open('D:\_\gitRepos\phoenixRisen\ordersCreating\manual\localWebsockets\websocket_entryCurrent.csv', 'w', newline='') as file:
