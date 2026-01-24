@@ -106,11 +106,10 @@ async def handle_position_update(msg):
                                         # (f_coin, f_side, f_size, f_execPrice)
             _, result = await fn_addTPs(symbol_, side_, execQty_, execPriceRp_)
             # _, result = await fn_addTPs("bard", "long", asdf, asdf0) 
-            result += "market entry occurred, inserted tp1, tp2--"
-            fn_logResult(result)
+            fn_logResult("market entry occurred, inserted tp1, tp2--" + result)
             
-        # SL1 [, SL2] when TP1 Limit closes ------------------------------------
-        # *juat log for now*
+        # TP1 Limit closes, insert SL1 [, SL2] ? ------------------------------------
+        # *just log for now*
         elif (
             is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
             and ordStatus_ == "Filled"
@@ -137,8 +136,7 @@ async def handle_position_update(msg):
                         f"closedSize_::{closedSize_}," +
                         f"execPriceRp_::{execPriceRp_}"
             )
-            result += "tp1[tp2] hit, insert SL?--"
-            fn_logResult(result)
+            fn_logResult("tp1[tp2] hit, insert SL?--" + result)
         
         else:
             # DEBUG
