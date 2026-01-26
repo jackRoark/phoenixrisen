@@ -32,8 +32,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
     size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
     execPrice  = float(f_execPrice)  # this will be from websocket_  |||||**4444444444444||||||
-    deltaTP1   = 0.48 # 1.26
-    deltaTP2   = 1.20 # 2.52
+    deltaTP1   = 1.26 # 1.26
+    deltaTP2   = 2.52 # 2.52
 
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
@@ -71,9 +71,11 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         print("!!!!!!!!!!!!!!!!!!!",_side_market)
         print("!!!!!!!!!!!!!!!!!!!",_posSide)
         print("!!!!!!!!!!!!!!!!!!!",_side_limit)
-        
-    size1 = size * 0.5 * 1.01  # 50% + 10% buffer
-    size2 = size * 0.5 * 1.01
+
+    # mark douglas        
+    size1 = size * 1/3
+    size2 = size * 1/3
+    # size3 is for the runners
 
     someSTring += (
         f"execPrice::{execPrice}\n" +
