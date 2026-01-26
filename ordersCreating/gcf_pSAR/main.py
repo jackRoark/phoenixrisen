@@ -22,35 +22,40 @@ def fn_pSAR_openClose(request):
                   f"tv_timeBarClose::{tv_timeBarClose}\n" 
                  )
 
-    # some manual vars
-    thisSubAcct      = 'gift' 
-    symbol_phemex    = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    percentOfAccount = 0.01 # of the amount hardcoded in fns_ccxt; 1% for each third * 3 for market entry
-    deltaTP1 = 1.26
-    deltaTP2 = 2.52
-    deltaSL1 = 5.00
+    thisSubAcct     = 'gift' 
+    symbol_phemex   = fn_phemexSymbolFromTVsymbol(tv_ticker)
+    coinAlreadyLive = fn_positionAlreadyOpen(phemSymbol, 'thisSubAcct')
+    
+    # don't pyramid
+    if tv_orderAction == "order_open" and coinAlreadyLive:
+        # exit completely
+        someSTring += (f"coinAlreadyLive::::{coinAlreadyLive}\n")
+        return
+    # don't close non-existent order
+    elif tv_orderAction == "order_close" and not coinAlreadyLive:
+        someSTring += (f"coinAlreadyLive::::{coinAlreadyLive}\n")
+        return
+    else:
+        # proceed below
+        pass
+
+    percentOfAccount = 0.01 # of the amount hardcoded in fns_ccxt; 1% for each third, * 3 for market entry
+    
+    # avoid api/reequests calls if order_close
     if tv_orderAction == "order_close":
         int_amountContracts = 1_000_000
     else:
         int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
-    #region: exchange, tp/sl
-    exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
-    # tp/sl just ballpark, to have something to manipulate
-    sign      = 1 if tv_side == 'long' else -1
-    price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
-    price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
-    price_sl  = tv_close * (1 - sign * (deltaSL1 / 100))
-    #endregion
-    someSTring += (f"thisSubAcct::::{thisSubAcct}\n" +
-                   f"deltaTP1:::::::{deltaTP1}\n" +
-                   f"deltaTP2:::::::{deltaTP2}\n" +
-                   f"symbol_phemex::{symbol_phemex}\n" +
-                   f"price_tp1::::::{price_tp1}\n" +
-                   f"price_tp2::::::{price_tp2}\n" +
-                   f"price_sl:::::::{price_sl}\n" +
-                   f"int_amountContracts:::::::{int_amountContracts}\n"
+
+    someSTring += (f"symbol_phemex::::::::{symbol_phemex}      \n" +
+                   f"int_amountContracts::{int_amountContracts}\n" +
+                   f"coinAlreadyLive::::::{coinAlreadyLive::::}\n"
                    )
+    
+    exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
+    
     #region: hedge & lev
+    # avoid api/reequests calls if order_close
     if tv_orderAction == "order_open":
         # 1.) oneway/hedged-------------------------------------------------------------
         this_setPositionModeResponse = exchange.set_position_mode(hedged=True, symbol=symbol_phemex)
@@ -89,7 +94,7 @@ def fn_pSAR_openClose(request):
     if tv_orderAction == 'order_open':
         type   = "Market"
         side   = _side_market
-        amount = int_amountContracts * 3
+        amount = int_amountContracts
         price  = None
         params = {
             'posSide': _posSide,
