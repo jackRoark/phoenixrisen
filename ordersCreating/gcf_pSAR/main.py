@@ -24,17 +24,18 @@ def fn_pSAR_openClose(request):
 
     thisSubAcct     = 'gift' 
     symbol_phemex   = fn_phemexSymbolFromTVsymbol(tv_ticker)
-    coinAlreadyLive = fn_positionAlreadyOpen(phemSymbol, 'thisSubAcct')
+    coinAlreadyLive = fn_positionAlreadyOpen(symbol_phemex, thisSubAcct)
+
+    someSTring += (f"symbol_phemex::::{symbol_phemex}\n" +
+                   f"coinAlreadyLive::{coinAlreadyLive}\n")
     
     # don't pyramid
     if tv_orderAction == "order_open" and coinAlreadyLive:
         # exit completely
-        someSTring += (f"coinAlreadyLive::::{coinAlreadyLive}\n")
-        return
+        return someSTring
     # don't close non-existent order
     elif tv_orderAction == "order_close" and not coinAlreadyLive:
-        someSTring += (f"coinAlreadyLive::::{coinAlreadyLive}\n")
-        return
+        return someSTring
     else:
         # proceed below
         pass
@@ -47,10 +48,7 @@ def fn_pSAR_openClose(request):
     else:
         int_amountContracts = fn_contractQty(symbol_phemex, tv_close, percentOfAccount, thisSubAcct)
 
-    someSTring += (f"symbol_phemex::::::::{symbol_phemex}      \n" +
-                   f"int_amountContracts::{int_amountContracts}\n" +
-                   f"coinAlreadyLive::::::{coinAlreadyLive::::}\n"
-                   )
+    someSTring += (f"int_amountContracts::{int_amountContracts}\n")
     
     exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
     
@@ -63,7 +61,7 @@ def fn_pSAR_openClose(request):
         params = {'hedged': True}
         setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
         this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-        someSTring += f'setThisLev:::::{str(setThisLev)}'
+        someSTring += f'setThisLev::{str(setThisLev)}'
     #endregion
 
     # close/open; short/long ===================================================
@@ -71,13 +69,17 @@ def fn_pSAR_openClose(request):
         if tv_side == 'long':
             _side_market = "Buy"
             _posSide     = 'Long'
-            _side_limit  = "Sell"
+            # _side_limit  = "Sell"
         elif tv_side == 'short':
             _side_market = "Sell"
             _posSide     = 'Short'
-            _side_limit  = "Buy"
+            # _side_limit  = "Buy"
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
+        params = {'posSide': _posSide,
+                  # 'stopLoss': {'triggerPrice': price_sl},  now coming from websocket
+                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex + tv_timeBarClose, # [M]arket [B]uy [E]ntry, 
+                  'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
             _side_market = "Sell" # opposite from order_open to close the position
@@ -87,53 +89,29 @@ def fn_pSAR_openClose(request):
             _posSide     = 'Short'# not opposite 
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
+        params = {'posSide': _posSide, 
+                  'clOrdID': 'M' + _side_market[:1] + 'C_' + symbol_phemex + tv_timeBarClose, # [M]arket [S]ell [C]lose, 
+                  'reduceOnly': True}
     else:
         someSTring += (f"error in tv_orderAction::::{tv_orderAction}\n") 
 
-    # entry, sl========================================================entry, sl
-    if tv_orderAction == 'order_open':
-        type   = "Market"
-        side   = _side_market
-        amount = int_amountContracts
-        price  = None
-        params = {
-            'posSide': _posSide,
-            # 'stopLoss': {'triggerPrice': price_sl},  now coming from websocket
-            'clOrdID': 'M' + _side_market[:1] + 'e' + symbol_phemex + tv_timeBarClose, # [M]arket [B]uy [e]ntry
-        }
-        b_entrySuccessful = False
-        try:
-            r_cO_market = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
-            someSTring += f'''
-            r_cO_market__clOrdID::::{r_cO_market['info']['clOrdID']}
-            r_cO_market__ordStatus::{r_cO_market['info']['ordStatus']}'
-                '''
-            ordStatus  = r_cO_market['info']['ordStatus']
-            if ordStatus != 'Suspended':
-                b_entrySuccessful = True
-        except Exception as e:
-            thisErrorMessage = str(e)
-            someSTring += f'r_cO_market_ERROR::{thisErrorMessage}\n'
-    # tp======================================================================tp
-        # now coming from websocket
-    # close================================================================close
-    elif tv_orderAction == "order_close":
-        try:
-            # kill position (opposite of the market that was created above)
-            r1 = exchange.createOrder(symbol_phemex, 'Market', _side_market, int_amountContracts, None, 
-                                      {'posSide': _posSide, 'reduceOnly': True})
-            # kill active # no longer needed--above takes care of it
-            # r2 = exchange.cancel_all_orders(symbol_phemex, params={'untriggered': False, 'posSide': _posSide})
-            # kill conditional # no longer needed--above takes care of it
-            # r3 = exchange.cancel_all_orders(symbol_phemex, params={'untriggered': True, 'posSide': _posSide})
-            someSTring += f'''
-                r1:::::::{r1}
-                '''
-        except Exception as e:
-            thisErrorMessage = str(e)
-            someSTring += f'r1::{thisErrorMessage}\n'
-    else:
-        someSTring += (f"error in tv_orderAction::::{tv_orderAction}\n") 
+    # entry, exit========================================================
+    type   = "Market"
+    side   = _side_market
+    amount = int_amountContracts
+    price  = None
+    params = params
+    try:
+        r_cO_market_open_or_close = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
+        ordStatus  = r_cO_market_open_or_close['info']['ordStatus']
+        clOrdID    = r_cO_market_open_or_close['info']['clOrdID']
+        someSTring += f'''
+        r_cO_market_open_or_close__clOrdID::::{clOrdID}
+        r_cO_market_open_or_close__ordStatus::{ordStatus}
+            '''
+    except Exception as e:
+        thisErrorMessage = str(e)
+        someSTring += f'r_cO_market_open_or_close_ERROR::{thisErrorMessage}\n'
 
     return someSTring
 
