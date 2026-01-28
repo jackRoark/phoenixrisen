@@ -6,7 +6,7 @@ import hmac
 import hashlib
 import websockets
 from tabulate import tabulate
-from fns_markDouglas import fn_addTPs, fn_logResult  # Only this!
+from fns_markDouglas import fn_addTPs, fn_logResult, fn_addSLs  # Only this!--ai said
 
 from pathlib import Path
 import sys
@@ -82,13 +82,18 @@ async def handle_position_update(msg):
         side_         = order.get("side")
         posSide_      = order.get("posSide")
         clOrdID_      = order.get("clOrdID")
+        
         ordType_      = order.get("ordType")
         ordStatus_    = order.get("ordStatus")
+        
         execQty_      = order.get("execQty")
         closedSize_   = float(order.get("closedSize"))
+        orderQty_     = float(order.get("orderQty"))
+        curPosSize_   = float(order.get("curPosSize"))
+        
         execPriceRp_  = order.get("execPriceRp")
         
-        # insert TP1, TP2 when market enters -----------------------------------
+        # TP1, TP2 TP1--insert TP1, TP2 when market enters -------------------- TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2
         if (
             is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
             and ordStatus_ == "Filled" 
@@ -103,12 +108,12 @@ async def handle_position_update(msg):
             # and ordStatus_ == "Filled" 
         ):
             # 2. Pass it to your other function immediately (then do displaying)
-                                        # (f_coin, f_side, f_size, f_execPrice)
-            _, result = await fn_addTPs(symbol_, side_, execQty_, execPriceRp_)
+                                     # (f_coin , f_side, f_size   , f_execPrice )
+            _, result = await fn_addTPs(symbol_, side_ , curPosSize_, execPriceRp_)
             # _, result = await fn_addTPs("bard", "long", asdf, asdf0) 
             fn_logResult("market entry occurred, inserted tp1, tp2--" + result)
             
-        # TP1 Limit closes, insert SL1 [, SL2] ? ------------------------------------
+        # SL SL SL SL -- tp Limit closes, insert SL1 [, SL2] ? -----------------SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL 
         # *just log for now*
         elif (
             is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
@@ -116,33 +121,39 @@ async def handle_position_update(msg):
             # and closedSize_ > 0
             and ordType_ == "Limit"
             and (
-            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:3:1] == 'L1S' ) or
-            (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:3:1] == 'L1B' )
+            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:1:1] == 'L' ) or
+            (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:1:1] == 'L' )
             )
         ):
-                                        # (f_coin, f_side, f_size, f_execPrice)
-            # _, result = await fn_addSLs(symbol_, side_, execQty_, execPriceRp_)
+                                       # (f_coin , f_side, f_size*   , f_execPrice )  *size is appened to clOrID, send whole thing
+            _, result = await fn_addSLs(symbol_, side_ , curPosSize_, execPriceRp_, clOrdID_)
+            #region: debug
             result = (
-                        f"{str(fn_epochIso(order.get('actionTimeNs')))[5:26:1]}," +
-                        f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1],}" +
+                        f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
+                        f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1]}," +
                         f"{actionBy_}," +
                         f"{symbol_}," +
                         f"{side_}," +
                         f"{posSide_}," +
+                        
+                        f"{ordType_}," +
+                        f"{ordStatus_}," +
                         f"{clOrdID_}," +
-                        f"ordType_::{ordType_}," +
-                        f"ordStatus_::{ordStatus_}," +
-                        f"execQty_::{execQty_}," +
+                        
+                        f"execQty_:::::{execQty_}," +
                         f"closedSize_::{closedSize_}," +
+                        f"orderQty_::::{orderQty_}," +
+                        f"curPosSize_::{curPosSize_}," +
+                        
                         f"execPriceRp_::{execPriceRp_}"
             )
-            fn_logResult("tp1[tp2] hit, insert SL?--" + result)
+            #endregion
+            fn_logResult("tp1[tp2] hit, trying inserted SL--" + result)
         
         else:
             # DEBUG
             # result = (
             #             f"GIRLS, WHAT JUST HAPPENED?," +
-            #             f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
             #             f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1]}," +
             #             f"{actionBy_}," +
             #             f"{symbol_}," +
@@ -151,8 +162,7 @@ async def handle_position_update(msg):
             #             f"{clOrdID_}," +
             #             f"ordType_::{ordType_}," +
             #             f"ordStatus_::{ordStatus_}," +
-            #             f"execQty_::{execQty_}," +
-            #             f"closedSize_::{closedSize_}," +
+            #             f"orderQty_::{orderQty_}," +
             #             f"execPriceRp_::{execPriceRp_}"
             # )
             # fn_logResult(result)
@@ -177,7 +187,7 @@ async def handle_position_update(msg):
                 # forTPadd_ordStatus,
                 order.get("execStatus"),
                 order.get("clOrdID"),
-                f"{float(order.get('curAssignedPosBalanceRv')):.2f}",
+                # f"{float(order.get('curAssignedPosBalanceRv')):.2f}",
 
                 order.get("curPosSize"),
                 order.get("orderQty"),
@@ -220,7 +230,7 @@ async def handle_position_update(msg):
         "ordStatus",
         "execStatus",
         "clOrdID",
-        "capbRv¹", # *curAssignedPosBalanceRv
+        # "capbRv¹", # *curAssignedPosBalanceRv
         
         "orderQty",
         "curPosSize",
