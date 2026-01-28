@@ -303,3 +303,13 @@ def calculate_pnl(trades: list) -> float:
         'priceOpen'   : priceOpen,
         'priceClose'  : priceClose
     }
+
+# for clOrdID -- pass in 10-char epoch, get 4-char 
+# https://copilot.microsoft.com/chats/HGfZs3FZRp72NNxoeFkLc
+import hashlib
+import base64
+
+def short4(n: int) -> str:
+    h = hashlib.blake2s(str(n).encode(), digest_size=3).digest()  # 3 bytes = 24 bits
+    s = base64.urlsafe_b64encode(h).decode().rstrip("=")
+    return s[:4]  # force 4 chars
