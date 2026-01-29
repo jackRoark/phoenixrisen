@@ -47,7 +47,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
         }
     })
     # markets = exchange.load_markets()
-    return exchange
+    return exchange, apiKey, secret
 # test = fn_getExchangeForThisSubAcct('five')
 # test = fn_getExchangeForThisSubAcct('asdf')
 # print(test)
@@ -57,7 +57,7 @@ def fn_getExchangeForThisSubAcct(subAcct):
 # add condition to return the whole list
 def fn_positionAlreadyOpen(phemexSymbol, subAcct):
     params = {'settle': 'USDT'}
-    exchange = fn_getExchangeForThisSubAcct(subAcct)
+    exchange, _, _ = fn_getExchangeForThisSubAcct(subAcct)
     # ^^ already called in SLsUpdate.py
     positions = exchange.fetch_positions(params=params) # tag fetchPositions
     openPositions_list = []
@@ -71,10 +71,10 @@ def fn_positionAlreadyOpen(phemexSymbol, subAcct):
         return True
     else:
         return False
-# phemSymbol = fn_phemexSymbolFromTVsymbol('lever')
-# print(phemSymbol)
-# print(fn_positionAlreadyOpen(phemSymbol, 'sechs'))
-# print(fn_positionAlreadyOpen('all', 'five'))
+phemSymbol = fn_phemexSymbolFromTVsymbol('acu'.upper())
+# print('phemSymbol::', phemSymbol)
+# print("fn_positionAlreadyOpen(phemSymbol, 'gift')::", fn_positionAlreadyOpen(phemSymbol, 'gift'))
+# print("fn_positionAlreadyOpen('all', 'five')::", fn_positionAlreadyOpen('all', 'five'))
 
 # number of contracts calculated for 3% of account (from scratch_fn_contractQty)
 # (how many order multiples to order)
@@ -122,8 +122,8 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 
     return maxContractsBuy_coin
 # print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
-if __name__ == "__main__":
-    print('foo wtf fn_contractQty::🌟', fn_contractQty(fn_phemexSymbolFromTVsymbol('pippin'), 0.48989, 0.03, 'gift'))
+# if __name__ == "__main__":
+#     print('foo wtf fn_contractQty::🌟', fn_contractQty(fn_phemexSymbolFromTVsymbol('pippin'), 0.48989, 0.03, 'gift'))
 
 # import time
 def fn_markPrice(symbol):
