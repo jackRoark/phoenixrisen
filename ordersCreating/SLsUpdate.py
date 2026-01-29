@@ -15,7 +15,7 @@ import time
 from tabulate import tabulate
 #endregion
 thisSubAcct       = 'gift' #|||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.0025  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+priceDeltaPercent = 0.004  # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 breakEven           = False
 setFromCurrentMark  = False
 setFromEntry        = False
@@ -28,7 +28,7 @@ else:
     print('empty')
     quit()
 
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
 tableData = [] # for tabulate
 messages   = 'nuthingYet\n'
 counter = 1

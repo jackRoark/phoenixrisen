@@ -9,7 +9,7 @@ from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fns_misc
 from tabulate import tabulate
 #endregion
 thisSubAcct       = 'gift' #|||||||||||||||||||||||||||||||||||||||||||||||||||
-priceDeltaPercent = 0.005 # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
+priceDeltaPercent = 0.001 # 0.005 = (0.5 / 100) half a percent, 0.5% ||||||||||||||||||
 # **********check if off for if >/< current limit
 symbols_openPositions = list(set(fn_positionAlreadyOpen('all', thisSubAcct)))
     
@@ -19,7 +19,7 @@ else:
     print('empty')
     quit()
 
-exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
+exchange, _, _ = fn_getExchangeForThisSubAcct(thisSubAcct)
 # ^^ already called in fn_positionAlreadyOpen
 tableData = [] # for tabulate
 messages   = 'nuthingYet\n'

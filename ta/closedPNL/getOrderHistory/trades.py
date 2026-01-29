@@ -17,8 +17,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
-coin        = 'nmr' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '250827_1200'  #||||||||||||||||||||||||||||||||
+coin        = 'dusk'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260128_0000'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd

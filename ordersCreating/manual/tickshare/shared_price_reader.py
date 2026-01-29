@@ -19,5 +19,5 @@ def get_price(ticker: str) -> float:
 
 # Example usage
 if __name__ == "__main__":
-    ticker = "GUNUSDT"
-    print(f"{ticker} price is {get_price(ticker)}")
+    ticker = "METUSDT"
+    print(f"{ticker} MARK price is {get_price(ticker)}")

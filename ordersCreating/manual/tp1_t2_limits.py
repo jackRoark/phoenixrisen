@@ -1,6 +1,8 @@
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 # manually set TPs above/below current
 # from ordersCreating\gcf_pSAR\main.py
+# MOVED to: 
+# ordersCreating\manual\localWebsockets\fns_markDouglas.py
 # $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 from pathlib import Path
 import sys
@@ -12,11 +14,11 @@ sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
 from shared_price_reader import get_price
 #endregion
 thisSubAcct      = 'gift' #||||||||||||**111111111||||||||||||||||||||||||||||||||||||||
-coin             = ('hana').upper() # |||||**222222222||||||||||||||||||||||||||||||||||
+coin             = ('dusk').upper() # |||||**222222222||||||||||||||||||||||||||||||||||
 tv_side          = 'short'          # |||||**33333333333||||||||||||||||||||||||||||||||
-size             = 1787.3  # this will be from websocket_positions  |||||**4444444444444||||||
-deltaTP1         = 1.26
-deltaTP2         = 2.52
+size             = 76.67  # this will be from websocket_positions  |||||**4444444444444||||||
+deltaTP1         = 3.4
+deltaTP2         = 3.2
 
 symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
 mark          = get_price(symbol_phemex)
@@ -44,8 +46,8 @@ elif tv_side == 'short':
 else:
     someSTring += (f"error in tv_side::::{tv_side}\n") 
     
-size1 = size * 0.5 * 1.1  # 50% + 10% buffer
-size2 = size * 0.5 * 1.1
+size1 = size * 0.5 * 1.01  # 50% + 10% buffer
+size2 = size * 0.5 * 1.01
 
 someSTring += (f"thisSubAcct:::::{thisSubAcct}\n" +
                 f"deltaTP1:::::::{deltaTP1}\n" +
@@ -54,6 +56,7 @@ someSTring += (f"thisSubAcct:::::{thisSubAcct}\n" +
                 f"mark:::::::::::{mark}\n" +
                 f"price_tp1::::::{price_tp1}\n" +
                 f"price_tp2::::::{price_tp2}\n" +
+                f"size:::::::::::{size}\n" +
                 f"size1::::::::::{size1}\n"
                 f"size2::::::::::{size2}\n"
                 )
@@ -90,3 +93,5 @@ r_cO_limitTP2:::::::::::{r_cO_limitTP2['info']['ordStatus']}'
 except Exception as e:
     thisErrorMessage = str(e)
     someSTring += f'r_cO_limitTP_ERROR::{thisErrorMessage}\n'
+
+print(someSTring)

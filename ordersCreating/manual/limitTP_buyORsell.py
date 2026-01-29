@@ -11,13 +11,13 @@ sys.path.append(str(Path(__file__).resolve().parents[0] / 'tickshare'))
 from shared_price_reader import get_price
 #endregion
 thisSubAcct      = 'gift' #||||||||||||**111111111|||||||||||||||||||||||||||||||||||||||||
-coin             = ('portal.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P').upper() # |||||**222222222||||||||||||||||||||||||||||||||||||
-tv_side          = 'short'          # |||||**33333333333||||||||||||||||||||||||||||||||||||||||
-percentOfAccount = 0.03 # |*hardcoded $100 ||**444444444||||||||||||||||||||||||||||||||||||||
+coin             = ('rose.P.P.P.P.P.P.P.P').upper() # |||||**222222222||||||||||||||||||||||||||||||||||||
+tv_side          = 'long'          # |||||**33333333333||||||||||||||||||||||||||||||||||||||||
+percentOfAccount = 0.01 # |*hardcoded $100 ||**444444444||||||||||||||||||||||||||||||||||||||
 size             = 0 # ||||||||**444444444||||||||||||||||||||||||||||||||||||||
-useTP            = True # ||||||||**5555555555||||||||
-useSL            = True # ||||||||**5555555555||||||||
-deltaPNL         = 4.26 # ||||||||**666666666||||||||
+useTP            = False # ||||||||**5555555555||||||||
+useSL            = False # ||||||||**5555555555||||||||
+deltaPNL         = 6.67 # ||||||||**666666666||||||||
 
 #region: exchange, symbol_phemex, mark
 exchange = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -74,7 +74,7 @@ if tv_side == 'long':
     params = {
         'posSide': 'Long',
         'stopLoss': {'triggerPrice': price_sl},
-        'clOrdID': 'M' + side[:1] + 'e' + signalID, # Market [e]ntry
+        'clOrdID': 'M' + side[:1] + 'e' + signalID, # Market [B]uy/[S]ell [e]ntry
     }
     if not useTP:
         pass # do it below in the Limit

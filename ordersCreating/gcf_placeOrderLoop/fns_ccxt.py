@@ -121,7 +121,7 @@ def fn_contractQty(symbolPhemex, tv_close, percentOfAccount, subAcct):
 
     return maxContractsBuy_coin
 # print('fn_contractQty::::::::::::::', fn_contractQty(fn_phemexSymbolFromTVsymbol('sol'), 100.039, 0.03, 'acht'))
-print('fn_contractQty::', fn_contractQty(fn_phemexSymbolFromTVsymbol('pippin'), 0.48989, 0.03, 'gift'))
+print('fn_contractQty:: *L* ', fn_contractQty(fn_phemexSymbolFromTVsymbol('pippin'), 0.48989, 0.03, 'gift'))
 
 # import time
 def fn_markPrice(symbol):

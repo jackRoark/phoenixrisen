@@ -23,8 +23,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'dUsk' # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260116_1837'  #||||||||||||||||||||||||||||||||
+coin        = 'bnb'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260127_0000'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
@@ -34,7 +34,7 @@ params_fetchedClosedOrders = {
                             'symbol': 'deleteOrReplaceBelow', # comment out for all 1of2 #||||||||||||||||||||||||||||||||    
                             'currency': 'USDT', 
                             'ordStatus': '', #1 see below for number # New(5), PartiallyFilled(6), Untriggered(1), Filled(7), Canceled(8) -->4 seems to be Rejected/CreateRejected
-                            'ordType'  : '3', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
+                            'ordType'  : '', #3 see below for number  # Market(1),Limit(2),Stop(3),StopLimit(4),MarketIfTouched(5),LimitIfTouched(6),ProtectedMarket(7),MarketAsLimit(8),
                                                                       # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
                             'start': dateStart_epoch,
                             'end'  : dateEnd_epoch,

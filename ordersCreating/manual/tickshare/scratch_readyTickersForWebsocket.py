@@ -3,14 +3,14 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_placeOrderLoop'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 group1 = """
-hana
+PHEMEX:RIVERUSDT.P,PHEMEX:STGUSDT.P,PHEMEX:ROSEUSDT.P,PHEMEX:METUSDT.P,PHEMEX:ZROUSDT.P,PHEMEX:DUSKUSDT.P,PHEMEX:ETHFIUSDT.P,PHEMEX:PIPPINUSDT.P,PHEMEX:GUNUSDT.P
 """
 
 # turn into list ---------------------------------------------
 # --either from column \n-separated...
 tickers = [line.upper().rstrip() for line in group1.strip().split('\n') if line]
 # --...or from single csv line
-# tickers = [line.upper() for line in group1.strip().split(',') if line]
+tickers = [line.upper() for line in group1.strip().split(',') if line]
 # if __name__ == "__main__":
 #     print('\ntickers::', tickers)
 #     print()

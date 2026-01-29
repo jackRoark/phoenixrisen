@@ -11,9 +11,9 @@ from decimal import Decimal
 
 #endregion
 thisSubAcct = 'gift'       #||||||||||||||||||||||||||||||||
-coin        = 'xvg'             #||||||||||||||||||||||||||||||||
-dateStart   = '260111_1837'  #||||||||||||||||||||||||||||||||
-dateEnd     = '260116_1837'  #|||||||||||||| leave empty when not needed
+coin        = ''             #||||||||||||||||||||||||||||||||
+dateStart   = '260125_0000'  #||||||||||||||||||||||||||||||||
+dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
 exchange        = fn_getExchangeForThisSubAcct(thisSubAcct)
