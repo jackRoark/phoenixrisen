@@ -1,20 +1,29 @@
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+# from perplexity:websocket avgprice
+#   https://www.perplexity.ai/search/websocket-avgprice-6kZtHg6PSsmWdk02AeMXNw#60
+# from gemini:`tabulate` vs. `pandas` for JSON Display
+# $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 import asyncio
 import json
-import time
+import time 
 import hmac
 import hashlib
 import websockets
 from rich.live import Live
 from rich.table import Table
 from rich.console import Console
+from fns_markDouglas import fn_addTPs, fn_logResult  # Only this!
 
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
 from myFunctions import fn_epochIso
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
+from fns_ccxt import fn_getExchangeForThisSubAcct
 
-API_KEY = "31ab9955-959d-432a-a9e0-2b11f08a924b"
-API_SECRET = "_6j015KLO0kHb2c3rY--RF7VfV1uUG68UjkbmDXnfckwMTM4MWQ4MC0yZDNkLTQ1MTAtOTY4MC1iN2RmOGY1Mjg1MGE"
+_, key, secret = fn_getExchangeForThisSubAcct("gift")
+API_KEY    = key
+API_SECRET = secret
 URI = "wss://ws.phemex.com"
 
 def sign(expiry: int) -> str:
@@ -84,7 +93,13 @@ def generate_table(orders_data) -> Table:
         table.add_row(*[str(item) for item in order])
     
     return table
+from datetime import datetime, timedelta, timezone
 
+def is_within_last_5_minutes(actionTimeNs):
+    actionTime_utc = datetime.fromtimestamp(actionTimeNs / 1_000_000_000, tz=timezone.utc)
+    now_utc = datetime.now(timezone.utc)
+    return (now_utc - actionTime_utc) <= timedelta(minutes=5)
+    
 async def private_ws():
     # Initialize the Live display
     # screen=True makes it look like a dashboard that clears when you exit
@@ -111,25 +126,36 @@ async def private_ws():
                     for order in msg["orders_p"]:
                         # for tp1/2=====================================================================================
                         # 1. Grab the value you need
-                        symbol_      = order.get("symbol")
-                        side_        = order.get("side")
-                        ordStatus_   = order.get("ordStatus")
-                        execQty_     = order.get("execQty")
-                        execPriceRp_ = order.get("execPriceRp")
-                        addTPs       = ordStatus_ == "Filled"
-                        if ordStatus_ == "Filled":
-                            # 2. Pass it to your other function immediately
-                            fn_addTPs(symbol_,side_,ordStatus_,execQty_,execPriceRp_)
-                            # print(f'''
-                            #     symbol_     {symbol_     }
-                            #     side_       {side_       }
-                            #     posSide_    {posSide_    }
-                            #     ordStatus_  {ordStatus_  }
-                            #     execQty_    {execQty_    }
-                            #     execPriceRp_{execPriceRp_}
-                            #     ''')
+                        actionTimeNs_ = order.get("actionTimeNs")
+                        symbol_       = order.get("symbol")
+                        side_         = order.get("side")
+                        ordStatus_    = order.get("ordStatus")
+                        execQty_      = order.get("execQty")
+                        execPriceRp_  = order.get("execPriceRp")
+                        
+                        addTPs = ordStatus_ == "Filled" # boolean for cell formatting
+                        
+                        if is_within_last_5_minutes(actionTimeNs_):
+                            # print("Action happened within last 5 minutes")
+                            if ordStatus_ == "Filled":
+                                # 2. Pass it to your other function immediately
+                                                         # (f_coin, f_side, f_size, f_execPrice)
+                                # _, result = await fn_addTPs(symbol_, side_, execQty_, execPriceRp_)
+                                # _, result = await fn_addTPs("bard", "long", asdf, asdf0) 
+                                # print(f'''
+                                #     symbol_     {symbol_     }
+                                #     side_       {side_       }
+                                #     posSide_    {posSide_    }
+                                #     ordStatus_  {ordStatus_  }
+                                #     execQty_    {execQty_    }
+                                #     execPriceRp_{execPriceRp_}
+                                #     ''')
+                                pass
+                                # fn_logResult(result)
+                        else:
+                            # print("Action happened more than 5 minutes ago")
                             pass
-
+                        
                         # for RICH only: Process the data just like before==============================================
                         forTPadd_symbol      = f"[yellow]{symbol_     }[/]" if addTPs else symbol_     
                         forTPadd_side        = f"[yellow]{side_       }[/]" if addTPs else side_       
