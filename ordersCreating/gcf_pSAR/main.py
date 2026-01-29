@@ -64,6 +64,14 @@ def fn_pSAR_openClose(request):
         someSTring += f'setThisLev::{str(setThisLev)}'
     #endregion
 
+    deltaTP1 = 1.26
+    deltaTP2 = 2.52
+    deltaSL1 = 5.00    
+    sign      = 1 if tv_side == 'long' else -1
+    price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
+    price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
+    price_sl  = tv_close * (1 - sign * (deltaSL1 / 100))
+    
     # close/open; short/long ===================================================
     if tv_orderAction == "order_open":
         if tv_side == 'long':
@@ -76,9 +84,12 @@ def fn_pSAR_openClose(request):
             # _side_limit  = "Buy"
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
-        params = {'posSide': _posSide,
-                  # 'stopLoss': {'triggerPrice': price_sl},  now coming from websocket
-                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex + tv_timeBarClose, # [M]arket [B]uy [E]ntry, 
+        params = {'posSide': _posSide, 
+                  # now coming from websocket
+                  'stopLoss': {
+                      'triggerPrice': price_sl,
+                  'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose}, 
+                  'clOrdID': 'M' + _side_market[:1] + 'E_'  + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose, # [M]arket [B]uy [E]ntry, 
                   'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
