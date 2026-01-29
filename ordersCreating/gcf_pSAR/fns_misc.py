@@ -97,7 +97,7 @@ def fn_intialAndMaintMargin_DEP(symbol):
     return dict_intialAndMaintMargin
 # print('maxLeverage_from_fn_intialAndMaintMargin::', fn_intialAndMaintMargin('ATOMUSDT').get('maxLeverage'))
 
-def fn_maxLeverage(symbolPhemex):
+def fn_maxLeverage(symbolPhemex): # used in fns_ccxt.py
     json_phemex = requests.get(phemexEndpointNewer).json()
     contractSize = 'error 43'
     for product in json_phemex["data"]["perpProductsV2"]:
@@ -114,7 +114,7 @@ def fn_maxLeverage(symbolPhemex):
 
 # from scratch_getContractSize.py (originally in myFunctions.py)
 # tl;dr: what the om is for this coin (more: scratch_getContractSize.py)   
-def fn_contractSize(symbolPhemex):
+def fn_contractSize(symbolPhemex): # used in fns_ccxt.py
     json_phemex = requests.get(phemexEndpointNewer).json()
     contractSize = 'error 42'
     for product in json_phemex["data"]["perpProductsV2"]:
