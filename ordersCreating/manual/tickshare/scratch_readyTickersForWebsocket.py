@@ -3,7 +3,7 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_placeOrderLoop'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 group1 = """
-PHEMEX:RIVERUSDT.P,PHEMEX:STGUSDT.P,PHEMEX:ROSEUSDT.P,PHEMEX:METUSDT.P,PHEMEX:ZROUSDT.P,PHEMEX:DUSKUSDT.P,PHEMEX:ETHFIUSDT.P,PHEMEX:PIPPINUSDT.P,PHEMEX:GUNUSDT.P
+PHEMEX:FIGHTUSDT.P
 """
 
 # turn into list ---------------------------------------------
@@ -46,3 +46,20 @@ if __name__ == "__main__":
 # Example: print the list of dicts
 # for item in result:
 #     print(item)
+# In scratch_readyTickersForWebsocket.py, add:
+def get_kline_subscriptions(tickers):
+    """Create kline subscriptions for 1-minute bars"""
+    subscriptions = []
+    for i, symbol in enumerate(processed_tickers, start=1):
+        subscriptions.append({
+            "id": i,
+            "method": "kline.subscribe",
+            "params": [symbol, 60]  # 60 seconds = 1 minute
+        })
+    return subscriptions
+
+# Add to exports
+if __name__ == "__main__":
+    # ... existing code ...
+    kline_result = get_kline_subscriptions(processed_tickers)
+    print('\nkline_result::', kline_result)

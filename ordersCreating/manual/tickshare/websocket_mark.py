@@ -3,9 +3,12 @@ import json
 import websockets
 from scratch_readyTickersForWebsocket import result
 from shared_price_writer import upsert_price
+from init_shared_prices import init_shared_prices
 
-# print(result)
-
+# Initialize shared memory FIRST
+print("🔄 Initializing shared memory...")
+shm = init_shared_prices()
+print("✅ Shared memory ready")
 
 async def subscribe_to_mark_price():
 
