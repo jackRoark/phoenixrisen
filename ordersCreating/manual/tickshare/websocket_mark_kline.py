@@ -3,7 +3,7 @@ import asyncio
 import json
 import websockets
 from scratch_readyTickersForWebsocket import processed_tickers
-from shared_price_writer import upsert_price
+from shared_price_writer import upsert_price_with_timestamp  # New function!
 from init_shared_prices import init_shared_prices
 
 # Initialize shared memory
@@ -15,16 +15,14 @@ async def subscribe_to_kline():
     uri = "wss://ws.phemex.com"
     
     async with websockets.connect(uri) as websocket:
-        # Create subscriptions (same pattern as tick_p)
+        # Create subscriptions
         subscriptions = []
-        
-        # Convert .MXXXUSDT to XXXUSDT for kline_p subscription
         for i, symbol in enumerate(processed_tickers, start=1):
             kline_symbol = symbol.replace('.M', '')
             subscription = {
                 "id": i,
                 "method": "kline_p.subscribe",
-                "params": [kline_symbol, 60]  # 1-minute klines
+                "params": [kline_symbol, 60]
             }
             subscriptions.append(subscription)
         
@@ -33,7 +31,7 @@ async def subscribe_to_kline():
             await websocket.send(json.dumps(sub))
         
         print(f"✅ Subscribed to {len(subscriptions)} 1-minute klines")
-        print("⏳ Waiting for minute closes...")
+        print("📊 Tracking last 5 minutes with intra-minute updates...")
         
         while True:
             response = await websocket.recv()
@@ -43,17 +41,21 @@ async def subscribe_to_kline():
             if "error" in data and data["error"] is None:
                 continue
             
-
-            
+            # Process kline_p updates
             if "kline_p" in data and "symbol" in data:
-                print(f"\nFULL DATA KEYS: {data.keys()}")
-                print(f"Data: {json.dumps(data, indent=2)}")
-                
                 kline_array = data["kline_p"]
+                symbol_response = data["symbol"]
+                symbol_with_dotM = f".M{symbol_response}"
+                
                 if kline_array and isinstance(kline_array[0], list):
                     latest = kline_array[0]
-                    print(f"Kline fields: timestamp={latest[0]}, interval={latest[1]}, close={latest[2]}")
-                    print(f"Other fields: open={latest[3]}, high={latest[4]}, low={latest[5]}, volume={latest[6]}, turnover={latest[7]}")
+                    
+                    if len(latest) >= 3:
+                        timestamp = latest[0]  # Minute timestamp
+                        close_price = float(latest[2])
+                        
+                        # Use the new timestamp-aware function
+                        upsert_price_with_timestamp(symbol_with_dotM, timestamp, close_price)
 
 try:
     asyncio.run(subscribe_to_kline())

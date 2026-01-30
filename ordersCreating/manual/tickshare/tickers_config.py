@@ -1,5 +1,4 @@
 # tickers_config.py
-# 1. Update tickers_config.py - Define new constants
 from scratch_readyTickersForWebsocket import processed_tickers
 
 TICKERS = processed_tickers

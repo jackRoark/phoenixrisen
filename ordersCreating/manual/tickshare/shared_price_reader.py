@@ -1,40 +1,73 @@
 # shared_price_reader.py
-# 3. Update shared_price_reader.py - Add get_price_last_5()
 import numpy as np
 from multiprocessing import shared_memory
 from tickers_config import TICKER_INDEX, PRICE_HISTORY_LENGTH
 
 def get_price(ticker: str) -> float:
+    """Get latest price (most recent minute's close)"""
     ticker = f".M{ticker}"
     if ticker not in TICKER_INDEX:
         raise ValueError(f"Unknown ticker: {ticker}")
 
     index = TICKER_INDEX[ticker]
     shm = shared_memory.SharedMemory(name="ticker_prices")
-    shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH), dtype=np.float64, buffer=shm.buf)
-
-    # Latest price is the last element
-    price = float(shared_array[index, -1])
+    # Shape: (num_tickers, PRICE_HISTORY_LENGTH, 2)
+    shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
+                             dtype=np.float64, buffer=shm.buf)
+    
+    # Latest price is in the last slot (most recent)
+    price = float(shared_array[index, -1, 1])
     shm.close()
     return price
 
 def get_price_last_5(ticker: str) -> list:
-    """Get the last 5 prices for a ticker (most recent last)"""
+    """Get last 5 minutes' prices (oldest first, newest last)"""
     ticker = f".M{ticker}"
     if ticker not in TICKER_INDEX:
         raise ValueError(f"Unknown ticker: {ticker}")
 
     index = TICKER_INDEX[ticker]
     shm = shared_memory.SharedMemory(name="ticker_prices")
-    shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH), dtype=np.float64, buffer=shm.buf)
+    shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
+                             dtype=np.float64, buffer=shm.buf)
     
-    # Get all 5 prices
-    prices = [float(price) for price in shared_array[index, :]]
+    # Get all 5 prices (ignore timestamps for this function)
+    prices = [float(shared_array[index, i, 1]) for i in range(PRICE_HISTORY_LENGTH)]
     shm.close()
     return prices
+
+def get_price_history_with_times(ticker: str) -> list:
+    """Get last 5 minutes with timestamps: [(timestamp, price), ...]"""
+    ticker = f".M{ticker}"
+    if ticker not in TICKER_INDEX:
+        raise ValueError(f"Unknown ticker: {ticker}")
+
+    index = TICKER_INDEX[ticker]
+    shm = shared_memory.SharedMemory(name="ticker_prices")
+    shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
+                             dtype=np.float64, buffer=shm.buf)
+    
+    # Get both timestamps and prices
+    history = []
+    for i in range(PRICE_HISTORY_LENGTH):
+        timestamp = float(shared_array[index, i, 0])
+        price = float(shared_array[index, i, 1])
+        if timestamp > 0:  # Only include slots with data
+            history.append((timestamp, price))
+    
+    shm.close()
+    return history
 
 # Example usage
 if __name__ == "__main__":
     ticker = "FIGHTUSDT"
-    print(f"{ticker} MARK price is {get_price(ticker)}")
+    print(f"{ticker} latest price: {get_price(ticker)}")
     print(f"{ticker} last 5 prices: {get_price_last_5(ticker)}")
+    
+    history = get_price_history_with_times(ticker)
+    if history:
+        print(f"{ticker} history with times:")
+        for ts, price in history:
+            from datetime import datetime
+            dt = datetime.fromtimestamp(ts)
+            print(f"  {dt.strftime('%H:%M')}: {price:.6g}")

@@ -3,7 +3,7 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_placeOrderLoop'))
 from fns_misc import fn_phemexSymbolFromTVsymbol
 group1 = """
-PHEMEX:FIGHTUSDT.P
+PHEMEX:FIGHTUSDT.P,btc
 """
 
 # turn into list ---------------------------------------------
