@@ -64,12 +64,12 @@ def fn_pSAR_openClose(request):
         someSTring += f'setThisLev::{str(setThisLev)}'
     #endregion
 
-    deltaTP1 = 1.26
-    deltaTP2 = 2.52
-    deltaSL1 = 5.00    
+    # deltaTP1 = 1.26
+    # deltaTP2 = 2.52
+    deltaSL1 = 4.50    
     sign      = 1 if tv_side == 'long' else -1
-    price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
-    price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
+    # price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
+    # price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
     price_sl  = tv_close * (1 - sign * (deltaSL1 / 100))
     
     # close/open; short/long ===================================================
