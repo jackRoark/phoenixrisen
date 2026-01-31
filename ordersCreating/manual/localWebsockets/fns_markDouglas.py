@@ -12,6 +12,8 @@ sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
 from myFunctions import fn_epochIso, short4
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fn_contractQty, fns_misc (fn_phemexSymbolFromTVsymbol)
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'tickshare'))
+from shared_price_reader import get_price_last_5
 
 #region: log_file---------------------------------------------------------------
 log_file = open("ordersCreating\manual\localWebsockets\log_fn_addTPs.txt", "a")
@@ -34,8 +36,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
     size_str   = str(f_size) 
     execPrice  = float(f_execPrice)  # this will be from websocket_  |||||**4444444444444||||||
-    deltaTP1   = 0.20 # 1.26
-    deltaTP2   = 0.70 # 2.52
+    deltaTP1   = 1.26 # 1.26
+    deltaTP2   = 2.52 # 2.52
 
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
@@ -146,10 +148,14 @@ async def fn_addSLs(f_coin, f_side, f_size, f_execPrice, f_clOrdID):
     # sizeStop    = float(f_clOrdID.rsplit("_", 1)[1]) - size
     sizeStop    = size
     execPrice   = float(f_execPrice)
-    deltaSL1    = 0.60 # % down from tp
     
     symbol_phemex   = fn_phemexSymbolFromTVsymbol(coin)
     exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
+    
+    deltaSL1    = 3.60 # % down from tp
+    bars5back     = get_price_last_5(symbol_phemex)
+    bars5back_max = max(bars5back)
+    bars5back_min = min(bars5back)
     
     someSTring = (
         f"thisSubAcct::::{thisSubAcct}   \n" +
@@ -157,12 +163,14 @@ async def fn_addSLs(f_coin, f_side, f_size, f_execPrice, f_clOrdID):
         f"tv_side::::::::{tv_side}       \n" +
         f"size:::::::::::{size}          \n" +
         f"execPrice::::::{execPrice}     \n" +
-        f"deltaSL1:::::::{deltaSL1}      \n"
+        f"deltaSL1:::::::{deltaSL1}      \n" +
+        f"bars5back_max:::::::{bars5back_max}      \n" +
+        f"bars5back_min:::::::{bars5back_min}      \n"
                 )
     #region: sl based on execPrice of tp that just won =========================
     # sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
-    sign, posSide_ = (1, 'Short') if tv_side == 'Buy' else (-1, 'Long')
-    price_sl = execPrice * (1 + sign * (deltaSL1 / 100)) # increase if long
+    sign, posSide_, price_sl = (1, 'Short', bars5back_min) if tv_side == 'Buy' else (-1, 'Long', bars5back_max)
+    # price_sl = execPrice * (1 + sign * (deltaSL1 / 100)) # increase if long
     #endregion
     
     type    = "Stop"
@@ -207,20 +215,6 @@ async def fn_addSLs(f_coin, f_side, f_size, f_execPrice, f_clOrdID):
         string_for_log += f"{f_coin}, {f_side}, size::{size}, sizeStop::{sizeStop}, {f_execPrice}, {price_sl}"
 
     return someSTring, string_for_log
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
