@@ -8,6 +8,9 @@
 # https://github.com/phemex/phemex-api-docs/blob/master/Public-Contract-API-en.md#queryorder
 # from positions.py
 # misnomer because includes untriggered
+# 1/31/26 9:18A Saturday
+# closedOrders is Order History (as opposed to Conditional and Active, which 
+# are both open orders: phemex api::g-orders/activeList, ccxt::fetchOpenOrders)
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'commonToAll'))
@@ -23,8 +26,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'bnb'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260127_0000'  #||||||||||||||||||||||||||||||||
+coin        = 'pippin'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260202_0000'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
@@ -213,12 +216,12 @@ for order in json_orderHistory:
                 'Time'          : Time          ,
                 'updatedAt_iso'     : updatedAt_iso     , 
                 'Size'          : Size          ,
-                'updatedAt_epoch'     : updatedAt_epoch     , 
+                # 'updatedAt_epoch'     : updatedAt_epoch     , 
 
                 'side'          : side          ,
                 'posSide_blurb' : posSide_blurb ,
 
-                'Order_Price'   : Order_Price   , 
+                'priceRp'   : Order_Price   , #Order_Price\n
                 'execPriceRp'   : execPriceRp   ,
                 'Value'         : Value         ,
                 'Trigger_Price' : Trigger_Price ,

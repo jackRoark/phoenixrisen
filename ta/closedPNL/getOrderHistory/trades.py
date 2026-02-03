@@ -6,6 +6,9 @@
 # I started doing this because I didn't want to deal with the download limit and 
 # waiting of Closed PNL (and I couldn't sort the web version), up I'm just going 
 # to pause here and use the downloaded csv
+# 1/31/26 10:41A Saturday
+# trades are Fills, orders that happened--buys and sells. and including partial
+# fills.
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
@@ -17,8 +20,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
-coin        = 'dusk'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260128_0000'  #||||||||||||||||||||||||||||||||
+coin        = 'fida'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260202_0000'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
