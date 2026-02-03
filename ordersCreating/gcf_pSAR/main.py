@@ -9,17 +9,19 @@ def fn_pSAR_openClose(request):
     jsonFromTV = request.get_json()   
     tv_orderAction  = jsonFromTV.get("order_action")
     tv_side         = jsonFromTV.get("side")  
-    tv_close        = jsonFromTV.get("price_close", 0.0)
+    tv_close        = jsonFromTV.get("price_close", 0.0) # for estimate contractQty
     tv_ticker       = jsonFromTV.get("ticker")  
     tv_timeBarClose = jsonFromTV.get("timeClose")  
+    tv_atrp         = jsonFromTV.get("atrp", 0.0)
     print('this print is INSIDE of fn_pSAR_openClose(request)')
     
     someSTring = (f"fn_pSAR_openClose(request) just runded\n" +
-                  f"tv_orderAction::{tv_orderAction }\n" +
-                  f"tv_side       ::{tv_side        }\n" +
-                  f"tv_close      ::{tv_close       }\n" +
-                  f"tv_ticker     ::{tv_ticker      }\n" +
-                  f"tv_timeBarClose::{tv_timeBarClose}\n" 
+                  f"tv_orderAction:::{tv_orderAction }\n" +
+                  f"tv_side       :::{tv_side        }\n" +
+                  f"tv_close      :::{tv_close       }\n" +
+                  f"tv_ticker     :::{tv_ticker      }\n" +
+                  f"tv_timeBarClose::{tv_timeBarClose}\n" +
+                  f"tv_atrp::::::::::{tv_atrp}\n" 
                  )
 
     thisSubAcct     = 'gift' 
@@ -61,16 +63,18 @@ def fn_pSAR_openClose(request):
         params = {'hedged': True}
         setThisLev = fn_maxLeverage(symbol_phemex) * -1 #negative makes it cross
         this_setLeverageResponse = exchange.set_leverage(leverage=setThisLev, symbol=symbol_phemex, params=params)
-        someSTring += f'setThisLev::{str(setThisLev)}'
+        someSTring += f'setThisLev::{str(setThisLev)}\n'
     #endregion
 
     # deltaTP1 = 1.26
     # deltaTP2 = 2.52
-    deltaSL1 = 4.50    
-    sign      = 1 if tv_side == 'long' else -1
+    deltaSL1 = tv_atrp * 3 # just a 1/4 more than an atr
+    sign = 1 if tv_side == 'long' else -1
     # price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
     # price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
-    price_sl  = tv_close * (1 - sign * (deltaSL1 / 100))
+    price_sl = tv_close * (1 - sign * (deltaSL1 / 100))
+    
+    someSTring += (f"price_sl0000::::{price_sl}\n") 
     
     # close/open; short/long ===================================================
     if tv_orderAction == "order_open":
@@ -86,10 +90,10 @@ def fn_pSAR_openClose(request):
             someSTring += (f"error in tv_side::::{tv_side}\n") 
         params = {'posSide': _posSide, 
                   # now coming from websocket
-                  'stopLoss': {
-                      'triggerPrice': price_sl,
-                  'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose}, 
-                  'clOrdID': 'M' + _side_market[:1] + 'E_'  + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose, # [M]arket [B]uy [E]ntry, 
+                   # 'stopLoss': {
+                   #       'triggerPrice': price_sl,
+                   #       'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose}, 
+                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose + '_' + str(tv_atrp), # [M]arket [B]uy [E]ntry, 
                   'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
