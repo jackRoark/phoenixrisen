@@ -66,15 +66,26 @@ def fn_pSAR_openClose(request):
         someSTring += f'setThisLev::{str(setThisLev)}\n'
     #endregion
 
+
+
+    # this is just a safetly sl from the onset, not very close from the inaccurate 
+    # tv_close, which is go get overwritten by websocket-initiated sl
     # deltaTP1 = 1.26
     # deltaTP2 = 2.52
-    deltaSL1 = tv_atrp * 3 # just a 1/4 more than an atr
+    deltaSL1 = tv_atrp * 3 # don' twant to be too close to tv_close
     sign = 1 if tv_side == 'long' else -1
     # price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
     # price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
     price_sl = tv_close * (1 - sign * (deltaSL1 / 100))
-    
-    someSTring += (f"price_sl0000::::{price_sl}\n") 
+    import hashlib
+    import base64
+    def short4(n: int) -> str:
+        h = hashlib.blake2s(str(n).encode(), digest_size=3).digest()  # 3 bytes = 24 bits
+        s = base64.urlsafe_b64encode(h).decode().rstrip("=")
+        return s[:4]  # force 4 chars
+    short4_ = short4(tv_timeBarClose)
+
+    someSTring += (f"price_sl00::::{price_sl}\n") 
     
     # close/open; short/long ===================================================
     if tv_orderAction == "order_open":
@@ -90,10 +101,10 @@ def fn_pSAR_openClose(request):
             someSTring += (f"error in tv_side::::{tv_side}\n") 
         params = {'posSide': _posSide, 
                   # now coming from websocket
-                   # 'stopLoss': {
-                   #       'triggerPrice': price_sl,
-                   #       'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose}, 
-                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.replace('USDT','') + '_' + tv_timeBarClose + '_' + str(tv_atrp), # [M]arket [B]uy [E]ntry, 
+                  'stopLoss': {
+                        'triggerPrice': price_sl,
+                        'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.removesuffix('USDT') + '_' + short4_},  #-->not appearing in request response
+                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + str(tv_atrp), # [M]arket [B]uy [E]ntry, 
                   'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
