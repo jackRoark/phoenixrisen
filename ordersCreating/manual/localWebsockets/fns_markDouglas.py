@@ -17,15 +17,9 @@ from shared_price_reader import get_price_last_5
 
 #region: log_file---------------------------------------------------------------
 log_file = open("ordersCreating\manual\localWebsockets\log_fn_addTPs.txt", "a")
-import time
 def fn_logResult(result):
-    if result:
-        log_file.write(f"{result}\n")
-        log_file.flush()  # Instant write, no buffering delay
-    else:
-        timestamp = time.strftime("%H:%M:%S")
-        log_file.write(f"{timestamp} ❌ TP FAILED\n")
-        log_file.flush()
+    log_file.write(f"{result}\n")
+    log_file.flush()  # Instant write, no buffering delay
 #endregion
 
 # TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TP 
@@ -55,8 +49,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
                 )
     #region: tp/sl based on execPrice--------------------------------------------
     sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
-    price_tp1 = execPrice * (1 + sign * (deltaTP1 / 100)) # increase if long (minus sign will decrease, for short)
-    price_tp2 = execPrice * (1 + sign * (deltaTP2 / 100)) # increase if long (minus sign will decrease, for short)
+    price_tp1 = execPrice * (1 + sign * (deltaTP1 / 100)) # price_tp1 already set to INCREASE from execPrice if long (minus sign will decrease, for short)
+    price_tp2 = execPrice * (1 + sign * (deltaTP2 / 100)) # price_tp2 already set to INCREASE from execPrice if long (minus sign will decrease, for short)
     #endregion
     #region close/open; short/long, tp1/tp2=========================================
     if tv_side == 'Buy':
@@ -68,18 +62,11 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         _posSide     = 'Short'
         _side_limit  = "Buy"
     else:
-        someSTring += (f"error in tv_side::::{tv_side}\n") 
-        print(someSTring)
-        _side_market = "foo"
-        _posSide     = "bar"
-        _side_limit  = "arch"
-        print("!!!!!!!!!!!!!!!!!!!",_side_market)
-        print("!!!!!!!!!!!!!!!!!!!",_posSide)
-        print("!!!!!!!!!!!!!!!!!!!",_side_limit)
+        raise ValueError(f"Invalid tv_side value: '{tv_side}'. Expected 'Buy' or 'Sell'.")
 
     # mark douglas        
-    size1 = size * 0.53 # 1/3
-    size2 = size * 0.14 # 1/3
+    size1 = size * 1/3 # 0.53
+    size2 = size * 1/3 # 0.14
     # size3 is for the runners
 
     someSTring += (
@@ -98,11 +85,11 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     amount2 = size2
     price1  = price_tp1
     price2  = price_tp2
-    clOrdID1 = ('L1' + side[:1] + 'tp' + # [L]imit [1|2] [B]uy 
-                symbol_phemex.rstrip("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
+    clOrdID1 = ('L1' + side[:1] + '_' + 'tp1' + '_' + # [L]imit [1|2] [B]uy 
+                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
                 size_str)
-    clOrdID2 = ('L2' + side[:1] + 'tp' + 
-                symbol_phemex.rstrip("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
+    clOrdID2 = ('L2' + side[:1] + '_' + 'tp2' + '_' + 
+                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
                 size_str)
     params1 = {
         'posSide': _posSide,
@@ -155,11 +142,20 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     
     # if market entry, first sl is atrP
     if f_clOrdID is not None:
-        deltaSL = float(f_clOrdID.rsplit("_", 1)[1])
+        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
     # else it's breaken for tp1, etc
     else:
         deltaSL = 1.26
 
+    # if market entry sent SL
+    if f_clOrdID[0:1:1] == 'M':
+        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
+        slNumber = '0'
+    # if TP limit fill sent SL
+    elif f_clOrdID[0:1:1] == 'L':
+        slNumber = f_clOrdID[1:2:1]
+    else:
+        raise ValueError(f"where you from?")
     
     symbol_phemex   = fn_phemexSymbolFromTVsymbol(coin)
     exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -172,8 +168,8 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     someSTring = (
         f"thisSubAcct::::{thisSubAcct}   \n" +
         f"symbol_phemex::{symbol_phemex} \n" +
-        f"posSide_:::::::{posSide_}       \n" +
-        f"sizeStop:::::::{sizeStop}          \n" +
+        f"posSide_:::::::{posSide_}      \n" +
+        f"sizeStop:::::::{sizeStop}      \n" +
         f"f_clOrdID::::::{f_clOrdID}     \n" +
         f"basePrice::::::{basePrice}     \n" +
         f"deltaSL::::::::{deltaSL}       \n" +
@@ -191,8 +187,7 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     ## rice_sl = priceRp_ * (1 - sign * (deltaSL / 100)) # decrease from tp trigger if long
     #endregion
     
-    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    # so for SLs +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    #region: so for SLs vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     # (for SLs only: if market created, clOrdID is coming along too; if tp hit, clOrdID defaults to none)
     # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     ## IF market created...
@@ -205,7 +200,7 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     ##     elif tv_size == SELL and posSide SHORT:
     ##         stop's side    = "Buy" 
     ##         stop's posSide = "Short"
-## 
+    ## 
     ## IF tp hit...
     ## elif f_clOrdID is None:    
     ##     # ...and you just sold the long (incoming is SELL LONG), you want to SELL LONG on the SL (and sign should be negative)
@@ -218,18 +213,18 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     ##         stop's posSide = "Short"
 
     # YOU DON'T NEED THE SIDE....JUST THE POSsIDE AND THE FACT THAT IT'S an SL YOU WANT!
-    sign, side_ = (-1, 'Sell') if posSide_ == 'Long' else (1, 'Buy') # if long, sell the long...
-    price_sl = basePrice * (1 + sign * (deltaSL / 100)) # ...decrease from basePrice with negative sign
+    sign, side_ = (1, 'Sell') if posSide_ == 'Long' else (-1, 'Buy') # if long, Sell the Long...
+    price_sl = basePrice * (1 - sign * (deltaSL / 100)) # price_sl already set to DECREASE from basePrice if long (minus sign will increase, for short)
     # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    #endregion ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     type    = "Stop"
     side    = side_
     amount  = sizeStop
     price   = None
     # posSide_ = see above
-    clOrdID_sl = ('S' + side[:1] + 'sl' + 
-                symbol_phemex.rstrip("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
+    clOrdID_sl = ('S' + side[:1] + '_sl' + slNumber + '_' + 
+                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
                 str(sizeStop)
                 )
     params = {
@@ -244,21 +239,21 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
                    f"clOrdID_sl::{clOrdID_sl}\n" +
                    f"params::::{params}\n" 
                 )
-    print("someSTring from markDouglas/fn_addSLs::", someSTring)
+    print("someSTring from markDouglas, fn_addSLs, just before createOrder::", someSTring)
     try:
         r_cO_stopSL_ = exchange.createOrder(symbol_phemex, type, side, amount, price, params)
         someSTring += f'''
             r_cO_stopSL_clOrdID::::{r_cO_stopSL_['info']['clOrdID']}
             r_cO_stopSL_ordStatus::{r_cO_stopSL_['info']['ordStatus']}'
         '''
-        string_for_log  = f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
         string_for_log += f"{r_cO_stopSL_['info']['ordStatus']}, "
         string_for_log += f"{clOrdID_sl}, "
         string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, basePrice::{basePrice}, price_sl::{price_sl}, deltaSL::{deltaSL}, f_clOrdID::{f_clOrdID}"
     except Exception as e:
         thisErrorMessage = str(e)
         someSTring += f'r_cO__stopS_ERROR::{thisErrorMessage}\n'
-        string_for_log  = f"{str(fn_epochIso('now_iso'))}, "
+        string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
         string_for_log += f"{thisErrorMessage}, "
         string_for_log += f"{clOrdID_sl}, "
         string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, basePrice::{basePrice}, price_sl::{price_sl}, deltaSL::{deltaSL}, f_clOrdID::{f_clOrdID}"
@@ -271,11 +266,12 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
 
 import asyncio
 if __name__ == "__main__":
-    async def main():
-        # coming from websocket--don't use long/short anymore, use Buy/Sell
-                                                                #  side,size,execPrice from ws 
-        someSTring_, string_for_log_ = await fn_addSLs("WHITEWHALEUSDT", "Long", 63.7, 0.09292, "SSslWHITEWHALE_wau9_70.0")
-        fn_logResult(string_for_log_ + ", TESTING")
-    asyncio.run(main())
+    ## async def main():
+    ##     # coming from websocket--don't use long/short anymore, use Buy/Sell
+    ##                                                             #  side,size,execPrice from ws 
+    ##     someSTring_, string_for_log_ = await fn_addSLs("WHITEWHALEUSDT", "Long", 63.7, 0.09292, "SSslWHITEWHALE_wau9_70.0")
+    ##     fn_logResult(string_for_log_ + ", TESTING")
+    ## asyncio.run(main())
+    pass
 # https://claude.ai/chat/236bfc00-74e9-4c95-894d-fb4e64278867    
 
