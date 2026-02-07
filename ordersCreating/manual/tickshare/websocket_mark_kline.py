@@ -18,7 +18,7 @@ async def subscribe_to_kline():
         # Create subscriptions
         subscriptions = []
         for i, symbol in enumerate(processed_tickers, start=1):
-            kline_symbol = symbol.replace('.M', '')
+            kline_symbol = symbol.replace('', '')
             subscription = {
                 "id": i,
                 "method": "kline_p.subscribe",
@@ -45,7 +45,7 @@ async def subscribe_to_kline():
             if "kline_p" in data and "symbol" in data:
                 kline_array = data["kline_p"]
                 symbol_response = data["symbol"]
-                symbol_with_dotM = f".M{symbol_response}"
+                symbol_with_dotM = f"{symbol_response}"
                 
                 if kline_array and isinstance(kline_array[0], list):
                     latest = kline_array[0]

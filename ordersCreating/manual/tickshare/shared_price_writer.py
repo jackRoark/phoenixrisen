@@ -9,7 +9,7 @@ def upsert_price_with_timestamp(ticker: str, timestamp: int, price: float):
         raise ValueError(f"ticker not in TICKER_INDEX::{ticker}")
 
     try:
-        shm = shared_memory.SharedMemory(name="ticker_prices")
+        shm = shared_memory.SharedMemory(name="ticker_prices_v2")
     except FileNotFoundError as e:
         print(f"Error: Shared memory not found. e::{e}")
         return

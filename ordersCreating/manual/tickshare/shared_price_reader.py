@@ -5,12 +5,12 @@ from tickers_config import TICKER_INDEX, PRICE_HISTORY_LENGTH
 
 def get_price(ticker: str) -> float:
     """Get latest price (most recent minute's close)"""
-    ticker = f".M{ticker}"
+    ticker = f"{ticker}"
     if ticker not in TICKER_INDEX:
-        raise ValueError(f"Unknown ticker: {ticker}")
+        raise ValueError(f"get_price--Unknown ticker: {ticker}")
 
     index = TICKER_INDEX[ticker]
-    shm = shared_memory.SharedMemory(name="ticker_prices")
+    shm = shared_memory.SharedMemory(name="ticker_prices_v2")
     # Shape: (num_tickers, PRICE_HISTORY_LENGTH, 2)
     shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
                              dtype=np.float64, buffer=shm.buf)
@@ -22,12 +22,12 @@ def get_price(ticker: str) -> float:
 
 def get_price_last_5(ticker: str) -> list:
     """Get last 5 minutes' prices (oldest first, newest last)"""
-    ticker = f".M{ticker}"
+    ticker = f"{ticker}"
     if ticker not in TICKER_INDEX:
-        raise ValueError(f"Unknown ticker: {ticker}")
+        raise ValueError(f"get_price_last_5--Unknown ticker: {ticker}")
 
     index = TICKER_INDEX[ticker]
-    shm = shared_memory.SharedMemory(name="ticker_prices")
+    shm = shared_memory.SharedMemory(name="ticker_prices_v2")
     shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
                              dtype=np.float64, buffer=shm.buf)
     
@@ -38,12 +38,12 @@ def get_price_last_5(ticker: str) -> list:
 
 def get_price_history_with_times(ticker: str) -> list:
     """Get last 5 minutes with timestamps: [(timestamp, price), ...]"""
-    ticker = f".M{ticker}"
+    ticker = f"{ticker}"
     if ticker not in TICKER_INDEX:
-        raise ValueError(f"Unknown ticker: {ticker}")
+        raise ValueError(f"get_price_history_with_times--Unknown ticker: {ticker}")
 
     index = TICKER_INDEX[ticker]
-    shm = shared_memory.SharedMemory(name="ticker_prices")
+    shm = shared_memory.SharedMemory(name="ticker_prices_v2")
     shared_array = np.ndarray((len(TICKER_INDEX), PRICE_HISTORY_LENGTH, 2), 
                              dtype=np.float64, buffer=shm.buf)
     
@@ -57,20 +57,21 @@ def get_price_history_with_times(ticker: str) -> list:
     
     shm.close()
     return history
-# https://chatgpt.com/g/g-cKXjWStaE-python/c/683261de-d62c-8002-8fa8-96efb86e52eb
-from contextlib import contextmanager
-import time
-@contextmanager
-def time_block(label):
-    global messages
-    start = time.perf_counter()
-    yield
-    end = time.perf_counter()
-    print(f"{label}::Took::{end - start:.4f} sec\n")
 
 # Example usage
 if __name__ == "__main__":
-    ticker = "FIGHTUSDT"
+    # https://chatgpt.com/g/g-cKXjWStaE-python/c/683261de-d62c-8002-8fa8-96efb86e52eb
+    from contextlib import contextmanager
+    import time
+    @contextmanager
+    def time_block(label):
+        global messages
+        start = time.perf_counter()
+        yield
+        end = time.perf_counter()
+        print(f"{label}::Took::{end - start:.4f} sec\n")
+    
+    ticker = "NIGHTUSDT"
     # print(f"{ticker} latest price: {get_price(ticker)}")
     # with time_block("get_price_last_5"):
     #     print(f"{ticker} last 5 prices: {get_price_last_5(ticker)}")
@@ -90,4 +91,4 @@ if __name__ == "__main__":
     with time_block("get_price_last_5"):
         print(get_price_last_5(ticker))
     with time_block("get_price_history_with_times"):
-        print(get_price_last_5(ticker))
+        print(get_price_history_with_times(ticker))
