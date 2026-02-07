@@ -53,10 +53,18 @@ def restore_window_direct(hwnd, rect):
 # rect is [left, top, right, bottom] 
 
 
-hwnd = 1903358               # phemex (admin web console phemex.com/futures)
+hwnd = 1903358                 # phemex (admin web console phemex.com/futures)
 rect = [-28, -11, 3846, 1167]  # phemex (admin web console phemex.com/futures)
 restore_window_direct(hwnd, rect)             
 
 hwnd = 4527248                  # longList (tv layout)
 rect = [-1687, -15, 3021, 1048] # longList (tv layout)
 restore_window_direct(hwnd, rect)
+
+# you're probably gonna need this later:
+#   handle    pid  class               title                                                                          rect                        #
+# --------  -----  ------------------  -----------------------------------------------------------------------------  ------------------------  ---
+# 23401116  50640  Chrome_WidgetWin_1  log_raw.txt - phoenixRisen_2g (Workspace) - Visual Studio Code                 (949, -1080, 1909, -438)    0
+# 16977322  50640  Chrome_WidgetWin_1  cmd - phoenixRisen_webSocket-sharedMemory (Workspace) - Visual Studio Code     (7, -795, 956, -423)        1 websocket kline
+# 45421658  50640  Chrome_WidgetWin_1  log_fn_addTPs.txt - phoenixRisen_fns (Workspace) - Visual Studio Code          (-11, -1080, 945, -723)     2 
+#  2169776  50640  Chrome_WidgetWin_1  python - phoenixRisen_webSocket-sharedMemory (Workspace) - Visual Studio Code  (0, -446, 3408, 558)        3 websocket orders

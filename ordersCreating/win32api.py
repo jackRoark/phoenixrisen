@@ -16,7 +16,7 @@ def save_windows():
             title = win32gui.GetWindowText(hwnd)
             class_name = win32gui.GetClassName(hwnd)
             rect = win32gui.GetWindowRect(hwnd)
-            if any(x in title for x in ("longList", "Phemex")):
+            if any(x in title for x in ("python - ", "cmd - ", "log_")):
                 windows.append({
                     'handle': hwnd,
                     'pid': pid,
@@ -46,6 +46,9 @@ print(json.dumps(list_windows, indent=4))
     #         1200
     #     ]
     # }
+
+# just adds col with count    
+for i, row in enumerate(list_windows): row["#"] = i
 
 print(tabulate(list_windows, headers="keys"))
 quit()
