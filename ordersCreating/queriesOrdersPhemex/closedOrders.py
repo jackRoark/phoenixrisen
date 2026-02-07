@@ -26,8 +26,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'pippin'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260202_0000'  #||||||||||||||||||||||||||||||||
+coin        = 'sushi'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260205_1437'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
@@ -62,7 +62,7 @@ print("open this file for json returned: ", printed2)
 #endregion
 
 
-# for closedOrders 1of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+#region: for closedOrders.pine 1of2 (top) START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 # filenames and indicator top
 thisFileName_closedOrders       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/closedOrders-' + dateStart + '.pine'
 thisFileName_closedOrders       = 'D:/_/gitRepos/phoenixRisen/ta/boxFiles/closedOrders.pine'
@@ -80,7 +80,7 @@ print(
     f'    ts - (ts % barMs)// subtract remainder (milliseconds) from timestamp\n'
     , file=open(thisFileName_closedOrders, 'w')
 )
-# for closedOrders 1of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#endregion: for closedOrders 1of2 END ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 print('len all from server before loop filter::', len(json_orderHistory))
 counter = 1
@@ -167,14 +167,14 @@ for order in json_orderHistory:
     nowEpoch_sec    = fn_epochIso('now_epoch')
     age_min = int((nowEpoch_sec - createdAt_sec) / 60)
 
-    tpOrSl   = 'sl'
-    thisType = 'nuthinYet'
-    if tpOrSl == 'tp':
-        thisType = '5' # 'MarketIfTouched'
-    elif tpOrSl == 'sl':
-        thisType = '3' # 'Stop'
-    else:
-        thisType = 'error_type'
+    ## tpOrSl   = 'sl'
+    ## thisType = 'nuthinYet'
+    ## if tpOrSl == 'tp':
+    ##     thisType = '5' # 'MarketIfTouched'
+    ## elif tpOrSl == 'sl':
+    ##     thisType = '3' # 'Stop'
+    ## else:
+    ##     thisType = 'error_type'
 
     if (1==1
         #  and  ordStatus == 'Untriggered' # still conditional
@@ -182,33 +182,36 @@ for order in json_orderHistory:
         #  and  Size == '0'                # PositionSize (the sl and tp)
         #  and  Type == thisType
         ):
-        # for closedOrders 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-        coin_tv  = f"{symbol.replace('u1', '1')}.P" # symbol is from json from info from phemex
-        thisText = side + ' ' + posSide_blurb.replace(" (merged)", "") + '\\n' + ordType
-        thisText = side + ' ' + posSide_blurb.replace(" (merged)", "") + ' (' + ordType + ') ' + Size
-        if 'Sell the Short' in thisText:
-            labelSide = 'right'
-            labelColor = 'blue'
-            labelTextColor = 'white'
-        elif 'Buy the Short' in thisText:
-            labelSide = 'left'
-            labelColor = 'yellow'
-            labelTextColor = 'black'
-        elif 'Buy the Long' in thisText:
-            labelSide = 'right'
-            labelColor = 'green'
-            labelTextColor = 'white'
-        elif 'Sell the Long' in thisText:
-            labelSide = 'left'
-            labelColor = 'red'
-            labelTextColor = 'white'
+        #region: for closedOrders 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+        if ordStatus == 'Filled': # don't need display canceled, deactivated (they havec execPriceRp=0)
+            coin_tv  = f"{symbol.replace('u1', '1')}.P" # symbol is from json from info from phemex
+            thisText = side + ' ' + posSide_blurb.replace(" (merged)", "") + '\\n' + ordType
+            thisText = side + ' ' + posSide_blurb.replace(" (merged)", "") + ' (' + ordType + ') ' + Size
+            if 'Sell the Short' in thisText:
+                labelSide = 'right'
+                labelColor = 'blue'
+                labelTextColor = 'white'
+            elif 'Buy the Short' in thisText:
+                labelSide = 'left'
+                labelColor = 'yellow'
+                labelTextColor = 'black'
+            elif 'Buy the Long' in thisText:
+                labelSide = 'right'
+                labelColor = 'green'
+                labelTextColor = 'white'
+            elif 'Sell the Long' in thisText:
+                labelSide = 'left'
+                labelColor = 'red'
+                labelTextColor = 'white'
+            else:
+                exit("Your message here")
+            print(f'if syminfo.ticker == "{coin_tv}"\n    label.new(x=f_snap_to_bar_open({updatedAt_epoch}), y={execPriceRp}, text="{thisText}", style=label.style_label_{labelSide}, color=color.{labelColor}, textcolor=color.{labelTextColor}, xloc=xloc.bar_time, size=size.normal, text_formatting=text.format_bold)', 
+            file=open(thisFileName_closedOrders, 'a')
+            )
         else:
-            exit("Your message here")
-            
-        print(f'if syminfo.ticker == "{coin_tv}"\n    label.new(x=f_snap_to_bar_open({updatedAt_epoch}), y={execPriceRp}, text="{thisText}", style=label.style_label_{labelSide}, color=color.{labelColor}, textcolor=color.{labelTextColor}, xloc=xloc.bar_time, size=size.normal, text_formatting=text.format_bold)', 
-        file=open(thisFileName_closedOrders, 'a')
-         )
-        # for closedOrders 2of2 END vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+            # display limits, stops that were canceled, deactivated, in the future
+            pass
+        #endregion: for closedOrders 2of2 END vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
         
         list_orderHistoryVars.append(
             {
