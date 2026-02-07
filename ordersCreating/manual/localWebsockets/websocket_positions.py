@@ -58,14 +58,12 @@ async def update_open_positions_list(msg):
     
     # https://gemini.google.com/u/1/app/ef2efa0b3503b326 roark
     # the ones I want:
-    base_list = ["createdAtNs", "transactTimeNs",
+    base_list = ["transactTimeNs",
                 "symbol", "side", "size",
                 "markPriceRp", "avgEntryPriceRp", "cumClosedPnlRv",
-                "leverageRr",
-                "positionStatus",
+                "leverageRr", "positionStatus",
+                "cumTransactFeeRv", "cumFundingFeeRv",
                 "curTermRealisedPnlRv",
-                "cumTransactFeeRv",
-                "cumFundingFeeRv",
                 "crossSharedBalanceRv"
                 ]
     processed_rows = []
@@ -86,5 +84,6 @@ async def update_open_positions_list(msg):
                 row[k] = val
             processed_rows.append(row)
 
-    print(tabulate(processed_rows, "keys", tablefmt="pipe"))     
 asyncio.run(private_ws())
+
+print(tabulate(processed_rows, "keys", tablefmt="pipe"))     
