@@ -12,7 +12,7 @@ from decimal import Decimal
 #endregion
 thisSubAcct = 'gift'       #||||||||||||||||||||||||||||||||
 coin        = ''             #||||||||||||||||||||||||||||||||
-dateStart   = '260125_0000'  #||||||||||||||||||||||||||||||||
+dateStart   = '260205_1437'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
@@ -228,8 +228,8 @@ for symbol in coins_unique:
             tableData.append([
                 symbol,          
                 pnl,          
-                str(fn_epochIso(result['timeOpen' ]))[:-13],
-                str(fn_epochIso(result['timeClose']))[:-13],
+                str(fn_epochIso(result['timeOpen' ]))[5:23],
+                str(fn_epochIso(result['timeClose']))[5:23],
                 # result['timeOpen' ], I used this when a messed up spacetime was turned--shorter 1762339132000
                 # result['timeClose'], I used this when a messed up spacetime was turned--shorter 1762339132000
                 buySell         ,
@@ -276,7 +276,9 @@ headers=[
 
 ]
 # Sort the data
-tableData.sort(key=lambda x: x[3], reverse=False) # -->reverse it after you get the runningTotal
+# x[2] = timeOpen
+# x[3] = timeClose
+tableData.sort(key=lambda x: x[2], reverse=False) # -->reverse it after you get the runningTotal
 
 # Add row numbers and running total
 runningTotal = 0
@@ -422,7 +424,7 @@ import datetime
 print(f'thisSubAcct::{thisSubAcct} now::{datetime.datetime.now()}')
 
 # WINNERS and GOTTA FIX---------------------------------------------------------
-list_gottaFix_sortUniques = sorted(list(set(list_gottaFix)))
+# list_gottaFix_sortUniques = sorted(list(set(list_gottaFix)))
 # print(f'list_gottaFix_sortUniques::[{len(list_gottaFix_sortUniques)}]::{list_gottaFix_sortUniques}')
 # print(f'list_winners::[{len(list_winners)}]::{list_winners}')
 # print(", ".join(f"PHEMEX:{symbol.replace('u1', '1')}.P" for symbol in list_winners))
