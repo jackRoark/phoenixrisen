@@ -1,4 +1,6 @@
 # private_ws.py
+# for ping/heartbeat, see 
+# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/698723d5-a014-832e-95b1-a42e522c255e
 import asyncio
 import json
 import time
@@ -7,15 +9,20 @@ import hashlib
 import websockets
 from tabulate import tabulate
 from fns_markDouglas import fn_addTPs, fn_logResult, fn_addSLs  # Only this!--ai said
-
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
 from myFunctions import fn_epochIso
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
 from fns_ccxt import fn_getExchangeForThisSubAcct
-
 from datetime import datetime, timedelta, timezone
+import contextlib
+#region: log_file---------------------------------------------------------------
+log_file_raw = open("ordersCreating\manual\localWebsockets\log_raw.txt", "a")
+def fn_logRaw(raw_str):
+    log_file_raw.write(f"[{fn_epochIso('now_iso')}] {raw_str}\n---\n")  # Prefix timestamp + separator for readability
+    log_file_raw.flush()  # Instant write, no buffering delay
+#endregion
 
 _, key, secret = fn_getExchangeForThisSubAcct("gift")
 API_KEY    = key
@@ -29,6 +36,24 @@ def sign(expiry: int) -> str:
         msg.encode(),
         hashlib.sha256
     ).hexdigest()
+
+# outside of private_ws() because heartbeat does not need subscription or 
+# authorization because it operates at the WebSocket transport layer, not the 
+# Phemex JSON-RPC layer
+async def heartbeat(ws):
+    try:
+        while True:
+            await ws.ping()
+            
+            # TEMP DEBUG: prove heartbeat is alive (no protocol claims)
+            print(f"[heartbeat] ws.ping() sent @ {datetime.now(timezone.utc).isoformat()}")
+            
+            await asyncio.sleep(5)
+    except asyncio.CancelledError:
+        print("[heartbeat] cancelled (websocket shutting down)")
+    except websockets.exceptions.ConnectionClosed:
+        print("[heartbeat] websocket already closed")
+
 
 async def private_ws():
     async with websockets.connect(URI) as ws:
@@ -48,17 +73,47 @@ async def private_ws():
         }
         await ws.send(json.dumps(sub_msg))
 
-        while True:
-            raw = await ws.recv()
-            # print('raw::', raw)
-            msg = json.loads(raw)
+        # start heartbeat task
+        heartbeat_task = asyncio.create_task(heartbeat(ws))
 
-            if 'orders_p' in msg:                
-                await handle_position_update(msg)
-            # if "index_market24h" in msg:
-            #     handle_position_update(msg)
-            # if "accounts_p" in msg:
-            #     handle_position_update(msg)ordersCreating\manual\tickshare\init_shared_prices.py
+        try:
+            while True:
+                raw = await ws.recv()
+                fn_logRaw(raw)
+
+                msg = json.loads(raw)
+                # await handle_message(msg)
+                
+                if 'orders_p' in msg:                
+                    await handle_position_update(msg)
+                # if "index_market24h" in msg:
+                #     handle_position_update(msg)
+                # if "accounts_p" in msg:
+                #     handle_position_update(msg)
+                
+        # except asyncio.TimeoutError:
+        #     fn_logRaw("recv() timed out: no websocket messages received within 30 seconds; "
+        #               "exiting receive loop")
+
+        # finally:
+        #     fn_logRaw("receive loop exited; cancelling heartbeat task and closing websocket")
+        #     heartbeat_task.cancel()
+        #     with contextlib.suppress(asyncio.CancelledError):
+        #         await heartbeat_task
+
+        except websockets.exceptions.ConnectionClosed as e:
+            fn_logRaw(f"websocket closed by server: code={e.code}, reason={e.reason}, the whole e::{e}")
+
+        except Exception as e:
+            fn_logRaw(f"websocket error: {e}")
+
+        finally:
+            fn_logRaw("websocket receive loop exited; shutting down heartbeat, cuz you'll be starting it again")
+            heartbeat_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await heartbeat_task
+        
+
 
 def is_within_last_Q_minutes(Q: int, actionTimeNs: int)-> bool:
     actionTime_utc = datetime.fromtimestamp(actionTimeNs / 1_000_000_000, tz=timezone.utc)
@@ -77,25 +132,26 @@ async def handle_position_update(msg):
         # handle position update inside display loop, here at the top
         # 1. Grab the value you need
         transactTimeNs_ = order.get("transactTimeNs")
-        actionBy_     = order.get("actionBy")
-        symbol_       = order.get("symbol")
-        side_         = order.get("side")
-        posSide_      = order.get("posSide")
-        clOrdID_      = order.get("clOrdID")
+        actionBy_    = order.get("actionBy")
+        symbol_      = order.get("symbol")
+        side_        = order.get("side")
+        posSide_     = order.get("posSide")
         
-        ordType_      = order.get("ordType")
-        ordStatus_    = order.get("ordStatus")
+        ordType_     = order.get("ordType")
+        ordStatus_   = order.get("ordStatus")
+        clOrdID_     = order.get("clOrdID")
         
-        execQty_      = order.get("execQty")
-        closedSize_   = float(order.get("closedSize"))
-        orderQty_     = float(order.get("orderQty"))
-        curPosSize_   = float(order.get("curPosSize"))
+        orderQty_    = order.get("orderQty")
+        curPosSize_  = order.get("curPosSize")
+        execQty_     = order.get("execQty")
+        closedSize_  = order.get("closedSize")
         
-        execPriceRp_  = order.get("execPriceRp")
+        priceRp_     = order.get("priceRp")
+        execPriceRp_ = order.get("execPriceRp")
         
-        # TP1, TP2 TP1--insert TP1, TP2 when market enters -------------------- TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2 TP1, TP2
+        #region: tp1, tp2 tp1--insert tp1, tp2 ****WHEN MARKET ENTERS****** -------------------- TP1,TP2,SL,   TP1,TP2,SL,   TP1,TP2,SL,   TP1,TP2,SL
         if (
-            is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
+            is_within_last_Q_minutes(1, transactTimeNs_) # when debug, don't process old orders
             and ordStatus_ == "Filled" 
             and actionBy_ == "ByUser"
             # and closedSize_ == 0
@@ -108,15 +164,16 @@ async def handle_position_update(msg):
             # and ordStatus_ == "Filled" 
         ):
             # 2. Pass it to your other function immediately (then do displaying)
-                                     # (f_coin , f_side, f_size   , f_execPrice )
-            _, result = await fn_addTPs(symbol_, side_ , curPosSize_, execPriceRp_)
-            # _, result = await fn_addTPs("bard", "long", asdf, asdf0) 
-            fn_logResult("market entry occurred, inserted tp1, tp2--" + result)
+            _, stringForLog_fromMarkDouglas_addSLs = await fn_addSLs(symbol_, posSide_ , curPosSize_, execPriceRp_, clOrdID_) # -------SL
+            fn_logResult("market entry occurred,::INSERTED SL0--" + stringForLog_fromMarkDouglas_addSLs)
             
-        # SL SL SL SL -- tp Limit closes, insert SL1 [, SL2] ? -----------------SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL 
-        # *just log for now*
+            _, stringForLog_fromMarkDouglas_addTPs = await fn_addTPs(symbol_, side_ , curPosSize_, execPriceRp_) # -------------TP1, TP2
+            fn_logResult("market entry occurred,::INSERTED T12--" + stringForLog_fromMarkDouglas_addTPs) 
+        #endregion    
+            
+        #region: sl sl sl sl --insert sl1 [, sl2] when ******TP LIMIT CLOSES*****--------------SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL 
         elif (
-            is_within_last_Q_minutes(1, transactTimeNs_) # when debug don't process old orders
+            is_within_last_Q_minutes(1, transactTimeNs_) # when debug, don't process old orders
             and ordStatus_ == "Filled"
             # and closedSize_ > 0
             and ordType_ == "Limit"
@@ -125,30 +182,31 @@ async def handle_position_update(msg):
             (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:1:1] == 'L' )
             )
         ):
-                                       # (f_coin , f_side, f_size*   , f_execPrice )  *size is appened to clOrID, send whole thing
-            _, result = await fn_addSLs(symbol_, side_ , curPosSize_, execPriceRp_, clOrdID_)
-            #region: debug
-            result = (
-                        f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
-                        f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1]}," +
-                        f"{actionBy_}," +
-                        f"{symbol_}," +
-                        f"{side_}," +
-                        f"{posSide_}," +
+            _, stringForLog_fromMarkDouglas = await fn_addSLs(symbol_, posSide_ , curPosSize_, priceRp_, clOrdID_)
+            #region: stringForLog_fromHere
+            # stringForLog_fromHere = (
+            #             f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
+            #             f"{str(fn_epochIso(order.get('transactTimeNs')))[5:26:1]}," +
+            #             f"{actionBy_}," +
+            #             f"{symbol_}," +
+            #             f"{side_}," +
+            #             f"{posSide_}," +
                         
-                        f"{ordType_}," +
-                        f"{ordStatus_}," +
-                        f"{clOrdID_}," +
+            #             f"{ordType_}," +
+            #             f"{ordStatus_}," +
+            #             f"{clOrdID_}," +
                         
-                        f"execQty_:::::{execQty_}," +
-                        f"closedSize_::{closedSize_}," +
-                        f"orderQty_::::{orderQty_}," +
-                        f"curPosSize_::{curPosSize_}," +
+            #             f"execQty_:::::{execQty_}," +
+            #             f"closedSize_::{closedSize_}," +
+            #             f"orderQty_::::{orderQty_}," +
+            #             f"curPosSize_::{curPosSize_}," +
                         
-                        f"execPriceRp_::{execPriceRp_}"
-            )
+            #             f"execPriceRp_::{execPriceRp_}"
+            # )
             #endregion
-            fn_logResult("tp1[tp2] hit, trying inserted SL--" + result)
+            fn_logResult("tp1 or tp2 hit::::::::::INSERTED S12--" + stringForLog_fromMarkDouglas)
+            # print(someSTring_fromMarkDouglas)
+        #endregion
         
         else:
             # DEBUG
@@ -260,13 +318,13 @@ async def handle_position_update(msg):
     # DISPLAY end ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     
     # Write to CSV -------------
-    import csv
-    with open('D:\_\gitRepos\phoenixRisen\ordersCreating\manual\localWebsockets\websocket_entryCurrent.csv', 'w', newline='') as file:
-        writer = csv.writer(file)
-        headers= headers_                                 # tabulate's headers
-        writer.writerow(headers)
-        writer.writerows(data) # tabulate's list of lists
-    print(f'ctrl-click: D:\_\gitRepos\phoenixRisen\ordersCreating\manual\localWebsockets\websocket_entryCurrent.csv')
+    # import csv
+    # with open('D:\_\gitRepos\phoenixRisen\ordersCreating\manual\localWebsockets\websocket_entryCurrent.csv', 'w', newline='') as file:
+    #     writer = csv.writer(file)
+    #     headers= headers_                                 # tabulate's headers
+    #     writer.writerow(headers)
+    #     writer.writerows(data) # tabulate's list of lists
+    # print(f'ctrl-click: D:\_\gitRepos\phoenixRisen\ordersCreating\manual\localWebsockets\websocket_entryCurrent.csv')
     
 asyncio.run(private_ws())
 
