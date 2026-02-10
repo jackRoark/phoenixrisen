@@ -26,9 +26,9 @@ import json
 
 #endregion
 thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-coin        = 'sushi'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260205_1437'  #||||||||||||||||||||||||||||||||
-dateEnd     = ''  #|||||||||||||| leave empty when not needed
+coin        = ''.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260207_2016'  #||||||||||||||||||||||||||||||||
+dateEnd     = '260208_0136'  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
 exchange        = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -41,7 +41,8 @@ params_fetchedClosedOrders = {
                                                                       # StopAsLimit(9),MarketIfTouchedAsLimit(10),Bracket(11),BoTpLimit(12),BoSlLimit(13),BoSlMarket(14)
                             'start': dateStart_epoch,
                             'end'  : dateEnd_epoch,
-                            'offset': 0, 'limit': '200', 'withCount':'true' } # currency*, start*, end*, offset*, limit*
+                            # 'offset': 0, 'limit': '10', 'withCount':'true'  see below fetch_all_closed_orders()
+                            } # currency*, start*, end*, offset*, limit*
 if coin == '':
     del params_fetchedClosedOrders['symbol']
 else:
@@ -50,9 +51,40 @@ else:
 if dateEnd == '':
     del params_fetchedClosedOrders['end']
     
-json_orderHistory = exchange.fetchClosedOrders(
-                                                # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||-->turns out it's not needed either way
-                                                params=params_fetchedClosedOrders)
+# json_orderHistory = exchange.fetchClosedOrders(
+#                                                 # symbol_phemex,  # comment out for all 2of2 #||||||||||||||||||||||||||||||||-->turns out it's not needed either way
+#                                                 params=params_fetchedClosedOrders)
+
+# pagination loop that continues fetching until the API reports no more results
+# https://chatgpt.com/c/698b4397-5b98-8329-9a46-73f7b1bc5cc7
+def fetch_all_closed_orders(exchange, base_params: dict, page_size: int = 150):
+    all_orders = []
+    offset = 0
+
+    while True:
+        params = {
+            **base_params,
+            "offset": offset,
+            "limit": page_size,
+            "withCount": "true"
+        }
+
+        batch = exchange.fetchClosedOrders(params=params)
+
+        if not batch:
+            break
+
+        all_orders.extend(batch)
+
+        # If fewer than requested, we reached the end
+        if len(batch) < page_size:
+            break
+
+        offset += page_size
+
+    return all_orders
+json_orderHistory = fetch_all_closed_orders(exchange, params_fetchedClosedOrders, page_size=150)
+
 #region:  csv-------------------------------------------------------------------
 printed2 = fn_jsonResultsToFile('fetchClosedOrders_'+dateStart, json_orderHistory, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
 print("open this file for json returned: ", printed2)
