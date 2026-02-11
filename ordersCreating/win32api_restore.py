@@ -1,70 +1,74 @@
+# ==============================================================================
 # https://chat.deepseek.com/share/0yn00e7685gbwr95n1
 # use 
 # win32api.py to get current handles for "longList", "Phemex"  
 # and 
 # win32api_restore.py reposiiton
+# https://claude.ai/chat/432b5a94-f4c7-4e19-a874-9a118c7a5889
+# https://chat.deepseek.com/a/chat/s/9c8adc72-63cf-448f-bfc2-48e62ba65750
+# https://copilot.microsoft.com/shares/LUvxR1KrvRE5ey5aB77mm
+# ==============================================================================
 import win32gui
 import win32process
-# def restore_windows_all(saved_windows_list):
-#     """Restore all windows from a list of dicts"""
-#     results = []
-#     for window_data in saved_windows_list:
-#         success = restore_window_minimal(window_data)
-#         results.append({
-#             'pid': window_data['pid'],
-#             'success': success
-#         })
-#     return results
+import json
+import traceback
+import pywintypes
 
-# # Usage
-# saved_list = [
-#     {"pid": 12080, "rect": [-1680, -1080, 3840, 1200]},
-#     {"pid": 9876, "rect": [0, 0, 1920, 1080]}
-# ]
-
-# restore_windows_all(saved_list)
-
-
-#     {
-#         "handle": 1903358,
-#         "pid": 33992,
-#         "class": "Chrome_WidgetWin_1",
-#         "title": "\u25b2 1.831 - LIT/USDT | Real-Time Chart & Trading Tools | Phemex Futures Trading - Personal - Microsoft\u200b Edge",
-#         "rect": [
-#             -24,
-#             1,
-#             3846,
-#             1167
-#         ]
-#     }
-
-
-# Direct version without dict
 def restore_window_direct(hwnd, rect):
     """Restore specific window by handle and rectangle"""
     if win32gui.IsWindow(hwnd):
+        # Restore/unminimize the window first
+        win32gui.ShowWindow(hwnd, 9) # win32con.SW_RESTORE = 9
+        
         left, top, right, bottom = rect
         win32gui.MoveWindow(hwnd, left, top, right-left, bottom-top, True)
         return True
     return False
 
-# hwnd: int (window handle is an integer)
-# rect: list of 4 integers [left, top, right, bottom]
-# rect is [left, top, right, bottom] 
+windows_to_size_back = [
+    (1903358, [-28, -11, 3846, 1167]  , 'phemex admin web console (phemex.com/futures)'),
+    (1968642, [-1687, -15, 3021, 1048], 'longList (tv layout)'),
+    
+    (45421658,[-12, -1080, 956, -723] , 'log_fn_addTPs.txt'),
+    (16977322,[-12, -795, 956, -423]  , 'cmd - websocket kline'),
+    (2169776 ,[-10, -446, 3408, 558]  , 'python - websocket orders'),
+    
+    (23401116,[949, -1080, 1909, -438], 'log_raw.txt '),
+    ]
 
+results = []
+skipped = 0
+restored = 0
+failed = 0
+for handle, rect, title in windows_to_size_back:
+    try:
+        success = restore_window_direct(handle, rect)
+        if success:
+            restored += 1
+            results.append({"title": title, "success": True, "reason": None})
+            print(f"Window {title}: ✓")
+        else:
+            failed += 1
+            results.append({"title": title, "success": False, "reason": "IsWindow returned False"})
+            print(f"Window {title}: ✗ (IsWindow returned False)")
+    except pywintypes.error as e:
+        if e.winerror == 5:  # Access is denied
+            skipped += 1
+            print(f"⛔ Skipped {title}: Access denied")
+            continue
+        else:
+            failed += 1
+            results.append({"title": title, "success": False, "reason": str(e)})
+            print(f"⚠️ pywintypes error with {title}: {e}")
+            
+    except Exception as e:
+        failed += 1
+        results.append({"title": title, "success": False, "reason": str(e)})
+        print(f"⚠️ Unexpected error with {title}: {e}")
+        traceback.print_exc()
 
-hwnd = 1903358                 # phemex (admin web console phemex.com/futures)
-rect = [-28, -11, 3846, 1167]  # phemex (admin web console phemex.com/futures)
-restore_window_direct(hwnd, rect)             
-
-hwnd = 4527248                  # longList (tv layout)
-rect = [-1687, -15, 3021, 1048] # longList (tv layout)
-restore_window_direct(hwnd, rect)
-
-# you're probably gonna need this later:
-#   handle    pid  class               title                                                                          rect                        #
-# --------  -----  ------------------  -----------------------------------------------------------------------------  ------------------------  ---
-# 23401116  50640  Chrome_WidgetWin_1  log_raw.txt - phoenixRisen_2g (Workspace) - Visual Studio Code                 (949, -1080, 1909, -438)    0
-# 16977322  50640  Chrome_WidgetWin_1  cmd - phoenixRisen_webSocket-sharedMemory (Workspace) - Visual Studio Code     (7, -795, 956, -423)        1 websocket kline
-# 45421658  50640  Chrome_WidgetWin_1  log_fn_addTPs.txt - phoenixRisen_fns (Workspace) - Visual Studio Code          (-11, -1080, 945, -723)     2 
-#  2169776  50640  Chrome_WidgetWin_1  python - phoenixRisen_webSocket-sharedMemory (Workspace) - Visual Studio Code  (0, -446, 3408, 558)        3 websocket orders
+print("\nSummaryvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv")
+print(f"Restored: {restored}")
+print(f"Skipped (access denied): {skipped}")
+print(f"Failed: {failed}")
+print(f"Total attempted: {len(results)}")
