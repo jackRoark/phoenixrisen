@@ -72,7 +72,7 @@ def fn_pSAR_openClose(request):
     # tv_close, which is go get overwritten by websocket-initiated sl
     # deltaTP1 = 1.26
     # deltaTP2 = 2.52
-    deltaSL1 = tv_atrp * 3 # don' twant to be too close to tv_close
+    deltaSL1 = tv_atrp * 5 # don' twant to be too close to tv_close
     sign = 1 if tv_side == 'long' else -1
     # price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
     # price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
@@ -84,6 +84,7 @@ def fn_pSAR_openClose(request):
         s = base64.urlsafe_b64encode(h).decode().rstrip("=")
         return s[:4]  # force 4 chars
     short4_ = short4(tv_timeBarClose)
+    atrP_str = f'{tv_atrp:.2f}'
 
     someSTring += (f"price_sl00::::{price_sl}\n") 
     
@@ -104,7 +105,7 @@ def fn_pSAR_openClose(request):
                   'stopLoss': {
                         'triggerPrice': price_sl,
                         'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.removesuffix('USDT') + '_' + short4_},  #-->not appearing in request response
-                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + str(tv_atrp), # [M]arket [B]uy [E]ntry, 
+                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + atrP_str, # [M]arket [B]uy [E]ntry, 
                   'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
@@ -116,7 +117,7 @@ def fn_pSAR_openClose(request):
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
         params = {'posSide': _posSide, 
-                  'clOrdID': 'M' + _side_market[:1] + 'C_' + symbol_phemex + tv_timeBarClose, # [M]arket [S]ell [C]lose, 
+                  'clOrdID': 'M' + _side_market[:1] + 'C_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + atrP_str, # [M]arket [S]ell [C]lose, 
                   'reduceOnly': True}
     else:
         someSTring += (f"error in tv_orderAction::::{tv_orderAction}\n") 

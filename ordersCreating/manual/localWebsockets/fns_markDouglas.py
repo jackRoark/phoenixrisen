@@ -140,20 +140,22 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     # priceRp_    = float(f_priceRp)
     basePrice   = float(f_basePrice)
     
-    # if market entry, first sl is atrP
-    if f_clOrdID is not None:
-        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
-    # else it's breaken for tp1, etc
-    else:
-        deltaSL = 1.26
-
+    ## # if market entry, first sl is atrP
+    ## if f_clOrdID is not None:
+    ##     deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
+    ## # else it's breaken for tp1, etc
+    ## else:
+    ##     deltaSL = 1.26
+## 
     # if market entry sent SL
     if f_clOrdID[0:1:1] == 'M':
-        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
+        # deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
+        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 4
         slNumber = '0'
     # if TP limit fill sent SL
     elif f_clOrdID[0:1:1] == 'L':
         slNumber = f_clOrdID[1:2:1]
+        deltaSL = 1.26
     else:
         raise ValueError(f"where you from?")
     
@@ -212,11 +214,11 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     ##         stop's side    = "Buy" 
     ##         stop's posSide = "Short"
 
+    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    #endregion ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # YOU DON'T NEED THE SIDE....JUST THE POSsIDE AND THE FACT THAT IT'S an SL YOU WANT!
     sign, side_ = (1, 'Sell') if posSide_ == 'Long' else (-1, 'Buy') # if long, Sell the Long...
     price_sl = basePrice * (1 - sign * (deltaSL / 100)) # price_sl already set to DECREASE from basePrice if long (minus sign will increase, for short)
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    #endregion ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     type    = "Stop"
     side    = side_
