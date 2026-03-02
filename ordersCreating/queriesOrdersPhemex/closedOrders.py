@@ -27,8 +27,8 @@ import json
 #endregion
 thisSubAcct = 'gift' # |||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 coin        = ''.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260207_2016'  #||||||||||||||||||||||||||||||||
-dateEnd     = '260208_0136'  #|||||||||||||| leave empty when not needed
+dateStart   = '260215_2256'  #||||||||||||||||||||||||||||||||
+dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
 exchange        = fn_getExchangeForThisSubAcct(thisSubAcct)
@@ -62,6 +62,7 @@ def fetch_all_closed_orders(exchange, base_params: dict, page_size: int = 150):
     offset = 0
 
     while True:
+        print("offset::",offset)
         params = {
             **base_params,
             "offset": offset,
@@ -83,7 +84,7 @@ def fetch_all_closed_orders(exchange, base_params: dict, page_size: int = 150):
         offset += page_size
 
     return all_orders
-json_orderHistory = fetch_all_closed_orders(exchange, params_fetchedClosedOrders, page_size=150)
+json_orderHistory = fetch_all_closed_orders(exchange, params_fetchedClosedOrders, page_size=25)
 
 #region:  csv-------------------------------------------------------------------
 printed2 = fn_jsonResultsToFile('fetchClosedOrders_'+dateStart, json_orderHistory, inboundIsJSON=True, appendDateSuffix=True, sort_keys=False)
@@ -120,6 +121,7 @@ list_orderHistoryVars = []
 for order in json_orderHistory:
     symbol        = order['info'].get("symbol")
     Time            = fn_epochIso(order['info'].get('createdAt'))
+    createdAt       =             order['info'].get('createdAt')
     updatedAt_epoch =             order['info'].get('updatedAt')
     updatedAt_iso   = fn_epochIso(order['info'].get('updatedAt'))
     Size          = order['info'].get("orderQtyRq")
@@ -215,6 +217,8 @@ for order in json_orderHistory:
         #  and  Type == thisType
         ):
         #region: for closedOrders 2of2 START vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+        coin_tv  = f"{symbol.replace('u1', '1')}.P" # symbol is from json from info from phemex
+        
         if ordStatus == 'Filled': # don't need display canceled, deactivated (they havec execPriceRp=0)
             coin_tv  = f"{symbol.replace('u1', '1')}.P" # symbol is from json from info from phemex
             thisText = side + ' ' + posSide_blurb.replace(" (merged)", "") + '\\n' + ordType
@@ -240,6 +244,10 @@ for order in json_orderHistory:
             print(f'if syminfo.ticker == "{coin_tv}"\n    label.new(x=f_snap_to_bar_open({updatedAt_epoch}), y={execPriceRp}, text="{thisText}", style=label.style_label_{labelSide}, color=color.{labelColor}, textcolor=color.{labelTextColor}, xloc=xloc.bar_time, size=size.normal, text_formatting=text.format_bold)', 
             file=open(thisFileName_closedOrders, 'a')
             )
+        elif ordStatus == 'Deactivated':
+            print(f'if syminfo.ticker == "{coin_tv}"\n    label.new(x=f_snap_to_bar_open({createdAt}),y={Trigger_Price},text="D",style=label.style_label_up,color=color.purple,textcolor=color.white,xloc=xloc.bar_time,size=size.normal,text_formatting=text.format_bold)',file=open(thisFileName_closedOrders, 'a')
+            )
+            
         else:
             # display limits, stops that were canceled, deactivated, in the future
             pass
