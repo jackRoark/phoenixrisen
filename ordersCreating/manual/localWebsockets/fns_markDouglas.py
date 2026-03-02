@@ -9,22 +9,25 @@
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
-from myFunctions import fn_epochIso, short4
+from myFunctions import fn_epochIso, tiny4
 sys.path.append(str(Path(__file__).resolve().parents[2] / 'gcf_pSAR'))
 from fns_ccxt import * # includes fn_getExchangeForThisSubAcct, fn_contractQty, fns_misc (fn_phemexSymbolFromTVsymbol)
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'tickshare'))
-from shared_price_reader import get_price_last_5
+# from shared_price_reader import get_price_last_5
 
-#region: log_file---------------------------------------------------------------
+
+#region: log_file, tiny4, sub-acct, exchange -------------------------------------------------------
 log_file = open("ordersCreating\manual\localWebsockets\log_fn_addTPs.txt", "a")
 def fn_logResult(result):
     log_file.write(f"{result}\n")
     log_file.flush()  # Instant write, no buffering delay
+tiny4_ = tiny4(fn_epochIso('now_epoch'))
+thisSubAcct     = 'gift'            
+exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
 # TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TP 
 async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
-    thisSubAcct= 'gift' #||||||||||||**111111111||||||||||||||||||||||||||||||||||||||
     coin       = (f_coin).upper() # |||||**222222222||||||||||||||||||||||||||||||||||
     tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
     size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
@@ -35,8 +38,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
 
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
-    exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
-
+    
+    #region: someSTring
     someSTring = (
         f"thisSubAcct::::{thisSubAcct}  \n" +
         f"symbol_phemex::{symbol_phemex}\n" +
@@ -47,6 +50,8 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         f"deltaTP1:::::::{deltaTP1}     \n" +
         f"deltaTP2:::::::{deltaTP2}     \n" 
                 )
+    #endregion
+    
     #region: tp/sl based on execPrice--------------------------------------------
     sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
     price_tp1 = execPrice * (1 + sign * (deltaTP1 / 100)) # price_tp1 already set to INCREASE from execPrice if long (minus sign will decrease, for short)
@@ -65,10 +70,13 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         raise ValueError(f"Invalid tv_side value: '{tv_side}'. Expected 'Buy' or 'Sell'.")
 
     # mark douglas        
-    size1 = size * 1/3 # 0.53
-    size2 = size * 1/3 # 0.14
+    # size1 = size * 1/3 # 0.53
+    # size2 = size * 1/3 # 0.14
     # size3 is for the runners
+    size1 = size * 1/2 
+    size2 = size * 1/2 
 
+    #region: someSTring
     someSTring += (
         f"execPrice::{execPrice}\n" +
         f"price_tp1::{price_tp1}\n" +
@@ -77,6 +85,7 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         f"size1::::::{size1}    \n" +
         f"size2::::::{size2}    \n"
     )
+    #endregion
                    
     # TPs ======================================================================
     type    = "Limit"
@@ -86,10 +95,10 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     price1  = price_tp1
     price2  = price_tp2
     clOrdID1 = ('L1' + side[:1] + '_' + 'tp1' + '_' + # [L]imit [1|2] [B]uy 
-                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
+                symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
                 size_str)
     clOrdID2 = ('L2' + side[:1] + '_' + 'tp2' + '_' + 
-                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
+                symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
                 size_str)
     params1 = {
         'posSide': _posSide,
@@ -129,7 +138,6 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
 async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f_execPrice is priceRp now
     # f_basePrice--what to base the SL on. execPriceRp for market entry and pricePp for TPs that hit
 
-    thisSubAcct = 'gift'            
     coin        = f_coin
     # tv_side     = f_side # from websocket it's "Buy"/"Sell"
     posSide_    = f_posSide
@@ -146,13 +154,13 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     ## # else it's breaken for tp1, etc
     ## else:
     ##     deltaSL = 1.26
-## 
-    # if market entry sent SL
+    ## 
+    # if market entry, send SL0
     if f_clOrdID[0:1:1] == 'M':
         # deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
         deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 4
         slNumber = '0'
-    # if TP limit fill sent SL
+    # if TP limit fill, send SL1,2
     elif f_clOrdID[0:1:1] == 'L':
         slNumber = f_clOrdID[1:2:1]
         deltaSL = 1.26
@@ -160,12 +168,11 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
         raise ValueError(f"where you from?")
     
     symbol_phemex   = fn_phemexSymbolFromTVsymbol(coin)
-    exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
     
     # deltaSL       = f_clOrdID # % down from tp -->1.26 breakeven on first, and _ on second
-    bars5back     = get_price_last_5(symbol_phemex)    # not used currently
-    bars5back_max = max(v for v in bars5back if v > 0) # not used currently
-    bars5back_min = min(v for v in bars5back if v > 0) # not used currently
+    ## bars5back     = get_price_last_5(symbol_phemex)    # not used currently
+    ## bars5back_max = max(v for v in bars5back if v > 0) # not used currently
+    ## bars5back_min = min(v for v in bars5back if v > 0) # not used currently
     
     someSTring = (
         f"thisSubAcct::::{thisSubAcct}   \n" +
@@ -174,10 +181,10 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
         f"sizeStop:::::::{sizeStop}      \n" +
         f"f_clOrdID::::::{f_clOrdID}     \n" +
         f"basePrice::::::{basePrice}     \n" +
-        f"deltaSL::::::::{deltaSL}       \n" +
-        f"bars5back_max::{bars5back_max} \n" +
-        f"bars5back_min::{bars5back_min} \n" 
+        f"deltaSL::::::::{deltaSL}       \n" #+
         )
+        # f"bars5back_max::{bars5back_max} \n" +
+        # f"bars5back_min::{bars5back_min} \n" 
     #region: sl based tp that just won =========================
     ## # based on execPrice-----------------------------------------------------
     ## sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
@@ -226,8 +233,8 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     price   = None
     # posSide_ = see above
     clOrdID_sl = ('S' + side[:1] + '_sl' + slNumber + '_' + 
-                symbol_phemex.removesuffix("USDT") + '_' + short4(fn_epochIso('now_epoch')) + '_' + 
-                str(sizeStop)
+                symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
+            str(sizeStop)
                 )
     params = {
         'posSide': posSide_,
@@ -262,9 +269,37 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
 
     return someSTring, string_for_log
 
+# CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now, CLOSE now
+async def fn_closeNow(f_coin, f_side, f_posSide):
 
+    params = {'posSide': f_posSide, 
+              'clOrdID': 'M' + f_side[:1] + 'C2_' + f_coin.removesuffix('USDT') + '_' + tiny4_, # [M]arket [S]ell [C]lose,  + '_' + atrP_str
+              'reduceOnly': True}
+    type   = "Market"
+    side   = f_side
+    amount = 1_000_000
+    price  = None
+    params = params
+    try:
+        r_cO_market_close = exchange.createOrder(f_coin, type, side, amount, price, params)
+        ordStatus  = r_cO_market_close['info']['ordStatus']
+        clOrdID    = r_cO_market_close['info']['clOrdID']
+        someSTring = f'''
+        r_cO_market_close__clOrdID::::{clOrdID}
+        r_cO_market_close__ordStatus::{ordStatus}
+            '''
+        string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
+        string_for_log += f"{r_cO_market_close['info']['ordStatus']}, "
+        string_for_log += f"{r_cO_market_close['info']['clOrdID']}, "
+        string_for_log += f"{f_coin}, {f_posSide}"
+    except Exception as e:
+        thisErrorMessage = str(e)
+        someSTring = f'r_cO_market_close_ERROR::{thisErrorMessage}\n'
+        string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
+        string_for_log += f"{thisErrorMessage}, "
+        string_for_log += f"{f_coin}, {f_posSide}"
 
-
+    return someSTring, string_for_log
 
 import asyncio
 if __name__ == "__main__":
@@ -275,5 +310,5 @@ if __name__ == "__main__":
     ##     fn_logResult(string_for_log_ + ", TESTING")
     ## asyncio.run(main())
     pass
-# https://claude.ai/chat/236bfc00-74e9-4c95-894d-fb4e64278867    
+# https://claude.ai/chat/236bfc00-74e9-4c95-894d-fb4e64278867
 
