@@ -10,6 +10,7 @@ def fn_pSAR_openClose(request):
     tv_orderAction  = jsonFromTV.get("order_action")
     tv_side         = jsonFromTV.get("side")  
     tv_close        = jsonFromTV.get("price_close", 0.0) # for estimate contractQty
+    tv_st           = jsonFromTV.get("price_st", 0.0) # for sl00
     tv_ticker       = jsonFromTV.get("ticker")  
     tv_timeBarClose = jsonFromTV.get("timeClose")  
     tv_atrp         = jsonFromTV.get("atrp", 0.0)
@@ -19,6 +20,7 @@ def fn_pSAR_openClose(request):
                   f"tv_orderAction:::{tv_orderAction }\n" +
                   f"tv_side       :::{tv_side        }\n" +
                   f"tv_close      :::{tv_close       }\n" +
+                  f"tv_st         :::{tv_st          }\n" +
                   f"tv_ticker     :::{tv_ticker      }\n" +
                   f"tv_timeBarClose::{tv_timeBarClose}\n" +
                   f"tv_atrp::::::::::{tv_atrp}\n" 
@@ -72,21 +74,24 @@ def fn_pSAR_openClose(request):
     # tv_close, which is go get overwritten by websocket-initiated sl
     # deltaTP1 = 1.26
     # deltaTP2 = 2.52
-    deltaSL1 = tv_atrp * 5 # don' twant to be too close to tv_close
-    sign = 1 if tv_side == 'long' else -1
+    # deltaSL1 = tv_atrp * 5 # don't want to be too close to tv_close
+    # sign = 1 if tv_side == 'long' else -1
     # price_tp1 = tv_close * (1 + sign * (deltaTP1 / 100)) # increase if long
     # price_tp2 = tv_close * (1 + sign * (deltaTP2 / 100)) # increase if long
-    price_sl = tv_close * (1 - sign * (deltaSL1 / 100))
+    # price_sl = tv_close * (1 - sign * (deltaSL1 / 100))
     import hashlib
     import base64
-    def short4(n: int) -> str:
+    def tiny4(n: int) -> str:
         h = hashlib.blake2s(str(n).encode(), digest_size=3).digest()  # 3 bytes = 24 bits
         s = base64.urlsafe_b64encode(h).decode().rstrip("=")
         return s[:4]  # force 4 chars
-    short4_ = short4(tv_timeBarClose)
+    tiny4_ = tiny4(tv_timeBarClose)
     atrP_str = f'{tv_atrp:.2f}'
-
-    someSTring += (f"price_sl00::::{price_sl}\n") 
+    price_sl = tv_st
+    st_str   = f'{tv_st:.6f}'
+    someSTring += (f"price_sl00::{price_sl}\n") 
+    someSTring += (f"tv_st:::::::{tv_st}\n") 
+    someSTring += (f"st_str::::::{st_str}\n") 
     
     # close/open; short/long ===================================================
     if tv_orderAction == "order_open":
@@ -104,8 +109,8 @@ def fn_pSAR_openClose(request):
                   # now coming from websocket
                   'stopLoss': {
                         'triggerPrice': price_sl,
-                        'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.removesuffix('USDT') + '_' + short4_},  #-->not appearing in request response
-                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + atrP_str, # [M]arket [B]uy [E]ntry, 
+                        'clOrdID': 'M' + _side_market[:1] + 'SL_' + symbol_phemex.removesuffix('USDT') + '_' + tiny4_},  #-->not appearing in request response
+                  'clOrdID': 'M' + _side_market[:1] + 'E_' + symbol_phemex.removesuffix('USDT') + '_' + tiny4_ + '_' + st_str, # [M]arket [B]uy [E]ntry, 
                   'reduceOnly': False}
     elif tv_orderAction == "order_close":
         if tv_side == 'long':
@@ -117,7 +122,7 @@ def fn_pSAR_openClose(request):
         else:
             someSTring += (f"error in tv_side::::{tv_side}\n") 
         params = {'posSide': _posSide, 
-                  'clOrdID': 'M' + _side_market[:1] + 'C_' + symbol_phemex.removesuffix('USDT') + '_' + short4_ + '_' + atrP_str, # [M]arket [S]ell [C]lose, 
+                  'clOrdID': 'M' + _side_market[:1] + 'C1_' + symbol_phemex.removesuffix('USDT') + '_' + tiny4_ + '_' + st_str, # [M]arket [S]ell [C]lose, 
                   'reduceOnly': True}
     else:
         someSTring += (f"error in tv_orderAction::::{tv_orderAction}\n") 
