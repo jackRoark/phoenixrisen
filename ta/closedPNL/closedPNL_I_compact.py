@@ -8,11 +8,11 @@ from fns_ccxt import *
 # import pandas as pd
 from tabulate import tabulate
 from decimal import Decimal
-
-#endregion
+print("haven't implementents pagination loop that continues fetching until the API" \
+" reports no more results, yet, like closedOrders.py  does")#endregion
 thisSubAcct = 'gift'       #||||||||||||||||||||||||||||||||
 coin        = ''             #||||||||||||||||||||||||||||||||
-dateStart   = '260205_1437'  #||||||||||||||||||||||||||||||||
+dateStart   = '260215_2256'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
