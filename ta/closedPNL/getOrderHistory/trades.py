@@ -1,4 +1,6 @@
 # fetchMyTrades ****************************************************************
+print("haven't implementents pagination loop that continues fetching until the API" \
+" reports no more results, yet, like closedOrders.py  does")
 #region: foo
 # instead of as in closedOrders.py, create df from json, after first creating new
 # json with only 'info' keys
@@ -20,8 +22,8 @@ import json
 
 #endregion
 thisSubAcct = 'gift' #|||||||||||||||||||||||||||||||| 
-coin        = 'fida'.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-dateStart   = '260202_0000'  #||||||||||||||||||||||||||||||||
+coin        = ''.upper() # ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+dateStart   = '260215_2256'  #||||||||||||||||||||||||||||||||
 dateEnd     = ''  #|||||||||||||| leave empty when not needed
 dateStart_epoch = fn_epochIso(dateStart)
 dateEnd_epoch   = fn_epochIso(dateEnd) if dateEnd != '' else dateEnd
@@ -73,7 +75,7 @@ df_trades = pd.DataFrame(list_justInfo)
 # df_trades.to_csv('D:/_/gitRepos/phoenixRisen/ta/f_write/fetchMyTrades_2250315_210320.csv')
 #endregion
 
-df_trades['createdAt'] = df_trades['createdAt'].apply(fn_epochIso)
+df_trades['createdAt'] = df_trades['createdAt'].apply(lambda x: str(fn_epochIso(x))[5:23])
 
 # df_trades = df_trades.apply(lambda x: fn_epochIso(x) if x.name == 'createdAt' else x)
  
