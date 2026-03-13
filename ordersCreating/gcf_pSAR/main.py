@@ -138,8 +138,8 @@ def fn_pSAR_openClose(request):
         ordStatus  = r_cO_market_open_or_close['info']['ordStatus']
         clOrdID    = r_cO_market_open_or_close['info']['clOrdID']
         someSTring += f'''
-        r_cO_market_open_or_close__clOrdID::::{clOrdID}
-        r_cO_market_open_or_close__ordStatus::{ordStatus}
+r_cO_market_open_or_close__clOrdID::::{clOrdID}
+r_cO_market_open_or_close__ordStatus::{ordStatus}
             '''
     except Exception as e:
         thisErrorMessage = str(e)
