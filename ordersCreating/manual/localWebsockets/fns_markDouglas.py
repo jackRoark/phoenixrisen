@@ -27,15 +27,25 @@ exchange, _, _  = fn_getExchangeForThisSubAcct(thisSubAcct)
 #endregion
 
 # TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TPs TP 
-async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
+async def fn_addTPs(f_coin, f_side, f_size, f_execPrice, f_clOrdID):
     coin       = (f_coin).upper() # |||||**222222222||||||||||||||||||||||||||||||||||
-    tv_side    = f_side          # |||||**33333333333||||||||||||||||||||||||||||||||
-    size       = float(f_size)        # this will be from websocket_  |||||**4444444444444||||||
+    tv_side    = f_side           # |||||**33333333333||||||||||||||||||||||||||||||||
+    size       = float(f_size)    # this will be from websocket_  |||||**4444444444444||||||
     size_str   = str(f_size) 
     execPrice  = float(f_execPrice)  # this will be from websocket_  |||||**4444444444444||||||
-    deltaTP1   = 1.26 # 1.26
-    deltaTP2   = 2.52 # 2.52
+    # deltaTP1   = 1.26 # 1.26
+    # deltaTP2   = 2.52 # 2.52
+    price_st      = float(f_clOrdID.rsplit("_", 1)[1])
 
+    rr_tp1 = 0.5
+    rr_sl2 = 0.15 # generated when above tp rr hit
+
+    rr_tp2 = 1.1
+    rr_sl3 = 0.23 # generated when above tp rr hit
+
+    rr_tp3 = 1.7
+    rr_sl4 = 1.26 # generated when above tp rr hit
+    
     symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)
     # mark          = get_price(symbol_phemex)
     
@@ -45,27 +55,58 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
         f"symbol_phemex::{symbol_phemex}\n" +
         f"tv_side::::::::{tv_side}      \n" +
         f"size:::::::::::{size}         \n" +
-        f"size_str:::::::::::{size_str} \n" +
+        f"size_str:::::::{size_str}     \n" +
         f"execPrice::::::{execPrice}    \n" +
-        f"deltaTP1:::::::{deltaTP1}     \n" +
-        f"deltaTP2:::::::{deltaTP2}     \n" 
-                )
+        f"price_st:::::::{price_st}     \n" +
+        f"rr_tp1:::::::::{rr_tp1}       \n" +
+        f"rr_tp2:::::::::{rr_tp2}       \n" +
+        f"rr_sl2:::::::::{rr_sl2}       \n" 
+        )
     #endregion
     
-    #region: tp/sl based on execPrice--------------------------------------------
-    sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
-    price_tp1 = execPrice * (1 + sign * (deltaTP1 / 100)) # price_tp1 already set to INCREASE from execPrice if long (minus sign will decrease, for short)
-    price_tp2 = execPrice * (1 + sign * (deltaTP2 / 100)) # price_tp2 already set to INCREASE from execPrice if long (minus sign will decrease, for short)
-    #endregion
     #region close/open; short/long, tp1/tp2=========================================
     if tv_side == 'Buy':
         _side_market = "Buy"
         _posSide     = 'Long'
         _side_limit  = "Sell"
+        # tp=entry + [ (entry-sl) * rr ]
+        ## price_tp1 = execPrice + ( (execPrice-price_st) * rr_tp1 )
+        ## price_tp2 = execPrice + ( (execPrice-price_st) * rr_tp2 )
+        ## price_sl1 = execPrice + ( (execPrice-price_st) * rr_sl1 )
+        ## price_sl1_str = str(round(price_sl1, 6))
+        
+        price_tp1 = execPrice + ( (execPrice-price_st) * rr_tp1 )
+        price_sl2 = execPrice + ( (execPrice-price_st) * rr_sl2 )
+        price_sl2_str = str(round(price_sl2, 6))
+        
+        price_tp2 = execPrice + ( (execPrice-price_st) * rr_tp2 )
+        price_sl3 = execPrice + ( (execPrice-price_st) * rr_sl3 )
+        price_sl3_str = str(round(price_sl3, 6))
+        
+        price_tp3 = execPrice + ( (execPrice-price_st) * rr_tp3 )
+        price_sl4 = execPrice + ( (execPrice-price_st) * rr_sl4 )
+        price_sl4_str = str(round(price_sl4, 6))
     elif tv_side == 'Sell':
         _side_market = "Sell"
         _posSide     = 'Short'
         _side_limit  = "Buy"
+        # tp=entry - [ (sl-entry) * rr ]
+        ## price_tp1 = execPrice - ( (price_st-execPrice) * rr_tp1 )
+        ## price_tp2 = execPrice - ( (price_st-execPrice) * rr_tp2 )
+        ## price_sl1 = execPrice - ( (price_st-execPrice) * rr_sl1 )
+        ## price_sl1_str = str(round(price_sl1, 6))
+        
+        price_tp1 = execPrice - ( (price_st-execPrice) * rr_tp1 )
+        price_sl2 = execPrice - ( (price_st-execPrice) * rr_sl2 )
+        price_sl2_str = str(round(price_sl2, 6))
+        
+        price_tp2 = execPrice - ( (price_st-execPrice) * rr_tp2 )
+        price_sl3 = execPrice - ( (price_st-execPrice) * rr_sl3 )
+        price_sl3_str = str(round(price_sl3, 6))
+        
+        price_tp3 = execPrice - ( (price_st-execPrice) * rr_tp3 )
+        price_sl4 = execPrice - ( (price_st-execPrice) * rr_sl4 )
+        price_sl4_str = str(round(price_sl4, 6))
     else:
         raise ValueError(f"Invalid tv_side value: '{tv_side}'. Expected 'Buy' or 'Sell'.")
 
@@ -73,17 +114,19 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     # size1 = size * 1/3 # 0.53
     # size2 = size * 1/3 # 0.14
     # size3 is for the runners
-    size1 = size * 1/2 
-    size2 = size * 1/2 
+    size1 = size * 0.10
+    size2 = size * 1/2 * 1.10 # 50% + 10% buffer -->I guess you'd only need it on the first one
+    size3 = size * 1/2 * 1.10
 
     #region: someSTring
     someSTring += (
-        f"execPrice::{execPrice}\n" +
         f"price_tp1::{price_tp1}\n" +
         f"price_tp2::{price_tp2}\n" +
+        f"price_sl2::{price_sl2}\n" +
         f"size:::::::{size}     \n" +
         f"size1::::::{size1}    \n" +
-        f"size2::::::{size2}    \n"
+        f"size2::::::{size2}    \n" +
+        f"price_sl2_str::{price_sl2_str}\n"
     )
     #endregion
                    
@@ -92,35 +135,30 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     side    = _side_limit
     amount1 = size1
     amount2 = size2
+    amount3 = size3
     price1  = price_tp1
     price2  = price_tp2
-    clOrdID1 = ('L1' + side[:1] + '_' + 'tp1' + '_' + # [L]imit [1|2] [B]uy 
-                symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
-                size_str)
-    clOrdID2 = ('L2' + side[:1] + '_' + 'tp2' + '_' + 
-                symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
-                size_str)
-    params1 = {
-        'posSide': _posSide,
-        'clOrdID': clOrdID1,
-        "triggerType": "ByLastPrice", 
-        'closeOnTrigger': True
-    }
-    params2 = {
-        'posSide': _posSide,
-        'clOrdID': clOrdID2,
-        "triggerType": "ByLastPrice", 
-        'closeOnTrigger': True
-    }
+    price3  = price_tp3
+    
+    # append the SL # of the following tp to extract when this one is hit
+    clOrdID1 = ('L1' + side[:1] + '_' + 'tp1' + '_' +  symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + size_str + '_' + price_sl2_str)
+    clOrdID2 = ('L2' + side[:1] + '_' + 'tp2' + '_' +  symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + size_str + '_' + price_sl3_str)
+    clOrdID3 = ('L3' + side[:1] + '_' + 'tp3' + '_' +  symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + size_str + '_' + price_sl4_str)
+    params1 = {'posSide': _posSide, 'clOrdID': clOrdID1, "triggerType": "ByLastPrice", 'closeOnTrigger': True}
+    params2 = {'posSide': _posSide, 'clOrdID': clOrdID2, "triggerType": "ByLastPrice", 'closeOnTrigger': True}
+    params3 = {'posSide': _posSide, 'clOrdID': clOrdID3, "triggerType": "ByLastPrice", 'closeOnTrigger': True}
 
     try:
         r_cO_limitTP1 = exchange.createOrder(symbol_phemex, type, side, amount1, price1, params1)
         r_cO_limitTP2 = exchange.createOrder(symbol_phemex, type, side, amount2, price2, params2)
+        r_cO_limitTP3 = exchange.createOrder(symbol_phemex, type, side, amount3, price3, params3)
         someSTring += (
             f"r_cO_limitTP1::{r_cO_limitTP1['info']['clOrdID']}\n"   +
             f"r_cO_limitTP1::{r_cO_limitTP1['info']['ordStatus']}\n" +
             f"r_cO_limitTP2::{r_cO_limitTP2['info']['clOrdID']}\n"   +
-            f"r_cO_limitTP2::{r_cO_limitTP2['info']['ordStatus']}\n"
+            f"r_cO_limitTP2::{r_cO_limitTP2['info']['ordStatus']}\n" +
+            f"r_cO_limitTP3::{r_cO_limitTP3['info']['clOrdID']}\n"   +
+            f"r_cO_limitTP3::{r_cO_limitTP3['info']['ordStatus']}\n"
             )
         string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
         string_for_log += f"{r_cO_limitTP1['info']['ordStatus']}, "
@@ -135,7 +173,7 @@ async def fn_addTPs(f_coin, f_side, f_size, f_execPrice):
     return someSTring, string_for_log
 
 # SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL  SL 
-async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f_execPrice is priceRp now
+async def fn_addSLs(f_coin, f_posSide, f_size, f_clOrdID): # f_execPrice is priceRp now
     # f_basePrice--what to base the SL on. execPriceRp for market entry and pricePp for TPs that hit
 
     coin        = f_coin
@@ -146,96 +184,33 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
     sizeStop    = float(f_size)     
     # execPrice   = None # float(f_execPrice) using priceRp_ now
     # priceRp_    = float(f_priceRp)
-    basePrice   = float(f_basePrice)
+    # basePrice   = float(f_basePrice)
+    price_sl_str = f_clOrdID.rsplit("_", 1)[1]
+    price_sl     = float(price_sl_str)
     
-    ## # if market entry, first sl is atrP
-    ## if f_clOrdID is not None:
-    ##     deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
-    ## # else it's breaken for tp1, etc
-    ## else:
-    ##     deltaSL = 1.26
-    ## 
-    # if market entry, send SL0
-    if f_clOrdID[0:1:1] == 'M':
-        # deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 1.25 # just a 1/4 more than an atr
-        deltaSL = float(f_clOrdID.rsplit("_", 1)[1]) * 4
-        slNumber = '0'
-    # if TP limit fill, send SL1,2
-    elif f_clOrdID[0:1:1] == 'L':
-        slNumber = f_clOrdID[1:2:1]
-        deltaSL = 1.26
-    else:
-        raise ValueError(f"where you from?")
-    
-    symbol_phemex   = fn_phemexSymbolFromTVsymbol(coin)
-    
-    # deltaSL       = f_clOrdID # % down from tp -->1.26 breakeven on first, and _ on second
-    ## bars5back     = get_price_last_5(symbol_phemex)    # not used currently
-    ## bars5back_max = max(v for v in bars5back if v > 0) # not used currently
-    ## bars5back_min = min(v for v in bars5back if v > 0) # not used currently
-    
+    symbol_phemex = fn_phemexSymbolFromTVsymbol(coin)    
     someSTring = (
         f"thisSubAcct::::{thisSubAcct}   \n" +
         f"symbol_phemex::{symbol_phemex} \n" +
         f"posSide_:::::::{posSide_}      \n" +
         f"sizeStop:::::::{sizeStop}      \n" +
         f"f_clOrdID::::::{f_clOrdID}     \n" +
-        f"basePrice::::::{basePrice}     \n" +
-        f"deltaSL::::::::{deltaSL}       \n" #+
+        f"price_sl_str::{price_sl_str} \n" +
+        f"price_sl::::::{price_sl}     \n"
         )
-        # f"bars5back_max::{bars5back_max} \n" +
-        # f"bars5back_min::{bars5back_min} \n" 
-    #region: sl based tp that just won =========================
-    ## # based on execPrice-----------------------------------------------------
-    ## sign = 1 if tv_side == 'Buy' else -1 # coming from websocket--don't use long/short anymore, use Buy/Sell
-    ## price_sl = execPrice * (1 + sign * (deltaSL / 100)) # increase if long
-    ## # based on bars5back-----------------------------------------------------
-    ## sign, posSide_, price_sl = (1, 'Short', bars5back_min) if tv_side == 'Buy' else (-1, 'Long', bars5back_max)
-    ##  based on priceRp² to get breakeven----------------------------------------
-    ## ign, posSide_ = (1, 'Short') if tv_side == 'Buy' else (-1, 'Long') # coming from websocket--don't use long/short anymore, use Buy/Sell
-    ## rice_sl = priceRp_ * (1 - sign * (deltaSL / 100)) # decrease from tp trigger if long
-    #endregion
     
-    #region: so for SLs vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    # (for SLs only: if market created, clOrdID is coming along too; if tp hit, clOrdID defaults to none)
-    # vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-    ## IF market created...
-    ## if f_clOrdID is not None:    
-    ##     # ...and you just bought the long (incoming is BUY LONG), you want to SELL LONG on the SL (and sign should be negative)
-    ##     if tv_side == BUY and posSide LONG:
-    ##         stop's side    = "Sell" 
-    ##         stop's posSide = "Long"
-    ##     # ...or you just sold the short (incoming is SELL SHORT), you want to BUY SHORT on the SL (and sign should be positive)
-    ##     elif tv_size == SELL and posSide SHORT:
-    ##         stop's side    = "Buy" 
-    ##         stop's posSide = "Short"
-    ## 
-    ## IF tp hit...
-    ## elif f_clOrdID is None:    
-    ##     # ...and you just sold the long (incoming is SELL LONG), you want to SELL LONG on the SL (and sign should be negative)
-    ##     if tv_side == SELL and posSide LONG:
-    ##         stop's side    = "Sell" 
-    ##         stop's posSide = "Long"
-    ##     # ...or you just bought the short (incoming is BUY SHORT), you want to BUY SHORT on the SL (and sign should be positive)
-    ##     elif tv_size == BUY and posSide SHORT:
-    ##         stop's side    = "Buy" 
-    ##         stop's posSide = "Short"
-
-    # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    #endregion ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     # YOU DON'T NEED THE SIDE....JUST THE POSsIDE AND THE FACT THAT IT'S an SL YOU WANT!
     sign, side_ = (1, 'Sell') if posSide_ == 'Long' else (-1, 'Buy') # if long, Sell the Long...
-    price_sl = basePrice * (1 - sign * (deltaSL / 100)) # price_sl already set to DECREASE from basePrice if long (minus sign will increase, for short)
+    # price_sl = basePrice * (1 - sign * (deltaSL / 100)) # price_sl already set to DECREASE from basePrice if long (minus sign will increase, for short)
 
     type    = "Stop"
     side    = side_
     amount  = sizeStop
     price   = None
     # posSide_ = see above
-    clOrdID_sl = ('S' + side[:1] + '_sl' + slNumber + '_' + 
+    clOrdID_sl = ('S' + side[:1] + '_sl_' + 
                 symbol_phemex.removesuffix("USDT") + '_' + tiny4_ + '_' + 
-            str(sizeStop)
-                )
+                str(sizeStop) + '_' + price_sl_str)
     params = {
         'posSide': posSide_,
         'clOrdID': clOrdID_sl,
@@ -258,14 +233,14 @@ async def fn_addSLs(f_coin, f_posSide, f_size, f_basePrice, f_clOrdID=None): # f
         string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
         string_for_log += f"{r_cO_stopSL_['info']['ordStatus']}, "
         string_for_log += f"{clOrdID_sl}, "
-        string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, basePrice::{basePrice}, price_sl::{price_sl}, deltaSL::{deltaSL}, f_clOrdID::{f_clOrdID}"
+        string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, price_sl::{price_sl}, f_clOrdID::{f_clOrdID}, clOrdID_sl::{clOrdID_sl}"
     except Exception as e:
         thisErrorMessage = str(e)
         someSTring += f'r_cO__stopS_ERROR::{thisErrorMessage}\n'
         string_for_log  = f"{str(fn_epochIso('now_iso'))[5:26:1]}, "
         string_for_log += f"{thisErrorMessage}, "
-        string_for_log += f"{clOrdID_sl}, "
-        string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, basePrice::{basePrice}, price_sl::{price_sl}, deltaSL::{deltaSL}, f_clOrdID::{f_clOrdID}"
+        string_for_log += f"clOrdID_sl::{clOrdID_sl}, "
+        string_for_log += f"{f_coin}, {f_posSide}, size::{f_size}, f_clOrdID::{f_clOrdID}"
 
     return someSTring, string_for_log
 
