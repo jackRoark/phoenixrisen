@@ -8,7 +8,7 @@ import hmac
 import hashlib
 import websockets
 from tabulate import tabulate
-from fns_markDouglas import fn_addTPs, fn_logResult, fn_addSLs  # Only this!--ai said
+from fns_markDouglas import fn_addTPs, fn_logResult, fn_addSLs, fn_closeNow  # Only this!--ai said
 from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[3] / 'commonToAll'))
@@ -76,6 +76,7 @@ async def private_ws():
         # start heartbeat task
         heartbeat_task = asyncio.create_task(heartbeat(ws))
 
+        # received data
         try:
             while True:
                 raw = await ws.recv()
@@ -139,6 +140,7 @@ async def handle_position_update(msg):
         
         ordType_     = order.get("ordType")
         ordStatus_   = order.get("ordStatus")
+        execStatus_   = order.get("execStatus")
         clOrdID_     = order.get("clOrdID")
         
         orderQty_    = order.get("orderQty")
@@ -149,7 +151,7 @@ async def handle_position_update(msg):
         priceRp_     = order.get("priceRp")
         execPriceRp_ = order.get("execPriceRp")
         
-        #region: tp1, tp2 tp1--insert tp1, tp2 ****WHEN MARKET ENTERS****** -------------------- TP1,TP2,SL,   TP1,TP2,SL,   TP1,TP2,SL,   TP1,TP2,SL
+        #region: tp1&tp2, tp1&tp2 --insert tp1 & tp2 ****WHEN MARKET ENTERS****** -------------------- TP1,TP2,TP3, SL0,   TP1,TP2,SL0,   TP1,TP2,SL0
         if (
             is_within_last_Q_minutes(1, transactTimeNs_) # when debug, don't process old orders
             and ordStatus_ == "Filled" 
@@ -163,26 +165,26 @@ async def handle_position_update(msg):
             # if clOrdID[0:3:1] == '[MBe|MSe]' # [M]arket [B]uy/[S]ell [e]ntry
             # and ordStatus_ == "Filled" 
         ):
-            # 2. Pass it to your other function immediately (then do displaying)
-            _, stringForLog_fromMarkDouglas_addSLs = await fn_addSLs(symbol_, posSide_ , curPosSize_, execPriceRp_, clOrdID_) # -------SL
-            fn_logResult("market entry occurred,::INSERTED SL0--" + stringForLog_fromMarkDouglas_addSLs)
+            # off since st is sl00
+            # _, stringForLog_fromMarkDouglas_addSLs = await fn_addSLs(symbol_, posSide_ , curPosSize_, execPriceRp_, clOrdID_) # -------SL0
+            # fn_logResult("market entry occurred,::INSERTED SL0--" + stringForLog_fromMarkDouglas_addSLs)
             
-            _, stringForLog_fromMarkDouglas_addTPs = await fn_addTPs(symbol_, side_ , curPosSize_, execPriceRp_) # -------------TP1, TP2
+            _, stringForLog_fromMarkDouglas_addTPs = await fn_addTPs(symbol_, side_ , curPosSize_, execPriceRp_, clOrdID_) # --------TP1 & TP2
             fn_logResult("market entry occurred,::INSERTED T12--" + stringForLog_fromMarkDouglas_addTPs) 
         #endregion    
             
-        #region: sl sl sl sl --insert sl1 [, sl2] when ******TP LIMIT CLOSES*****--------------SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL SL 
+        #region: sl1 sl2, sl1 sl2 --insert sl1 [, sl2] when ****WHEN TP LIMIT CLOSES*****--------------SL1 SL2   SL1 SL2   SL1 SL2   SL1 SL2   
         elif (
             is_within_last_Q_minutes(1, transactTimeNs_) # when debug, don't process old orders
             and ordStatus_ == "Filled"
             # and closedSize_ > 0
             and ordType_ == "Limit"
             and (
-            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:1:1] == 'L' ) or
+            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:1:1] == 'L' ) or # or: if clOrdID_.startswith('L1'):
             (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:1:1] == 'L' )
             )
         ):
-            _, stringForLog_fromMarkDouglas = await fn_addSLs(symbol_, posSide_ , curPosSize_, priceRp_, clOrdID_)
+            _, stringForLog_fromMarkDouglas = await fn_addSLs(symbol_, posSide_ , curPosSize_, clOrdID_)
             #region: stringForLog_fromHere
             # stringForLog_fromHere = (
             #             f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
@@ -208,6 +210,47 @@ async def handle_position_update(msg):
             # print(someSTring_fromMarkDouglas)
         #endregion
         
+        #region: close now, close now, close now when ******SL REJECTED CREATErEJECTED *****--------------CL2  CL2  CL2  CL2  CL2  CL2  CL2  CL2  
+        elif (
+            is_within_last_Q_minutes(1, transactTimeNs_) # when debug, don't process old orders
+            and ordStatus_  == "Rejected"
+            and execStatus_ == "CreateRejected"
+            and ordType_ == "Stop"
+            and (
+            (side_ == "Sell" and posSide_ == "Long"  and clOrdID_[0:1:1] == 'S' ) or
+            (side_ == "Buy"  and posSide_ == "Short" and clOrdID_[0:1:1] == 'S' )
+            )
+        ):
+            _, stringForLog_fromMarkDouglas = await fn_closeNow(symbol_, side_, posSide_ )
+            #region: stringForLog_fromHere 
+            # (replace stringForLog_fromMarkDouglas with stringForLog_fromHere)
+            stringForLog_fromHere = (
+                        f"{str(fn_epochIso(order.get('actionTimeNs'  )))[5:26:1]}," +
+                        f"{actionBy_}," +
+                        f"{symbol_}," +
+                        f"{side_}," +
+                        f"{posSide_}," +
+                        
+                        f"{ordType_}," +
+                        f"{ordStatus_}," +
+                        f"{clOrdID_}," #+
+                        
+                        # f"execQty_:::::{execQty_}," +
+                        # f"closedSize_::{closedSize_}," +
+                        # f"orderQty_::::{orderQty_}," +
+                        # f"curPosSize_::{curPosSize_}," +
+                        
+                        # f"execPriceRp_::{execPriceRp_}"
+            )
+            #endregion
+            fn_logResult("stop CreateRejected:::::CLOSE now C2--" + stringForLog_fromMarkDouglas)
+            print("stringForLog_fromHere::", stringForLog_fromHere)
+        #endregion
+
+
+
+
+
         else:
             # DEBUG
             # result = (
