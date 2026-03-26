@@ -1,25 +1,22 @@
-# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c033ce-60d8-832f-9a89-6b7997a7e923
 import pandas as pd
 
-# load data
-df = pd.read_csv("PHEMEX_PIPPINUSDT.P, 1_f9f78.csv")
+df = pd.read_csv("D:/_/gitRepos/phoenixRisen/ta/phem_pippin/PHEMEX_PIPPINUSDT.P, 1_6c012.csv")
 
-# normalize column names
 cols = {c.lower(): c for c in df.columns}
 close_col = cols["close"]
-time_col = cols["time"]
-down_col = cols["st down"]
-up_col = cols["st up"]
+high_col  = cols["high"]
+low_col   = cols["low"]
+time_col  = cols["time"]
+down_col  = cols["st down"]
+up_col    = cols["st up"]
 
-# define run type
+# classify runs-----------------------------------------------------------------
 df["run_type"] = None
 df.loc[df[down_col].notna(), "run_type"] = "down"
 df.loc[df[up_col].notna(), "run_type"] = "up"
-
-# build run_id WITHOUT dropping rows first
+# build run_id (keep full df)
 df["run_id"] = (df["run_type"] != df["run_type"].shift()).cumsum()
-
-# extract runs (only rows that belong to runs)
+# aggregate runs----------------------------------------------------------------
 runs = (
     df[df["run_type"].notna()]
     .groupby("run_id")
@@ -32,54 +29,101 @@ runs = (
         sl_down=(down_col, "first"),
         sl_up=(up_col, "first"),
     )
-    .reset_index(drop=True)
 )
-
-print(runs)
-# PnL-consistent delta
-runs["pnl_pct"] = (runs["c1"] - runs["c0"]) / runs["c0"] * 100
-runs.loc[runs["run_type"] == "down", "pnl_pct"] *= -1
-
-print(runs[["start_time", "end_time", "c0", "c1", "pnl_pct"]])
-print("\nTotal PnL (%):", runs["pnl_pct"].sum())
-
-print(f'<0: {(runs["pnl_pct"] < 0).sum()}, >0: {(runs["pnl_pct"] > 0).sum()}, winrate: {(runs["pnl_pct"] > 0).mean():.4f}')
-
-print("===================================")
-      
-# assign SL depending on direction
+# assign SL from st down/up----------------------------------------------------
 runs["sl"] = runs.apply(
     lambda r: r["sl_down"] if r["run_type"] == "down" else r["sl_up"],
     axis=1
 )
-
-# TradingView-style R:R
-# risk = |entry - sl|
-# reward = |tp - entry|
-
-runs["risk"] = (runs["c0"] - runs["sl"]).abs()
-runs["reward"] = (runs["c1"] - runs["c0"]).abs()
-
+# TradingView-style RR with loser condition------------------------------------
 runs["rr"] = runs.apply(
     lambda r: 0 if (
-        (r["run_type"] == "up" and r["c1"] < r["c0"]) or
-        (r["run_type"] == "down" and r["c1"] > r["c0"])
-    ) else r["reward"] / r["risk"],
+        (r["run_type"] == "up"   and r["c1"] < r["c0"]) or # long  exit was lower  than entry, so 0 rr
+        (r["run_type"] == "down" and r["c1"] > r["c0"])  # short exit was higher than entry, so 0 rr
+    ) else abs(r["c1"] - r["c0"]) / abs(r["c0"] - r["sl"]), # postive rr when win either side
     axis=1
 )
-
-print(runs[["start_time", "end_time", "c0", "c1", "sl", "rr"]])
-# compute excursion for losers only
-
-def excursion(row):
-    if row["rr"] != 0:
+# excursion for losers---------------------------------------------------------
+# (for losers, max high reached by long and min low reached by short)
+def excursion(run_id, run_type, rr):
+    if rr != 0:
         return None
-    
-    run_df = df[df["run_id"] == row.name + 1]  # run_id starts at 1
-    
-    if row["run_type"] == "up":
-        return run_df[close_col].max()   # highest close during run
+    run_df = df[df["run_id"] == run_id]
+    if run_type == "up":
+        return run_df[high_col].max() # highest close during run
     else:
-        return run_df[close_col].min()   # lowest close during run
+        return run_df[low_col].min()  # lowest close during run
+runs["loser_excursion"] = [excursion(idx, row["run_type"], row["rr"]) for idx, row in runs.iterrows()]
 
-runs["loser_excursion"] = runs.apply(excursion, axis=1)
+
+# excursion percent offset (like tv long/short tool) for losers-----------------
+def excursion_pct(run_id, run_type, c0, rr):
+    if rr != 0:
+        return None
+    run_df = df[df["run_id"] == run_id]
+    if run_type == "up":
+        return (run_df[high_col].max() - c0) / c0 * 100
+    else:
+        return (c0 - run_df[low_col].min()) / c0 * 100
+runs["losers_excursion_pct"] = [f"{excursion_pct(idx, row['run_type'], row['c0'], row['rr']):.2f}%" 
+                                if row['rr'] == 0 
+                                else "n/a" 
+                                for idx, row in runs.iterrows()]
+
+
+# max favorable RR ONLY for losers----------------------------------------------
+def max_fav_rr_loser(run_id, run_type, c0, sl, rr):
+    if rr != 0:
+        return None
+    # STRICT to signal rows--Only measure price movement while the trade is 
+    # active, not before or after.
+    run_df = df[
+        (df["run_id"] == run_id) &
+        (df["run_type"].notna())
+    ]
+    risk = abs(c0 - sl)
+    if risk == 0:
+        return None
+    if run_type == "up":
+        mfe = run_df[high_col].max() - c0
+    else:
+        mfe = c0 - run_df[low_col].min()
+    return mfe / risk
+runs["max_fav_rr_loser"] = [f'{max_fav_rr_loser(idx, row["run_type"], row["c0"], row["sl"], row["rr"]):.2f}rr'
+                                if row['rr'] == 0 
+                                else "(didn't lose)" 
+                                for idx, row in runs.iterrows()]
+
+runs = runs.reset_index(drop=True)
+
+# sides instead of up/down------------------------------------------------------
+runs["side"] = runs["run_type"].apply(lambda x: "long" if x == "up" else "short")
+# convert time column to desired format-----------------------------------------
+runs["start_time"] = pd.to_datetime(runs["start_time"]).dt.strftime("%m-%d %H:%M")
+runs["end_time"] = pd.to_datetime(runs["end_time"]).dt.strftime("%m-%d %H:%M")
+
+
+# select cols to print----------------------------------------------------------
+print("csv::", df.columns.tolist())
+print("runs::", runs.columns.tolist())
+quit()
+print(runs[[
+    "start_time", "end_time", "c0", "c1", "side", "sl", 
+    "rr", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",
+]])
+
+# print("\nTotal PnL (%):", ((runs["c1"] - runs["c0"]) / runs["c0"] * 100).sum())
+# print(f'<0: {(runs["c1"] < runs["c0"]).sum()}, >0: {(runs["c1"] > runs["c0"]).sum()}, winrate: {(runs["c1"] > runs["c0"]).mean():.4f}')
+
+# csv---------------------------------------------------------------------------
+import re
+# 03-22 09:27
+dateStart = str(runs["start_time"].iloc[0]).replace(" ", "_") # first the space
+dateStart = re.sub(r"[^0-9_]", "", dateStart) # then the hyphen and colon
+dateEnd = str(runs["end_time"].iloc[-1]).replace(" ", "_")
+dateEnd = re.sub(r"[^0-9_]", "", dateEnd) 
+savePath = f'D:/_/gitRepos/phoenixRisen/ta/phem_pippin/phem_pippin_{dateStart}__{dateEnd}.csv'
+runs.to_csv(savePat0, columns=[
+    "start_time", "end_time", "c0", "c1", "side", "sl", 
+    "rr", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",])
+
