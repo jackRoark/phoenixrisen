@@ -1,3 +1,6 @@
+# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c033ce-60d8-832f-9a89-6b7997a7e923
+# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c2ef1f-a004-8332-b110-67f80158d26f
+# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c3ec9c-b308-832b-b32e-7426074925c8
 import pandas as pd
 
 df = pd.read_csv("D:/_/gitRepos/phoenixRisen/ta/phem_pippin/PHEMEX_PIPPINUSDT.P, 1_6c012.csv")
@@ -13,7 +16,7 @@ up_col    = cols["st up"]
 # classify runs-----------------------------------------------------------------
 df["run_type"] = None
 df.loc[df[down_col].notna(), "run_type"] = "down"
-df.loc[df[up_col].notna(), "run_type"] = "up"
+df.loc[df[up_col].notna()  , "run_type"] = "up"
 # build run_id (keep full df)
 df["run_id"] = (df["run_type"] != df["run_type"].shift()).cumsum()
 # aggregate runs----------------------------------------------------------------
@@ -30,20 +33,18 @@ runs = (
         sl_up=(up_col, "first"),
     )
 )
-# assign SL from st down/up----------------------------------------------------
+# assign SL from st down/up-----------------------------------------------------
 runs["sl"] = runs.apply(
     lambda r: r["sl_down"] if r["run_type"] == "down" else r["sl_up"],
     axis=1
 )
-# TradingView-style RR with loser condition------------------------------------
-runs["rr"] = runs.apply(
-    lambda r: 0 if (
-        (r["run_type"] == "up"   and r["c1"] < r["c0"]) or # long  exit was lower  than entry, so 0 rr
-        (r["run_type"] == "down" and r["c1"] > r["c0"])  # short exit was higher than entry, so 0 rr
-    ) else abs(r["c1"] - r["c0"]) / abs(r["c0"] - r["sl"]), # postive rr when win either side
+# TradingView-style signed (*/-) RR---------------------------------------------
+# https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c2ef1f-a004-8332-b110-67f80158d26f
+runs["rr_auto"] = runs.apply(
+    lambda r: (r["c1"] - r["c0"]) / abs(r["c0"] - r["sl"]) * (1 if r["run_type"] == "up" else -1),
     axis=1
 )
-# excursion for losers---------------------------------------------------------
+# excursion (price)-------------------------------------------------------------
 # (for losers, max high reached by long and min low reached by short)
 def excursion(run_id, run_type, rr):
     if rr != 0:
@@ -56,7 +57,7 @@ def excursion(run_id, run_type, rr):
 runs["loser_excursion"] = [excursion(idx, row["run_type"], row["rr"]) for idx, row in runs.iterrows()]
 
 
-# excursion percent offset (like tv long/short tool) for losers-----------------
+# excursion percent offset (like tv long/short tool)----------------------------
 def excursion_pct(run_id, run_type, c0, rr):
     if rr != 0:
         return None
@@ -109,7 +110,7 @@ print("runs::", runs.columns.tolist())
 quit()
 print(runs[[
     "start_time", "end_time", "c0", "c1", "side", "sl", 
-    "rr", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",
+    "rr_auto", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",
 ]])
 
 # print("\nTotal PnL (%):", ((runs["c1"] - runs["c0"]) / runs["c0"] * 100).sum())
