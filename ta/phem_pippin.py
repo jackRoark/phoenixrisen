@@ -3,7 +3,7 @@
 # https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c3ec9c-b308-832b-b32e-7426074925c8
 import pandas as pd
 
-df = pd.read_csv("D:/_/gitRepos/phoenixRisen/ta/phem_pippin/PHEMEX_PIPPINUSDT.P, 1_6c012.csv")
+df = pd.read_csv("D:/_/gitRepos/phoenixRisen/ta/phem_pippin/PHEMEX_PIPPINUSDT.P, 1_aaea1.csv")
 
 cols = {c.lower(): c for c in df.columns}
 close_col = cols["close"]
@@ -31,7 +31,12 @@ runs = (
         run_type=("run_type", "first"),
         sl_down=(down_col, "first"),
         sl_up=(up_col, "first"),
-    )
+        
+        atrP=('ATR%', 'first'),
+        vol5=('voldUSD_5bar', 'first'),
+        vol1=('volUSD_1bar', 'first'),
+        adx=('adx', 'first'),
+        )
 )
 # assign SL from st down/up-----------------------------------------------------
 runs["sl"] = runs.apply(
@@ -83,18 +88,13 @@ runs = runs.reset_index(drop=True)
 runs["side"] = runs["run_type"].apply(lambda x: "long" if x == "up" else "short")
 # convert time column to desired format-----------------------------------------
 runs["start_time"] = pd.to_datetime(runs["start_time"]).dt.strftime("%m-%d %H:%M")
-runs["end_time"] = pd.to_datetime(runs["end_time"]).dt.strftime("%m-%d %H:%M")
-
-
+runs["end_time"]   = pd.to_datetime(runs["end_time"]).dt.strftime("%m-%d %H:%M")
+runs["timeStart"]  = runs["start_time"].str[-5:]
 # select cols to print----------------------------------------------------------
 print("csv::", df.columns.tolist())
 print("runs::", runs.columns.tolist())
-quit()
-print(runs[[
-    "start_time", "end_time", "c0", "c1", "side", "sl", 
-    "rr_auto", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",
-]])
-
+# print(runs.head())
+print(runs)
 # print("\nTotal PnL (%):", ((runs["c1"] - runs["c0"]) / runs["c0"] * 100).sum())
 # print(f'<0: {(runs["c1"] < runs["c0"]).sum()}, >0: {(runs["c1"] > runs["c0"]).sum()}, winrate: {(runs["c1"] > runs["c0"]).mean():.4f}')
 
@@ -106,7 +106,12 @@ dateStart = re.sub(r"[^0-9_]", "", dateStart) # then the hyphen and colon
 dateEnd = str(runs["end_time"].iloc[-1]).replace(" ", "_")
 dateEnd = re.sub(r"[^0-9_]", "", dateEnd) 
 savePath = f'D:/_/gitRepos/phoenixRisen/ta/phem_pippin/phem_pippin_{dateStart}__{dateEnd}.csv'
-runs.to_csv(savePat0, columns=[
-    "start_time", "end_time", "c0", "c1", "side", "sl", 
-    "rr", "loser_excursion", "losers_excursion_pct", "max_fav_rr_loser",])
+runs.to_csv(savePath, columns=[
+    "start_time", "end_time", "timeStart", 
+    "c0", "c1", "side", "sl", "rr_auto", 
+    "mfe_price", "mae_price", "mfe_pct", "mae_pct",
+    "rr_mfe", "rr_mae",
+
+    "atrP", "vol5", "vol1", "adx"
+    ])
 
