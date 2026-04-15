@@ -172,10 +172,10 @@ def fn_epochIso(spacetime):
 if __name__ == "__main__":
     # print('1754681902273385311', fn_epochIso(1754681902273385311))
     # print('1754681899', fn_epochIso(1754681899))
-    print('1762339132000', fn_epochIso(1762339132000))
+    print('1770477866731536732', fn_epochIso(1770477866731536732))
     print('1755860319000', fn_epochIso(1755860319000))
     print('now_epoch::',  fn_epochIso('now_epoch'))
-    print('now_iso::'  ,  fn_epochIso('now_iso'))
+    print('now_iso::'  ,  type(fn_epochIso('now_iso')))
     print('now_okada::',  fn_epochIso('now_okada'))
 # print(fn_epochIso(1746715000000))
 # print('2025-05-08 14:25:00', fn_epochIso('2025-05-08 14:25:00'))
@@ -309,7 +309,8 @@ def calculate_pnl(trades: list) -> float:
 import hashlib
 import base64
 
-def short4(n: int) -> str:
+# generate 4-char random based on an int, like epoch (used in clOrdID)
+def tiny4(n: int) -> str:
     h = hashlib.blake2s(str(n).encode(), digest_size=3).digest()  # 3 bytes = 24 bits
     s = base64.urlsafe_b64encode(h).decode().rstrip("=")
     return s[:4]  # force 4 chars
