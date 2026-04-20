@@ -2,19 +2,20 @@
 # https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c2ef1f-a004-8332-b110-67f80158d26f
 # https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c3ec9c-b308-832b-b32e-7426074925c8
 import pandas as pd
-
-thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_PIPPINUSDT.P, 1_806e9" + ".csv"
+pd.set_option('future.no_silent_downcasting', True)
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_PIPPINUSDT.P, 1_806e9" + ".csv"
 thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_RIVERUSDT.P, 1_92455" + ".csv"
-thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CYSUSDT.P, 1_d24cd" + ".csv"
-thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BTCUSDT.P, 1_229c8" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CYSUSDT.P, 1_d24cd" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BTCUSDT.P, 1_229c8" + ".csv"
 # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_NOMUSDT.P, 1_4bf8a" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_AERGOUSDT.P, 1_4bbd7" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_XVSUSDT.P, 1_f12a9" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BROCCOLIF3BUSDT.P, 1_5f18d" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CETUSUSDT.P, 1_83358" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BARDUSDT.P, 1_bfe7d" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_AERGOUSDT.P, 1_4bbd7" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_XVSUSDT.P, 1_f12a9" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BROCCOLIF3BUSDT.P, 1_5f18d" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CETUSUSDT.P, 1_83358" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BARDUSDT.P, 1_bfe7d" + ".csv"
 # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_COLLECTUSDT.P, 1_5ce87" + ".csv"
-thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_ad3fd" + ".csv"
+# # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_ad3fd" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_09c3e" + ".csv"
 coin = thisCsv.split("PHEMEX_")[1].split("USDT")[0]
 df = pd.read_csv(thisCsv)#.tail(500)
 
@@ -30,8 +31,8 @@ up_col    = cols["st up"]
 # Convert to proper datetime 
 # https://grok.com/c/79d31210-577c-493d-a251-0fff2477b06b?rid=3d491667-5659-4f9b-8e4b-0e16f922a3bc
 df[time_col] = pd.to_datetime(df[time_col], errors='coerce').dt.tz_convert(None)
-start_date = pd.to_datetime('2026-03-28')
-end_date   = pd.to_datetime('2026-03-29')
+start_date = pd.to_datetime('2026-03-18 15:46') # 25/27!
+end_date   = pd.to_datetime('2027-03-29') # 25/27!
 print(f"rows before:: {len(df)}")
 df = df[(df[time_col] >= start_date) & (df[time_col] <= end_date)].copy()
 print(f"Rows kept:::: {len(df)}")
@@ -188,11 +189,11 @@ runs["timeStart"]  = runs["start_time"].str[-5:]
 
 # select cols to print==================================================================================================
 # print("csv::", df.columns.tolist())
-print("runs::", runs.columns.tolist())
-columnsTheseOnly = ['start_time', 'end_time', 'timeStart', 'c0', 'c1', 'c1_pct', 'c1_pct_wBE', 
+# print("runs::", runs.columns.tolist())
+columnsTheseOnly = ['start_time', 'end_time', 'timeStart', 'c0', 'c1', 'mfe_pct', # 'c1_pct', 'c1_pct_wBE', 
                       'sl', 
                     #   'risk',
-                       'rr_auto', 
+                    #    'rr_auto', 
                     #   'mfe_price',  'rr_mfe',  "mae_price",
                     #   'tp_0p8_price', 'pnl_0p8', 'tp_1p12_price', 
                     #   'pnl_1p12', 'tp_6_price', 'pnl_6', 'tp_8_price', 'pnl_8', 
@@ -200,30 +201,32 @@ columnsTheseOnly = ['start_time', 'end_time', 'timeStart', 'c0', 'c1', 'c1_pct',
                     #   'tp_be0p3_price', 'rr_useBE_0p3', 'tp_be0p4_price', 'rr_useBE_0p4', 
                     #   'tp_be0p5_price', 'rr_useBE_0p5', 
                     # 'tp_be025_price', 'rr_useBE_025',
-                    'tp_be05_price', 'rr_useBE_05'
+                    # 'tp_be05_price', 'rr_useBE_05'
                     #   'tp_be0p6_price', 'rr_useBE_0p6', 'tp_be0p7_price', 'rr_useBE_0p7', 
                     # 'tp_be0p8_price', 'rr_useBE_0p8'
+                     'atrP', 'vol5', 'vol1', 'adx',
                       ]
 
-print(runs.loc[4:23, columnsTheseOnly])
+# print(runs.loc[4:23, columnsTheseOnly])
 # print(runs)
+print(runs.loc[:, columnsTheseOnly].head(17))
 
-for r in targets:
-    col = f"pnl_{str(r).replace('.', 'p')}"
-    print(col.ljust(10, ':'), runs[col].sum())
-for r in BEs:
-    col = f"rr_useBE_{str(r).replace('.', '')}"
-    print(col.ljust(14, ':'), runs[col].sum())
-print("rr_auto:::::::", runs["rr_auto"].sum())   # original strategy
+## for r in targets:
+##     col = f"pnl_{str(r).replace('.', 'p')}"
+##     print(col.ljust(10, ':'), runs[col].sum())
+## for r in BEs:
+##     col = f"rr_useBE_{str(r).replace('.', '')}"
+##     print(col.ljust(14, ':'), runs[col].sum())
+## print("rr_auto:::::::", runs["rr_auto"].sum())   # original strategy
 # print("\nTotal PnL (%):", ((runs["c1"] - runs["c0"]) / runs["c0"] * 100).sum())
 # print(f'<0: {(runs["c1"] < runs["c0"]).sum()}, >0: {(runs["c1"] > runs["c0"]).sum()}, winrate: {(runs["c1"] > runs["c0"]).mean():.4f}')
 
-# Calculate the mean of each column
-colsToAvg = ["c1_pct", "rr_auto", "atrP", "vol5", "vol1", "adx"]
-for col in colsToAvg:
-    avg_value = runs[col].mean()
-    label = f"avg {col}"
-    print(label.ljust(13, ':'), avg_value)
+## # Calculate the mean of each column
+## colsToAvg = ["c1_pct", "rr_auto", "atrP", "vol5", "vol1", "adx"]
+## for col in colsToAvg:
+##     avg_value = runs[col].mean()
+##     label = f"avg {col}"
+##     print(label.ljust(13, ':'), avg_value)
 # csv---------------------------------------------------------------------------
 import re
 # 03-22 09:27
@@ -232,6 +235,11 @@ dateStart = re.sub(r"[^0-9_]", "", dateStart) # then the hyphen and colon
 dateEnd = str(runs["end_time"].iloc[-1]).replace(" ", "_")
 dateEnd = re.sub(r"[^0-9_]", "", dateEnd) 
 savePath = f'D:/_/gitRepos/phoenixRisen/ta/phem_pippin/phem_pippin_{coin}_{dateStart}__{dateEnd}.csv'
+runs[['c1_pct','c1_pct_wBE', 'rr_auto', 'atrP']] = runs[['c1_pct','c1_pct_wBE', 'rr_auto', 'atrP']].round(2)
+runs[['sl']] = runs[['sl']].round(1)
+# https://www.meta.ai/prompt/e0309ad7-b6bf-4f18-803d-11916938d3cc
+runs[['vol5', 'adx']] = runs[['vol5', 'adx']].round(0).astype("Int64")#.astype(object).fillna('NA')
+
 runs.to_csv(savePath, columns=columnsTheseOnly)
 # runs.to_csv(savePath)
 print(f'csv wrritten: {savePath}')
