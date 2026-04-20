@@ -8,10 +8,14 @@ dir = Path(r"D:/_/gitRepos/phoenixRisen/ta/phem_pippin/")
 csvFullPaths = list(dir.glob("PHEMEX_*.csv"))
 print('# of PHEMEX_*.csv::', len(csvFullPaths))
 # date range to better compare with other coins----------------------------------------
-croppedDate_start = pd.to_datetime('2026-03-28 00:00:00')
-croppedDate_end   = pd.to_datetime('2026-04-01 21:46:00')
+croppedDate_start = pd.to_datetime('2025-03-28 00:00:00') # 25/27!
+croppedDate_end   = pd.to_datetime('2027-04-01 21:46:00') # 25/27!
 print(f'from::{croppedDate_start} to::{croppedDate_end}')
 
+for csvPath in csvFullPaths:
+    coin = csvPath.name.split("PHEMEX_")[1].split("USDT")[0]
+    df = pd.read_csv(csvPath, parse_dates=['time'])#.tail(500)
+    print(df['time'].dt.date.min(), df['time'].dt.date.max(), coin)
 for csvPath in csvFullPaths:
     coin = csvPath.name.split("PHEMEX_")[1].split("USDT")[0]
     df = pd.read_csv(csvPath)#.tail(500)
@@ -111,7 +115,7 @@ for csvPath in csvFullPaths:
     # )
     #endregion
     # early exits--------------------------
-    targets = [1.12, 1.7, 14, 18]
+    targets = [1.12, 1.7]
     for r in targets:
         suffix = str(r).replace('.', '')
         # TP price at rR
@@ -149,7 +153,6 @@ for csvPath in csvFullPaths:
                         0)
     
     tabulate_dict_row = {}
-    
     tabulate_dict_row["coin"    ] =  coin
     tabulate_dict_row["lines"   ] =  croppedRows_before
     tabulate_dict_row["cropped" ] =  croppedRows_after
@@ -166,21 +169,21 @@ for csvPath in csvFullPaths:
         col = f"sum\nrr_useBE_{suffix}"
         tabulate_dict_row[col] =  runs[col].sum()
     
-    tabulate_dict_row["$$$$$$$sum\nc1_pct"] =  runs["c1_pct"].sum()
-    tabulate_dict_row["$$$$$$$sum\nc1_pct w/BE" ] =  runs["c1_pct_wBE"].sum()
+    # tabulate_dict_row["$$$$$$$sum\nc1_pct"]       =  runs["c1_pct"].sum()
+    # tabulate_dict_row["$$$$$$$sum\nc1_pct w/BE" ] =  runs["c1_pct_wBE"].sum()
     
     # length of time (bars) of each run
     runs["delta_time"] = (runs["end_time"] - runs["start_time"]).dt.total_seconds() / 60
     
     # Calculate the mean of these columns
-    colsToAvg = ["c1_pct", "rr_auto", "atrP", "vol5", "vol1", "adx", "delta_time"]
+    colsToAvg = ["atrP", "vol5", "vol1", "adx", "delta_time"] # "c1_pct", "rr_auto", 
     for col in colsToAvg:
         avg_value = runs[col].mean()
         label = f"avg\n{col}"
         tabulate_dict_row[label] = avg_value
         
     # NEW: Add max and min for these columns
-    colsToMaxMin = ["atrP", "vol5", "vol1", "adx"]
+    colsToMaxMin = ["atrP"] # , "vol5", "vol1", "adx"
     for col in colsToMaxMin:
         max_value = runs[col].max()
         min_value = runs[col].min()
