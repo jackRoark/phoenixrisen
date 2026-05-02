@@ -6,16 +6,19 @@ tabulate_list_rows = []
 
 dir = Path(r"D:/_/gitRepos/phoenixRisen/ta/phem_pippin/")
 csvFullPaths = list(dir.glob("PHEMEX_*.csv"))
-print('# of PHEMEX_*.csv::', len(csvFullPaths))
+# print('# of PHEMEX_*.csv::', len(csvFullPaths))
 # date range to better compare with other coins----------------------------------------
-croppedDate_start = pd.to_datetime('2025-03-28 00:00:00') # 25/27!
-croppedDate_end   = pd.to_datetime('2027-04-01 21:46:00') # 25/27!
+croppedDate_start = pd.to_datetime('2025-03-27 23:59:59') # 25/27!
+croppedDate_end   = pd.to_datetime('2027-03-30 00:00:00') # 25/27!
 print(f'from::{croppedDate_start} to::{croppedDate_end}')
 
-for csvPath in csvFullPaths:
-    coin = csvPath.name.split("PHEMEX_")[1].split("USDT")[0]
-    df = pd.read_csv(csvPath, parse_dates=['time'])#.tail(500)
-    print(df['time'].dt.date.min(), df['time'].dt.date.max(), coin)
+### for csvPath in csvFullPaths:
+###     coin = csvPath.name.split("PHEMEX_")[1].split("USDT")[0]
+###     df = pd.read_csv(csvPath, parse_dates=['time'])#.tail(500)
+###     # print(df['time'].dt.date.min(), df['time'].dt.date.max(), coin) # 2026-04-04 
+###     print(df['time'].min(), df['time'].max(), coin)                  # 2026-04-04 12:54:00+00:00
+###     # print(df['time'].dt.time.min(), df['time'].dt.time.max(), coin) # 23:59:00
+### # quit()  
 for csvPath in csvFullPaths:
     coin = csvPath.name.split("PHEMEX_")[1].split("USDT")[0]
     df = pd.read_csv(csvPath)#.tail(500)
@@ -47,23 +50,29 @@ for csvPath in csvFullPaths:
         .agg(
             start_time=(time_col, "first"),
             end_time=(time_col, "last"),
-            c0=(close_col, "first"),
-            c1=(close_col, "last"),
-            run_type=("run_type", "first"),
-            sl_down=(down_col, "first"),
-            sl_up=(up_col, "first"),
             
+            c0 = (close_col, "first"),
+            c1 = (close_col, "last" ), # !! no!, too early!
+            
+            run_type=("run_type", "first"),
+            sl_down      = (down_col, "first"),
+            sl_up        = (up_col  , "first"),
+            sl_down_last = (down_col, "last"),
+            sl_up_last   = (up_col  , "last"),
+
             atrP=('ATR%', 'first'),
             vol5=('voldUSD_5bar', 'first'),
             vol1=('volUSD_1bar', 'first'),
             adx=('adx', 'first'),
-            )
+        )
     )
     # assign SL from st down/up-----------------------------------------------------
     runs["sl"] = runs.apply(
         lambda r: r["sl_down"] if r["run_type"] == "down" else r["sl_up"],
-        axis=1
-    )
+        axis=1)
+    runs["slLast_price"] = runs.apply(
+        lambda r: r["sl_up_last"] if r["run_type"] == "up" else r["sl_down_last"],
+        axis=1)
     # TradingView-style signed (*/-) RR---------------------------------------------
     # https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c2ef1f-a004-8332-b110-67f80158d26f# define risk (the rr denominator) to use in rr for auto, mfe, mae--------------
     # since: reward/risk = |tp - entry| / |entry - sl| (tv style)
@@ -148,42 +157,53 @@ for csvPath in csvFullPaths:
     # c1 percent offset, like in tv Long/Short Position tool------------------------
     #  long: (c1 - c0) / c0; short: (c0 - c1) / c0
     runs["c1_pct"] = ((runs["c1"] - runs["c0"]).where(runs["run_type"] == "up",
-                        runs["c0"]   - runs["c1"])) / runs["c0"] * 100
+                       runs["c0"] - runs["c1"])) / runs["c0"] * 100
+    runs["sl_pct"] = ((runs["c0"] - runs["sl"]).where(runs["run_type"] == "up",
+                       runs["sl"] - runs["c0"])) / runs["c0"] * 100
+    runs["slLast_pct"] = ((runs["slLast_price"] - runs["c0"]).where(runs["run_type"] == "up",
+                           runs["c0"]           - runs["slLast_price"])) / runs["c0"] * 100
+    runs["exit_price"] = runs["c0"].shift(-1) # the close of the following bar (right after end of run)
+    runs["exit_pct"] = ((runs["exit_price"] - runs["c0"]).where(runs["run_type"] == "up",
+                         runs["c0"]         - runs["exit_price"])) / runs["c0"] * 100
+
+
+
     runs["c1_pct_wBE"] = runs["c1_pct"].where(runs["sum\nrr_useBE_05"] != 0, 
                         0)
     
     tabulate_dict_row = {}
     tabulate_dict_row["coin"    ] =  coin
-    tabulate_dict_row["lines"   ] =  croppedRows_before
-    tabulate_dict_row["cropped" ] =  croppedRows_after
+    # tabulate_dict_row["lines"   ] =  croppedRows_before
+    # tabulate_dict_row["cropped" ] =  croppedRows_after
     
     for r in targets:
         suffix = str(r).replace('.', '')
         col = f"sum\nrr_{suffix}"
-        tabulate_dict_row[col] =  runs[col].sum()
+        # tabulate_dict_row[col] =  runs[col].sum()
         
-    tabulate_dict_row["rr_auto"] =  runs["rr_auto"].sum()
+    # tabulate_dict_row["rr_auto"] =  runs["rr_auto"].sum()
     
     for r in BEs:
         suffix = str(r).replace('.', '')
         col = f"sum\nrr_useBE_{suffix}"
-        tabulate_dict_row[col] =  runs[col].sum()
+        # tabulate_dict_row[col] =  runs[col].sum()
     
-    # tabulate_dict_row["$$$$$$$sum\nc1_pct"]       =  runs["c1_pct"].sum()
-    # tabulate_dict_row["$$$$$$$sum\nc1_pct w/BE" ] =  runs["c1_pct_wBE"].sum()
+    tabulate_dict_row["$$$$$$$sum\nc1_pct"]       =  runs["c1_pct"].sum()
+    tabulate_dict_row["$$$$$$$sum\nslLast_pct" ]  =  runs["slLast_pct"].sum()
+    tabulate_dict_row["$$$$$$$sum\nc1_pct w/BE" ] =  runs["c1_pct_wBE"].sum()
     
     # length of time (bars) of each run
     runs["delta_time"] = (runs["end_time"] - runs["start_time"]).dt.total_seconds() / 60
     
-    # Calculate the mean of these columns
-    colsToAvg = ["atrP", "vol5", "vol1", "adx", "delta_time"] # "c1_pct", "rr_auto", 
+    # Calculate the mean of these columns------------------------------------avg
+    colsToAvg = ["c1_pct", "slLast_pct", "atrP", "vol5", "vol1", "adx", "delta_time"] # "c1_pct", "rr_auto", 
     for col in colsToAvg:
         avg_value = runs[col].mean()
         label = f"avg\n{col}"
         tabulate_dict_row[label] = avg_value
         
-    # NEW: Add max and min for these columns
-    colsToMaxMin = ["atrP"] # , "vol5", "vol1", "adx"
+    # NEW: Add max and min for these columns-----------------------------max/min
+    colsToMaxMin = ["c1_pct", "slLast_pct", "atrP","adx"] # , "vol5", "vol1", 
     for col in colsToMaxMin:
         max_value = runs[col].max()
         min_value = runs[col].min()
@@ -194,4 +214,20 @@ for csvPath in csvFullPaths:
     
     tabulate_list_rows.append(tabulate_dict_row)
     
-print(tabulate(tabulate_list_rows, headers="keys", tablefmt="pipe"))
+    top_20_vals = runs["exit_pct"].drop_duplicates().nlargest(20)
+    print(coin, top_20_vals.min(), top_20_vals.max())
+quit()
+# Print the keys of the first dictionary in the list to see them and copy-paste
+# print(tabulate_list_rows[0].keys()); quit()
+# customiizse order
+keys_ordered = ['coin', '$$$$$$$sum\nc1_pct', '$$$$$$$sum\nslLast_pct', # '$$$$$$$sum\nc1_pct w/BE', 
+                'max\nc1_pct'    , 'avg\nc1_pct'    , 'min\nc1_pct', 
+                'max\nslLast_pct', 'avg\nslLast_pct', 'min\nslLast_pct', 
+                'max\natrP', 'avg\natrP', 'min\natrP', 
+                'max\nadx' , 'avg\nadx' , 'min\nadx',
+                'avg\nvol5', 'avg\nvol1', 'avg\ndelta_time',
+                ]
+# build a new dict for each row, using new key order
+ordered_rows = [{k: row[k] for k in keys_ordered} for row in tabulate_list_rows]
+print(tabulate(ordered_rows, headers="keys", tablefmt="pipe"))
+
