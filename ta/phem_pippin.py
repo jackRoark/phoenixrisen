@@ -5,18 +5,21 @@ import pandas as pd
 import re
 pd.set_option('future.no_silent_downcasting', True)
 # thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_PIPPINUSDT.P, 1_806e9" + ".csv"
-thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_RIVERUSDT.P, 1_92455" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CYSUSDT.P, 1_d24cd" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BTCUSDT.P, 1_229c8" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_NOMUSDT.P, 1_4bf8a" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_AERGOUSDT.P, 1_4bbd7" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_XVSUSDT.P, 1_f12a9" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BROCCOLIF3BUSDT.P, 1_5f18d" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_CETUSUSDT.P, 1_83358" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BARDUSDT.P, 1_bfe7d" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_COLLECTUSDT.P, 1_5ce87" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_ad3fd" + ".csv"
-# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_09c3e" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BIOUSDT.P, 1_65653" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_BLESSUSDT.P, 1_04b7a" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_JCTUSDT.P, 1_a41da" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_LABUSDT.P, 1_a4ee6" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_NAORISUSDT.P, 1_38087" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_NOMUSDT.P, 1_0ab1c" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_ORDIUSDT.P, 1_71e34" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_RAVEUSDT.P, 1_6d7ff" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_RIVERUSDT.P, 1_b81bf" + ".csv"
+thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_SIRENUSDT.P, 1_deb9f" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_TACUSDT.P, 1_15f83" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_UBUSDT.P, 1_ff851" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_ZEREBROUSDT.P, 1_5ee6c" + ".csv"
+# thisCsv = "D:/_/gitRepos/phoenixRisen/ta/phem_pippin/" + "PHEMEX_ORDIUSDT.P, 1_49c41" + ".csv"
+
 coin = thisCsv.split("PHEMEX_")[1].split("USDT")[0]
 df = pd.read_csv(thisCsv)#.tail(500)
 
@@ -70,7 +73,6 @@ runs = (
         vol1=('volUSD_1bar', 'first'),
         adx=('adx', 'first'),
     )
-    .reset_index(drop=True)
 )
 # assign SL from st down/up-----------------------------------------------------
 runs["sl"] = runs.apply(          # first sl
@@ -99,6 +101,7 @@ extrema = (
     )
 )
 runs = runs.merge(extrema, left_index=True, right_index=True)
+runs = runs.reset_index(drop=True)
 # mfe/mfa price according to side-----------------------------------------------
 runs["mfe_price"] = runs["run_high"].where(runs["run_type"] == "up", 
                     runs["run_low"])
@@ -187,14 +190,39 @@ runs["slLast_pct"] = ((runs["slLast_price"] - runs["c0"]).where(runs["run_type"]
 runs["exit_price"] = runs["c0"].shift(-1) # the close of the following bar (right after end of run)
 runs["exit_pct"]     = ((runs["exit_price"] - runs["c0"]).where(runs["run_type"] == "up",
                          runs["c0"]         - runs["exit_price"])) / runs["c0"] * 100
+# vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+# sum the 5 exit_pct following a high atrP
+# https://claude.ai/chat/352acdb1-5a7c-4fb8-83c9-0b216cd94ec7
+_atrP = 1.00
+runs["exit_future5"] = (
+    runs["exit_pct"] +
+    runs["exit_pct"].shift(-1) +
+    runs["exit_pct"].shift(-2) +
+    runs["exit_pct"].shift(-3) +
+    runs["exit_pct"].shift(-4)
+).where(runs["atrP"] >= _atrP, 0.00)
+# ).where(runs["atrP"] >= 1.0, )
+
+import numpy as np
+columnsExitPctFutures5 = []
+for thresh in np.arange(0.0, 1.11, 0.10):
+    suffix = f"{thresh:.2f}".replace(".", "")
+    col = f"exit_futures5_{suffix}"
+    runs[col] = (
+        runs["exit_pct"] +
+        runs["exit_pct"].shift(-1) +
+        runs["exit_pct"].shift(-2) +
+        runs["exit_pct"].shift(-3) +
+        runs["exit_pct"].shift(-4)
+    ).where(runs["atrP"] > thresh, 0.00)
+    columnsExitPctFutures5.append(col)    
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^    
 # with BE of 0.50
 # https://chatgpt.com/g/g-jbcU3fCMN-algo-trading/c/69c2ef1f-a004-8332-b110-67f80158d26f
 runs["c1_pct_wBE"] = runs["c1_pct"].where(runs["rr_useBE_048"] != 0, 
                      0)
 
 runs["delta_time"] = (runs["end_time"] - runs["start_time"]).dt.total_seconds() / 60
-
-
 
 #region: sides instead of up/down-----------------------------------------------
 runs["side"] = runs["run_type"].apply(lambda x: "long" if x == "up" else "short")
@@ -211,13 +239,14 @@ runs["timeStart"]  = runs["start_time"].str[-5:]
 columnsTheseOnly = ['start_time', 'end_time', 'timeStart', 
                     'c0',  'c1', 'c1_pct', #
                     'slLast_price', 'slLast_pct',
-                    'exit_price', 'exit_pct',
+                    'exit_price', 'exit_pct', 'exit_future5',
                     'mfe_price', 'mfe_pct', 
                     'atrP', 'vol5', 'vol1', 'adx',
                       ]
-columnsTheseOnly = [
-                    'exit_pct', 'delta_time',
-                    'atrP', 'vol5', 'vol1', 'adx',
+columnsTheseOnly_terminal = [
+                    'start_time', 
+                    'slLast_pct', *columnsExitPctFutures5, # insert all cols in loop
+                    'atrP', 
                       ]
 
 
@@ -232,24 +261,35 @@ dateEnd   = re.sub(r"[^0-9_]", "", dateEnd)
 # decimal places
 runs[['rr_auto', 'atrP']] = runs[[
       'rr_auto', 'atrP']].round(2)
-runs[['c1_pct', 'mfe_pct', 'sl_pct', 'slLast_pct', 'c1_pct_wBE']] = runs[[
-      'c1_pct', 'mfe_pct', 'sl_pct', 'slLast_pct', 'c1_pct_wBE']].round(4)
+runs[['c1_pct', 'mfe_pct', 'sl_pct', 'slLast_pct', 'c1_pct_wBE','exit_pct','exit_future5']] = runs[[
+      'c1_pct', 'mfe_pct', 'sl_pct', 'slLast_pct', 'c1_pct_wBE','exit_pct','exit_future5']].round(2)
 runs[['slLast_price', ]] = runs[[
-      'slLast_price', ]].round(6)
+      'slLast_price', ]].round(5)
 # https://www.meta.ai/prompt/e0309ad7-b6bf-4f18-803d-11916938d3cc
 runs[['vol5', 'adx']] = runs[[
       'vol5', 'adx']].round(0).astype("Int64")#.astype(object).fillna('NA')
 
-# test output
+# output------------------------------------------------------------------------
+# termimal
 # print(runs.loc[:, columnsTheseOnly].head(17))
 # print(runs.loc[:, columnsTheseOnly].iloc[:17])
 # print(runs.loc[:17, columnsTheseOnly]) 
-# print(runs.loc[135:136, columnsTheseOnly]) # from 15 on
-
+print(runs.loc[15:26, columnsTheseOnly]) # from 15 on
+print(runs.loc[:, columnsTheseOnly_terminal]) #.to_string()
+# print(f'sum exit_future5 on {_atrP}:: {runs["exit_future5"].iloc[:].sum()}')
+# print("sum exit_pct::", runs["exit_pct"].iloc[:].sum())
+# print("sum all", runs["exit_future5"].iloc[:].sum())
+# print(runs[columnsExitPctFutures5].sum().to_string())
+summary = pd.DataFrame({
+    'sum': runs[columnsExitPctFutures5].sum(),
+    'avg': runs[columnsExitPctFutures5].mean(),
+    'avg_pos': [runs[col][runs[col] > 0].mean() for col in columnsExitPctFutures5],
+    'avg_neg': [runs[col][runs[col] < 0].mean() for col in columnsExitPctFutures5],
+    'count_gt': [(runs["atrP"] > thresh).sum() for thresh in np.arange(0.0, 1.11, 0.10)]
+}, index=columnsExitPctFutures5)
+print(summary.to_string())
 # csv---------------------------------------------------------------------------
-from time import time
-savePath = rf'D:\_\gitRepos\phoenixRisen\ta\phem_pippin\phem_pippin_{coin}_{dateStart}__{dateEnd}_{time()}.csv'
-# savePath = rf'D:\_\gitRepos\phoenixRisen\ta\phem_pippin\{time()}.csv'
-runs.to_csv(savePath, columns=columnsTheseOnly)
-# runs.to_csv(savePath)
-print(f'csv wrritten: {savePath}')
+from datetime import datetime
+savePath = rf'D:\_\gitRepos\phoenixRisen\ta\phem_pippin\{coin}_{datetime.now().strftime("%H%M")}.csv'
+# runs.to_csv(savePath, columns=columnsTheseOnly)
+# print(f'csv wrritten: {savePath}')
