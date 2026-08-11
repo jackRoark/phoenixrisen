@@ -5,7 +5,7 @@
 from datetime import datetime as dt, timezone
 from time import sleep
 import sys
-
+import csv
 sys.path.append('D:/_/gitRepos/phoenixRisen/ordersCreating/gcf_old/gcf_aroonHTFs_v2')  # for fns_misc, fn_liveSymbols
 sys.path.append('D:/_/gitRepos/phoenixRisen/ta')  # for config_ta
 from fns_misc import * # requests is here
@@ -50,31 +50,73 @@ epochSeconds10digit_endDate = epochSeconds10digit_now
 
 # coins to get ohlcv for ===============================================================================================
 # list_phemexUSDT = fn_liveSymbolsUSDT()
-list_phemexUSDT = [
-    # 'BEAMUSDT',
-    # 'KASUSDT',
-    # 'APIUSDT',
-    'TSTUSDT'
-]
+# list_phemexUSDT = [
+#     # 'BEAMUSDT',
+#     # 'KASUSDT',
+#     # 'APIUSDT',
+#     'TSTUSDT'
+# ]
+# load symbols + their individual start dates from CSV
+# csv_path = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\turnoverVolOI.csv"
+csv_path = r"turnoverVolOI.csv"
+list_symbols24 = []   # list of (symbol, start_epoch_seconds)
+
+# for date max lookback
+now = dt.now(timezone.utc)
+six_months_ago = now - timedelta(days=182)          # approximate 6 months
+six_months_ago_ts = int(six_months_ago.timestamp())
+
+with open(csv_path, newline='', encoding='utf-8') as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        symbol_ = row['Symbol'].strip()
+        list_time_str = row['ListTime'].strip() # ListTime format: "2025.10.02 12:40"
+        start_dt = dt.strptime(list_time_str, '%Y.%m.%d %H:%M').replace(tzinfo=timezone.utc)
+        dateStart_ = int(start_dt.timestamp())
+        list_symbols24.append((symbol_, dateStart_))
+        
+
+
+
+
+
+
+
+
+
+
+
+print(list_symbols24);quit()
+# now we filter list_symbols24
+# max date back
+# min Turnover,Volume,OpenInterestRv,
+
+# if ListTime > [6 months ago]
+#     ListTime = now() - [6 months] # replace w/new date
+# if Turnover < 500_000
+#     [delete from list]
+# if OpenInterestRv < 500_000
+#     [delete from list]
 
 # job description ===============================================================
-print("job description =================================================")
-print("dateStart::", dt.fromtimestamp(epochSeconds10digit_startDate, tz=timezone.utc)
-      .strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_startDate, flush=True)
-print("dateEnd  ::", dt.fromtimestamp(epochSeconds10digit_endDate, tz=timezone.utc)
-      .strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_endDate, flush=True)
-print("coinList", list_phemexUSDT, flush=True)
-print("job description end =============================================")
+# print("job description =================================================")
+# print("dateStart::", dt.fromtimestamp(epochSeconds10digit_startDate, tz=timezone.utc)
+#       .strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_startDate, flush=True)
+# print("dateEnd  ::", dt.fromtimestamp(epochSeconds10digit_endDate, tz=timezone.utc)
+#       .strftime('%Y.%m.%d %H:%M:%S.%f'), epochSeconds10digit_endDate, flush=True)
+# print("coinList", "tba", flush=True)
+# print("job description end =============================================")
 
 counter = 1
-for symbol in list_phemexUSDT:
-    whileLoop_startDateSeconds = epochSeconds10digit_startDate
+for symbol, dateStart in list_symbols24:
+    whileLoop_startDateSeconds = dateStart
     whileLoop_endDateSeconds = epochSeconds10digit_endDate
 
     print(
         f"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv "
-        f"{counter}/{len(list_phemexUSDT)}\n"
-        f"next coin/symbol {symbol}, now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
+        f"{counter}/{len(list_symbols24)}\n"
+        f"next coin/symbol {symbol}, start={dt.fromtimestamp(dateStart, tz=timezone.utc)}, "
+        f"now:{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')}"
     )
 
     counterB = 1
@@ -98,14 +140,11 @@ for symbol in list_phemexUSDT:
 
         print(
             f"\n"
-            f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} "
-            f"-- {symbol}/{len(list_phemexUSDT)} -- {counterB}\n"
+            f"    now        :{dt.now().strftime('%Y.%m.%d %H:%M:%S.%f')} -- {symbol}  {counterB}\n"
             f"    fetch start:{dt.fromtimestamp(whileLoop_startDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-            f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
-            f"    batch start:{dt.fromtimestamp(dateStartSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} "
-            f"({dateStartSeconds})\n"
-            f"    batch end  :{dt.fromtimestamp(dateEndSeconds, tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} "
-            f"({dateEndSeconds} = {dateEndSeconds - dateStartSeconds}s)\n"
+            f"    fetch end  :{dt.fromtimestamp(whileLoop_endDateSeconds,   tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')}\n"
+            f"    batch start:{dt.fromtimestamp(dateStartSeconds,           tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} {dateStartSeconds})\n"
+            f"    batch end  :{dt.fromtimestamp(dateEndSeconds,             tz=timezone.utc).strftime('%Y.%m.%d %H:%M:%S.%f')} ({dateEndSeconds} = {dateEndSeconds - dateStartSeconds}s)\n"
             f"    url        :{url}"
         )
 
@@ -131,11 +170,11 @@ for symbol in list_phemexUSDT:
             # Prepare rows: each original row + the symbol
             rows_to_insert = [ [row[0]] + row[2:] for row in list_1minKlines ]
             with connection.cursor() as cur:
-                print("Number of placeholders in SQL:", sql_insert.count("%s"))
-                print("Length of first row:", len(rows_to_insert[0]) if rows_to_insert else "no rows")
-                print("First row sample:", rows_to_insert[0] if rows_to_insert else None)
-                print("Raw first kline from API:", list_1minKlines[0])
-                print("Length of raw kline:", len(list_1minKlines[0]))
+                # print("Number of placeholders in SQL:", sql_insert.count("%s"))
+                # print("Length of first row:", len(rows_to_insert[0]) if rows_to_insert else "no rows")
+                # print("First row sample:", rows_to_insert[0] if rows_to_insert else None)
+                # print("Raw first kline from API:", list_1minKlines[0])
+                # print("Length of raw kline:", len(list_1minKlines[0]))
                 cur.executemany(sql_insert, rows_to_insert)
             connection.commit()
 
