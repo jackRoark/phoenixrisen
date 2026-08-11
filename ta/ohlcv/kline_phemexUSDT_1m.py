@@ -36,7 +36,7 @@ with connection.cursor() as cursor:
     dt_startDate0 = cursor.fetchone()[0]
 str_startDate0 = str(dt_startDate0)
 # ...or manually (uncomment second str_startDate0 below)
-str_startDate0 = '2026-08-08 09:50:00+00:00'
+str_startDate0 = '2026-08-10 13:36:00+00:00'                             #||||||      
 
 epochSeconds10digit_startDate = int(
     dt.strptime(str_startDate0, '%Y-%m-%d %H:%M:00+00:00')
@@ -129,8 +129,13 @@ for symbol in list_phemexUSDT:
                 ON CONFLICT DO NOTHING
             """
             # Prepare rows: each original row + the symbol
-            rows_to_insert = [row + [symbol] for row in list_1minKlines]
+            rows_to_insert = [ [row[0]] + row[2:] for row in list_1minKlines ]
             with connection.cursor() as cur:
+                print("Number of placeholders in SQL:", sql_insert.count("%s"))
+                print("Length of first row:", len(rows_to_insert[0]) if rows_to_insert else "no rows")
+                print("First row sample:", rows_to_insert[0] if rows_to_insert else None)
+                print("Raw first kline from API:", list_1minKlines[0])
+                print("Length of raw kline:", len(list_1minKlines[0]))
                 cur.executemany(sql_insert, rows_to_insert)
             connection.commit()
 
