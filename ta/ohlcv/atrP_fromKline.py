@@ -1,14 +1,20 @@
 import pandas as pd
 import numpy as np
 import psycopg
+from datetime import datetime, timezone
 
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import config_ta
 connection = psycopg.connect(
     user     = config_ta.DB_USER,
     password = config_ta.DB_PASS,
     host     = config_ta.DB_HOST,
     port     = config_ta.DB_PORT,
-    dbname   = config_ta.DB_NAME   # note: parameter name is "dbname" in Psycopg 3
+    dbname   = config_ta.DB_NAME  
 )
+
 def calculate_tv_atr_percent(high, low, close, length=14):
     """
     Calculates ATR% exactly like TradingView's Pine Script:
@@ -47,7 +53,10 @@ def calculate_tv_atr_percent(high, low, close, length=14):
             
     return atr_p
 
-def fetch_dataframe_with_atr_p(symbol, start_date, conn_params, length=14, warmup_bars=300):
+def fetch_dataframe_with_atr_p(symbol, start_date, length=14, warmup_bars=300):
+    # start_date = int(datetime.fromisoformat(start_date).replace(tzinfo=timezone.utc).timestamp())
+    start_dt = datetime.fromisoformat(start_date).replace(tzinfo=timezone.utc)
+    start_timestamp = int(start_dt.timestamp())
     """
     Queries Postgres, handles the 300-bar warmup period, and returns
     the DataFrame with an accurate TradingView-matched atrP column.
@@ -56,12 +65,12 @@ def fetch_dataframe_with_atr_p(symbol, start_date, conn_params, length=14, warmu
     query = """
         WITH TargetData AS (
             SELECT in_spacetime, dp_high, dp_low, dp_close, vc_symbol
-            FROM your_table_name
+            FROM tb_ohlcv_phemex_usdt_1m
             WHERE vc_symbol = %s AND in_spacetime >= %s
         ),
         WarmupData AS (
             SELECT in_spacetime, dp_high, dp_low, dp_close, vc_symbol
-            FROM your_table_name
+            FROM tb_ohlcv_phemex_usdt_1m
             WHERE vc_symbol = %s AND in_spacetime < %s
             ORDER BY in_spacetime DESC
             LIMIT %s
@@ -76,17 +85,13 @@ def fetch_dataframe_with_atr_p(symbol, start_date, conn_params, length=14, warmu
     """
     
     # Establish connection and load data
-    conn = psycopg2.connect(**conn_params)
-    df = pd.read_sql_query(
-        query, 
-        conn, 
-        params=(symbol, start_date, symbol, start_date, warmup_bars)
-    )
-    conn.close()
-    
-    if df.empty:
-        print("No data returned from database.")
-        return df
+    params = (symbol, start_timestamp, symbol, start_timestamp, warmup_bars)
+
+
+    with connection.cursor() as cursor:
+        cursor.execute(query, params)
+        columns = [col.name for col in cursor.description]
+        df = pd.DataFrame(cursor.fetchall(), columns=columns)
 
     # Convert columns to float numpy arrays for calculation speed
     high = df['dp_high'].to_numpy(dtype=float)
@@ -97,24 +102,26 @@ def fetch_dataframe_with_atr_p(symbol, start_date, conn_params, length=14, warmu
     df['atrP'] = calculate_tv_atr_percent(high, low, close, length=length)
     
     # Optional: Filter out the 300 warmup bars if you only want the target window
-    df = df[df['in_spacetime'] >= pd.to_datetime(start_date)].reset_index(drop=True)
+    # df = df[df['in_spacetime'] >= pd.to_datetime(start_date)].reset_index(drop=True)
+    df = df[df['in_spacetime'] >= start_timestamp].reset_index(drop=True)
+    
+    # add a formatted col for easy data read
+    df.insert(
+        1,
+        'in_spacetime_formatted',
+        pd.to_datetime(df['in_spacetime'], unit='s', utc=True).dt.strftime('%Y-%m-%d %H:%M')
+    )
     
     return df
 
-# --- Usage Example ---
-db_config = {
-    "dbname": "your_db",
-    "user": "your_user",
-    "password": "your_password",
-    "host": "localhost",
-    "port": "5432"
-}
-
 # Fetch accurate ATR% for Apple starting from a specific point
 df_result = fetch_dataframe_with_atr_p(
-    symbol="AAPL", 
-    start_date="2026-01-01", 
-    conn_params=connection
+    symbol="TSTUSDT", 
+    start_date="2026-08-01"
 )
 
-print(df_result[['in_spacetime', 'dp_close', 'atrP']].tail(10))
+# start_date       = "2026-08-01"       ← human-readable string
+# start_dt         = datetime object    ← useful if needed elsewhere
+# start_timestamp  = Unix timestamp     ← what your PostgreSQL column expects
+
+print(df_result[['in_spacetime', 'in_spacetime_formatted', 'dp_close', 'atrP']].tail(50))
