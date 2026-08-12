@@ -1,6 +1,7 @@
 """
-Query Postgres OHLCV data and add atrP (ATR%), st_upTrend, and st_downTrend
-columns that match TradingView's Pine Script formulas exactly:
+Query Postgres OHLCV data (via psycopg 3) and add atrP (ATR%), st_upTrend,
+and st_downTrend columns that match TradingView's Pine Script formulas
+exactly:
 
     atr  = ta.rma(ta.tr(true), 14)
     atrP = atr / close * 100
@@ -22,7 +23,6 @@ Key requirements (established by testing against tv.csv):
 
 Usage:
     df = get_indicators(
-        conn_str="postgresql://user:pass@host:5432/dbname",
         table="your_table_name",
         symbol="TSTUSDT",
         start="2026-08-10 13:27:00+00",
@@ -33,7 +33,20 @@ Usage:
 import math
 
 import pandas as pd
-from sqlalchemy import create_engine, text
+import psycopg
+
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import config_ta
+
+connection = psycopg.connect(
+    user=config_ta.DB_USER,
+    password=config_ta.DB_PASS,
+    host=config_ta.DB_HOST,
+    port=config_ta.DB_PORT,
+    dbname=config_ta.DB_NAME,
+)
 
 
 def _is_missing(x) -> bool:
@@ -192,8 +205,33 @@ def check_gap_free(df: pd.DataFrame, ts_col: str = "in_spacetime", freq_seconds:
         )
 
 
+def _fetch_candles(table: str, symbol: str, start: str, end: str, lookback_bars: int) -> pd.DataFrame:
+    """Runs the buffered query against Postgres via psycopg 3 and returns a DataFrame."""
+    query = f"""
+        SELECT in_spacetime, dp_lastclose, dp_open, dp_high, dp_low,
+               dp_close, dp_volume, dp_turnover, vc_symbol
+        FROM {table}
+        WHERE vc_symbol = %(symbol)s
+          AND in_spacetime >= extract(epoch FROM (%(start_ts)s::timestamptz - (%(lookback_min)s || ' minutes')::interval))
+          AND in_spacetime <= extract(epoch FROM %(end_ts)s::timestamptz)
+        ORDER BY in_spacetime ASC
+    """
+    params = {
+        "symbol": symbol,
+        "start_ts": start,
+        "end_ts": end,
+        "lookback_min": lookback_bars,
+    }
+
+    with connection.cursor() as cur:
+        cur.execute(query, params)
+        colnames = [desc.name for desc in cur.description]
+        rows = cur.fetchall()
+
+    return pd.DataFrame(rows, columns=colnames)
+
+
 def get_indicators(
-    conn_str: str,
     table: str,
     symbol: str,
     start: str,
@@ -209,34 +247,14 @@ def get_indicators(
     buffered range, then trims the result back down to [start, end] before
     returning.
     """
-    engine = create_engine(conn_str)
-
-    query = text(
-        f"""
-        SELECT in_spacetime, dp_lastclose, dp_open, dp_high, dp_low,
-               dp_close, dp_volume, dp_turnover, vc_symbol
-        FROM {table}
-        WHERE vc_symbol = :symbol
-          AND in_spacetime >= extract(epoch FROM (:start_ts::timestamptz - (:lookback_min || ' minutes')::interval))
-          AND in_spacetime <= extract(epoch FROM :end_ts::timestamptz)
-        ORDER BY in_spacetime ASC
-        """
-    )
-
-    with engine.connect() as conn:
-        df = pd.read_sql(
-            query,
-            conn,
-            params={
-                "symbol": symbol,
-                "start_ts": start,
-                "end_ts": end,
-                "lookback_min": lookback_bars,
-            },
-        )
+    df = _fetch_candles(table, symbol, start, end, lookback_bars)
 
     if df.empty:
         raise ValueError("No rows returned -- check symbol/date range/table name.")
+
+    for c in ["dp_lastclose", "dp_open", "dp_high", "dp_low", "dp_close", "dp_volume", "dp_turnover"]:
+        df[c] = df[c].astype(float)
+    df["in_spacetime"] = df["in_spacetime"].astype(float)
 
     if validate_gap_free:
         check_gap_free(df)
@@ -253,12 +271,20 @@ def get_indicators(
 
 
 if __name__ == "__main__":
-    # Example usage -- update conn_str/table for your environment
+    # Example usage -- update table/symbol/dates for your environment
     df = get_indicators(
-        conn_str="postgresql://user:password@localhost:5432/yourdb",
-        table="candles_1m",
+        table="tb_ohlcv_phemex_usdt_1m",
         symbol="TSTUSDT",
         start="2026-08-10 13:27:00+00",
         end="2026-08-10 14:09:00+00",
     )
-    print(df[["in_spacetime", "dp_close", "atrP", "st_upTrend", "st_downTrend"]])
+    
+    # Add formatted time column
+    df['ts_formatted'] = pd.to_datetime(df['in_spacetime'], unit='s').dt.strftime('%Y-%m-%d %H:%M')
+    # Reorder to place it right after in_spacetime
+    df = df[['in_spacetime', 'ts_formatted'] + [col for col in df.columns if col not in ['in_spacetime', 'ts_formatted']]]
+
+    df['in_spacetime'] = df['in_spacetime'].astype('int64')
+
+
+    print(df[["in_spacetime", "ts_formatted", "dp_close", "atrP", "st_upTrend", "st_downTrend"]])
