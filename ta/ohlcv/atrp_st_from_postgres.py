@@ -11,13 +11,18 @@ exactly:
     st_downTrend = stDirection < 0 ? na      : stPrice
 
 Key requirements (established by testing against tv.csv):
-  1. TR/RMA/Supertrend are recursive, infinite-memory calculations -- to
-     match TradingView to within ~1e-9, pull a gap-free lead-in buffer
-     BEFORE your window of interest (120 one-minute bars was proven
-     sufficient for way beyond 4-decimal-place accuracy in testing).
+  1. TR/RMA/Supertrend/ADX are recursive, infinite-memory calculations --
+     to match TradingView closely, pull a gap-free lead-in buffer BEFORE
+     your window of interest. 1000 gap-free 1-min bars was validated to
+     give exact (atrP/Supertrend) to near machine-precision (adx, ~1e-14)
+     agreement with TradingView on real data. adx needs the larger buffer
+     specifically -- its nested rma-of-a-ratio can transiently amplify
+     residual seed error by 1000x+ during low-trend/choppy stretches,
+     whereas atrP/Supertrend converge cleanly with far less lead-in.
   2. There must be NO missing candles anywhere in the queried range
-     (lead-in + window). Gaps reintroduce error that takes ~100+ bars
-     to decay back out.
+     (lead-in + window). Gaps reintroduce error that takes many bars
+     to decay back out, and can reintroduce the same kind of adx
+     amplification risk described above.
   3. After computing on the full (buffered) range, trim back down to
      the window you actually want.
 
@@ -48,18 +53,23 @@ connection = psycopg.connect(
     dbname=config_ta.DB_NAME,
 )
 
-
 def _is_missing(x) -> bool:
     """True for both Python None and float NaN (pandas coerces None -> NaN
     when a list containing None is assigned into a numeric dataframe column,
     so both forms need to be treated as 'not yet available')."""
     return x is None or (isinstance(x, float) and math.isnan(x))
 
-
 ATR_LENGTH = 14
 ST_FACTOR = 3.0
-LOOKBACK_BARS = 120  # gap-free 1-min bars to pull before `start`, for seed accuracy
-
+LOOKBACK_BARS = 1000  # gap-free 1-min bars to pull before `start`, for seed accuracy.
+# Empirically validated: atrP/st_upTrend/st_downTrend match TradingView to
+# 0 diff and adx matches to ~1e-14 (float noise) with this lookback, using a
+# real BTCUSDT window (2026-08-09 21:29 -> 2026-08-10 14:09, 1000 lead-in
+# bars before a 13:27-14:09 comparison window). adx in particular needed the
+# larger buffer: its rma(rma(rma(...))) nesting and a plus+minus ~ 0
+# division can transiently amplify seed error by 1000x+ during low-trend
+# (choppy) stretches, so the smaller 120-bar buffer that was plenty for
+# atrP/Supertrend left adx off by as much as 0.7 at a volatility event.
 
 def compute_tr_atr(df: pd.DataFrame, length: int = ATR_LENGTH) -> pd.DataFrame:
     """
@@ -105,8 +115,6 @@ def compute_tr_atr(df: pd.DataFrame, length: int = ATR_LENGTH) -> pd.DataFrame:
     df["atr"] = atr
     df["atrP"] = atrp
     return df
-
-
 def compute_supertrend(df: pd.DataFrame, factor: float = ST_FACTOR) -> pd.DataFrame:
     """
     Adds 'st_direction', 'st_upTrend', and 'st_downTrend' columns.
@@ -187,8 +195,143 @@ def compute_supertrend(df: pd.DataFrame, factor: float = ST_FACTOR) -> pd.DataFr
     df["st_upTrend"] = st_up
     df["st_downTrend"] = st_down
     return df
+def compute_supertrend_pct(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Adds a 'pct' column. Requires df to already have 'st_direction',
+    'st_upTrend', and 'st_downTrend' columns (from compute_supertrend).
+    Implements the trade-simulation logic from _Supertrend.pine:
+ 
+        firstValid = not na(supertrend) and na(supertrend[1])
+        dirChange  = not na(direction[1]) and direction != direction[1]
+ 
+        # entry: 2nd bar of the new run, priced at the flip bar's own close
+        if firstValid[1] or dirChange[1]
+            startPrice := close[1]
+ 
+        # exit: on the *next* flip, priced at the prior bar's supertrend
+        # (the trailing stop level that was just breached)
+        if dirChange
+            endPrice = supertrend[1]
+            pct = (endPrice - startPrice) / startPrice * 100
+                  * (direction[1] < 0 ? 1 : -1)   # uptrend exit: +, downtrend exit: -
+            pctPlot := pct   # "var" semantics: holds this value on all
+                              # subsequent bars until the next dirChange
+    """
+    df = df.copy()
+    n = len(df)
+    close = df["dp_close"].to_numpy()
+    direction = df["st_direction"].tolist()
+    st_up = df["st_upTrend"].tolist()
+    st_down = df["st_downTrend"].tolist()
+    # reconstruct the single combined supertrend line (ta.supertrend's
+    # `supertrend`), since compute_supertrend already split it into the
+    # two separate up/down columns
+    supertrend = [st_up[i] if not _is_missing(st_up[i]) else st_down[i] for i in range(n)]
+ 
+    first_valid = [False] * n
+    dir_change = [False] * n
+    for i in range(n):
+        first_valid[i] = (not _is_missing(supertrend[i])) and (i == 0 or _is_missing(supertrend[i - 1]))
+        dir_change[i] = (i > 0) and (not _is_missing(direction[i - 1])) and (direction[i] != direction[i - 1])
+ 
+    start_price = None
+    pct_plot = None
+    pct_col = [None] * n
+ 
+    for i in range(n):
+        if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
+            start_price = close[i - 1]
+        if dir_change[i]:
+            end_price = supertrend[i - 1]
+            if start_price is not None and not _is_missing(end_price):
+                sign = 1 if direction[i - 1] < 0 else -1
+                pct_plot = (end_price - start_price) / start_price * 100 * sign
+        pct_col[i] = pct_plot
+ 
+    df["pct"] = pct_col
+    return df
+def compute_adx(df: pd.DataFrame, dilen: int = ATR_LENGTH, adxlen: int = ATR_LENGTH) -> pd.DataFrame:
+    """
+    Adds an 'adx' column. Requires df to already have a 'tr' column
+    (from compute_tr_atr). Implements TradingView's dirmov()/adx():
 
+        up   = ta.change(high)
+        down = -ta.change(low)
+        plusDM  = up > down and up > 0 ? up : 0     (na on first bar)
+        minusDM = down > up and down > 0 ? down : 0  (na on first bar)
 
+        truerange = ta.rma(tr, dilen)                (same as our 'atr' col)
+        plus  = fixnan(100 * ta.rma(plusDM, dilen)  / truerange)
+        minus = fixnan(100 * ta.rma(minusDM, dilen) / truerange)
+
+        sum = plus + minus
+        adx = 100 * ta.rma(|plus - minus| / (sum == 0 ? 1 : sum), adxlen)
+    """
+    df = df.copy()
+    high = df["dp_high"].to_numpy()
+    low = df["dp_low"].to_numpy()
+    tr = df["tr"].tolist()
+    n = len(df)
+
+    up = [None] + [high[i] - high[i - 1] for i in range(1, n)]
+    down = [None] + [low[i - 1] - low[i] for i in range(1, n)]
+    plus_dm = [0.0 if i == 0 else (up[i] if (up[i] > down[i] and up[i] > 0) else 0.0) for i in range(n)]
+    minus_dm = [0.0 if i == 0 else (down[i] if (down[i] > up[i] and down[i] > 0) else 0.0) for i in range(n)]
+
+    def rma(src, length):
+        out = [None] * n
+        for i in range(n):
+            if i < length - 1:
+                out[i] = None
+            elif i == length - 1:
+                out[i] = sum(src[0:length]) / length
+            else:
+                out[i] = (out[i - 1] * (length - 1) + src[i]) / length
+        return out
+
+    truerange = rma(tr, dilen)
+    rma_plus_dm = rma(plus_dm, dilen)
+    rma_minus_dm = rma(minus_dm, dilen)
+
+    plus, minus = [None] * n, [None] * n
+    last_plus, last_minus = None, None
+    for i in range(n):
+        raw_plus = None
+        if not _is_missing(truerange[i]) and truerange[i] != 0 and not _is_missing(rma_plus_dm[i]):
+            raw_plus = 100 * rma_plus_dm[i] / truerange[i]
+        last_plus = raw_plus if raw_plus is not None else last_plus
+        plus[i] = last_plus
+
+        raw_minus = None
+        if not _is_missing(truerange[i]) and truerange[i] != 0 and not _is_missing(rma_minus_dm[i]):
+            raw_minus = 100 * rma_minus_dm[i] / truerange[i]
+        last_minus = raw_minus if raw_minus is not None else last_minus
+        minus[i] = last_minus
+
+    dx = [None] * n
+    for i in range(n):
+        if plus[i] is not None and minus[i] is not None:
+            s = plus[i] + minus[i]
+            dx[i] = abs(plus[i] - minus[i]) / (1 if s == 0 else s)
+
+    # rma(dx, adxlen) -- dx has a leading run of None, so seed once adxlen
+    # consecutive non-None values are available
+    adx = [None] * n
+    first_dx = next((i for i, v in enumerate(dx) if v is not None), None)
+    if first_dx is not None:
+        for i in range(n):
+            if i < first_dx + adxlen - 1:
+                adx[i] = None
+            elif i == first_dx + adxlen - 1:
+                adx[i] = 100 * (sum(dx[first_dx:first_dx + adxlen]) / adxlen)
+            else:
+                prior = adx[i - 1] / 100
+                adx[i] = 100 * ((prior * (adxlen - 1) + dx[i]) / adxlen)
+
+    df["plusDI"] = plus
+    df["minusDI"] = minus
+    df["adx"] = adx
+    return df
 def check_gap_free(df: pd.DataFrame, ts_col: str = "in_spacetime", freq_seconds: int = 60):
     """
     Raises if there are any missing bars in the range. `in_spacetime` is
@@ -203,8 +346,6 @@ def check_gap_free(df: pd.DataFrame, ts_col: str = "in_spacetime", freq_seconds:
             f"Gaps found in data -- atrP/Supertrend will not match TradingView closely. "
             f"Missing bars between: {gap_info}"
         )
-
-
 def _fetch_candles(table: str, symbol: str, start: str, end: str, lookback_bars: int) -> pd.DataFrame:
     """Runs the buffered query against Postgres via psycopg 3 and returns a DataFrame."""
     query = f"""
@@ -229,8 +370,6 @@ def _fetch_candles(table: str, symbol: str, start: str, end: str, lookback_bars:
         rows = cur.fetchall()
 
     return pd.DataFrame(rows, columns=colnames)
-
-
 def get_indicators(
     table: str,
     symbol: str,
@@ -261,6 +400,8 @@ def get_indicators(
 
     df = compute_tr_atr(df, length=atr_length)
     df = compute_supertrend(df, factor=st_factor)
+    df = compute_supertrend_pct(df)
+    df = compute_adx(df, dilen=atr_length, adxlen=atr_length)
 
     # trim back down to the requested window now that RMA/Supertrend has "warmed up"
     start_epoch = pd.Timestamp(start).timestamp()
@@ -269,12 +410,11 @@ def get_indicators(
 
     return result
 
-
 if __name__ == "__main__":
     # Example usage -- update table/symbol/dates for your environment
     df = get_indicators(
         table="tb_ohlcv_phemex_usdt_1m",
-        symbol="TSTUSDT",
+        symbol="BTCUSDT",
         start="2026-08-10 13:27:00+00",
         end="2026-08-10 14:09:00+00",
     )
@@ -283,8 +423,8 @@ if __name__ == "__main__":
     df['ts_formatted'] = pd.to_datetime(df['in_spacetime'], unit='s').dt.strftime('%Y-%m-%d %H:%M')
     # Reorder to place it right after in_spacetime
     df = df[['in_spacetime', 'ts_formatted'] + [col for col in df.columns if col not in ['in_spacetime', 'ts_formatted']]]
-
+    # was dispalying in scientific notation, now whole 10-char displays
     df['in_spacetime'] = df['in_spacetime'].astype('int64')
 
-
-    print(df[["in_spacetime", "ts_formatted", "dp_close", "atrP", "st_upTrend", "st_downTrend"]])
+    print(df[["in_spacetime", "ts_formatted", "dp_close", "atrP", "st_upTrend", "st_downTrend", "pct", "adx"]])
+    df.to_csv(r'C:\temp\pg.csv', index=False)
