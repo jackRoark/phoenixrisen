@@ -50,17 +50,18 @@ def build_run_dataset(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             "default_entry_price": float(first["dp_close"]),
         })
 
-    return pd.DataFrame(rows), work
+    return pd.DataFrame(rows)
 
 if __name__ == "__main__":
-    import argparse
-    p = argparse.ArgumentParser()
-    p.add_argument("csv_path")
-    p.add_argument("--runs-out", default="runs.csv")
-    p.add_argument("--run-bars-out", default="run_bars.csv")
-    a = p.parse_args()
-    runs, bars = build_run_dataset(pd.read_csv(a.csv_path))
-    runs.to_csv(a.runs_out, index=False)
-    bars.to_csv(a.run_bars_out, index=False)
-    print(f"Source bars: {len(bars):,}")
+    PG_CSV = r"C:\temp\pg.csv"
+    RUNS_OUT = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
+
+    df = pd.read_csv(PG_CSV)
+
+    runs = build_run_dataset(df)
+
+    runs.to_csv(RUNS_OUT, index=False)
+
+    print(f"Source bars: {len(df):,}")
     print(f"Runs: {len(runs):,}")
+    print(f"Output: {RUNS_OUT}")
