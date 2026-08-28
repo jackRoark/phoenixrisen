@@ -6,22 +6,40 @@ csvIn_runs = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
 df_pg      = pd.read_csv(csvIn_pg)
 df_runs    = pd.read_csv(csvIn_runs)
 
-MIN_ATRP     = 0.20   # Minimum start_atrP
-MIN_ADX      = 17    # Minimum start_adx
-EMA200_SIDE  = "above" # "above", "below", or None
+# Add run_id column if it exists as the DataFrame index
+if 'run_id' not in df_runs.columns:
+    df_runs = df_runs.reset_index().rename(columns={'index': 'run_id'})
+    
+MIN_ATRP         = None   # Minimum start_atrP
+MAX_ATRP         = None   # Maximum start_atrP
+MIN_ADX          = 28.473 # Minimum start_adx
+MAX_ADX          = None   # Maximum start_adx
+EMA200_SIDE  = None # "above", "below", or None
 EMA200_DISTP = None    # Minimum distance % from EMA200 (or None), ex: 1.0
-SIDE         = "long"  # "long", "short", or None
-TARGET_PCT   = 1.10
+SIDE         = None  # "long", "short", or None
+TARGET_PCT   = 0.50
 
-# Map runs to pg using exact timestamp start points, then forward-fill across the run
-runs_by_time = df_runs.set_index('time_start')
-df_pg['run_id']             = df_pg['ts_formatted'].map(runs_by_time['run_id']).ffill()
-df_pg['side']               = df_pg['ts_formatted'].map(runs_by_time['side']).ffill()
-df_pg['start_ema200_side']  = df_pg['ts_formatted'].map(runs_by_time['start_ema200_side']).ffill()
-df_pg['start_ema200_distP'] = df_pg['ts_formatted'].map(runs_by_time['start_ema200_distP']).ffill()
+# 2. Convert timestamps and sort for merge_asof
+df_pg['ts_formatted'] = pd.to_datetime(df_pg['ts_formatted'])
+df_runs['time_start'] = pd.to_datetime(df_runs['time_start'])
 
+df_pg = df_pg.sort_values('ts_formatted')
+df_runs = df_runs.sort_values('time_start')
 
-# 3. Evaluate Mid-Run Entries
+# 3. Merge run properties onto pg.csv based on active time_start
+df_pg = pd.merge_asof(
+    df_pg,
+    df_runs[['time_start', 'run_id', 'side', 'start_ema200_side', 'start_ema200_distP']],
+    left_on='ts_formatted',
+    right_on='time_start',
+    direction='backward'
+)
+
+# Drop any leading rows prior to the first run in runs.csv
+df_pg = df_pg.dropna(subset=['run_id'])
+df_pg['run_id'] = df_pg['run_id'].astype(int)
+
+# 4. Evaluate Mid-Run Entries
 results = []
 
 for run_id, group in df_pg.groupby('run_id'):
@@ -29,16 +47,22 @@ for run_id, group in df_pg.groupby('run_id'):
 
     # Build bar-level trigger mask dynamically
     trigger_mask = pd.Series(True, index=group.index)
+    
     if MIN_ATRP is not None:
         trigger_mask &= (group['atrP'] >= MIN_ATRP)
+    if MAX_ATRP is not None:
+        trigger_mask &= (df_runs['start_atrP'] <= MAX_ATRP)
     if MIN_ADX is not None:
         trigger_mask &= (group['adx'] >= MIN_ADX)
+    if MAX_ADX is not None:
+        trigger_mask &= (df_runs['start_adx'] <= MAX_ADX)        
     if EMA200_SIDE is not None:
         trigger_mask &= (group['start_ema200_side'] == EMA200_SIDE)
     if EMA200_DISTP is not None:
-        trigger_mask &= (group['start_ema200_distP'] == EMA200_DISTP)
+        trigger_mask &= (group['start_ema200_distP'] >= EMA200_DISTP)  # Fixed typo
     if SIDE is not None:
         trigger_mask &= (group['side'] == SIDE)
+        
     trigger_bars = group[trigger_mask]
     
     if not trigger_bars.empty:
@@ -83,6 +107,10 @@ for run_id, group in df_pg.groupby('run_id'):
 
 df_results = pd.DataFrame(results)
 
+# Helper function to calculate win rate percentage
+def get_winrate(df,colName):
+    valid = df.dropna(subset=[colName])
+    return (valid[colName] > 0).sum() / len(valid) * 100 if len(valid) > 0 else 0.0
 # Summary performance
 print(f"Total Triggered::{len(df_results)}")
 print(f"max  mfe_pct:::::{df_results['mfe_pct'].max():.2f}%")
@@ -96,7 +124,13 @@ print(f"-----------------")
 print(f"MIN_ATRP::{MIN_ATRP} MIN_ADX::{MIN_ADX} EMA200_SIDE::{EMA200_SIDE} TARGET_PCT::{TARGET_PCT} ")
 print(f"pnl_target::{df_results['pnl_target'].sum():.2f}% if target, else sl")
 print(f"sum sl_pct::{df_results['sl_pct'].sum():.2f}% no target, always sl")
-print(f"-----------------")
+print(f"""-----------------
+sl_pct count::::{len(df_results)}
+sl_pct winrate::{get_winrate(df_results, 'sl_pct'):.1f}
+sl_pct mean:::::{df_results['sl_pct'].mean():.2f}
+sl_pct sum::::::{df_results['sl_pct'].sum():.2f}
+""")
+
 
 # print(f"Win Rate:::::::::{(df_results['sl_pct'] > 0).mean() * 100:.2f}%\n")
 
@@ -106,7 +140,6 @@ print(df_results[['run_id', 'side', 'entry_time',
 
 from pathlib import Path
 import sys
-
 csvOut_trades_dir = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\\"
 csvOut_trades_fileName = Path(sys.argv[0]).stem
 csvOut_trades_path = f'{csvOut_trades_dir}csvOut_trades__{csvOut_trades_fileName}.csv'
