@@ -7,11 +7,11 @@ import matplotlib.ticker as ticker
 # =============================================================================
 # CONFIGURATION  (edit these constants only)
 # =============================================================================
-CSV_PATH = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
+CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
 OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
 
 # X-axis column to bucket
-XAXIS_BUCKETS = "pct"          # options: "pct" | "start_adx" | "start_atrP"
+XAXIS_BUCKETS = "start_adx"          # options: "pct" | "start_adx" | "start_atrP"
 
 # Metrics assigned to each axis
 YAXIS_LEFT   = "pct_mean"      # bars on left axis
@@ -19,49 +19,59 @@ YAXIS_RIGHT1 = "count"         # line on first right axis
 YAXIS_RIGHT2 = "winrate"       # line on second right axis
 
 # Binning parameters (adjust according to the chosen XAXIS_BUCKETS)
-BIN_START = -0.10
-BIN_END   =  2.50
-BIN_STEP  =  0.10
+BIN_START = 10
+BIN_END   = 48
+BIN_STEP  = 2
 
 # Tick spacing
-TICKS_XAXIS       = 0.10
-TICKS_YAXIS_LEFT  = 0.20
-TICKS_YAXIS_RIGHT = 5          # applied to the count axis
-TICKS_YAXIS_RIGHT2 = 10        # applied to the winrate axis (0-100)
+TICKS_XAXIS        = None
+TICKS_YAXIS_LEFT   = 0.20
+TICKS_YAXIS_RIGHT  = 5          # count axis
+TICKS_YAXIS_RIGHT2 = 10         # winrate axis (0-100)
 
 # =============================================================================
 # DATA LOADING & PREPARATION
 # =============================================================================
 df = pd.read_csv(CSV_PATH)
-
-# Drop rows missing the column used for bucketing or the return column
 df = df.dropna(subset=[XAXIS_BUCKETS, "pct"]).copy()
 
-# Create bin edges and labels
-bin_edges = np.arange(BIN_START, BIN_END + BIN_STEP, BIN_STEP)
-df["bucket"] = pd.cut(df[XAXIS_BUCKETS], bins=bin_edges, include_lowest=True)
+# Clean bin edges – eliminates floating-point artefacts
+bin_edges = np.round(
+    np.arange(BIN_START, BIN_END + BIN_STEP * 0.5, BIN_STEP),
+    decimals=10
+)
 
-# Aggregate
-agg = df.groupby("bucket", observed=False).agg(
-    pct_mean=("pct", "mean"),
-    count=("pct", "count"),
-    winrate=("pct", lambda x: (x > 0).mean() * 100.0)
-).reset_index()
+# Bucket the chosen column
+df["bucket"] = pd.cut(
+    df[XAXIS_BUCKETS],
+    bins=bin_edges,
+    include_lowest=True
+)
 
-# Midpoints for plotting
-agg["midpoint"] = agg["bucket"].apply(lambda x: x.mid if pd.notna(x) else np.nan)
+# Aggregate (observed=False keeps empty categories)
+agg = (
+    df.groupby("bucket", observed=False)
+      .agg(
+          pct_mean=("pct", "mean"),
+          count=("pct", "count"),
+          winrate=("pct", lambda s: (s > 0).mean() * 100.0)
+      )
+)
 
-# Ensure every bin appears (empty buckets shown with zeros)
-full_bins = pd.IntervalIndex.from_breaks(bin_edges, closed="right")
-agg = agg.set_index("bucket").reindex(full_bins).reset_index()
-agg["bucket"] = agg["index"]
-agg["midpoint"] = agg["bucket"].apply(lambda x: x.mid if pd.notna(x) else np.nan)
+# Force every interval that pd.cut created to appear, filling empties with zeros
+cats = df["bucket"].cat.categories
+agg = agg.reindex(cats)
+
+# Restore a reliable column name after reindex (name is lost)
+agg.index.name = "bucket"
+agg = agg.reset_index()
+
 agg["pct_mean"] = agg["pct_mean"].fillna(0.0)
 agg["count"]    = agg["count"].fillna(0).astype(int)
 agg["winrate"]  = agg["winrate"].fillna(0.0)
 
-# Drop any residual NaN midpoints (should not occur)
-agg = agg.dropna(subset=["midpoint"]).copy()
+# Numeric mid-points for plotting
+agg["midpoint"] = agg["bucket"].apply(lambda iv: iv.mid)
 
 print("=== BUCKET SUMMARY TABLE ===")
 print(agg[["bucket", "midpoint", "pct_mean", "count", "winrate"]].to_string(index=False))
@@ -71,9 +81,9 @@ print(agg[["bucket", "midpoint", "pct_mean", "count", "winrate"]].to_string(inde
 # =============================================================================
 fig, ax1 = plt.subplots(figsize=(14, 7))
 
-# --- Left axis: bars for pct_mean ---
+# Left axis – bars for pct_mean
 colors = np.where(agg["pct_mean"] < 0, "crimson", "royalblue")
-bars = ax1.bar(
+ax1.bar(
     agg["midpoint"],
     agg["pct_mean"],
     width=BIN_STEP * 0.4,
@@ -91,9 +101,9 @@ ax1.set_ylabel("pct Mean", color="royalblue", fontweight="bold", fontsize=11)
 ax1.tick_params(axis="y", labelcolor="royalblue")
 ax1.grid(axis="y", linestyle="--", alpha=0.45, zorder=0)
 
-# --- First right axis: count ---
+# First right axis – count
 ax2 = ax1.twinx()
-line_count = ax2.plot(
+ax2.plot(
     agg["midpoint"],
     agg["count"],
     color="darkorange",
@@ -107,11 +117,10 @@ ax2.set_ylabel("Count", color="darkorange", fontweight="bold", fontsize=11)
 ax2.tick_params(axis="y", labelcolor="darkorange")
 ax2.set_ylim(bottom=0)
 
-# --- Second right axis: winrate ---
+# Second right axis – winrate (spine offset)
 ax3 = ax1.twinx()
-# Offset the spine so the two right axes do not overlap
 ax3.spines["right"].set_position(("outward", 60))
-line_wr = ax3.plot(
+ax3.plot(
     agg["midpoint"],
     agg["winrate"],
     color="seagreen",
@@ -126,18 +135,21 @@ ax3.set_ylabel("Winrate (%)", color="seagreen", fontweight="bold", fontsize=11)
 ax3.tick_params(axis="y", labelcolor="seagreen")
 ax3.set_ylim(0, 100)
 
-# --- Axis formatting ---
+# Axis formatting
 ax1.set_xlabel(
     f"{XAXIS_BUCKETS} Bucket Midpoints "
     f"({BIN_START} to {BIN_END}, step {BIN_STEP})",
     fontsize=11
 )
-ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
-ax1.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_LEFT))
-ax2.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT))
-ax3.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT2))
-
-# Title and legend
+if TICKS_XAXIS is not None:
+    ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
+if TICKS_YAXIS_LEFT is not None:
+    ax1.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_LEFT))
+if TICKS_YAXIS_RIGHT is not None:
+    ax2.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT))
+if TICKS_YAXIS_RIGHT2 is not None:
+    ax3.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT2))
+    
 title = (
     f"runs.csv – {XAXIS_BUCKETS} buckets  |  "
     f"Left: {YAXIS_LEFT}  |  Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}"
@@ -145,15 +157,10 @@ title = (
 plt.title(title, fontsize=12, pad=12)
 
 # Combined legend
-handles1, labels1 = ax1.get_legend_handles_labels()
-handles2, labels2 = ax2.get_legend_handles_labels()
-handles3, labels3 = ax3.get_legend_handles_labels()
-ax1.legend(
-    handles1 + handles2 + handles3,
-    labels1 + labels2 + labels3,
-    loc="upper left",
-    framealpha=0.92
-)
+h1, l1 = ax1.get_legend_handles_labels()
+h2, l2 = ax2.get_legend_handles_labels()
+h3, l3 = ax3.get_legend_handles_labels()
+ax1.legend(h1 + h2 + h3, l1 + l2 + l3, loc="upper left", framealpha=0.92)
 
 fig.tight_layout()
 
