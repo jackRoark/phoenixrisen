@@ -11,23 +11,25 @@ CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
 OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
 
 # X-axis column to bucket
-XAXIS_BUCKETS = "start_adx"          # options: "pct" | "start_adx" | "start_atrP"
+XAXIS_BUCKETS = "start_adx"    # options: "pct" | "start_adx" | "start_atrP"
 
 # Metrics assigned to each axis
-YAXIS_LEFT   = "pct_mean"      # bars on left axis
+YAXIS_LEFT   = "pct_sum"      # bars on left axis
 YAXIS_RIGHT1 = "count"         # line on first right axis
 YAXIS_RIGHT2 = "winrate"       # line on second right axis
 
 # Binning parameters (adjust according to the chosen XAXIS_BUCKETS)
-BIN_START = 10
-BIN_END   = 48
-BIN_STEP  = 2
+BIN_START =  10  # adx = 10 atrP = 0.2    pct = -0.10
+BIN_END   =  48  # adx = 48 atrP = 0.6    pct =  2.50
+BIN_STEP  =  2   # adx = 2  atrP = 0.025  pct =  0.10
+
+SHOW_BUCKET_TRADES = None # Set to the left edge of the desired interval to print every trade that falls inside it.
 
 # Tick spacing
-TICKS_XAXIS        = None
-TICKS_YAXIS_LEFT   = 0.20
-TICKS_YAXIS_RIGHT  = 5          # count axis
-TICKS_YAXIS_RIGHT2 = 10         # winrate axis (0-100)
+TICKS_YAXIS_LEFT   = None # 0.2    # 0.02       # pct_mean axis
+TICKS_XAXIS        = 1 # 0.02      # None = auto, or set a number for fixed spacing
+TICKS_YAXIS_RIGHT  = None # 5          # count axis
+TICKS_YAXIS_RIGHT2 = None # 10         # winrate axis (0-100)
 
 # =============================================================================
 # DATA LOADING & PREPARATION
@@ -53,6 +55,7 @@ agg = (
     df.groupby("bucket", observed=False)
       .agg(
           pct_mean=("pct", "mean"),
+          pct_sum=("pct", "sum"),
           count=("pct", "count"),
           winrate=("pct", lambda s: (s > 0).mean() * 100.0)
       )
@@ -67,6 +70,7 @@ agg.index.name = "bucket"
 agg = agg.reset_index()
 
 agg["pct_mean"] = agg["pct_mean"].fillna(0.0)
+agg["pct_sum"]  = agg["pct_sum"].fillna(0.0)
 agg["count"]    = agg["count"].fillna(0).astype(int)
 agg["winrate"]  = agg["winrate"].fillna(0.0)
 
@@ -74,7 +78,7 @@ agg["winrate"]  = agg["winrate"].fillna(0.0)
 agg["midpoint"] = agg["bucket"].apply(lambda iv: iv.mid)
 
 print("=== BUCKET SUMMARY TABLE ===")
-print(agg[["bucket", "midpoint", "pct_mean", "count", "winrate"]].to_string(index=False))
+print(agg[["bucket", "midpoint", "pct_mean", "pct_sum", "count", "winrate"]].to_string(index=False))
 
 # =============================================================================
 # PLOTTING
@@ -116,7 +120,7 @@ ax2.plot(
 ax2.set_ylabel("Count", color="darkorange", fontweight="bold", fontsize=11)
 ax2.tick_params(axis="y", labelcolor="darkorange")
 ax2.set_ylim(bottom=0)
-
+    
 # Second right axis – winrate (spine offset)
 ax3 = ax1.twinx()
 ax3.spines["right"].set_position(("outward", 60))
@@ -124,7 +128,7 @@ ax3.plot(
     agg["midpoint"],
     agg["winrate"],
     color="seagreen",
-    marker="s",
+    marker="",
     markersize=4.5,
     linewidth=1.8,
     linestyle="--",
@@ -134,6 +138,83 @@ ax3.plot(
 ax3.set_ylabel("Winrate (%)", color="seagreen", fontweight="bold", fontsize=11)
 ax3.tick_params(axis="y", labelcolor="seagreen")
 ax3.set_ylim(0, 100)
+
+# Third right axis – pct_sum (spine offset further)
+ax4 = ax1.twinx()
+ax4.spines["right"].set_position(("outward", 120))
+ax4.plot(
+    agg["midpoint"],
+    agg["pct_sum"],
+    color="purple",
+    marker="D",
+    markersize=4,
+    linewidth=1.6,
+    linestyle="-.",
+    label="pct_sum",
+    zorder=6
+)
+ax4.set_ylabel("pct Sum", color="purple", fontweight="bold", fontsize=11)
+ax4.tick_params(axis="y", labelcolor="purple")
+# Optional: set a sensible y-limit; adjust or remove as needed
+min_sum = agg["pct_sum"].min()
+ax4.set_ylim(bottom=min_sum * 1.25 if min_sum < 0 else None)
+
+
+# Value labels on top of each pct_mean bar
+for x, y in zip(agg["midpoint"], agg["pct_mean"]):
+    if y == 0:
+        continue # skip empty buckets if desired
+    ax1.annotate(
+        f"{y:.2f}",
+        xy=(x, y),
+        xytext=(0, 4), # 4 points above the bar top
+        textcoords="offset points",
+        ha="center",
+        va="bottom",
+        fontsize=7,
+        color="black",
+        fontweight="bold"
+    )
+# Annotate every count marker
+for x, y in zip(agg["midpoint"], agg["count"]):
+    ax2.annotate(
+        f"{int(y)}",
+        xy=(x, y),
+        xytext=(0, 6), # 6 points above the marker
+        textcoords="offset points",
+        ha="center",
+        va="bottom",
+        fontsize=7,
+        color="purple",
+        fontweight="bold"
+    )
+# Annotate every win-rate marker
+for x, y in zip(agg["midpoint"], agg["winrate"]):
+    ax3.annotate(
+        f"{y:.0f}",
+        xy=(x, y),
+        xytext=(0, -10), # 10 points below the marker
+        textcoords="offset points",
+        ha="center",
+        va="top",
+        fontsize=7,
+        color="black",
+        fontweight="bold"
+    )
+# Annotate every pct_sum marker
+for x, y in zip(agg["midpoint"], agg["pct_sum"]):
+    ax4.annotate(
+        f"{y:.2f}",
+        xy=(x, y),
+        xytext=(0, -10), # 10 points below the marker
+        textcoords="offset points",
+        ha="center",
+        va="top",
+        fontsize=7,
+        color="cyan",
+        fontweight="bold"
+    )
+    
 
 # Axis formatting
 ax1.set_xlabel(
@@ -160,7 +241,8 @@ plt.title(title, fontsize=12, pad=12)
 h1, l1 = ax1.get_legend_handles_labels()
 h2, l2 = ax2.get_legend_handles_labels()
 h3, l3 = ax3.get_legend_handles_labels()
-ax1.legend(h1 + h2 + h3, l1 + l2 + l3, loc="upper left", framealpha=0.92)
+h4, l4 = ax4.get_legend_handles_labels()
+ax1.legend(h1 + h2 + h3 + h4, l1 + l2 + l3 + l4, loc="upper left", framealpha=0.92)
 
 fig.tight_layout()
 
@@ -173,4 +255,36 @@ figure_path = os.path.join(OUTPUT_DIR, figure_filename)
 fig.savefig(figure_path, dpi=150, bbox_inches="tight")
 print(f"\nFigure saved to: {figure_path}")
 
-plt.show()
+# ------------------------------------------------------------------------------
+# Optional: print every trade that belongs to a nominated bucket
+# ------------------------------------------------------------------------------
+if SHOW_BUCKET_TRADES is not None:
+    target = float(SHOW_BUCKET_TRADES)
+    # Locate the interval whose left edge matches the supplied value (float-safe)
+    matched = None
+    for iv in cats:
+        if abs(iv.left - target) < 1e-9:
+            matched = iv
+            break
+
+    if matched is None:
+        print(f"\n[SHOW_BUCKET_TRADES] No bucket starts at {target}. "
+              f"Available left edges: {[round(iv.left, 6) for iv in cats]}")
+    else:
+        mask = df["bucket"] == matched
+        trades = df.loc[mask].copy()
+        print(f"\n=== TRADES IN BUCKET {matched}  ({len(trades)} rows) ===")
+        # Select the most useful columns; extend the list if required
+        cols = ["time_start", "time_end", "side",
+                "start_adx", "start_atrP", "start_ema200_side",
+                "start_ema200_distP", "pct"]
+        print(trades[cols].to_string(index=False))
+        print("=" * 80)
+
+        path_trades = f'{OUTPUT_DIR}/trades_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv'
+        trades.to_csv(path_trades, index=False)
+        print(f"\nsaved csv of trades of bucket {SHOW_BUCKET_TRADES}: {path_trades}")
+
+# plt.show()
+
+print(f"\nFigure saved to: {figure_path}")
