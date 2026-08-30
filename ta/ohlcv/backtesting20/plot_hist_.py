@@ -11,25 +11,32 @@ CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
 OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
 
 # X-axis column to bucket
-XAXIS_BUCKETS = "start_adx"    # options: "pct" | "start_adx" | "start_atrP"
+XAXIS_BUCKETS = "start_atrP"    # options: "pct" | "start_adx" | "start_atrP"
 
-# Metrics assigned to each axis
-YAXIS_LEFT   = "pct_sum"      # bars on left axis
-YAXIS_RIGHT1 = "count"         # line on first right axis
-YAXIS_RIGHT2 = "winrate"       # line on second right axis
+# Metrics assigned to each axis (just for labeling)
+YAXIS_LEFT   = "pct_mean" # bars on left axis
+YAXIS_RIGHT1 = "count"    # line on first right axis
+YAXIS_RIGHT2 = "winrate"  # line on second right axis
+YAXIS_RIGHT3 = "pct_sum"  # line on thrid right axis
 
 # Binning parameters (adjust according to the chosen XAXIS_BUCKETS)
-BIN_START =  10  # adx = 10 atrP = 0.2    pct = -0.10
-BIN_END   =  48  # adx = 48 atrP = 0.6    pct =  2.50
-BIN_STEP  =  2   # adx = 2  atrP = 0.025  pct =  0.10
+# BIN_START =  10  # adx = 10 atrP = 0.2    pct = -0.10
+# BIN_END   =  48  # adx = 48 atrP = 0.6    pct =  2.50
+# BIN_STEP  =  2   # adx = 2  atrP = 0.025  pct =  0.10
+BIN_START, BIN_END, BIN_STEP = {
+    "pct":        (-0.10, 2.50,   0.10),
+    "start_adx":  (   10,   48,      2),
+    "start_atrP": (  0.2,  0.6,  0.025),
+}[XAXIS_BUCKETS]
 
 SHOW_BUCKET_TRADES = None # Set to the left edge of the desired interval to print every trade that falls inside it.
 
 # Tick spacing
-TICKS_YAXIS_LEFT   = None # 0.2    # 0.02       # pct_mean axis
-TICKS_XAXIS        = 1 # 0.02      # None = auto, or set a number for fixed spacing
-TICKS_YAXIS_RIGHT  = None # 5          # count axis
-TICKS_YAXIS_RIGHT2 = None # 10         # winrate axis (0-100)
+TICKS_YAXIS_LEFT = None # 0.2    # 0.02       # pct_mean axis
+TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.025)}[XAXIS_BUCKETS]
+TICKS_YAXIS_RIGHT1 = 10 # 5   # count axis
+TICKS_YAXIS_RIGHT2 = 10 # 10  # winrate axis (0-100)
+TICKS_YAXIS_RIGHT3 = 5  # 10  # pct_sum axis 
 
 # =============================================================================
 # DATA LOADING & PREPARATION
@@ -103,7 +110,7 @@ min_val = agg["pct_mean"].min()
 ax1.set_ylim(bottom=min_val * 1.25 if min_val < 0 else -0.05)
 ax1.set_ylabel("pct Mean", color="royalblue", fontweight="bold", fontsize=11)
 ax1.tick_params(axis="y", labelcolor="royalblue")
-ax1.grid(axis="y", linestyle="--", alpha=0.45, zorder=0)
+ax1.grid(axis="both", linestyle="--", alpha=0.45, zorder=0)
 
 # First right axis – count
 ax2 = ax1.twinx()
@@ -226,10 +233,12 @@ if TICKS_XAXIS is not None:
     ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
 if TICKS_YAXIS_LEFT is not None:
     ax1.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_LEFT))
-if TICKS_YAXIS_RIGHT is not None:
-    ax2.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT))
+if TICKS_YAXIS_RIGHT1 is not None:
+    ax2.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT1))
 if TICKS_YAXIS_RIGHT2 is not None:
     ax3.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT2))
+if TICKS_YAXIS_RIGHT3 is not None:
+    ax4.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT3))
     
 title = (
     f"runs.csv – {XAXIS_BUCKETS} buckets  |  "
