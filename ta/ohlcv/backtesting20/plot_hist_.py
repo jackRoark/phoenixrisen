@@ -11,7 +11,7 @@ CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
 OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
 
 # X-axis column to bucket
-XAXIS_BUCKETS = "start_atrP"    # options: "pct" | "start_adx" | "start_atrP"
+XAXIS_BUCKETS = "start_atrP" # options: "pct" | "start_adx" | "start_atrP"
 
 # Metrics assigned to each axis (just for labeling)
 YAXIS_LEFT   = "pct_mean" # bars on left axis
@@ -32,7 +32,7 @@ BIN_START, BIN_END, BIN_STEP = {
 SHOW_BUCKET_TRADES = None # Set to the left edge of the desired interval to print every trade that falls inside it.
 
 # Tick spacing
-TICKS_YAXIS_LEFT = None # 0.2    # 0.02       # pct_mean axis
+TICKS_YAXIS_LEFT = {"pct":(0.10),"start_adx":(0.02),"start_atrP":0(.25)}[XAXIS_BUCKETS]
 TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.025)}[XAXIS_BUCKETS]
 TICKS_YAXIS_RIGHT1 = 10 # 5   # count axis
 TICKS_YAXIS_RIGHT2 = 10 # 10  # winrate axis (0-100)
@@ -110,6 +110,10 @@ min_val = agg["pct_mean"].min()
 ax1.set_ylim(bottom=min_val * 1.25 if min_val < 0 else -0.05)
 ax1.set_ylabel("pct Mean", color="royalblue", fontweight="bold", fontsize=11)
 ax1.tick_params(axis="y", labelcolor="royalblue")
+# Force exactly two decimal places on the left (pct_mean) axis
+ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.2f'))
+
+# both grid lines
 ax1.grid(axis="both", linestyle="--", alpha=0.45, zorder=0)
 
 # First right axis – count
@@ -156,7 +160,7 @@ ax4.plot(
     marker="D",
     markersize=4,
     linewidth=1.6,
-    linestyle="-.",
+    linestyle="solid",
     label="pct_sum",
     zorder=6
 )
@@ -174,7 +178,7 @@ for x, y in zip(agg["midpoint"], agg["pct_mean"]):
     ax1.annotate(
         f"{y:.2f}",
         xy=(x, y),
-        xytext=(0, 4), # 4 points above the bar top
+        xytext=(0, 3), # 4 points above the bar top
         textcoords="offset points",
         ha="center",
         va="bottom",
@@ -192,7 +196,7 @@ for x, y in zip(agg["midpoint"], agg["count"]):
         ha="center",
         va="bottom",
         fontsize=7,
-        color="purple",
+        color="darkorange",
         fontweight="bold"
     )
 # Annotate every win-rate marker
@@ -200,7 +204,7 @@ for x, y in zip(agg["midpoint"], agg["winrate"]):
     ax3.annotate(
         f"{y:.0f}",
         xy=(x, y),
-        xytext=(0, -10), # 10 points below the marker
+        xytext=(0, -6), # 10 points below the marker
         textcoords="offset points",
         ha="center",
         va="top",
@@ -213,12 +217,12 @@ for x, y in zip(agg["midpoint"], agg["pct_sum"]):
     ax4.annotate(
         f"{y:.2f}",
         xy=(x, y),
-        xytext=(0, -10), # 10 points below the marker
+        xytext=(0, 10), # 10 points below the marker
         textcoords="offset points",
         ha="center",
         va="top",
         fontsize=7,
-        color="cyan",
+        color="purple",
         fontweight="bold"
     )
     
@@ -242,7 +246,8 @@ if TICKS_YAXIS_RIGHT3 is not None:
     
 title = (
     f"runs.csv – {XAXIS_BUCKETS} buckets  |  "
-    f"Left: {YAXIS_LEFT}  |  Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}"
+    f"Left: {YAXIS_LEFT}  |  "
+    f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT2}"
 )
 plt.title(title, fontsize=12, pad=12)
 
@@ -259,7 +264,7 @@ fig.tight_layout()
 # SAVE & SHOW
 # =============================================================================
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-figure_filename = f"hist_{YAXIS_LEFT}-{XAXIS_BUCKETS}-{YAXIS_RIGHT1}-{YAXIS_RIGHT2}.png"
+figure_filename = f"hist_{XAXIS_BUCKETS}.png"
 figure_path = os.path.join(OUTPUT_DIR, figure_filename)
 fig.savefig(figure_path, dpi=150, bbox_inches="tight")
 print(f"\nFigure saved to: {figure_path}")
