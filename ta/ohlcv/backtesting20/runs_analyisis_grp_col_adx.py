@@ -7,7 +7,7 @@ coin    = "MVLL"
 pct_GTE = None # 1.50
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
-csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\tradesLists\buckets\{thisFile}_intervals_{coin}_{pct_GTE}.csv"
+# csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\tradesLists\buckets\{thisFile}_intervals_{coin}_{pct_GTE}.csv"
 figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}__{coin}_{pct_GTE}.png"
 
 df_runs = pd.read_csv(csvIn_runs)#.dropna(subset=['pct'])
@@ -17,7 +17,7 @@ missing_rows = df_runs[mask]
 
 # bins vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 # Create 20 equal-width bins strictly between 8 and 28 (bin width = 1.0)
-# adx_bins = np.linspace(1, 100, 40)                                       # ||||||||||||
+# adx_bins = np.linspace(1, 100, 40)           # ||||||||||||
 # adx_bins = np.arange(10, 50, 2)
 # df_runs["adx_bucket"] = pd.cut(df_runs["start_adx"], bins=adx_bins)
 
@@ -29,13 +29,17 @@ missing_rows = df_runs[mask]
 
 # unknown start and end, step 2--------------------------------
 # https://www.meta.ai/prompt/c5ce7ffc-9061-41a8-9095-3ea919d3f8be
+import math
 step = 2
-adx_bins = np.arange(
-    df_runs["start_adx"].min(), 
-    df_runs["start_adx"].max() + step, 
-    step
-)
-df_runs["adx_bucket"] = pd.cut(df_runs["start_adx"], bins=adx_bins, include_lowest=True)
+col = df_runs["start_adx"]
+lo = math.floor(col.min())   # 7.721... -> 7
+hi_raw = math.ceil(col.max()) # 67.723... -> 68
+# make hi land on the 2-step grid from lo
+# 7 -> 68 needs 30.5 steps, so round up to 31 steps -> 7 + 31*2 = 69
+n_steps = math.ceil((hi_raw - lo) / step)
+hi = lo + n_steps * step
+adx_bins = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
+df_runs["adx_bucket"] = pd.cut(col, bins=adx_bins, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 # Group by ADX bucket and calculate pct min, mean, max (plus count)
