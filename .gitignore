@@ -24,3 +24,5 @@ jsonReturned/thisBuyResponse.json
 jsonReturned/thisSellResponse.json
 jsonReturned/
 ta/boxFiles/
+ta/ohlcv/perpProductsV2_saves/
+*.png
