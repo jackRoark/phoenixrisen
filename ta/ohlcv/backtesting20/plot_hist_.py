@@ -1,19 +1,28 @@
-import os
+import os 
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
+# trying to make this common across all plot files
+coin               = "mvll".upper()
+XAXIS_BUCKETS      = "start_atrP" # options: "pct" | "start_adx" | "start_atrP"
+SHOW_BUCKET_TRADES = 0.5 # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
+thisFile = __file__.split("\\")[-1].replace(".py", "")
+csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
+csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\tradesLists\buckets\{thisFile}_{coin}_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv"
+figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{XAXIS_BUCKETS}.png"
+
 # =============================================================================
 # CONFIGURATION  (edit these constants only)
 # =============================================================================
-CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
-OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
+# CSV_PATH   = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_MVLLUSDT.csv"
+# OUTPUT_DIR = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist"
 
 # X-axis column to bucket
-XAXIS_BUCKETS = "start_atrP" # options: "pct" | "start_adx" | "start_atrP"
+# XAXIS_BUCKETS = "pct" # options: "pct" | "start_adx" | "start_atrP" moved up to top of file for easier editing
 
-# Metrics assigned to each axis (just for labeling)
+# for title var below
 YAXIS_LEFT   = "pct_mean" # bars on left axis
 YAXIS_RIGHT1 = "count"    # line on first right axis
 YAXIS_RIGHT2 = "winrate"  # line on second right axis
@@ -23,17 +32,18 @@ YAXIS_RIGHT3 = "pct_sum"  # line on thrid right axis
 # BIN_START =  10  # adx = 10 atrP = 0.2    pct = -0.10
 # BIN_END   =  48  # adx = 48 atrP = 0.6    pct =  2.50
 # BIN_STEP  =  2   # adx = 2  atrP = 0.025  pct =  0.10
-BIN_START, BIN_END, BIN_STEP = {
+BIN_START, BIN_END, BIN_STEP = {               # BIN_START, BIN_END not used anymore
     "pct":        (-0.10, 2.50,   0.10),
     "start_adx":  (   10,   48,      2),
-    "start_atrP": (  0.2,  0.6,  0.025),
+    "start_atrP": (  0.2,  0.6,  .1),
 }[XAXIS_BUCKETS]
 
-SHOW_BUCKET_TRADES = None # Set to the left edge of the desired interval to print every trade that falls inside it.
+# SHOW_BUCKET_TRADES = 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it. ==> moved up to top of file for easier editing
 
 # Tick spacing
-TICKS_YAXIS_LEFT = {"pct":(0.10),"start_adx":(0.02),"start_atrP":0(.25)}[XAXIS_BUCKETS]
-TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.025)}[XAXIS_BUCKETS]
+TICKS_YAXIS_LEFT = {"pct":(0.10),"start_adx":(0.2),"start_atrP":(0.25)}[XAXIS_BUCKETS]
+# TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.1)}[XAXIS_BUCKETS]
+TICKS_XAXIS        = BIN_STEP
 TICKS_YAXIS_RIGHT1 = 10 # 5   # count axis
 TICKS_YAXIS_RIGHT2 = 10 # 10  # winrate axis (0-100)
 TICKS_YAXIS_RIGHT3 = 5  # 10  # pct_sum axis 
@@ -41,25 +51,34 @@ TICKS_YAXIS_RIGHT3 = 5  # 10  # pct_sum axis
 # =============================================================================
 # DATA LOADING & PREPARATION
 # =============================================================================
-df = pd.read_csv(CSV_PATH)
-df = df.dropna(subset=[XAXIS_BUCKETS, "pct"]).copy()
+df_runs = pd.read_csv(csvIn_runs)
+df_runs = df_runs.dropna(subset=[XAXIS_BUCKETS, "pct"]).copy()
 
-# Clean bin edges – eliminates floating-point artefacts
-bin_edges = np.round(
-    np.arange(BIN_START, BIN_END + BIN_STEP * 0.5, BIN_STEP),
-    decimals=10
-)
+# bins vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+## # Clean bin edges – eliminates floating-point artefacts
+## bin_edges = np.round(
+##     np.arange(BIN_START, BIN_END + BIN_STEP * 0.5, BIN_STEP),
+##     decimals=10
+## )
+## # Bucket the chosen column
+## df["bucket"] = pd.cut(df[XAXIS_BUCKETS], bins=bin_edges, include_lowest=True)
+# unknown start and end, change step only-------------------------
+# https://www.meta.ai/prompt/c5ce7ffc-9061-41a8-9095-3ea919d3f8be
+import math
+step = BIN_STEP
+col = df_runs[XAXIS_BUCKETS]
+lo = np.floor(col.min() / step) * step   # 0.03 -> 0.025
+hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
+binsWithThisStep = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
+df_runs["bucketsForX"] = pd.cut(col, bins=binsWithThisStep, include_lowest=True)
+# bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-# Bucket the chosen column
-df["bucket"] = pd.cut(
-    df[XAXIS_BUCKETS],
-    bins=bin_edges,
-    include_lowest=True
-)
+
+
 
 # Aggregate (observed=False keeps empty categories)
 agg = (
-    df.groupby("bucket", observed=False)
+    df_runs.groupby("bucketsForX", observed=False)
       .agg(
           pct_mean=("pct", "mean"),
           pct_sum=("pct", "sum"),
@@ -69,11 +88,11 @@ agg = (
 )
 
 # Force every interval that pd.cut created to appear, filling empties with zeros
-cats = df["bucket"].cat.categories
+cats = df_runs["bucketsForX"].cat.categories
 agg = agg.reindex(cats)
 
 # Restore a reliable column name after reindex (name is lost)
-agg.index.name = "bucket"
+agg.index.name = "bucketsForX"
 agg = agg.reset_index()
 
 agg["pct_mean"] = agg["pct_mean"].fillna(0.0)
@@ -82,10 +101,10 @@ agg["count"]    = agg["count"].fillna(0).astype(int)
 agg["winrate"]  = agg["winrate"].fillna(0.0)
 
 # Numeric mid-points for plotting
-agg["midpoint"] = agg["bucket"].apply(lambda iv: iv.mid)
+agg["midpoint"] = agg["bucketsForX"].apply(lambda iv: iv.mid)
 
 print("=== BUCKET SUMMARY TABLE ===")
-print(agg[["bucket", "midpoint", "pct_mean", "pct_sum", "count", "winrate"]].to_string(index=False))
+print(agg[["bucketsForX", "midpoint", "pct_mean", "pct_sum", "count", "winrate"]].to_string(index=False))
 
 # =============================================================================
 # PLOTTING
@@ -229,8 +248,8 @@ for x, y in zip(agg["midpoint"], agg["pct_sum"]):
 
 # Axis formatting
 ax1.set_xlabel(
-    f"{XAXIS_BUCKETS} Bucket Midpoints "
-    f"({BIN_START} to {BIN_END}, step {BIN_STEP})",
+    f"{XAXIS_BUCKETS} Bucket Midpoints {coin}",
+    # f"({BIN_START} to {BIN_END}, step {BIN_STEP})",
     fontsize=11
 )
 if TICKS_XAXIS is not None:
@@ -245,9 +264,10 @@ if TICKS_YAXIS_RIGHT3 is not None:
     ax4.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT3))
     
 title = (
-    f"runs.csv – {XAXIS_BUCKETS} buckets  |  "
+    f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
     f"Left: {YAXIS_LEFT}  |  "
-    f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT2}"
+    # f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT3}"
+    f"Right: {YAXIS_RIGHT1}, {YAXIS_RIGHT2}, {YAXIS_RIGHT3}"
 )
 plt.title(title, fontsize=12, pad=12)
 
@@ -263,11 +283,11 @@ fig.tight_layout()
 # =============================================================================
 # SAVE & SHOW
 # =============================================================================
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-figure_filename = f"hist_{XAXIS_BUCKETS}.png"
-figure_path = os.path.join(OUTPUT_DIR, figure_filename)
-fig.savefig(figure_path, dpi=150, bbox_inches="tight")
-print(f"\nFigure saved to: {figure_path}")
+# os.makedirs(OUTPUT_DIR, exist_ok=True)
+# figure_filename = f"hist_{XAXIS_BUCKETS}.png"
+# figure_path = os.path.join(OUTPUT_DIR, figure_filename)
+fig.savefig(figure_out, dpi=150, bbox_inches="tight")
+print(f"\nFigure saved to: {figure_out}")
 
 # ------------------------------------------------------------------------------
 # Optional: print every trade that belongs to a nominated bucket
@@ -285,8 +305,8 @@ if SHOW_BUCKET_TRADES is not None:
         print(f"\n[SHOW_BUCKET_TRADES] No bucket starts at {target}. "
               f"Available left edges: {[round(iv.left, 6) for iv in cats]}")
     else:
-        mask = df["bucket"] == matched
-        trades = df.loc[mask].copy()
+        mask = df_runs["bucketsForX"] == matched
+        trades = df_runs.loc[mask].copy()
         print(f"\n=== TRADES IN BUCKET {matched}  ({len(trades)} rows) ===")
         # Select the most useful columns; extend the list if required
         cols = ["time_start", "time_end", "side",
@@ -295,10 +315,10 @@ if SHOW_BUCKET_TRADES is not None:
         print(trades[cols].to_string(index=False))
         print("=" * 80)
 
-        path_trades = f'{OUTPUT_DIR}/trades_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv'
-        trades.to_csv(path_trades, index=False)
-        print(f"\nsaved csv of trades of bucket {SHOW_BUCKET_TRADES}: {path_trades}")
+        # csvOut_trades = f'{OUTPUT_DIR}/trades_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv'
+        trades.to_csv(csvOut_trades, index=False)
+        print(f"\nsaved csv of trades of bucket {SHOW_BUCKET_TRADES}: {csvOut_trades}")
 
 # plt.show()
 
-print(f"\nFigure saved to: {figure_path}")
+print(f"\n to: {figure_out}")
