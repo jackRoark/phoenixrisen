@@ -5,9 +5,9 @@ import pandas as pd
 # INPUT VALUES (set what you want to test)
 # ==========================================
 coin     = "PUMP"
-MIN_ATRP = 0.177
-MAX_ATRP = 0.678
-MIN_ADX  = 34
+MIN_ATRP = 0.28
+MAX_ATRP = 0.45
+MIN_ADX  = 18
 MAX_ADX  = 44
 
 thisFile   = __file__.split("\\")[-1].replace(".py", "")
@@ -26,11 +26,16 @@ df_runs = pd.read_csv(csvIn_runs)
 #   #7  MIN_ATRP, MAX_ATRP, MIN_ADX
 # ==========================================
 combos = [
+    (None,     None,     None,     None),
+    
     (MIN_ATRP, MAX_ATRP, None,     None),
     (MIN_ATRP, None,     None,     None),
+    
     (None,     None,     MIN_ADX,  MAX_ADX),
     (None,     None,     MIN_ADX,  None),
+    
     (MIN_ATRP, MAX_ATRP, MIN_ADX,  MAX_ADX),
+    
     (MIN_ATRP, None,     MIN_ADX,  MAX_ADX),
     (MIN_ATRP, MAX_ATRP, MIN_ADX,  None),
 ]
@@ -52,15 +57,163 @@ for i, (min_atrp, max_atrp, min_adx, max_adx) in enumerate(combos, start=1):
         '#':        i,
         'MIN_ATRP': min_atrp,
         'MAX_ATRP': max_atrp,
+        '-1':        '--',
         'MIN_ADX':  min_adx,
         'MAX_ADX':  max_adx,
+        '-2':        '--',
         'count':    len(d),
         'winrate':  get_winrate(d),
+        '-3':        '--',
         'min':      d['pct'].min(),
         'max':      d['pct'].max(),
+        '-4':        '--',
         'mean':     d['pct'].mean(),
         'sum':      d['pct'].sum(),
     })
-
 df_results = pd.DataFrame(rows)
-print(df_results.to_string(index=False))
+
+decimals_zero = ['#', 'count', 'MIN_ADX', 'MAX_ADX']
+decimals_one  = ['winrate']
+spacer_cols   = {'-1', '-2', '-3', '-4'}
+formatted_df = df_results.apply(
+    lambda col: (
+        col
+        if col.name in spacer_cols
+        else col.map(lambda x: f'{x:.0f}')
+        if col.name in decimals_zero
+        else col.map(lambda x: f'{x:.1f}')
+        if col.name in decimals_one
+        else col.map(lambda x: f'{x:.2f}')
+    )
+)
+print(formatted_df.to_string(index=False))
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Use all 8 result combinations.
+# If you want a specific subset, filter df_results here instead.
+plot_df = df_results.copy()
+
+x = np.arange(len(plot_df))
+width = 0.25
+
+# Wider figure and extra right margin for the third y-axis.
+fig, ax_mean = plt.subplots(figsize=(18, 7))
+fig.subplots_adjust(right=0.80)
+
+# Two independent right-side y-axes.
+ax_count = ax_mean.twinx()
+ax_sum = ax_mean.twinx()
+
+# Push the sum axis outward so it does not overlap the count axis.
+ax_sum.spines['right'].set_position(('axes', 1.14))
+ax_sum.spines['right'].set_visible(True)
+
+# Bars: left / center / right within each combination group.
+bars_mean = ax_mean.bar(
+    x - width,
+    plot_df['mean'],
+    width,
+    label='mean',
+    color='seagreen',
+    alpha=0.90,
+)
+
+bars_count = ax_count.bar(
+    x,
+    plot_df['count'],
+    width,
+    label='count',
+    color='steelblue',
+    alpha=0.90,
+)
+
+bars_sum = ax_sum.bar(
+    x + width,
+    plot_df['sum'],
+    width,
+    label='sum',
+    color='darkorange',
+    alpha=0.90,
+)
+
+# X-axis labels: one label per parameter combination.
+labels = []
+
+for _, row in plot_df.iterrows():
+    is_all_data = (
+        pd.isna(row['MIN_ATRP'])
+        and pd.isna(row['MAX_ATRP'])
+        and pd.isna(row['MIN_ADX'])
+        and pd.isna(row['MAX_ADX'])
+    )
+
+    if is_all_data:
+        label = 'ALL DATA\n(no filters)'
+    else:
+        min_atrp = '' if pd.isna(row['MIN_ATRP']) else f"{row['MIN_ATRP']:.2f}"
+        max_atrp = '' if pd.isna(row['MAX_ATRP']) else f"{row['MAX_ATRP']:.2f}"
+        min_adx = '' if pd.isna(row['MIN_ADX']) else f"{row['MIN_ADX']:.0f}"
+        max_adx = '' if pd.isna(row['MAX_ADX']) else f"{row['MAX_ADX']:.0f}"
+
+        label = (
+            f'ATRP {min_atrp}–{max_atrp}\n'
+            f'ADX {min_adx}–{max_adx}'
+        )
+
+    labels.append(label)
+
+ax_mean.set_xticks(x)
+ax_mean.set_xticklabels(labels, fontsize=9)
+ax_mean.set_xlabel('ATRP / ADX filter combination')
+
+# Left y-axis: mean.
+ax_mean.set_ylabel('Mean pct', color='seagreen')
+ax_mean.tick_params(axis='y', labelcolor='seagreen')
+ax_mean.spines['left'].set_color('seagreen')
+
+# First right y-axis: count.
+ax_count.set_ylabel('Count', color='steelblue')
+ax_count.tick_params(axis='y', labelcolor='steelblue')
+ax_count.spines['right'].set_color('steelblue')
+
+# Outer right y-axis: sum.
+ax_sum.set_ylabel('Sum pct', color='darkorange')
+ax_sum.tick_params(axis='y', labelcolor='darkorange')
+ax_sum.spines['right'].set_color('darkorange')
+
+# The zero line belongs to mean because it is the left scale.
+ax_mean.axhline(0, color='gray', linewidth=0.9, zorder=0)
+
+ax_mean.grid(axis='y', alpha=0.25)
+ax_mean.set_axisbelow(True)
+
+# Optional numeric labels above / below each bar.
+ax_mean.bar_label(
+    bars_mean,
+    labels=[f'{v:.2f}' for v in plot_df['mean']],
+    padding=3,
+    fontsize=8,
+)
+
+ax_count.bar_label(
+    bars_count,
+    labels=[f'{v:,.0f}' for v in plot_df['count']],
+    padding=3,
+    fontsize=8,
+)
+
+ax_sum.bar_label(
+    bars_sum,
+    labels=[f'{v:.2f}' for v in plot_df['sum']],
+    padding=3,
+    fontsize=8,
+)
+
+# Combined legend from all three axes.
+handles = [bars_mean, bars_count, bars_sum]
+ax_mean.legend(handles, ['mean', 'count', 'sum'], loc='upper left')
+
+ax_mean.set_title('ATRP / ADX Combinations: Mean, Count, and Sum')
+plt.show()
