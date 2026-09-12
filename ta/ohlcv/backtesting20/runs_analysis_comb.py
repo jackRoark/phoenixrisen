@@ -91,9 +91,19 @@ print(formatted_df.to_string(index=False))
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Use all 8 result combinations.
-# If you want a specific subset, filter df_results here instead.
-plot_df = df_results.copy()
+SORT_BY = 'count'     # 'count', 'sum', or 'mean'
+SORT_ASC = False       # True = low → high, False = high → low
+
+plot_df = (
+    df_results
+    .sort_values(
+        by=SORT_BY,
+        ascending=SORT_ASC,
+        kind='stable',
+        na_position='last',
+    )
+    .reset_index(drop=True)
+)
 
 x = np.arange(len(plot_df))
 width = 0.25
@@ -116,7 +126,8 @@ bars_mean = ax_mean.bar(
     plot_df['mean'],
     width,
     label='mean',
-    color='seagreen',
+    # color='seagreen',
+    color='royalblue',
     alpha=0.90,
 )
 
@@ -125,7 +136,8 @@ bars_count = ax_count.bar(
     plot_df['count'],
     width,
     label='count',
-    color='steelblue',
+    # color='steelblue',
+    color='darkorange',
     alpha=0.90,
 )
 
@@ -134,7 +146,7 @@ bars_sum = ax_sum.bar(
     plot_df['sum'],
     width,
     label='sum',
-    color='darkorange',
+    color='purple',
     alpha=0.90,
 )
 
@@ -196,14 +208,12 @@ ax_mean.bar_label(
     padding=3,
     fontsize=8,
 )
-
 ax_count.bar_label(
     bars_count,
     labels=[f'{v:,.0f}' for v in plot_df['count']],
     padding=3,
     fontsize=8,
 )
-
 ax_sum.bar_label(
     bars_sum,
     labels=[f'{v:.2f}' for v in plot_df['sum']],
