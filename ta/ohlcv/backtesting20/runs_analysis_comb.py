@@ -4,14 +4,18 @@ import pandas as pd
 # ==========================================
 # INPUT VALUES (set what you want to test)
 # ==========================================
-coin     = "PUMP"
-MIN_ATRP = 0.28
+coin     = "PUMP".upper()  # "PUMP", "MVLL", "MVLLUSDT", etc.
+MIN_ATRP = 0.30
 MAX_ATRP = 0.45
-MIN_ADX  = 18
-MAX_ADX  = 44
+MIN_ADX  = 44
+MAX_ADX  = 68
+
+SORT_BY  = 'count' # 'count', 'sum', or 'mean'
+SORT_ASC = False   # True = low ? high, False = high ? low
 
 thisFile   = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
+figure_out = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}__{coin}_{MIN_ATRP}_{MAX_ATRP}_{MIN_ADX}_{MAX_ADX}.png"
 
 df_runs = pd.read_csv(csvIn_runs)
 
@@ -91,9 +95,6 @@ print(formatted_df.to_string(index=False))
 import numpy as np
 import matplotlib.pyplot as plt
 
-SORT_BY = 'count'     # 'count', 'sum', or 'mean'
-SORT_ASC = False       # True = low → high, False = high → low
-
 plot_df = (
     df_results
     .sort_values(
@@ -117,7 +118,7 @@ ax_count = ax_mean.twinx()
 ax_sum = ax_mean.twinx()
 
 # Push the sum axis outward so it does not overlap the count axis.
-ax_sum.spines['right'].set_position(('axes', 1.14))
+ax_sum.spines['right'].set_position(('axes', 1.07))
 ax_sum.spines['right'].set_visible(True)
 
 # Bars: left / center / right within each combination group.
@@ -130,7 +131,6 @@ bars_mean = ax_mean.bar(
     color='royalblue',
     alpha=0.90,
 )
-
 bars_count = ax_count.bar(
     x,
     plot_df['count'],
@@ -140,7 +140,6 @@ bars_count = ax_count.bar(
     color='darkorange',
     alpha=0.90,
 )
-
 bars_sum = ax_sum.bar(
     x + width,
     plot_df['sum'],
@@ -164,36 +163,36 @@ for _, row in plot_df.iterrows():
     if is_all_data:
         label = 'ALL DATA\n(no filters)'
     else:
-        min_atrp = '' if pd.isna(row['MIN_ATRP']) else f"{row['MIN_ATRP']:.2f}"
-        max_atrp = '' if pd.isna(row['MAX_ATRP']) else f"{row['MAX_ATRP']:.2f}"
-        min_adx = '' if pd.isna(row['MIN_ADX']) else f"{row['MIN_ADX']:.0f}"
-        max_adx = '' if pd.isna(row['MAX_ADX']) else f"{row['MAX_ADX']:.0f}"
+        min_atrp = 'none' if pd.isna(row['MIN_ATRP']) else f"{row['MIN_ATRP']:.2f}"
+        max_atrp = 'none' if pd.isna(row['MAX_ATRP']) else f"{row['MAX_ATRP']:.2f}"
+        min_adx  = 'none' if pd.isna(row['MIN_ADX'])  else f"{row['MIN_ADX']:.0f}"
+        max_adx  = 'none' if pd.isna(row['MAX_ADX'])  else f"{row['MAX_ADX']:.0f}"
 
         label = (
-            f'ATRP {min_atrp}–{max_atrp}\n'
-            f'ADX {min_adx}–{max_adx}'
+            f'atrP::{min_atrp}–{max_atrp}\n'
+            f'adx::{min_adx}–{max_adx}'
         )
 
     labels.append(label)
 
 ax_mean.set_xticks(x)
 ax_mean.set_xticklabels(labels, fontsize=9)
-ax_mean.set_xlabel('ATRP / ADX filter combination')
+# ax_mean.set_xlabel('ATRP / ADX filter combination')
 
 # Left y-axis: mean.
-ax_mean.set_ylabel('Mean pct', color='seagreen')
-ax_mean.tick_params(axis='y', labelcolor='seagreen')
-ax_mean.spines['left'].set_color('seagreen')
+ax_mean.set_ylabel('pct Mean', color='royalblue')
+ax_mean.tick_params(axis='y', labelcolor='royalblue')
+ax_mean.spines['left'].set_color('royalblue')
 
 # First right y-axis: count.
-ax_count.set_ylabel('Count', color='steelblue')
-ax_count.tick_params(axis='y', labelcolor='steelblue')
-ax_count.spines['right'].set_color('steelblue')
+ax_count.set_ylabel('Count', color='darkorange')
+ax_count.tick_params(axis='y', labelcolor='darkorange')
+ax_count.spines['right'].set_color('darkorange')
 
 # Outer right y-axis: sum.
-ax_sum.set_ylabel('Sum pct', color='darkorange')
-ax_sum.tick_params(axis='y', labelcolor='darkorange')
-ax_sum.spines['right'].set_color('darkorange')
+ax_sum.set_ylabel('pct Sum', color='purple')
+ax_sum.tick_params(axis='y', labelcolor='purple')
+ax_sum.spines['right'].set_color('purple')
 
 # The zero line belongs to mean because it is the left scale.
 ax_mean.axhline(0, color='gray', linewidth=0.9, zorder=0)
@@ -225,5 +224,13 @@ ax_sum.bar_label(
 handles = [bars_mean, bars_count, bars_sum]
 ax_mean.legend(handles, ['mean', 'count', 'sum'], loc='upper left')
 
-ax_mean.set_title('ATRP / ADX Combinations: Mean, Count, and Sum')
-plt.show()
+ax_mean.set_title(
+    f'{coin} — atrP/adx comb | '
+    f'{SORT_BY.upper()} ({"asc" if SORT_ASC else "desc"}) | '
+    f'{MIN_ATRP}-{MAX_ATRP}, {MIN_ADX}-{MAX_ADX}'
+    
+)
+
+# plt.show()
+plt.savefig(figure_out, dpi=130, bbox_inches="tight")
+print("saved to", figure_out)
