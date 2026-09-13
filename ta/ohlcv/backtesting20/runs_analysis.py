@@ -1,7 +1,7 @@
 import pandas as pd
 
 # trying to make this common across all plot files
-coin    = "MVLL"
+coin    = "pump".upper()
 pct_GTE = None # 1.50
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
@@ -15,8 +15,8 @@ df_runs = pd.read_csv(csvIn_runs)
 # ==========================================
 MIN_ATRP     = None # 0.177 # 0.199 # Minimum start_atrP
 MAX_ATRP     = None # 0.678 # 0.736 # Maximum start_atrP
-MIN_ADX      = 21 # 15.179 # 34 # Minimum start_adx
-MAX_ADX      = 31 # 31.000 # 44 # Maximum start_adx
+MIN_ADX      = 50 # 15.179 # 34 # Minimum start_adx
+MAX_ADX      = None # 31.000 # 44 # Maximum start_adx
 EMA200_SIDE  = None # "above", "below", or None
 EMA200_DISTP = None # Minimum distance % from EMA200 (or None), ex: 1.0
 SIDE         = None # "long", "short", or None
