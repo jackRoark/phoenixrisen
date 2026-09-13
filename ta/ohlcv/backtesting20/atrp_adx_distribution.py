@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 
 # trying to make this common across all plot files
-coin    = "MVLL"
+coin    = "pump".upper()
 # pct_GTE = 1.50
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
