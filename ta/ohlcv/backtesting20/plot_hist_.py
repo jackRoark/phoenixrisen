@@ -6,12 +6,17 @@ import matplotlib.ticker as ticker
 
 # trying to make this common across all plot files
 coin               = "mvll".upper()
-XAXIS_BUCKETS      = "start_atrP" # options: "pct" | "start_adx" | "start_atrP"
-SHOW_BUCKET_TRADES = 0.5 # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
+XAXIS_BUCKETS      = "start_adx" # options: "pct" | "start_atrP" | "start_adx"
+BIN_START, BIN_END, BIN_STEP = {# BIN_START, BIN_END not used anymore
+    "pct":        (-0.10, 2.50, 0.10),
+    "start_atrP": (  0.2,  0.6, .05  ),
+    "start_adx":  (   10,   48, 2   ),
+}[XAXIS_BUCKETS]
+SHOW_BUCKET_TRADES = None # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
 csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\tradesLists\buckets\{thisFile}_{coin}_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv"
-figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{XAXIS_BUCKETS}.png"
+figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{XAXIS_BUCKETS}_step{BIN_STEP}.png"
 
 # =============================================================================
 # CONFIGURATION  (edit these constants only)
@@ -32,18 +37,13 @@ YAXIS_RIGHT3 = "pct_sum"  # line on thrid right axis
 # BIN_START =  10  # adx = 10 atrP = 0.2    pct = -0.10
 # BIN_END   =  48  # adx = 48 atrP = 0.6    pct =  2.50
 # BIN_STEP  =  2   # adx = 2  atrP = 0.025  pct =  0.10
-BIN_START, BIN_END, BIN_STEP = {               # BIN_START, BIN_END not used anymore
-    "pct":        (-0.10, 2.50,   0.10),
-    "start_adx":  (   10,   48,      2),
-    "start_atrP": (  0.2,  0.6,  .1),
-}[XAXIS_BUCKETS]
 
 # SHOW_BUCKET_TRADES = 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it. ==> moved up to top of file for easier editing
 
 # Tick spacing
 TICKS_YAXIS_LEFT = {"pct":(0.10),"start_adx":(0.2),"start_atrP":(0.25)}[XAXIS_BUCKETS]
 # TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.1)}[XAXIS_BUCKETS]
-TICKS_XAXIS        = BIN_STEP
+TICKS_XAXIS        = BIN_STEP #* 2
 TICKS_YAXIS_RIGHT1 = 10 # 5   # count axis
 TICKS_YAXIS_RIGHT2 = 10 # 10  # winrate axis (0-100)
 TICKS_YAXIS_RIGHT3 = 5  # 10  # pct_sum axis 
@@ -72,9 +72,6 @@ hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
 binsWithThisStep = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
 df_runs["bucketsForX"] = pd.cut(col, bins=binsWithThisStep, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-
 
 # Aggregate (observed=False keeps empty categories)
 agg = (
@@ -128,13 +125,12 @@ ax1.axhline(0, color="black", linewidth=1.0, zorder=2)
 min_val = agg["pct_mean"].min()
 ax1.set_ylim(bottom=min_val * 1.25 if min_val < 0 else -0.05)
 ax1.set_ylabel("pct Mean", color="royalblue", fontweight="bold", fontsize=11)
-ax1.tick_params(axis="y", labelcolor="royalblue")
+ax1.tick_params(axis="y", labelcolor="royalblue", labelsize=6)
 # Force exactly two decimal places on the left (pct_mean) axis
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.2f'))
 
 # both grid lines
 ax1.grid(axis="both", linestyle="--", alpha=0.45, zorder=0)
-
 # First right axis – count
 ax2 = ax1.twinx()
 ax2.plot(
@@ -150,7 +146,6 @@ ax2.plot(
 ax2.set_ylabel("Count", color="darkorange", fontweight="bold", fontsize=11)
 ax2.tick_params(axis="y", labelcolor="darkorange")
 ax2.set_ylim(bottom=0)
-    
 # Second right axis – winrate (spine offset)
 ax3 = ax1.twinx()
 ax3.spines["right"].set_position(("outward", 60))
@@ -168,7 +163,6 @@ ax3.plot(
 ax3.set_ylabel("Winrate (%)", color="seagreen", fontweight="bold", fontsize=11)
 ax3.tick_params(axis="y", labelcolor="seagreen")
 ax3.set_ylim(0, 100)
-
 # Third right axis – pct_sum (spine offset further)
 ax4 = ax1.twinx()
 ax4.spines["right"].set_position(("outward", 120))
@@ -188,7 +182,6 @@ ax4.tick_params(axis="y", labelcolor="purple")
 # Optional: set a sensible y-limit; adjust or remove as needed
 min_sum = agg["pct_sum"].min()
 ax4.set_ylim(bottom=min_sum * 1.25 if min_sum < 0 else None)
-
 
 # Value labels on top of each pct_mean bar
 for x, y in zip(agg["midpoint"], agg["pct_mean"]):
@@ -244,14 +237,31 @@ for x, y in zip(agg["midpoint"], agg["pct_sum"]):
         color="purple",
         fontweight="bold"
     )
-    
 
-# Axis formatting
+# indicator
+INDIC = XAXIS_BUCKETS.replace('start_', '').upper()    
+
+# for xaxis---------------------------------------------------------------------
+count_trades0 =agg["count"].sum()
+count_trades = len(df_runs)
+count_buckets = len(agg)
+var_labelrotation = 90 if count_buckets > 30 else 0
+ax1.tick_params(axis="x", labelrotation=var_labelrotation, labelsize=11)
+title = (
+    f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
+    # f"Left: {YAXIS_LEFT}  |  "
+    # f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT3}"
+    # f"Right: {YAXIS_RIGHT1}, {YAXIS_RIGHT2}, {YAXIS_RIGHT3}"  
+    f" {coin} {INDIC} {BIN_STEP} - n={count_trades}/{count_trades0}, buckets::{count_buckets} "
+)
 ax1.set_xlabel(
-    f"{XAXIS_BUCKETS} Bucket Midpoints {coin}",
+    f"{XAXIS_BUCKETS} Bucket Midpoints - {coin} {INDIC} {BIN_STEP} - n={count_trades}/{count_trades0}, buckets::{count_buckets}",
     # f"({BIN_START} to {BIN_END}, step {BIN_STEP})",
     fontsize=11
 )
+plt.title(title, fontsize=12, pad=12)
+
+# other axis ticks
 if TICKS_XAXIS is not None:
     ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
 if TICKS_YAXIS_LEFT is not None:
@@ -262,14 +272,6 @@ if TICKS_YAXIS_RIGHT2 is not None:
     ax3.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT2))
 if TICKS_YAXIS_RIGHT3 is not None:
     ax4.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_RIGHT3))
-    
-title = (
-    f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
-    f"Left: {YAXIS_LEFT}  |  "
-    # f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT3}"
-    f"Right: {YAXIS_RIGHT1}, {YAXIS_RIGHT2}, {YAXIS_RIGHT3}"
-)
-plt.title(title, fontsize=12, pad=12)
 
 # Combined legend
 h1, l1 = ax1.get_legend_handles_labels()
