@@ -3,7 +3,7 @@ import numpy as np
 from pathlib import Path
 
 # trying to make this common across all plot files
-coin    = "MVLL"
+coin    = "pump".upper()
 pct_GTE = None # 1.50
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
@@ -27,18 +27,14 @@ missing_rows = df_runs[mask]
 # Equal-width bins (auto) instead of quantiles----------------
 # df_runs['adx_bucket'] = pd.cut(df_runs['start_adx'], bins=100)
 
-# unknown start and end, step 2--------------------------------
+# unknown start and end, change step only-------------------------
 # https://www.meta.ai/prompt/c5ce7ffc-9061-41a8-9095-3ea919d3f8be
 import math
 step = 2
 col = df_runs["start_adx"]
-lo = math.floor(col.min())   # 7.721... -> 7
-hi_raw = math.ceil(col.max()) # 67.723... -> 68
-# make hi land on the 2-step grid from lo
-# 7 -> 68 needs 30.5 steps, so round up to 31 steps -> 7 + 31*2 = 69
-n_steps = math.ceil((hi_raw - lo) / step)
-hi = lo + n_steps * step
-adx_bins = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
+lo = np.floor(col.min() / step) * step   
+hi = np.ceil(col.max() / step) * step    
+adx_bins = np.arange(lo, hi + 1e-9, step)
 df_runs["adx_bucket"] = pd.cut(col, bins=adx_bins, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -47,7 +43,7 @@ adx_summary = df_runs.groupby('adx_bucket', observed=False).agg(
     count=('pct', 'count'),
     pct_mean=('pct', 'mean'),
     pct_sum=('pct', 'sum'),
-    winrate=('pct', lambda x: (x > 0).sum() / len(x)*100),
+    winrate=('pct', lambda x: (x > 0).sum() / len(x)*100 if len(x) else float('nan')),
     spacer=('pct', lambda x: '-----'),
     pct_min=('pct', 'min'),
     pct_max=('pct', 'max')

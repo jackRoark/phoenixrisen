@@ -1,9 +1,8 @@
 import pandas as pd
 import numpy as np
-from pathlib import Path
 
 # trying to make this common across all plot files
-coin    = "MVLL"
+coin    = "pump".upper()
 pct_GTE = None # 1.50
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
@@ -23,17 +22,13 @@ missing_rows = df_runs[mask]
 # atrP_bins = np.arange(0.00, 0.70, 0.025)   pump
 # atrP_bins = np.arange(0.00, 1.70, 0.1)   
 # df_runs["atrP_bucket"] = pd.cut(df_runs["start_atrP"], bins=atrP_bins, right=False) # inclusive-->[0.4, 0.425)-->exclusive
-# unknown start and end, step 2--------------------------------
+# unknown start and end, change step only-----------------------
 # https://www.meta.ai/prompt/c5ce7ffc-9061-41a8-9095-3ea919d3f8be
 import math
-step = .1
+step = .05
 col = df_runs["start_atrP"]
-lo = math.floor(col.min())   # 7.721... -> 7
-hi_raw = math.ceil(col.max()) # 67.723... -> 68
-# make hi land on the 2-step grid from lo
-# 7 -> 68 needs 30.5 steps, so round up to 31 steps -> 7 + 31*2 = 69
-n_steps = math.ceil((hi_raw - lo) / step)
-hi = lo + n_steps * step
+lo = np.floor(col.min() / step) * step   # 0.03 -> 0.025
+hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
 atrP_bins = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
 df_runs["atrP_bucket"] = pd.cut(col, bins=atrP_bins, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
