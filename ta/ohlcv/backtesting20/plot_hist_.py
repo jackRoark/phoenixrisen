@@ -6,18 +6,20 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
 # trying to make this common across all plot files
-coin               = "icp".upper()
-XAXIS_BUCKETS      = "start_atrP" # options: "pct" | "start_atrP" | "start_adx"
-BIN_START, BIN_END, BIN_STEP = {# BIN_START, BIN_END not used anymore
-    "pct":        (-0.10, 2.50, 0.10),
-    "start_atrP": (  0.2,  0.6, .05  ),
-    "start_adx":  (   10,   48, 4 ),
-}[XAXIS_BUCKETS]
+coin          = "icp".upper()
+XAXIS_BUCKETS = "start_adx" # options: "pct" | "start_atrP" | "start_adx"
+bucketNumber  = 30 # 8, 15, 30
+INDIC = XAXIS_BUCKETS.replace('start_', '')#.upper() # indicator name text
+# BIN_START, BIN_END, BIN_STEP = {# BIN_START, BIN_END not used anymore
+#     "pct":        (-0.10, 2.50, 0.10),
+#     "start_atrP": (  0.2,  0.6, .05  ),
+#     "start_adx":  (   10,   48, 4 ),
+# }[XAXIS_BUCKETS]
 SHOW_BUCKET_TRADES = None # 1 # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_runs\runs_{coin}.csv"
-csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_trades\buckets\{thisFile}_{coin}_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv"
-figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{XAXIS_BUCKETS}_step{BIN_STEP}.png"
+csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_trades\buckets\{thisFile}_{coin}_{INDIC}_{bucketNumber}.csv"
+figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{INDIC}_{bucketNumber}.png"
 
 # =============================================================================
 # CONFIGURATION  (edit these constants only)
@@ -44,7 +46,7 @@ YAXIS_RIGHT3 = "pct_sum"  # line on thrid right axis
 # Tick spacing
 TICKS_YAXIS_LEFT = {"pct":(0.10),"start_adx":(0.2),"start_atrP":(0.25)}[XAXIS_BUCKETS]
 # TICKS_XAXIS      = {"pct":(0.10),"start_adx":(2),"start_atrP":(0.1)}[XAXIS_BUCKETS]
-TICKS_XAXIS        = BIN_STEP #* 2
+# TICKS_XAXIS        = BIN_STEP #* 2
 TICKS_YAXIS_RIGHT1 = 10 # 5   # count axis
 TICKS_YAXIS_RIGHT2 = 10 # 10  # winrate axis (0-100)
 TICKS_YAXIS_RIGHT3 = 5  # 10  # pct_sum axis 
@@ -66,12 +68,12 @@ df_runs = df_runs.dropna(subset=[XAXIS_BUCKETS, "pct"]).copy()
 # unknown start and end, change step only-------------------------
 # https://www.meta.ai/prompt/c5ce7ffc-9061-41a8-9095-3ea919d3f8be
 import math
-step = BIN_STEP
+# step = BIN_STEP
 col = df_runs[XAXIS_BUCKETS]
-lo = np.floor(col.min() / step) * step   # 0.03 -> 0.025
-hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
-binsWithThisStep = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
-binsWithThisStep = 8 # override                                                                            |||
+# lo = np.floor(col.min() / step) * step   # 0.03 -> 0.025
+# hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
+# binsWithThisStep = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
+binsWithThisStep = bucketNumber # override         ||||||||||||||||||||   ||||||||||||||||||||   ||||||||||||||||||||           |||
 df_runs["bucketsForX"] = pd.cut(col, bins=binsWithThisStep, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -115,7 +117,8 @@ colors = np.where(agg["pct_mean"] < 0, "crimson", "royalblue")
 ax1.bar(
     agg["midpoint"],
     agg["pct_mean"],
-    width=BIN_STEP * 0.4,
+    # width=BIN_STEP * 0.4,
+    width=(agg["midpoint"].max() - agg["midpoint"].min()) / len(agg) * 0.4,
     color=colors,
     edgecolor="black",
     linewidth=0.6,
@@ -128,6 +131,38 @@ min_val = agg["pct_mean"].min()
 ax1.set_ylim(bottom=min_val * 1.25 if min_val < 0 else -0.05)
 ax1.set_ylabel("pct Mean", color="royalblue", fontweight="bold", fontsize=11)
 ax1.tick_params(axis="y", labelcolor="royalblue", labelsize=6)
+
+
+# for BOTH xaxis---------------------------------------------------------------------
+count_trades0 =agg["count"].sum()
+count_trades = len(df_runs)
+count_buckets = len(agg)
+var_labelrotation = 90 if count_buckets > 27 else 0
+decimalPlaces = "%.2f" if XAXIS_BUCKETS == "start_atrP" else "%.1f"
+# xaxis bottom
+ax1.tick_params(axis="x", labelrotation=var_labelrotation, labelsize=11)
+# xaxis top bucket edges---------------------------------------------
+ax_top = ax1.twiny()
+bucket_edges = np.r_[
+    agg["bucketsForX"].iloc[0].left,
+    agg["bucketsForX"].apply(lambda iv: iv.right).to_numpy(),
+]
+ax_top.set_xlim(ax1.get_xlim())
+ax_top.set_xticks(bucket_edges)
+ax_top.xaxis.set_major_formatter(ticker.FormatStrFormatter(decimalPlaces))
+# xaxis top
+ax_top.tick_params(
+    axis="x",
+    which="major",
+    top=True,
+    labeltop=True,
+    bottom=False,
+    labelbottom=False,
+    labelsize=11,
+    labelrotation=var_labelrotation,
+)
+
+
 # Force exactly two decimal places on the left (pct_mean) axis
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.2f'))
 
@@ -235,6 +270,12 @@ for x, y in zip(agg["midpoint"], agg["count"]):
         fontsize=7,
         color="darkorange",
         fontweight="bold",
+        bbox={
+            "facecolor": "white",
+            "edgecolor": "none",
+            "alpha": 0.85,
+            "pad": 0.2,
+        },
         zorder=3,
         xycoords=ax2.transData,
     )
@@ -250,6 +291,12 @@ for x, y in zip(agg["midpoint"], agg["winrate"]):
         fontsize=7,
         color="seagreen",
         fontweight="bold",
+        bbox={
+            "facecolor": "white",
+            "edgecolor": "none",
+            "alpha": 0.85,
+            "pad": 0.2,
+        },
         zorder=3,
         xycoords=ax3.transData,
     )
@@ -275,32 +322,25 @@ for x, y in zip(agg["midpoint"], agg["pct_sum"]):
         xycoords=ax4.transData,
     )
 
-# indicator
-INDIC = XAXIS_BUCKETS.replace('start_', '').upper()    
-
-# for xaxis---------------------------------------------------------------------
-count_trades0 =agg["count"].sum()
-count_trades = len(df_runs)
-count_buckets = len(agg)
-var_labelrotation = 90 if count_buckets > 27 else 0
-ax1.tick_params(axis="x", labelrotation=var_labelrotation, labelsize=11)
 title = (
     f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
     # f"Left: {YAXIS_LEFT}  |  "
     # f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT3}"
     # f"Right: {YAXIS_RIGHT1}, {YAXIS_RIGHT2}, {YAXIS_RIGHT3}"  
-    f" {coin} {INDIC} {BIN_STEP} - n={count_trades}/{count_trades0}, buckets::{count_buckets} "
+    f" {coin} {INDIC} - n={count_trades}, buckets::{count_buckets} "
 )
 ax1.set_xlabel(
-    f"{XAXIS_BUCKETS} Bucket Midpoints - {coin} {INDIC} {BIN_STEP} - n={count_trades}/{count_trades0}, buckets::{count_buckets}",
+    f"{XAXIS_BUCKETS} Bucket Midpoints - {coin} {INDIC} - n={count_trades0}, buckets::{count_buckets}",
     # f"({BIN_START} to {BIN_END}, step {BIN_STEP})",
     fontsize=11
 )
 plt.title(title, fontsize=12, pad=12)
 
 # other axis ticks
-if TICKS_XAXIS is not None:
-    ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
+# if TICKS_XAXIS is not None:
+#     ax1.xaxis.set_major_locator(ticker.MultipleLocator(TICKS_XAXIS))
+ax1.set_xticks(agg["midpoint"])
+ax1.xaxis.set_major_formatter(ticker.FormatStrFormatter(decimalPlaces))
 if TICKS_YAXIS_LEFT is not None:
     ax1.yaxis.set_major_locator(ticker.MultipleLocator(TICKS_YAXIS_LEFT))
 if TICKS_YAXIS_RIGHT1 is not None:
@@ -318,15 +358,6 @@ h4, l4 = ax4.get_legend_handles_labels()
 ax1.legend(h1 + h2 + h3 + h4, l1 + l2 + l3 + l4, loc="upper left", framealpha=0.92)
 
 fig.tight_layout()
-
-# =============================================================================
-# SAVE & SHOW
-# =============================================================================
-# os.makedirs(OUTPUT_DIR, exist_ok=True)
-# figure_filename = f"hist_{XAXIS_BUCKETS}.png"
-# figure_path = os.path.join(OUTPUT_DIR, figure_filename)
-fig.savefig(figure_out, dpi=150, bbox_inches="tight")
-print(f"\nFigure saved to: {figure_out}")
 
 # ------------------------------------------------------------------------------
 # Optional: print every trade that belongs to a nominated bucket
@@ -357,4 +388,6 @@ if SHOW_BUCKET_TRADES is not None:
         trades.to_csv(csvOut_trades, index=False)
         print(f"\nsaved csv of trades of bucket {SHOW_BUCKET_TRADES}: {csvOut_trades}")
 
-plt.show()
+# plt.show()
+fig.savefig(figure_out, dpi=150, bbox_inches="tight")
+print(f"fig saved to: {figure_out}")
