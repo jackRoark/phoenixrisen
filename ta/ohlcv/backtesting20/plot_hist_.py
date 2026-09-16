@@ -1,3 +1,4 @@
+# for labels zorder, see https://www.perplexity.ai/search/18758e9f-20b0-4cc3-b863-a60e2064499b
 import os 
 import pandas as pd
 import numpy as np
@@ -5,17 +6,17 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
 # trying to make this common across all plot files
-coin               = "mvll".upper()
-XAXIS_BUCKETS      = "start_adx" # options: "pct" | "start_atrP" | "start_adx"
+coin               = "icp".upper()
+XAXIS_BUCKETS      = "start_atrP" # options: "pct" | "start_atrP" | "start_adx"
 BIN_START, BIN_END, BIN_STEP = {# BIN_START, BIN_END not used anymore
     "pct":        (-0.10, 2.50, 0.10),
     "start_atrP": (  0.2,  0.6, .05  ),
-    "start_adx":  (   10,   48, 2   ),
+    "start_adx":  (   10,   48, 4 ),
 }[XAXIS_BUCKETS]
-SHOW_BUCKET_TRADES = None # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
+SHOW_BUCKET_TRADES = None # 1 # 0.425 # Set to the left edge of the desired interval to print every trade that falls inside it.
 thisFile = __file__.split("\\")[-1].replace(".py", "")
-csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs_{coin}.csv"
-csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\tradesLists\buckets\{thisFile}_{coin}_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv"
+csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_runs\runs_{coin}.csv"
+csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_trades\buckets\{thisFile}_{coin}_{XAXIS_BUCKETS}_{SHOW_BUCKET_TRADES}.csv"
 figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{XAXIS_BUCKETS}_step{BIN_STEP}.png"
 
 # =============================================================================
@@ -70,6 +71,7 @@ col = df_runs[XAXIS_BUCKETS]
 lo = np.floor(col.min() / step) * step   # 0.03 -> 0.025
 hi = np.ceil(col.max() / step) * step    # 0.61 -> 0.625
 binsWithThisStep = np.arange(lo, hi + 1e-9, step)  # 7,9,11,...,67,69
+binsWithThisStep = 8 # override                                                                            |||
 df_runs["bucketsForX"] = pd.cut(col, bins=binsWithThisStep, include_lowest=True)
 # bins ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -119,7 +121,7 @@ ax1.bar(
     linewidth=0.6,
     align="center",
     label="pct_mean",
-    zorder=3
+    zorder=1
 )
 ax1.axhline(0, color="black", linewidth=1.0, zorder=2)
 min_val = agg["pct_mean"].min()
@@ -131,6 +133,8 @@ ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.2f'))
 
 # both grid lines
 ax1.grid(axis="both", linestyle="--", alpha=0.45, zorder=0)
+
+
 # First right axis – count
 ax2 = ax1.twinx()
 ax2.plot(
@@ -141,7 +145,7 @@ ax2.plot(
     markersize=5,
     linewidth=2.0,
     label="Count",
-    zorder=4
+    zorder=2
 )
 ax2.set_ylabel("Count", color="darkorange", fontweight="bold", fontsize=11)
 ax2.tick_params(axis="y", labelcolor="darkorange")
@@ -158,7 +162,7 @@ ax3.plot(
     linewidth=1.8,
     linestyle="--",
     label="Winrate (%)",
-    zorder=5
+    zorder=2
 )
 ax3.set_ylabel("Winrate (%)", color="seagreen", fontweight="bold", fontsize=11)
 ax3.tick_params(axis="y", labelcolor="seagreen")
@@ -175,7 +179,7 @@ ax4.plot(
     linewidth=1.6,
     linestyle="solid",
     label="pct_sum",
-    zorder=6
+    zorder=2
 )
 ax4.set_ylabel("pct Sum", color="purple", fontweight="bold", fontsize=11)
 ax4.tick_params(axis="y", labelcolor="purple")
@@ -183,24 +187,45 @@ ax4.tick_params(axis="y", labelcolor="purple")
 min_sum = agg["pct_sum"].min()
 ax4.set_ylim(bottom=min_sum * 1.25 if min_sum < 0 else None)
 
+ax1.set_zorder(1)
+ax2.set_zorder(2)
+ax3.set_zorder(2)
+ax4.set_zorder(2)
+ax2.patch.set_visible(False)
+ax3.patch.set_visible(False)
+ax4.patch.set_visible(False)
+
+ax_labels = ax1.twinx()
+ax_labels.set_zorder(10)
+ax_labels.patch.set_visible(False)
+ax_labels.set_axis_off()
+
 # Value labels on top of each pct_mean bar
 for x, y in zip(agg["midpoint"], agg["pct_mean"]):
-    if y == 0:
-        continue # skip empty buckets if desired
-    ax1.annotate(
+    # if y == 0:
+        # continue # skip empty buckets if desired
+    ax_labels.annotate(
         f"{y:.2f}",
         xy=(x, y),
-        xytext=(0, 3), # 4 points above the bar top
+        xytext=(0, 3 if y >= 0 else -3), # 4 points above the bar top
         textcoords="offset points",
         ha="center",
-        va="bottom",
+        va="bottom" if y >= 0 else "top",
         fontsize=7,
         color="black",
-        fontweight="bold"
+        fontweight="bold",
+        bbox={
+            "facecolor": "white",
+            "edgecolor": "none",
+            "alpha": 0.85,
+            "pad": 0.2,
+        },
+        zorder=4,
+        xycoords=ax1.transData,
     )
 # Annotate every count marker
 for x, y in zip(agg["midpoint"], agg["count"]):
-    ax2.annotate(
+    ax_labels.annotate(
         f"{int(y)}",
         xy=(x, y),
         xytext=(0, 6), # 6 points above the marker
@@ -209,33 +234,45 @@ for x, y in zip(agg["midpoint"], agg["count"]):
         va="bottom",
         fontsize=7,
         color="darkorange",
-        fontweight="bold"
+        fontweight="bold",
+        zorder=3,
+        xycoords=ax2.transData,
     )
 # Annotate every win-rate marker
 for x, y in zip(agg["midpoint"], agg["winrate"]):
-    ax3.annotate(
-        f"{y:.0f}",
+    ax_labels.annotate(
+        f"{y:.1f}",
         xy=(x, y),
-        xytext=(0, -6), # 10 points below the marker
+        xytext=(-20, -6), # 10 points below the marker
         textcoords="offset points",
         ha="center",
         va="top",
         fontsize=7,
-        color="black",
-        fontweight="bold"
+        color="seagreen",
+        fontweight="bold",
+        zorder=3,
+        xycoords=ax3.transData,
     )
 # Annotate every pct_sum marker
 for x, y in zip(agg["midpoint"], agg["pct_sum"]):
-    ax4.annotate(
+    ax_labels.annotate(
         f"{y:.2f}",
         xy=(x, y),
-        xytext=(0, 10), # 10 points below the marker
+        xytext=(20, 0), # 10 points below the marker
         textcoords="offset points",
         ha="center",
         va="top",
         fontsize=7,
         color="purple",
-        fontweight="bold"
+        fontweight="bold",
+        bbox={
+            "facecolor": "white",
+            "edgecolor": "none",
+            "alpha": 0.85,
+            "pad": 0.2,
+        },
+        zorder=3,
+        xycoords=ax4.transData,
     )
 
 # indicator
@@ -245,7 +282,7 @@ INDIC = XAXIS_BUCKETS.replace('start_', '').upper()
 count_trades0 =agg["count"].sum()
 count_trades = len(df_runs)
 count_buckets = len(agg)
-var_labelrotation = 90 if count_buckets > 30 else 0
+var_labelrotation = 90 if count_buckets > 27 else 0
 ax1.tick_params(axis="x", labelrotation=var_labelrotation, labelsize=11)
 title = (
     f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
@@ -302,7 +339,6 @@ if SHOW_BUCKET_TRADES is not None:
         if abs(iv.left - target) < 1e-9:
             matched = iv
             break
-
     if matched is None:
         print(f"\n[SHOW_BUCKET_TRADES] No bucket starts at {target}. "
               f"Available left edges: {[round(iv.left, 6) for iv in cats]}")
@@ -321,6 +357,4 @@ if SHOW_BUCKET_TRADES is not None:
         trades.to_csv(csvOut_trades, index=False)
         print(f"\nsaved csv of trades of bucket {SHOW_BUCKET_TRADES}: {csvOut_trades}")
 
-# plt.show()
-
-print(f"\n to: {figure_out}")
+plt.show()
