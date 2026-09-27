@@ -340,156 +340,81 @@ def compute_supertrend_pct(df: pd.DataFrame) -> pd.DataFrame:
     return df
 def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Adds a 'pct_alpha' column.
+    Adds a 'pct_alpha' column. Requires df to already have 'st_direction',
+    'st_upTrend', and 'st_downTrend' columns (from compute_supertrend).
 
-    Requires df to already have:
-        'st_direction', 'st_upTrend', and 'st_downTrend'
-    columns from compute_supertrend().
+    Same entry logic as compute_supertrend_pct (2nd bar of the new run,
+    priced at the flip bar's own close). But instead of always waiting for
+    the *next* close-based flip, this exits the run the moment price wicks
+    through the current Supertrend stop line intrabar:
 
-    The run START logic is identical to compute_supertrend_pct():
+        long run:  low[i]  <= st_upTrend[i]    -> stopped out at st_upTrend[i]
+        short run: high[i] >= st_downTrend[i]  -> stopped out at st_downTrend[i]
 
-        - The entry price is the close of the flip bar.
-        - That entry becomes active on the following bar.
+    This check only applies on bars where the official (close-based)
+    direction has NOT yet flipped (dirChange[i] is False) -- on the actual
+    flip bar itself, direction[i] has already switched to the new trend, so
+    st_upTrend[i]/st_downTrend[i] no longer describe the run that's ending;
+    the standard close-based exit (identical to compute_supertrend_pct)
+    already handles that bar correctly.
 
-    The run EXIT logic differs:
-
-        - Long run:
-            exit immediately when the bar's low touches/crosses
-            the active Supertrend price:
-                low <= st_upTrend
-
-        - Short run:
-            exit immediately when the bar's high touches/crosses
-            the active Supertrend price:
-                high >= st_downTrend
-
-        - Exit price is the Supertrend price that was crossed.
-
-    If no wick crosses the Supertrend before the normal direction
-    change, the run exits exactly as compute_supertrend_pct():
-        endPrice = supertrend[prior bar]
-
-    Once an alpha exit occurs, the run is considered complete.
-    pct_alpha holds the resulting percentage until the next run's
-    result is recorded, matching the persistent/var behavior of pct.
+    There is 0 or 1 pct_alpha value per run: once a run's outcome is
+    determined (either by an early wick or by the eventual real flip),
+    it is never overwritten again until the next run starts. Most runs
+    never wick through their own stop before the real flip, so pct_alpha
+    equals pct in the common case; they differ only on runs where a wick
+    closed the trade earlier than the close-based flip would have.
     """
     df = df.copy()
     n = len(df)
-
-    high = df["dp_high"].to_numpy()
-    low = df["dp_low"].to_numpy()
     close = df["dp_close"].to_numpy()
-
+    low = df["dp_low"].to_numpy()
+    high = df["dp_high"].to_numpy()
     direction = df["st_direction"].tolist()
     st_up = df["st_upTrend"].tolist()
     st_down = df["st_downTrend"].tolist()
-
-    # Reconstruct the combined Supertrend line.
-    supertrend = [
-        st_up[i] if not _is_missing(st_up[i]) else st_down[i]
-        for i in range(n)
-    ]
+    supertrend = [st_up[i] if not _is_missing(st_up[i]) else st_down[i] for i in range(n)]
 
     first_valid = [False] * n
     dir_change = [False] * n
-
     for i in range(n):
-        first_valid[i] = (
-            not _is_missing(supertrend[i])
-            and (i == 0 or _is_missing(supertrend[i - 1]))
-        )
-
-        dir_change[i] = (
-            i > 0
-            and not _is_missing(direction[i - 1])
-            and direction[i] != direction[i - 1]
-        )
+        first_valid[i] = (not _is_missing(supertrend[i])) and (i == 0 or _is_missing(supertrend[i - 1]))
+        dir_change[i] = (i > 0) and (not _is_missing(direction[i - 1])) and (direction[i] != direction[i - 1])
 
     start_price = None
-    run_direction = None
-    run_active = False
-
+    run_closed = True  # no active run before the first entry
     pct_alpha_plot = None
     pct_alpha_col = [None] * n
 
     for i in range(n):
-
-        # ------------------------------------------------------------
-        # Start a new run.
-        #
-        # Same start logic as compute_supertrend_pct():
-        # the run's entry price is the close of the flip bar,
-        # and becomes active on the following bar.
-        # ------------------------------------------------------------
+        # entry: same trigger and price as compute_supertrend_pct
         if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
             start_price = close[i - 1]
-            run_direction = direction[i - 1]
-            run_active = start_price is not None
+            run_closed = False
 
-        if run_active and start_price is not None:
+        # early wick-based exit -- skip on the flip bar itself, since
+        # direction[i]/st_upTrend[i]/st_downTrend[i] already reflect the
+        # NEW trend there, not the run that's ending
+        if (not dir_change[i]) and (not run_closed) and start_price is not None and not _is_missing(direction[i]):
+            if direction[i] < 0:  # long / uptrend run
+                level = st_up[i]
+                if not _is_missing(level) and low[i] <= level:
+                    pct_alpha_plot = (level - start_price) / start_price * 100 * 1
+                    run_closed = True
+            else:  # short / downtrend run
+                level = st_down[i]
+                if not _is_missing(level) and high[i] >= level:
+                    pct_alpha_plot = (level - start_price) / start_price * 100 * -1
+                    run_closed = True
 
-            # --------------------------------------------------------
-            # First, check for a wick-based alpha exit.
-            #
-            # We only test the ST belonging to the CURRENT run.
-            # Therefore:
-            #
-            #   long  -> current st_upTrend
-            #   short -> current st_downTrend
-            #
-            # A direction flip is handled separately below because
-            # the current bar's ST has already switched to the new
-            # direction.
-            # --------------------------------------------------------
-            alpha_exit = False
-            end_price = None
-
-            if run_direction < 0:
-                # Long run: wick touches/crosses trailing ST.
-                if not _is_missing(st_up[i]) and low[i] <= st_up[i]:
-                    alpha_exit = True
-                    end_price = st_up[i]
-
-            else:
-                # Short run: wick touches/crosses trailing ST.
-                if not _is_missing(st_down[i]) and high[i] >= st_down[i]:
-                    alpha_exit = True
-                    end_price = st_down[i]
-
-            if alpha_exit:
-                sign = 1 if run_direction < 0 else -1
-
-                pct_alpha_plot = (
-                    (end_price - start_price)
-                    / start_price
-                    * 100
-                    * sign
-                )
-
-                run_active = False
-
-            # --------------------------------------------------------
-            # No wick exit occurred.
-            #
-            # If the direction flips, this is the normal Supertrend
-            # exit. The old run's ST is the PRIOR bar's ST, exactly
-            # as compute_supertrend_pct() does.
-            # --------------------------------------------------------
-            elif dir_change[i]:
-
-                end_price = supertrend[i - 1]
-
-                if not _is_missing(end_price):
-                    sign = 1 if run_direction < 0 else -1
-
-                    pct_alpha_plot = (
-                        (end_price - start_price)
-                        / start_price
-                        * 100
-                        * sign
-                    )
-
-                run_active = False
+        # standard close-based exit, only if this run hasn't already been
+        # closed early by a wick
+        if dir_change[i] and not run_closed:
+            end_price = supertrend[i - 1]
+            if start_price is not None and not _is_missing(end_price):
+                sign = 1 if direction[i - 1] < 0 else -1
+                pct_alpha_plot = (end_price - start_price) / start_price * 100 * sign
+            run_closed = True
 
         pct_alpha_col[i] = pct_alpha_plot
 
