@@ -68,6 +68,15 @@ EMA_LENGTH = 200
 LOOKBACK_BARS = 1000  # gap-free 1-min bars to pull before `start`, for seed accuracy.
 EMA_LOOKBACK_BARS = 2000  # ema200 decays much slower (rate = 1-alpha ≈ 0.99005/bar);
 # ~1300 bars needed for a <0.00005 residual on a ~$65k price, 1400 gives margin.
+ADX_LOOKBACK_BARS = 3000  # separate, larger default for adx specifically. Its
+# rma(rma(rma(...))) nesting plus the plus/(plus+minus) division can amplify a
+# tiny residual error by 1000x+ during choppy/low-trend stretches -- confirmed
+# on real NEARUSDT data where a cluster of 3 gapped bars within 15 minutes left
+# adx off by ~2.3 even with a fully-converged 1000-bar lookback that already
+# had atrP/st_upTrend/st_downTrend matching TradingView to ~7 decimal places.
+# This is NOT yet validated to fully resolve that residual -- start here and
+# increase further if needed; unlike atrP/Supertrend, adx has no guaranteed
+# convergence bound because of its nonlinearity.
 # Empirically validated: atrP/st_upTrend/st_downTrend match TradingView to
 # 0 diff and adx matches to ~1e-14 (float noise) with this lookback, using a
 # real BTCUSDT window (2026-08-09 21:29 -> 2026-08-10 14:09, 1000 lead-in
@@ -226,8 +235,27 @@ def compute_adx(df: pd.DataFrame, dilen: int = ATR_LENGTH, adxlen: int = ATR_LEN
 
     up = [None] + [high[i] - high[i - 1] for i in range(1, n)]
     down = [None] + [low[i - 1] - low[i] for i in range(1, n)]
-    plus_dm = [0.0 if i == 0 else (up[i] if (up[i] > down[i] and up[i] > 0) else 0.0) for i in range(n)]
-    minus_dm = [0.0 if i == 0 else (down[i] if (down[i] > up[i] and down[i] > 0) else 0.0) for i in range(n)]
+
+    # Round before comparing up vs down. A genuine tie (price moved by the
+    # exact same tick-size amount in both directions) should give +DM=-DM=0,
+    # but binary floating point can't represent most decimal prices exactly,
+    # so `high[i]-high[i-1]` and `low[i-1]-low[i]` for a true tie can land
+    # 1 ULP apart (e.g. 0.001000000000000112 vs 0.0009999999999998899)
+    # purely from subtraction rounding -- with no rounding step, `up > down`
+    # then resolves that 1-ULP noise as a real winner, one-sidedly favoring
+    # plusDM over minusDM every time it happens. On a coarse-tick instrument
+    # (NEAR trades in flat $0.001 increments) this occurs often enough to
+    # inject a small but non-decaying excess into plusDM specifically,
+    # confirmed against real TradingView +DM/-DM data: -DM matched exactly
+    # while +DM carried a persistent bias traced to exactly this artifact.
+    # Rounding to 10 decimal places is far finer than any real instrument's
+    # tick size, so it only ever collapses floating-point noise, never a
+    # genuine price difference.
+    up_r = [None if u is None else round(u, 10) for u in up]
+    down_r = [None if d is None else round(d, 10) for d in down]
+
+    plus_dm = [0.0 if i == 0 else (up_r[i] if (up_r[i] > down_r[i] and up_r[i] > 0) else 0.0) for i in range(n)]
+    minus_dm = [0.0 if i == 0 else (down_r[i] if (down_r[i] > up_r[i] and down_r[i] > 0) else 0.0) for i in range(n)]
 
     def rma(src, length):
         out = [None] * n
@@ -288,14 +316,14 @@ def compute_supertrend_pct(df: pd.DataFrame) -> pd.DataFrame:
     Adds a 'pct' column. Requires df to already have 'st_direction',
     'st_upTrend', and 'st_downTrend' columns (from compute_supertrend).
     Implements the trade-simulation logic from _Supertrend.pine:
- 
+
         firstValid = not na(supertrend) and na(supertrend[1])
         dirChange  = not na(direction[1]) and direction != direction[1]
- 
+
         # entry: 2nd bar of the new run, priced at the flip bar's own close
         if firstValid[1] or dirChange[1]
             startPrice := close[1]
- 
+
         # exit: on the *next* flip, priced at the prior bar's supertrend
         # (the trailing stop level that was just breached)
         if dirChange
@@ -315,17 +343,17 @@ def compute_supertrend_pct(df: pd.DataFrame) -> pd.DataFrame:
     # `supertrend`), since compute_supertrend already split it into the
     # two separate up/down columns
     supertrend = [st_up[i] if not _is_missing(st_up[i]) else st_down[i] for i in range(n)]
- 
+
     first_valid = [False] * n
     dir_change = [False] * n
     for i in range(n):
         first_valid[i] = (not _is_missing(supertrend[i])) and (i == 0 or _is_missing(supertrend[i - 1]))
         dir_change[i] = (i > 0) and (not _is_missing(direction[i - 1])) and (direction[i] != direction[i - 1])
- 
+
     start_price = None
     pct_plot = None
     pct_col = [None] * n
- 
+
     for i in range(n):
         if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
             start_price = close[i - 1]
@@ -335,7 +363,7 @@ def compute_supertrend_pct(df: pd.DataFrame) -> pd.DataFrame:
                 sign = 1 if direction[i - 1] < 0 else -1
                 pct_plot = (end_price - start_price) / start_price * 100 * sign
         pct_col[i] = pct_plot
- 
+
     df["pct"] = pct_col
     return df
 def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
@@ -454,6 +482,12 @@ def check_gap_free(df: pd.DataFrame, ts_col: str = "in_spacetime", freq_seconds:
     """
     Raises if there are any missing bars in the range. `in_spacetime` is
     assumed to be a unix-epoch-seconds column (as in the sample schema).
+
+    This checks that the underlying TABLE has a row for every calendar
+    minute -- it intentionally runs BEFORE drop_zero_volume_bars(), and is
+    unaffected by that filtering. A minute with dp_volume == 0 still counts
+    as "present" here; what this catches is a minute with NO row at all,
+    which would mean data was actually lost, not just quiet.
     """
     diffs = df[ts_col].diff().dropna()
     bad = diffs[diffs != freq_seconds]
@@ -464,6 +498,35 @@ def check_gap_free(df: pd.DataFrame, ts_col: str = "in_spacetime", freq_seconds:
             f"Gaps found in data -- atrP/Supertrend will not match TradingView closely. "
             f"Missing bars between: {gap_info}"
         )
+def drop_zero_volume_bars(df: pd.DataFrame, volume_col: str = "dp_volume") -> pd.DataFrame:
+    """
+    Drops bars with zero trading volume, so the recursive indicators
+    (ta.rma/ta.ema/Supertrend/adx) step from one REAL trade to the next --
+    matching TradingView's own behavior, which simply does not draw a bar
+    for a minute with no trades, rather than inserting a flat
+    open=high=low=close placeholder the way many OHLCV pipelines do.
+
+    On illiquid symbols this matters a lot: every dropped/kept bar shifts
+    how many steps each recursive calculation has taken, so a series that
+    is "calendar-complete" (one row per minute, per check_gap_free) can
+    still diverge sharply from TradingView if it includes synthetic
+    no-trade candles that TradingView's own chart never had.
+
+    The very first row is always kept regardless of its volume, since it's
+    needed as the TR/EMA seed value and has no prior close to fall back on.
+
+    IMPORTANT: run this AFTER check_gap_free (which verifies the table
+    itself has no missing calendar minutes), not instead of it -- this
+    function creates calendar gaps on purpose; check_gap_free existing
+    beforehand is what tells you those gaps are real zero-volume minutes
+    and not lost data.
+    """
+    df = df.reset_index(drop=True)
+    if df.empty:
+        return df
+    keep = df[volume_col] != 0
+    keep.iloc[0] = True
+    return df[keep].reset_index(drop=True)
 def _fetch_candles(table: str, symbol: str, start: str, end: str, lookback_bars: int) -> pd.DataFrame:
     """Runs the buffered query against Postgres via psycopg 3 and returns a DataFrame."""
     query = f"""
@@ -488,6 +551,59 @@ def _fetch_candles(table: str, symbol: str, start: str, end: str, lookback_bars:
         rows = cur.fetchall()
 
     return pd.DataFrame(rows, columns=colnames)
+def _diagnose_empty_result(table: str, symbol: str, start: str, end: str, lookback_bars: int) -> str:
+    """
+    Builds a detailed error message when a query returns 0 rows. An empty
+    result is silent about *why* -- wrong symbol, an out-of-range date
+    window, and swapped start/end all look identical from the outside.
+    Runs a couple of cheap follow-up queries to narrow it down.
+    """
+    start_ts = pd.Timestamp(start)
+    end_ts = pd.Timestamp(end)
+    lookback_start_ts = start_ts - pd.Timedelta(minutes=lookback_bars)
+
+    lines = [
+        "No rows returned for this query:",
+        f"  table            = {table}",
+        f"  symbol           = {symbol!r}",
+        f"  requested start  = {start}",
+        f"  requested end    = {end}",
+        f"  lookback_bars    = {lookback_bars}",
+        f"  actual queried range = [{lookback_start_ts} , {end_ts}]  (lookback-adjusted start -> end)",
+    ]
+
+    if start_ts > end_ts:
+        lines.append(
+            "  !! start is AFTER end -- the WHERE clause is self-contradictory and will "
+            "always return 0 rows regardless of what data exists. Check for swapped arguments."
+        )
+        return "\n".join(lines)
+
+    # cheap follow-up queries to narrow down symbol vs. date-range as the cause
+    try:
+        with connection.cursor() as cur:
+            cur.execute(f"SELECT 1 FROM {table} WHERE vc_symbol = %(symbol)s LIMIT 1", {"symbol": symbol})
+            symbol_exists = cur.fetchone() is not None
+
+            cur.execute(
+                f"SELECT min(in_spacetime), max(in_spacetime) FROM {table} WHERE vc_symbol = %(symbol)s",
+                {"symbol": symbol},
+            )
+            row = cur.fetchone()
+            min_epoch, max_epoch = row if row else (None, None)
+    except Exception as diag_err:  # don't let diagnostics mask the original problem
+        lines.append(f"  (could not run follow-up diagnostics: {diag_err})")
+        return "\n".join(lines)
+
+    if not symbol_exists:
+        lines.append(f"  !! No rows at all for symbol={symbol!r} in {table} -- check spelling/case.")
+    elif min_epoch is not None:
+        available_start = pd.Timestamp(min_epoch, unit="s", tz="UTC")
+        available_end = pd.Timestamp(max_epoch, unit="s", tz="UTC")
+        lines.append(f"  {symbol} data available in {table}: [{available_start} , {available_end}]")
+        lines.append("  !! Your requested (lookback-adjusted) range falls outside that available data.")
+
+    return "\n".join(lines)
 def get_indicators(
     table: str,
     symbol: str,
@@ -495,10 +611,13 @@ def get_indicators(
     end: str,
     lookback_bars: int = LOOKBACK_BARS,
     ema_lookback_bars: int = EMA_LOOKBACK_BARS,
+    adx_lookback_bars: int = ADX_LOOKBACK_BARS,
     atr_length: int = ATR_LENGTH,
     st_factor: float = ST_FACTOR,
     ema_length: int = EMA_LENGTH,
     validate_gap_free: bool = True,
+    mirror_tv_gaps: bool = True,
+    reindex_full_grid: bool = False,
 ) -> pd.DataFrame:
     """
     Pulls enough 1-minute candles before `start` to seed every indicator
@@ -508,22 +627,50 @@ def get_indicators(
 
     `ema_lookback_bars` defaults larger than `lookback_bars` because
     ta.ema seeds from a single bar (not an SMA like ta.rma), so it decays
-    much more slowly -- the actual fetch uses whichever of the two is
-    larger, so every indicator gets as much history as it needs from one
-    query.
+    much more slowly. `adx_lookback_bars` defaults larger still, since adx's
+    nested rma-of-a-ratio can transiently amplify residual error by 1000x+
+    during choppy/low-trend stretches -- unlike atrP/Supertrend/ema, it has
+    no guaranteed convergence bound, so a bigger buffer is a mitigation to
+    test empirically, not a proven fix. The actual fetch uses whichever of
+    the three lookback settings is largest, so every indicator gets as much
+    history as it needs from one query.
+
+    `mirror_tv_gaps` (default True): drops zero-volume bars before running
+    any indicator math, via drop_zero_volume_bars(). TradingView doesn't
+    draw a bar for a minute with no trades; if your table inserts a flat
+    open=high=low=close placeholder for those minutes instead, the two bar
+    sequences fall out of sync and every recursive indicator (rma/ema/
+    Supertrend/adx) diverges -- not from insufficient lookback, but because
+    they're stepping through a different number of bars to reach the same
+    calendar timestamp. This matters most on illiquid symbols; it's a
+    no-op on symbols that trade every single minute (dp_volume never 0),
+    which is why it defaults on.
+
+    `reindex_full_grid` (default False): when mirror_tv_gaps drops bars,
+    the returned frame by default only contains the real (traded) minutes
+    within [start, end] -- exactly TradingView's own bar sequence. Set this
+    True to forward-fill the computed indicator values back onto the full
+    one-row-per-calendar-minute grid instead (useful if something
+    downstream expects a value for every minute), at the cost of no longer
+    matching TradingView's bar count/index one-to-one.
     """
-    fetch_lookback = max(lookback_bars, ema_lookback_bars)
+    fetch_lookback = max(lookback_bars, ema_lookback_bars, adx_lookback_bars)
     df = _fetch_candles(table, symbol, start, end, fetch_lookback)
 
     if df.empty:
-        raise ValueError("No rows returned -- check symbol/date range/table name.")
+        raise ValueError(_diagnose_empty_result(table, symbol, start, end, fetch_lookback))
 
     for c in ["dp_lastclose", "dp_open", "dp_high", "dp_low", "dp_close", "dp_volume", "dp_turnover"]:
         df[c] = df[c].astype(float)
     df["in_spacetime"] = df["in_spacetime"].astype(float)
 
     if validate_gap_free:
-        check_gap_free(df)
+        check_gap_free(df)  # must run BEFORE dropping zero-volume bars -- see docstring
+
+    full_grid_epochs = df["in_spacetime"].copy() if reindex_full_grid else None
+
+    if mirror_tv_gaps:
+        df = drop_zero_volume_bars(df)
 
     df = compute_tr_atr(df, length=atr_length)
     df = compute_supertrend(df, factor=st_factor)
@@ -531,8 +678,10 @@ def get_indicators(
     df = compute_supertrend_pct_alpha(df)
     df = compute_adx(df, dilen=atr_length, adxlen=atr_length)
     df = compute_ema(df, length=ema_length, out_col="ema200")
+    if reindex_full_grid:
+        df = df.set_index("in_spacetime").reindex(full_grid_epochs).ffill().reset_index()
 
-    # trim back down to the requested window now that RMA/Supertrend, etc has "warmed up"
+    # trim back down to the requested window now that everything has "warmed up"
     start_epoch = pd.Timestamp(start).timestamp()
     end_epoch = pd.Timestamp(end).timestamp()
     result = df[(df["in_spacetime"] >= start_epoch) & (df["in_spacetime"] <= end_epoch)].reset_index(drop=True)
@@ -543,6 +692,8 @@ if __name__ == "__main__":
     coin       = "near".upper()
     date_start = "2026-07-20 11:00"
     date_end   = "2026-08-19 17:19"
+    # date_start = "2026-08-06 00:00"
+    # date_end   = "2026-08-17 23:59"
     fileName = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg\pg_{coin}_{date_start[2:4]}{date_start[5:7]}{date_start[8:10]}_{date_start[11:13]}{date_start[14:16]}__{date_end[2:4]}{date_end[5:7]}{date_end[8:10]}_{date_end[11:13]}{date_end[14:16]}.csv"
 
     # Example usage -- update table/symbol/dates for your environment
@@ -569,9 +720,11 @@ if __name__ == "__main__":
     # print(df[["in_spacetime", "ts_formatted", "st_upTrend", "st_downTrend", "dp_close", "atrP", "pct", "adx", "ema200"]])
     # df.to_csv(r'C:\temp\pg.csv', index=False)
     cols = [
-    "in_spacetime","ts_formatted","dp_close",
+    "in_spacetime","ts_formatted",
+    "dp_open", "dp_high", "dp_low", "dp_volume",
+    "dp_close",
     "st_upTrend","st_downTrend",
-    "atrP","pct","pct_alpha","adx","ema200",
+    "atrP","pct","pct_alpha","adx","ema200", "tr", "plusDI", "minusDI"	
     ]
 
     print(df[cols])
