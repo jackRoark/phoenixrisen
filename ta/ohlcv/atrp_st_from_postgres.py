@@ -419,6 +419,7 @@ def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
         if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
             start_price = close[i - 1]
             run_closed = False
+            pct_alpha_plot = None  # no active run, so no pct_alpha to plot
 
         # early wick-based exit -- skip on the flip bar itself, since
         # direction[i]/st_upTrend[i]/st_downTrend[i] already reflect the
@@ -435,15 +436,15 @@ def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
                     pct_alpha_plot = (level - start_price) / start_price * 100 * -1
                     run_closed = True
 
-        # standard close-based exit, only if this run hasn't already been
-        # closed early by a wick
-        if dir_change[i] and not run_closed:
-            end_price = supertrend[i - 1]
-            if start_price is not None and not _is_missing(end_price):
-                sign = 1 if direction[i - 1] < 0 else -1
-                pct_alpha_plot = (end_price - start_price) / start_price * 100 * sign
-            run_closed = True
-
+        ## # standard close-based exit, only if this run hasn't already been           ## 
+        ## # closed early by a wick                                                    ## 
+        ## if dir_change[i] and not run_closed:                                        ## 
+        ##     end_price = supertrend[i - 1]                                           ## 
+        ##     if start_price is not None and not _is_missing(end_price):              ## 
+        ##      sign = 1 if direction[i - 1] < 0 else -1                               ## 
+        ##      pct_alpha_plot = (end_price - start_price) / start_price * 100 * sign  ## 
+        ##     run_closed = True                                                       ## 
+        
         pct_alpha_col[i] = pct_alpha_plot
 
     df["pct_alpha"] = pct_alpha_col
@@ -689,11 +690,9 @@ def get_indicators(
     return result
 
 if __name__ == "__main__":
-    coin       = "near".upper()
+    coin       = "FIL".upper()
     date_start = "2026-07-20 11:00"
     date_end   = "2026-08-19 17:19"
-    # date_start = "2026-08-06 00:00"
-    # date_end   = "2026-08-17 23:59"
     fileName = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg\pg_{coin}_{date_start[2:4]}{date_start[5:7]}{date_start[8:10]}_{date_start[11:13]}{date_start[14:16]}__{date_end[2:4]}{date_end[5:7]}{date_end[8:10]}_{date_end[11:13]}{date_end[14:16]}.csv"
 
     # Example usage -- update table/symbol/dates for your environment
@@ -720,11 +719,13 @@ if __name__ == "__main__":
     # print(df[["in_spacetime", "ts_formatted", "st_upTrend", "st_downTrend", "dp_close", "atrP", "pct", "adx", "ema200"]])
     # df.to_csv(r'C:\temp\pg.csv', index=False)
     cols = [
-    "in_spacetime","ts_formatted",
-    "dp_open", "dp_high", "dp_low", "dp_volume",
-    "dp_close",
+    # "in_spacetime",
+    "ts_formatted",
+    "dp_open", "dp_high", "dp_low", 
+    "dp_close","dp_volume",
     "st_upTrend","st_downTrend",
-    "atrP","pct","pct_alpha","adx","ema200", "tr", "plusDI", "minusDI"	
+    "atrP","pct","pct_alpha","adx"
+    # ,"ema200", "tr", "plusDI", "minusDI"	
     ]
 
     print(df[cols])
