@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
 REQUIRED_COLUMNS = (
     "st_upTrend",
@@ -26,7 +27,12 @@ def build_run_dataset(df: pd.DataFrame) -> pd.DataFrame:
     run_number = new_run.cumsum()
 
     rows = []
-    for _, run in df.groupby(run_number, sort=True):
+    groups = [
+        run
+        for _, run in df.groupby(run_number, sort=True)
+    ]
+
+    for i, run in enumerate(groups):
         first = run.iloc[0]
         last = run.iloc[-1]
 
@@ -42,6 +48,15 @@ def build_run_dataset(df: pd.DataFrame) -> pd.DataFrame:
             start_ema200_distP = (
                 abs(first["dp_close"] - ema200) / ema200 * 100.0
             )
+
+        # pct belongs to the first bar of the NEXT run. iow,
+        # the pct of the first bar of the next run is this run's pct
+        if i + 1 < len(groups):
+            next_run_first = groups[i + 1].iloc[0]
+            pct = next_run_first["pct"]
+        else:
+            pct = None
+
         rows.append({
             "time_start": first["ts_formatted"],
             "time_end": last["ts_formatted"],
@@ -54,7 +69,7 @@ def build_run_dataset(df: pd.DataFrame) -> pd.DataFrame:
             "start_atrP": first["atrP"],
             "start_ema200_side": start_ema200_side,
             "start_ema200_distP": start_ema200_distP,
-            "pct": first["pct"],
+            "pct": pct,
         })
 
     return pd.DataFrame(
@@ -72,8 +87,12 @@ def build_run_dataset(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 if __name__ == "__main__":
-    PG_CSV = r"C:\temp\pg.csv"
-    RUNS_OUT = r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\runs.csv"
+    coin = "icp".upper()
+    folder = Path(r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg")
+    PG_CSV = next(folder.glob(f"*{coin}*"))
+    fileName = fr'D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_runs\runs_{coin}.csv'
+    print(f"Processing: {fileName}")
+    RUNS_OUT = fileName
 
     df = pd.read_csv(PG_CSV)
     runs = build_run_dataset(df)
