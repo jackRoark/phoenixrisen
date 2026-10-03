@@ -419,7 +419,7 @@ def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
         if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
             start_price = close[i - 1]
             run_closed = False
-            pct_alpha_plot = None  # no active run, so no pct_alpha to plot
+            pct_alpha_plot = None  # reset for the new run
 
         # early wick-based exit -- skip on the flip bar itself, since
         # direction[i]/st_upTrend[i]/st_downTrend[i] already reflect the
@@ -436,19 +436,83 @@ def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
                     pct_alpha_plot = (level - start_price) / start_price * 100 * -1
                     run_closed = True
 
-        ## # standard close-based exit, only if this run hasn't already been           ## 
-        ## # closed early by a wick                                                    ## 
-        ## if dir_change[i] and not run_closed:                                        ## 
-        ##     end_price = supertrend[i - 1]                                           ## 
-        ##     if start_price is not None and not _is_missing(end_price):              ## 
-        ##      sign = 1 if direction[i - 1] < 0 else -1                               ## 
-        ##      pct_alpha_plot = (end_price - start_price) / start_price * 100 * sign  ## 
-        ##     run_closed = True                                                       ## 
+        ## # standard close-based exit, only if this run hasn't already been           ## I want None in pct_alpha if it never closed early by a wick
+        ## # closed early by a wick                                                    ## I want None in pct_alpha if it never closed early by a wick
+        ## if dir_change[i] and not run_closed:                                        ## I want None in pct_alpha if it never closed early by a wick
+        ##     end_price = supertrend[i - 1]                                           ## I want None in pct_alpha if it never closed early by a wick
+        ##     if start_price is not None and not _is_missing(end_price):              ## I want None in pct_alpha if it never closed early by a wick
+        ##      sign = 1 if direction[i - 1] < 0 else -1                               ## I want None in pct_alpha if it never closed early by a wick
+        ##      pct_alpha_plot = (end_price - start_price) / start_price * 100 * sign  ## I want None in pct_alpha if it never closed early by a wick
+        ##     run_closed = True                                                       ## I want None in pct_alpha if it never closed early by a wick
         
         pct_alpha_col[i] = pct_alpha_plot
 
     df["pct_alpha"] = pct_alpha_col
     return df
+
+def compute_supertrend_pct_omega(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Adds a 'pct_omega' column.
+
+    Uses the same run-entry logic as compute_supertrend_pct:
+      - entry is the close of the flip bar
+      - the run begins on the following bar
+
+    The run's exit is the close of the last bar before the next
+    Supertrend direction change.
+
+    pct_omega is stored only on that final bar of the run.
+    This is a hindsight/backtesting metric.
+    """
+    df = df.copy()
+    n = len(df)
+
+    close = df["dp_close"].to_numpy()
+    direction = df["st_direction"].tolist()
+    supertrend = [
+        df["st_upTrend"].iloc[i]
+        if not _is_missing(df["st_upTrend"].iloc[i])
+        else df["st_downTrend"].iloc[i]
+        for i in range(n)
+    ]
+
+    first_valid = [False] * n
+    dir_change = [False] * n
+
+    for i in range(n):
+        first_valid[i] = (
+            not _is_missing(supertrend[i])
+            and (i == 0 or _is_missing(supertrend[i - 1]))
+        )
+
+        dir_change[i] = (
+            i > 0
+            and not _is_missing(direction[i - 1])
+            and direction[i] != direction[i - 1]
+        )
+
+    pct_omega_col = [None] * n
+    start_price = None
+
+    for i in range(n):
+        # Entry: same as compute_supertrend_pct.
+        if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
+            start_price = close[i - 1]
+
+        # Traditional close-based ST exit:
+        # the flip bar's close is the exit price.
+        if dir_change[i]:
+            end_price = close[i]
+
+            if start_price is not None and not _is_missing(end_price):
+                sign = 1 if direction[i - 1] < 0 else -1
+                pct_omega_col[i] = (
+                    (end_price - start_price) / start_price * 100 * sign
+                )
+
+    df["pct_omega"] = pct_omega_col
+    return df
+
 def compute_ema(df: pd.DataFrame, length: int = EMA_LENGTH, col: str = "dp_close", out_col: str = "ema200") -> pd.DataFrame:
     """
     Adds an EMA column matching TradingView's ta.ema(source, length):
@@ -690,7 +754,7 @@ def get_indicators(
     return result
 
 if __name__ == "__main__":
-    coin       = "FIL".upper()
+    coin       = "shib".upper()
     date_start = "2026-07-20 11:00"
     date_end   = "2026-08-19 17:19"
     fileName = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg\pg_{coin}_{date_start[2:4]}{date_start[5:7]}{date_start[8:10]}_{date_start[11:13]}{date_start[14:16]}__{date_end[2:4]}{date_end[5:7]}{date_end[8:10]}_{date_end[11:13]}{date_end[14:16]}.csv"
