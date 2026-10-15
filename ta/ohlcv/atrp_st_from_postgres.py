@@ -449,7 +449,6 @@ def compute_supertrend_pct_alpha(df: pd.DataFrame) -> pd.DataFrame:
 
     df["pct_alpha"] = pct_alpha_col
     return df
-
 def compute_supertrend_pct_omega(df: pd.DataFrame) -> pd.DataFrame:
     """
     Adds a 'pct_omega' column.
@@ -512,7 +511,6 @@ def compute_supertrend_pct_omega(df: pd.DataFrame) -> pd.DataFrame:
 
     df["pct_omega"] = pct_omega_col
     return df
-
 def compute_ema(df: pd.DataFrame, length: int = EMA_LENGTH, col: str = "dp_close", out_col: str = "ema200") -> pd.DataFrame:
     """
     Adds an EMA column matching TradingView's ta.ema(source, length):
@@ -741,6 +739,7 @@ def get_indicators(
     df = compute_supertrend(df, factor=st_factor)
     df = compute_supertrend_pct(df)
     df = compute_supertrend_pct_alpha(df)
+    df = compute_supertrend_pct_omega(df)
     df = compute_adx(df, dilen=atr_length, adxlen=atr_length)
     df = compute_ema(df, length=ema_length, out_col="ema200")
     if reindex_full_grid:
@@ -754,7 +753,7 @@ def get_indicators(
     return result
 
 if __name__ == "__main__":
-    coin       = "shib".upper()
+    coin       = "koru".upper()
     date_start = "2026-07-20 11:00"
     date_end   = "2026-08-19 17:19"
     fileName = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg\pg_{coin}_{date_start[2:4]}{date_start[5:7]}{date_start[8:10]}_{date_start[11:13]}{date_start[14:16]}__{date_end[2:4]}{date_end[5:7]}{date_end[8:10]}_{date_end[11:13]}{date_end[14:16]}.csv"
@@ -775,7 +774,7 @@ if __name__ == "__main__":
     df['in_spacetime'] = df['in_spacetime'].astype('int64')
     
     # col_list = df.columns.tolist()
-    # print(col_list)
+    # print(col_list);quit()
     # in_spacetime	ts_formatted	dp_lastclose    dp_open         dp_high     dp_low
     # dp_close	    dp_volume	    dp_turnover     vc_symbol       tr          atr
     # atrP	        st_direction	st_upTrend      st_downTrend	pct	        
@@ -785,11 +784,12 @@ if __name__ == "__main__":
     cols = [
     # "in_spacetime",
     "ts_formatted",
-    "dp_open", "dp_high", "dp_low", 
-    "dp_close","dp_volume",
+    "dp_open", "dp_high", "dp_low", "dp_close","dp_volume",
     "st_upTrend","st_downTrend",
-    "atrP","pct","pct_alpha","adx"
-    # ,"ema200", "tr", "plusDI", "minusDI"	
+    "pct", "pct_alpha", "pct_omega",
+    "atrP", "adx",
+    "ema200", 
+    # "tr", "plusDI", "minusDI"	
     ]
 
     print(df[cols])
