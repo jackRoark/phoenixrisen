@@ -6,9 +6,10 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
 # trying to make this common across all plot files
-coin          = "icp".upper()
-XAXIS_BUCKETS = "start_adx" # options: "pct" | "start_atrP" | "start_adx"
-bucketNumber  = 30 # 8, 15, 30
+coin           = "HYPE".upper()
+XAXIS_BUCKETS  = "start_atrP" # options: "pct" | "start_atrP" | "start_adx"
+bucketNumber   = 8 # 8, 15, 30
+pct_newOrOmega = "pct_omega" # "pct_new" or "pct_omega"
 INDIC = XAXIS_BUCKETS.replace('start_', '')#.upper() # indicator name text
 # BIN_START, BIN_END, BIN_STEP = {# BIN_START, BIN_END not used anymore
 #     "pct":        (-0.10, 2.50, 0.10),
@@ -19,7 +20,7 @@ SHOW_BUCKET_TRADES = None # 1 # 0.425 # Set to the left edge of the desired inte
 thisFile = __file__.split("\\")[-1].replace(".py", "")
 csvIn_runs    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_runs\runs_{coin}.csv"
 csvOut_trades = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_trades\buckets\{thisFile}_{coin}_{INDIC}_{bucketNumber}.csv"
-figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{INDIC}_{bucketNumber}.png"
+figure_out    = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\plots_hist\{thisFile}_{coin}_{INDIC}_{bucketNumber}__{pct_newOrOmega}.png"
 
 # =============================================================================
 # CONFIGURATION  (edit these constants only)
@@ -81,10 +82,10 @@ df_runs["bucketsForX"] = pd.cut(col, bins=binsWithThisStep, include_lowest=True)
 agg = (
     df_runs.groupby("bucketsForX", observed=False)
       .agg(
-          pct_mean=("pct", "mean"),
-          pct_sum=("pct", "sum"),
-          count=("pct", "count"),
-          winrate=("pct", lambda s: (s > 0).mean() * 100.0)
+          pct_mean=(pct_newOrOmega, "mean"),
+          pct_sum =(pct_newOrOmega, "sum"),
+          count   =(pct_newOrOmega, "count"),
+          winrate =(pct_newOrOmega, lambda s: (s > 0).mean() * 100.0)
       )
 )
 
@@ -323,11 +324,11 @@ for x, y in zip(agg["midpoint"], agg["pct_sum"]):
     )
 
 title = (
-    f"runs_{coin}.csv - {XAXIS_BUCKETS} buckets  |  "
+    f"runs_{coin}.csv - {XAXIS_BUCKETS} |  "
     # f"Left: {YAXIS_LEFT}  |  "
     # f"Right1: {YAXIS_RIGHT1}  |  Right2: {YAXIS_RIGHT2}|  Right3: {YAXIS_RIGHT3}"
     # f"Right: {YAXIS_RIGHT1}, {YAXIS_RIGHT2}, {YAXIS_RIGHT3}"  
-    f" {coin} {INDIC} - n={count_trades}, buckets::{count_buckets} "
+    f" {coin} {INDIC} - n={count_trades}, buckets::{count_buckets}, {pct_newOrOmega}"
 )
 ax1.set_xlabel(
     f"{XAXIS_BUCKETS} Bucket Midpoints - {coin} {INDIC} - n={count_trades0}, buckets::{count_buckets}",
