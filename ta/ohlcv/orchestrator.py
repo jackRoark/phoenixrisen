@@ -29,18 +29,19 @@ BASE = Path(r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20")
 DATE_START = "2026-07-20 11:00"
 DATE_END   = "2026-08-19 17:19"
 
-DIR_PG     = BASE / "csvs_pg"
-DIR_RUNS   = BASE / "csvs_runs"
-DIR_PLOTS  = BASE / "plots_hist"
-DIR_TRADES = BASE / "csvs_trades" / "buckets"
+DIR_PG         = BASE / "csvs_pg"
+DIR_RUNS       = BASE / "csvs_runs"
+DIR_PLOTS      = BASE / "plots_hist"
+DIR_TRADES     = BASE / "csvs_trades" / "buckets"
+DIR_WATCHLISTS = BASE / "watchlists"
 
-GRAD_FILE  = Path(__file__).resolve().parent / "🏆grad_f16ca.txt"
+GRAD_FILE  = DIR_WATCHLISTS / "grad_f16ca.txt"
 
 # The three worker scripts live next to this orchestrator after you copy them
 # into the same folder (or adjust these paths).
 SCRIPT_ATRP  = Path(__file__).resolve().parent / "atrp_st_from_postgres.py"
-SCRIPT_RUNS  = Path(__file__).resolve().parent / "run_engine.py"
-SCRIPT_PLOT  = Path(__file__).resolve().parent / "plot_hist_.py"
+SCRIPT_RUNS  = Path(__file__).resolve().parent / "backtesting20" / "run_engine.py"
+SCRIPT_PLOT  = Path(__file__).resolve().parent / "backtesting20" / "plot_hist_.py"
 
 # Plot matrix
 XAXIS_CHOICES   = ("start_atrP", "start_adx")
