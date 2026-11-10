@@ -1,4 +1,5 @@
 """
+https://grok.com/c/17070746-e4ca-40ad-868e-8ad5223ff559?rid=25ee602f-3035-4063-b008-6bc4a458224f
 Thin batch driver for the Supertrend / atrP / ADX pipeline.
 
 For every symbol in the grad list:
@@ -15,6 +16,7 @@ coordinates paths, symbol resolution, and the combinatorial loop.
 from __future__ import annotations
 
 import argparse
+import csv
 import subprocess
 import sys
 import time
@@ -26,16 +28,18 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 BASE = Path(r"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20")
 
-DATE_START = "2026-07-20 11:00"
-DATE_END   = "2026-08-19 17:19"
+DATE_START = "2026-07-20 11:00"                                                              # |||||||||||||||||||||||
+DATE_END   = "2026-08-19 17:19"                                                              # |||||||||||||||||||||||
 
 DIR_PG         = BASE / "csvs_pg"
 DIR_RUNS       = BASE / "csvs_runs"
 DIR_PLOTS      = BASE / "plots_hist"
 DIR_TRADES     = BASE / "csvs_trades" / "buckets"
 DIR_WATCHLISTS = BASE / "watchlists"
+DIR_LOGS       = BASE / "logs"
 
 GRAD_FILE  = DIR_WATCHLISTS / "grad_f16ca.txt"
+LOG_CSV    = DIR_LOGS / "log_sums_8.csv"
 
 # The three worker scripts live next to this orchestrator after you copy them
 # into the same folder (or adjust these paths).
@@ -62,8 +66,6 @@ def _import_phemex_symbol_fn():
         sys.path.insert(0, str(gcf_path))
     from fns_misc import fn_phemexSymbolFromTVsymbol
     return fn_phemexSymbolFromTVsymbol
-
-
 def resolve_symbol(raw: str) -> str | None:
     """
     Returns the clean root ticker, or None if the symbol is not live / not found.
@@ -82,7 +84,6 @@ def resolve_symbol(raw: str) -> str | None:
         s = s[1:-1].strip()
     return s.upper() if s else None
 
-
 # ---------------------------------------------------------------------------
 # Path helpers (identical naming convention to the original hard-coded paths)
 # ---------------------------------------------------------------------------
@@ -94,80 +95,98 @@ def _date_suffix(start: str, end: str) -> str:
         f"__"
         f"{end[2:4]}{end[5:7]}{end[8:10]}_{end[11:13]}{end[14:16]}"
     )
-
-
 def pg_csv_path(coin: str) -> Path:
     return DIR_PG / f"pg_{coin}_{_date_suffix(DATE_START, DATE_END)}.csv"
-
-
 def runs_csv_path(coin: str) -> Path:
     return DIR_RUNS / f"runs_{coin}.csv"
-
-
 def plot_figure_path(coin: str, xaxis: str, buckets: int, pct_col: str) -> Path:
     indic = xaxis.replace("start_", "")
     # keep the original "plot_hist_" stem so filenames stay recognizable
     return DIR_PLOTS / f"plot_hist_{coin}_{indic}_{buckets}__{pct_col}.png"
-
-
 def trades_csv_path(coin: str, xaxis: str, buckets: int) -> Path:
     indic = xaxis.replace("start_", "")
     return DIR_TRADES / f"plot_hist_{coin}_{indic}_{buckets}.csv"
 
-
 # ---------------------------------------------------------------------------
 # Stage runners (subprocess so each stage has a clean interpreter state)
 # ---------------------------------------------------------------------------
-def run_stage(cmd: list[str], label: str) -> bool:
+def run_stage(cmd: list[str], label: str) -> tuple[bool, str]:
+    """Run a stage. Returns (success, combined stdout+stderr text)."""
     print(f"\n>>> {label}")
     print("    " + " ".join(str(c) for c in cmd))
     t0 = time.perf_counter()
     try:
-        proc = subprocess.run(cmd, check=False)
+        proc = subprocess.run(
+            cmd,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
         elapsed = time.perf_counter() - t0
+        # still show the child output so the console stays informative
+        if proc.stdout:
+            print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+        if proc.stderr:
+            print(proc.stderr, end="" if proc.stderr.endswith("\n") else "\n")
         if proc.returncode != 0:
             print(f"    FAILED (rc={proc.returncode}) after {elapsed:.1f}s")
-            return False
+            return False, (proc.stdout or "") + (proc.stderr or "")
         print(f"    OK ({elapsed:.1f}s)")
-        return True
+        return True, (proc.stdout or "") + (proc.stderr or "")
     except Exception as exc:
         print(f"    EXCEPTION: {exc}")
-        return False
-
-
-def stage_atrp(coin: str, symbol: str) -> bool:
+        return False, str(exc)
+def _parse_kv_line(line: str, prefix: str) -> dict[str, float]:
+    """Parse 'PREFIX key=val key2=val2' into a dict of floats."""
+    if not line.startswith(prefix):
+        return {}
+    out = {}
+    for token in line[len(prefix):].split():
+        if "=" not in token:
+            continue
+        k, v = token.split("=", 1)
+        try:
+            out[k] = float(v)
+        except ValueError:
+            out[k] = float("nan")
+    return out
+def stage_atrp(coin: str) -> bool:
     out = pg_csv_path(coin)
     cmd = [
         sys.executable, str(SCRIPT_ATRP),
-        "--symbol", symbol,
         "--coin", coin,
         "--start", DATE_START,
         "--end", DATE_END,
         "--out", str(out),
     ]
-    return run_stage(cmd, f"atrp  {coin}")
-
-
-def stage_runs(coin: str) -> bool:
+    ok, _ = run_stage(cmd, f"atrp  {coin}")
+    return ok
+def stage_runs(coin: str) -> tuple[bool, dict]:
+    """Returns (success, metrics dict with total_pct / total_pct_new / total_pct_omega)."""
     pg = pg_csv_path(coin)
     out = runs_csv_path(coin)
+    metrics: dict = {}
     if not pg.exists():
         print(f"    SKIP runs: missing {pg}")
-        return False
+        return False, metrics
     cmd = [
         sys.executable, str(SCRIPT_RUNS),
         "--pg-csv", str(pg),
         "--out", str(out),
     ]
-    return run_stage(cmd, f"runs  {coin}")
-
-
-def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> int:
-    """Returns number of successful plot combinations (0..6)."""
+    ok, output = run_stage(cmd, f"runs  {coin}")
+    for line in output.splitlines():
+        if line.startswith("METRICS_RUNS"):
+            metrics = _parse_kv_line(line, "METRICS_RUNS")
+            break
+    return ok, metrics
+def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> tuple[int, dict]:
+    """Returns (num_successful_plots, metrics with max_atrP_8 / max_adx_8)."""
     runs = runs_csv_path(coin)
+    metrics: dict = {}
     if not runs.exists():
         print(f"    SKIP plots: missing {runs}")
-        return 0
+        return 0, metrics
     ok = 0
     for xaxis, n in product(XAXIS_CHOICES, BUCKET_CHOICES):
         fig = plot_figure_path(coin, xaxis, n, pct_col)
@@ -182,10 +201,19 @@ def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> int:
             "--figure-out", str(fig),
             "--trades-out", str(trades),
         ]
-        if run_stage(cmd, f"plot  {coin}  {xaxis}  buckets={n}"):
+        success, output = run_stage(cmd, f"plot  {coin}  {xaxis}  buckets={n}")
+        if success:
             ok += 1
-    return ok
-
+            if n == 8:
+                for line in output.splitlines():
+                    if line.startswith("METRICS_PLOT"):
+                        parsed = _parse_kv_line(line, "METRICS_PLOT")
+                        if xaxis == "start_atrP":
+                            metrics["max_atrP_8"] = parsed.get("max_pct_mean")
+                        elif xaxis == "start_adx":
+                            metrics["max_adx_8"] = parsed.get("max_pct_mean")
+                        break
+    return ok, metrics
 
 # ---------------------------------------------------------------------------
 # Main loop
@@ -198,8 +226,24 @@ def load_raw_symbols(path: Path) -> list[str]:
     else:
         parts = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return parts
-
-
+def _append_log_row(row: dict) -> None:
+    """Append one coin summary row to LOG_CSV (create with header if needed)."""
+    fieldnames = [
+        "coin",
+        "total_pct",
+        "total_pct_new",
+        "total_pct_omega",
+        "max_atrP_8",
+        "max_adx_8",
+    ]
+    LOG_CSV.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not LOG_CSV.exists() or LOG_CSV.stat().st_size == 0
+    with LOG_CSV.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        if write_header:
+            w.writeheader()
+        w.writerow({k: row.get(k) for k in fieldnames})
+    print(f"  log.csv <- {row}")
 def main() -> None:
     parser = argparse.ArgumentParser(description="Batch Supertrend pipeline orchestrator")
     parser.add_argument(
@@ -238,8 +282,20 @@ def main() -> None:
 
     raw_list = load_raw_symbols(args.grad)
     if args.only:
-        only_set = {s.strip() for s in args.only}
-        raw_list = [r for r in raw_list if r in only_set]
+        # Accept either the full raw form (PHEMEX:HYPEUSDT.P) or just the root (hype / HYPE).
+        # Matching is case-insensitive on the root side.
+        only_raw = {s.strip() for s in args.only}
+        only_roots = {s.strip().upper() for s in args.only}
+        filtered = []
+        for r in raw_list:
+            if r in only_raw:
+                filtered.append(r)
+                continue
+            # try resolving so --only hype also works
+            root = resolve_symbol(r)
+            if root is not None and root.upper() in only_roots:
+                filtered.append(r)
+        raw_list = filtered
 
     print(f"Loaded {len(raw_list)} raw symbols from {args.grad}")
     print(f"Date window: {DATE_START}  ->  {DATE_END}")
@@ -262,30 +318,38 @@ def main() -> None:
             continue
 
         print(f"  resolved coin = {coin}")
-        # For the DB query we pass the same resolved root.  If your function
-        # needs a different form when returnRootOnly=False, change the call
-        # below to a second invocation without the flag.
-        symbol_for_db = coin
-
         ok_atrp = True
         if not args.skip_atrp:
-            ok_atrp = stage_atrp(coin, symbol_for_db)
+            ok_atrp = stage_atrp(coin)
         else:
             print("  (skip atrp)")
 
         ok_runs = True
+        run_metrics: dict = {}
         if not args.skip_runs and ok_atrp:
-            ok_runs = stage_runs(coin)
+            ok_runs, run_metrics = stage_runs(coin)
         elif args.skip_runs:
             print("  (skip runs)")
         else:
             ok_runs = False
 
         n_plots = 0
+        plot_metrics: dict = {}
         if not args.skip_plots and ok_runs:
-            n_plots = stage_plots(coin, pct_col=args.pct_col)
+            n_plots, plot_metrics = stage_plots(coin, pct_col=args.pct_col)
         elif args.skip_plots:
             print("  (skip plots)")
+
+        # append one summary row to log.csv
+        row = {
+            "coin": coin,
+            "total_pct": run_metrics.get("total_pct"),
+            "total_pct_new": run_metrics.get("total_pct_new"),
+            "total_pct_omega": run_metrics.get("total_pct_omega"),
+            "max_atrP_8": plot_metrics.get("max_atrP_8"),
+            "max_adx_8": plot_metrics.get("max_adx_8"),
+        }
+        _append_log_row(row)
 
         status.append({
             "raw": raw,
@@ -294,6 +358,7 @@ def main() -> None:
             "atrp": ok_atrp,
             "runs": ok_runs,
             "plots": n_plots,
+            **{k: row[k] for k in row if k != "coin"},
         })
 
     elapsed = time.perf_counter() - t_global

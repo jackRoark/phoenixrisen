@@ -102,6 +102,11 @@ def main(
     print("=== BUCKET SUMMARY TABLE ===")
     print(agg[["bucketsForX", "midpoint", "pct_mean", "pct_sum", "count", "winrate"]].to_string(index=False))
 
+    # machine-readable max for the orchestrator (only meaningful for the 8-bucket runs we log)
+    if bucketNumber == 8:
+        max_pct_mean = float(agg["pct_mean"].max()) if len(agg) else float("nan")
+        print(f"METRICS_PLOT xaxis={XAXIS_BUCKETS} max_pct_mean={max_pct_mean}")
+
     # =============================================================================
     # PLOTTING
     # =============================================================================
