@@ -48,9 +48,10 @@ SCRIPT_RUNS  = Path(__file__).resolve().parent / "backtesting20" / "run_engine.p
 SCRIPT_PLOT  = Path(__file__).resolve().parent / "backtesting20" / "plot_hist_.py"
 
 # Plot matrix
-XAXIS_CHOICES   = ("start_atrP", "start_adx")
-BUCKET_CHOICES  = (8, 15, 30)
-PCT_COL_DEFAULT = "pct_omega"
+XAXIS_CHOICES  = ("start_atrP", "start_adx")
+BUCKET_CHOICES = (8, 15, 30)
+# Both pct columns are always run for plots + logging.
+PCT_COLS       = ("pct_omega", "pct_new")
 
 # ---------------------------------------------------------------------------
 # Symbol resolution (user's function)
@@ -103,9 +104,9 @@ def plot_figure_path(coin: str, xaxis: str, buckets: int, pct_col: str) -> Path:
     indic = xaxis.replace("start_", "")
     # keep the original "plot_hist_" stem so filenames stay recognizable
     return DIR_PLOTS / f"plot_hist_{coin}_{indic}_{buckets}__{pct_col}.png"
-def trades_csv_path(coin: str, xaxis: str, buckets: int) -> Path:
+def trades_csv_path(coin: str, xaxis: str, buckets: int, pct_col: str) -> Path:
     indic = xaxis.replace("start_", "")
-    return DIR_TRADES / f"plot_hist_{coin}_{indic}_{buckets}.csv"
+    return DIR_TRADES / f"plot_hist_{coin}_{indic}_{buckets}__{pct_col}.csv"
 
 # ---------------------------------------------------------------------------
 # Stage runners (subprocess so each stage has a clean interpreter state)
@@ -140,7 +141,7 @@ def _parse_kv_line(line: str, prefix: str) -> dict[str, float]:
     """Parse 'PREFIX key=val key2=val2' into a dict of floats."""
     if not line.startswith(prefix):
         return {}
-    out = {}
+    out: dict[str, float] = {}
     for token in line[len(prefix):].split():
         if "=" not in token:
             continue
@@ -180,17 +181,20 @@ def stage_runs(coin: str) -> tuple[bool, dict]:
             metrics = _parse_kv_line(line, "METRICS_RUNS")
             break
     return ok, metrics
-def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> tuple[int, dict]:
-    """Returns (num_successful_plots, metrics with max_atrP_8 / max_adx_8)."""
+def stage_plots(coin: str, pct_col: str) -> tuple[int, dict]:
+    """
+    Run the 6 plot combinations for one pct column.
+    Returns (num_successful_plots, metrics with max_atrP_8 / max_adx_8 for this pct_col).
+    """
     runs = runs_csv_path(coin)
     metrics: dict = {}
     if not runs.exists():
-        print(f"    SKIP plots: missing {runs}")
+        print(f"    SKIP plots ({pct_col}): missing {runs}")
         return 0, metrics
     ok = 0
     for xaxis, n in product(XAXIS_CHOICES, BUCKET_CHOICES):
         fig = plot_figure_path(coin, xaxis, n, pct_col)
-        trades = trades_csv_path(coin, xaxis, n)
+        trades = trades_csv_path(coin, xaxis, n, pct_col)
         cmd = [
             sys.executable, str(SCRIPT_PLOT),
             "--coin", coin,
@@ -201,7 +205,7 @@ def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> tuple[int, dict]:
             "--figure-out", str(fig),
             "--trades-out", str(trades),
         ]
-        success, output = run_stage(cmd, f"plot  {coin}  {xaxis}  buckets={n}")
+        success, output = run_stage(cmd, f"plot  {coin}  {xaxis}  buckets={n}  pct={pct_col}")
         if success:
             ok += 1
             if n == 8:
@@ -214,6 +218,26 @@ def stage_plots(coin: str, pct_col: str = PCT_COL_DEFAULT) -> tuple[int, dict]:
                             metrics["max_adx_8"] = parsed.get("max_pct_mean")
                         break
     return ok, metrics
+def _append_log_row(row: dict) -> None:
+    """Append one coin summary row to LOG_CSV (create with header if needed)."""
+    fieldnames = [
+        "coin",
+        "total_pct",
+        "total_pct_new",
+        "total_pct_omega",
+        "max_atrP_8_omega",
+        "max_adx_8_omega",
+        "max_atrP_8_new",
+        "max_adx_8_new",
+    ]
+    LOG_CSV.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not LOG_CSV.exists() or LOG_CSV.stat().st_size == 0
+    with LOG_CSV.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        if write_header:
+            w.writeheader()
+        w.writerow({k: row.get(k) for k in fieldnames})
+    print(f"  log.csv <- {row}")
 
 # ---------------------------------------------------------------------------
 # Main loop
@@ -226,24 +250,6 @@ def load_raw_symbols(path: Path) -> list[str]:
     else:
         parts = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return parts
-def _append_log_row(row: dict) -> None:
-    """Append one coin summary row to LOG_CSV (create with header if needed)."""
-    fieldnames = [
-        "coin",
-        "total_pct",
-        "total_pct_new",
-        "total_pct_omega",
-        "max_atrP_8",
-        "max_adx_8",
-    ]
-    LOG_CSV.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not LOG_CSV.exists() or LOG_CSV.stat().st_size == 0
-    with LOG_CSV.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
-        if write_header:
-            w.writeheader()
-        w.writerow({k: row.get(k) for k in fieldnames})
-    print(f"  log.csv <- {row}")
 def main() -> None:
     parser = argparse.ArgumentParser(description="Batch Supertrend pipeline orchestrator")
     parser.add_argument(
@@ -255,7 +261,7 @@ def main() -> None:
     parser.add_argument(
         "--only",
         nargs="*",
-        help="Optional subset of raw symbols to process (still passed through the resolver)",
+        help="Optional subset of raw symbols or roots (e.g. PHEMEX:HYPEUSDT.P  or  hype)",
     )
     parser.add_argument(
         "--skip-atrp",
@@ -271,12 +277,6 @@ def main() -> None:
         "--skip-plots",
         action="store_true",
         help="Skip all histogram plots",
-    )
-    parser.add_argument(
-        "--pct-col",
-        default=PCT_COL_DEFAULT,
-        choices=["pct_new", "pct_omega", "pct", "pct_alpha"],
-        help="Which pct column the histograms should aggregate",
     )
     args = parser.parse_args()
 
@@ -300,6 +300,7 @@ def main() -> None:
     print(f"Loaded {len(raw_list)} raw symbols from {args.grad}")
     print(f"Date window: {DATE_START}  ->  {DATE_END}")
     print(f"BASE: {BASE}")
+    print(f"Plot pct columns: {PCT_COLS}")
 
     # ensure output roots exist
     for d in (DIR_PG, DIR_RUNS, DIR_PLOTS, DIR_TRADES):
@@ -318,12 +319,15 @@ def main() -> None:
             continue
 
         print(f"  resolved coin = {coin}")
+
+        # ----- 1. atrp (once) -----
         ok_atrp = True
         if not args.skip_atrp:
             ok_atrp = stage_atrp(coin)
         else:
             print("  (skip atrp)")
 
+        # ----- 2. runs (once) -> all three totals -----
         ok_runs = True
         run_metrics: dict = {}
         if not args.skip_runs and ok_atrp:
@@ -333,28 +337,35 @@ def main() -> None:
         else:
             ok_runs = False
 
+        # ----- 3 + 4. plots for each pct column -----
+        # expected: 6 plots per pct_col × 2 cols = 12
         n_plots = 0
-        plot_metrics: dict = {}
+        plot_metrics_omega: dict = {}
+        plot_metrics_new: dict = {}
         if not args.skip_plots and ok_runs:
-            n_plots, plot_metrics = stage_plots(coin, pct_col=args.pct_col)
+            n_omega, plot_metrics_omega = stage_plots(coin, pct_col="pct_omega")
+            n_new,   plot_metrics_new   = stage_plots(coin, pct_col="pct_new")
+            n_plots = n_omega + n_new
         elif args.skip_plots:
             print("  (skip plots)")
 
-        # append one summary row to log.csv
+        # ----- 5. one combined log row -----
         row = {
             "coin": coin,
-            "total_pct": run_metrics.get("total_pct"),
-            "total_pct_new": run_metrics.get("total_pct_new"),
-            "total_pct_omega": run_metrics.get("total_pct_omega"),
-            "max_atrP_8": plot_metrics.get("max_atrP_8"),
-            "max_adx_8": plot_metrics.get("max_adx_8"),
+            "total_pct":         run_metrics.get("total_pct"),
+            "total_pct_new":     run_metrics.get("total_pct_new"),
+            "total_pct_omega":   run_metrics.get("total_pct_omega"),
+            "max_atrP_8_omega":  plot_metrics_omega.get("max_atrP_8"),
+            "max_adx_8_omega":   plot_metrics_omega.get("max_adx_8"),
+            "max_atrP_8_new":    plot_metrics_new.get("max_atrP_8"),
+            "max_adx_8_new":     plot_metrics_new.get("max_adx_8"),
         }
         _append_log_row(row)
 
         status.append({
             "raw": raw,
             "coin": coin,
-            "ok": ok_atrp and ok_runs and (n_plots == 6 or args.skip_plots),
+            "ok": ok_atrp and ok_runs and (n_plots == 12 or args.skip_plots),
             "atrp": ok_atrp,
             "runs": ok_runs,
             "plots": n_plots,
