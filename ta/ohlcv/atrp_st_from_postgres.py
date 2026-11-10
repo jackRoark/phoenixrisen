@@ -44,9 +44,8 @@ from pathlib import Path
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import config_ta
-sys.path.append(str(Path(__file__).resolve().parents[2] / 'ordersCreating/gcf_placeOrderLoop'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / "ordersCreating/gcf_placeOrderLoop"))
 from fns_misc import fn_phemexSymbolFromTVsymbol
-
 
 connection = psycopg.connect(
     user=config_ta.DB_USER,
@@ -454,14 +453,14 @@ def compute_supertrend_pct_omega(df: pd.DataFrame) -> pd.DataFrame:
     Adds a 'pct_omega' column.
 
     Uses the same run-entry logic as compute_supertrend_pct:
-      - entry is the close of the flip bar
-      - the run begins on the following bar
+      - entry is the close of the flip bar                       ==>yes
+      - the run begins on the following bar                      ==>yes
 
     The run's exit is the close of the last bar before the next
-    Supertrend direction change.
+    Supertrend direction change.                                 ==>no, that woudl be pct, not pct_omega
 
-    pct_omega is stored only on that final bar of the run.
-    This is a hindsight/backtesting metric.
+    pct_omega is stored only on that final bar of the run.       ==>?
+    This is a hindsight/backtesting metric.                      ==>?
     """
     df = df.copy()
     n = len(df)
@@ -498,8 +497,8 @@ def compute_supertrend_pct_omega(df: pd.DataFrame) -> pd.DataFrame:
         if i >= 1 and (first_valid[i - 1] or dir_change[i - 1]):
             start_price = close[i - 1]
 
-        # Traditional close-based ST exit:
-        # the flip bar's close is the exit price.
+        # Traditional close-based ST exit:                    ==>yes
+        # the flip bar's close is the exit price.             ==>yes
         if dir_change[i]:
             end_price = close[i]
 
@@ -752,46 +751,53 @@ def get_indicators(
 
     return result
 
-if __name__ == "__main__":
-    coin       = "koru".upper()
-    date_start = "2026-07-20 11:00"
-    date_end   = "2026-08-19 17:19"
-    fileName = fr"D:\_\gitRepos\phoenixRisen\ta\ohlcv\backtesting20\csvs_pg\pg_{coin}_{date_start[2:4]}{date_start[5:7]}{date_start[8:10]}_{date_start[11:13]}{date_start[14:16]}__{date_end[2:4]}{date_end[5:7]}{date_end[8:10]}_{date_end[11:13]}{date_end[14:16]}.csv"
-
-    # Example usage -- update table/symbol/dates for your environment
-    df = get_indicators(
-        table  = "tb_ohlcv_phemex_usdt_1m",
-        symbol = fn_phemexSymbolFromTVsymbol(coin),
-        start  = date_start,
-        end    = date_end,
-    )
-    
-    # Add formatted time column
-    df['ts_formatted'] = pd.to_datetime(df['in_spacetime'], unit='s').dt.strftime('%Y-%m-%d %H:%M')
-    # Reorder to place it right after in_spacetime
-    df = df[['in_spacetime', 'ts_formatted'] + [col for col in df.columns if col not in ['in_spacetime', 'ts_formatted']]]
-    # was dispalying in scientific notation, now whole 10-char displays
-    df['in_spacetime'] = df['in_spacetime'].astype('int64')
-    
-    # col_list = df.columns.tolist()
-    # print(col_list);quit()
-    # in_spacetime	ts_formatted	dp_lastclose    dp_open         dp_high     dp_low
-    # dp_close	    dp_volume	    dp_turnover     vc_symbol       tr          atr
-    # atrP	        st_direction	st_upTrend      st_downTrend	pct	        
-    # plusDI          minusDI	        adx	            ema200
-    # print(df[["in_spacetime", "ts_formatted", "st_upTrend", "st_downTrend", "dp_close", "atrP", "pct", "adx", "ema200"]])
-    # df.to_csv(r'C:\temp\pg.csv', index=False)
-    cols = [
-    # "in_spacetime",
-    "ts_formatted",
-    "dp_open", "dp_high", "dp_low", "dp_close","dp_volume",
-    "st_upTrend","st_downTrend",
-    "pct", "pct_alpha", "pct_omega",
-    "atrP", "adx",
-    "ema200", 
-    # "tr", "plusDI", "minusDI"	
+def _save_indicators(df: pd.DataFrame, out_path: str | Path) -> None:
+    """Format and write the standard column subset used by the downstream pipeline."""
+    df = df.copy()
+    df["ts_formatted"] = pd.to_datetime(df["in_spacetime"], unit="s").dt.strftime("%Y-%m-%d %H:%M")
+    df = df[
+        ["in_spacetime", "ts_formatted"]
+        + [c for c in df.columns if c not in ("in_spacetime", "ts_formatted")]
     ]
+    df["in_spacetime"] = df["in_spacetime"].astype("int64")
 
-    print(df[cols])
-    df.to_csv(fileName, columns=cols, index=False)
-    print(f"Saved {len(df)} rows to {fileName}")
+    cols = [
+        "ts_formatted",
+        "dp_open", "dp_high", "dp_low", "dp_close", "dp_volume",
+        "st_upTrend", "st_downTrend",
+        "pct", "pct_alpha", "pct_omega",
+        "atrP", "adx",
+        "ema200",
+    ]
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out_path, columns=cols, index=False)
+    print(f"Saved {len(df)} rows to {out_path}")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Compute atrP / Supertrend / ADX / EMA200 from Postgres and write pg_*.csv"
+    )
+    parser.add_argument("--coin",  required=True, help="Root ticker (e.g. PUMP). Full DB symbol is resolved via fn_phemexSymbolFromTVsymbol(coin)")
+    parser.add_argument("--start", required=True, help='e.g. "2026-07-20 11:00"')
+    parser.add_argument("--end",   required=True, help='e.g. "2026-08-19 17:19"')
+    parser.add_argument("--out",   required=True, help="Full path for the output pg_*.csv")
+    parser.add_argument(
+        "--table",
+        default="tb_ohlcv_phemex_usdt_1m",
+        help="Postgres OHLCV table name",
+    )
+    args = parser.parse_args()
+
+    # coin is the clean root; resolve the full exchange symbol needed by the DB
+    symbol = fn_phemexSymbolFromTVsymbol(args.coin)
+    print(f"[atrp] coin={args.coin}  symbol={symbol}  {args.start} -> {args.end}")
+    df = get_indicators(
+        table=args.table,
+        symbol=symbol,
+        start=args.start,
+        end=args.end,
+    )
+    _save_indicators(df, args.out)
