@@ -128,3 +128,5 @@ if __name__ == "__main__":
     print(f"pct       total: {pct_total}")
     print(f"pct_new   total: {pct_new_total}")
     print(f"pct_omega total: {pct_omega_total}")
+    # machine-readable line for the orchestrator
+    print(f"METRICS_RUNS total_pct={pct_total} total_pct_new={pct_new_total} total_pct_omega={pct_omega_total}")
