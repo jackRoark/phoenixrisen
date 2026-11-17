@@ -4,10 +4,13 @@ Thin batch driver for the Supertrend / atrP / ADX pipeline.
 
 For every symbol in the grad list:
   1. Resolve via fn_phemexSymbolFromTVsymbol(..., returnRootOnly=True)
-  2. Produce pg_{COIN}_*.csv          (atrp_st_from_postgres.py)
-  3. Produce runs_{COIN}.csv          (run_engine.py)
-  4. Produce 6 histogram plots        (plot_hist_.py)
+  2. Produce pg_{COIN}_*.csv          (atrp_st_from_postgres.py)   [once]
+  3. Produce runs_{COIN}.csv          (run_engine.py)              [once]
+       -> total_pct, total_pct_new, total_pct_omega
+  4. Produce 6 histogram plots with pct_omega + 6 with pct_new
        XAXIS_BUCKETS × bucketNumber = {start_atrP, start_adx} × {8, 15, 30}
+       -> max_atrP_8_omega, max_adx_8_omega, max_atrP_8_new, max_adx_8_new
+  5. Append one combined row to log.csv
 
 All heavy logic stays in the three original modules; this file only
 coordinates paths, symbol resolution, and the combinatorial loop.
@@ -218,6 +221,44 @@ def stage_plots(coin: str, pct_col: str) -> tuple[int, dict]:
                             metrics["max_adx_8"] = parsed.get("max_pct_mean")
                         break
     return ok, metrics
+def stage_inspect_bucket(
+    coin: str,
+    xaxis: str,
+    buckets: int,
+    pct_col: str,
+    left_edge: float,
+) -> bool:
+    """
+    One targeted plot_hist call that dumps trades for the bucket whose
+    left edge equals `left_edge`. Paths are built the same way as the
+    normal plot stage.
+    """
+    runs = runs_csv_path(coin)
+    if not runs.exists():
+        print(f"    SKIP inspect: missing {runs}")
+        return False
+    fig = plot_figure_path(coin, xaxis, buckets, pct_col)
+    trades = trades_csv_path(coin, xaxis, buckets, pct_col)
+    # distinct trades file so inspect doesn't clobber the normal one
+    trades = trades.with_name(
+        trades.stem + f"_bucket_{left_edge:g}" + trades.suffix
+    )
+    cmd = [
+        sys.executable, str(SCRIPT_PLOT),
+        "--coin", coin,
+        "--xaxis", xaxis,
+        "--buckets", str(buckets),
+        "--pct-col", pct_col,
+        "--runs-csv", str(runs),
+        "--figure-out", str(fig),
+        "--trades-out", str(trades),
+        "--show-bucket-trades", str(left_edge),
+    ]
+    ok, _ = run_stage(
+        cmd,
+        f"inspect  {coin}  {xaxis}  buckets={buckets}  pct={pct_col}  left={left_edge}",
+    )
+    return ok
 def _append_log_row(row: dict) -> None:
     """Append one coin summary row to LOG_CSV (create with header if needed)."""
     fieldnames = [
@@ -278,7 +319,48 @@ def main() -> None:
         action="store_true",
         help="Skip all histogram plots",
     )
+    # --- inspect-bucket mode (all four required together, or none) ---
+    parser.add_argument(
+        "--show-bucket-trades",
+        type=float,
+        default=None,
+        help="Left edge of the bucket whose trades to dump (inspect mode)",
+    )
+    parser.add_argument(
+        "--inspect-xaxis",
+        choices=["start_atrP", "start_adx", "pct"],
+        default=None,
+        help="Required with --show-bucket-trades",
+    )
+    parser.add_argument(
+        "--inspect-buckets",
+        type=int,
+        choices=[8, 15, 30],
+        default=None,
+        help="Required with --show-bucket-trades",
+    )
+    parser.add_argument(
+        "--inspect-pct",
+        choices=["pct_omega", "pct_new", "pct", "pct_alpha"],
+        default=None,
+        help="Required with --show-bucket-trades",
+    )
     args = parser.parse_args()
+
+    # Validate inspect quartet: all four or none
+    inspect_flags = (
+        args.show_bucket_trades,
+        args.inspect_xaxis,
+        args.inspect_buckets,
+        args.inspect_pct,
+    )
+    n_set = sum(v is not None for v in inspect_flags)
+    if n_set not in (0, 4):
+        parser.error(
+            "--show-bucket-trades, --inspect-xaxis, --inspect-buckets, and "
+            "--inspect-pct must all be provided together (or none of them)."
+        )
+    inspect_mode = n_set == 4
 
     raw_list = load_raw_symbols(args.grad)
     if args.only:
@@ -300,7 +382,13 @@ def main() -> None:
     print(f"Loaded {len(raw_list)} raw symbols from {args.grad}")
     print(f"Date window: {DATE_START}  ->  {DATE_END}")
     print(f"BASE: {BASE}")
-    print(f"Plot pct columns: {PCT_COLS}")
+    if inspect_mode:
+        print(
+            f"INSPECT MODE: xaxis={args.inspect_xaxis}  buckets={args.inspect_buckets}  "
+            f"pct={args.inspect_pct}  left_edge={args.show_bucket_trades}"
+        )
+    else:
+        print(f"Plot pct columns: {PCT_COLS}")
 
     # ensure output roots exist
     for d in (DIR_PG, DIR_RUNS, DIR_PLOTS, DIR_TRADES):
@@ -337,38 +425,60 @@ def main() -> None:
         else:
             ok_runs = False
 
-        # ----- 3 + 4. plots for each pct column -----
-        # expected: 6 plots per pct_col × 2 cols = 12
+        # ----- 3 + 4. plots OR inspect-bucket mode -----
         n_plots = 0
         plot_metrics_omega: dict = {}
         plot_metrics_new: dict = {}
-        if not args.skip_plots and ok_runs:
+        ok_inspect = True
+
+        if inspect_mode:
+            # One targeted plot_hist call; paths auto-built; trades dumped.
+            if not ok_runs and not args.skip_runs:
+                ok_inspect = False
+            else:
+                ok_inspect = stage_inspect_bucket(
+                    coin=coin,
+                    xaxis=args.inspect_xaxis,
+                    buckets=args.inspect_buckets,
+                    pct_col=args.inspect_pct,
+                    left_edge=args.show_bucket_trades,
+                )
+        elif not args.skip_plots and ok_runs:
+            # Normal dual pass: 6 plots × 2 pct columns = 12
             n_omega, plot_metrics_omega = stage_plots(coin, pct_col="pct_omega")
             n_new,   plot_metrics_new   = stage_plots(coin, pct_col="pct_new")
             n_plots = n_omega + n_new
         elif args.skip_plots:
             print("  (skip plots)")
 
-        # ----- 5. one combined log row -----
-        row = {
-            "coin": coin,
-            "total_pct":         run_metrics.get("total_pct"),
-            "total_pct_new":     run_metrics.get("total_pct_new"),
-            "total_pct_omega":   run_metrics.get("total_pct_omega"),
-            "max_atrP_8_omega":  plot_metrics_omega.get("max_atrP_8"),
-            "max_adx_8_omega":   plot_metrics_omega.get("max_adx_8"),
-            "max_atrP_8_new":    plot_metrics_new.get("max_atrP_8"),
-            "max_adx_8_new":     plot_metrics_new.get("max_adx_8"),
-        }
-        _append_log_row(row)
+        # ----- 5. one combined log row (skip in pure inspect mode) -----
+        if not inspect_mode:
+            row = {
+                "coin": coin,
+                "total_pct":         run_metrics.get("total_pct"),
+                "total_pct_new":     run_metrics.get("total_pct_new"),
+                "total_pct_omega":   run_metrics.get("total_pct_omega"),
+                "max_atrP_8_omega":  plot_metrics_omega.get("max_atrP_8"),
+                "max_adx_8_omega":   plot_metrics_omega.get("max_adx_8"),
+                "max_atrP_8_new":    plot_metrics_new.get("max_atrP_8"),
+                "max_adx_8_new":     plot_metrics_new.get("max_adx_8"),
+            }
+            _append_log_row(row)
+        else:
+            row = {"coin": coin}
+
+        if inspect_mode:
+            ok_status = ok_atrp and ok_inspect and (ok_runs or args.skip_runs)
+        else:
+            ok_status = ok_atrp and ok_runs and (n_plots == 12 or args.skip_plots)
 
         status.append({
             "raw": raw,
             "coin": coin,
-            "ok": ok_atrp and ok_runs and (n_plots == 12 or args.skip_plots),
+            "ok": ok_status,
             "atrp": ok_atrp,
             "runs": ok_runs,
-            "plots": n_plots,
+            "plots": n_plots if not inspect_mode else (1 if ok_inspect else 0),
             **{k: row[k] for k in row if k != "coin"},
         })
 
