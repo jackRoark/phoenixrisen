@@ -26,3 +26,18 @@ jsonReturned/
 ta/boxFiles/
 ta/ohlcv/perpProductsV2_saves/
 *.png
+
+# Virtual environments
+venv/
+.venv/
+**/venv/
+**/venv*/
+**/.venv/
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# notebook archive location in repo (just in case)
+ordersCreating/jupyter-notebooks/
